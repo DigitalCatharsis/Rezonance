@@ -1,53 +1,53 @@
 # REZONANCE — проверка акта формата v2 и сайдкара режиссуры
 
-- прогон (UTC): 2026-11-10T19:48:15.489Z
-- режим: собранный акт — что не так
-- акт: act1 (порядок 1, включён) · каталог: Assets/Rezonance/Resources/Rezonance/data/acts/act1
+- прогон (UTC): 2026-11-10T20:27:06.610Z
+- режим: скелет — что ещё не заполнено
+- акт: act1 (порядок 1, включён) · каталог: Tmp/skeleton/act1
 - файлов сцен проверено: 63 · узлов: 5174 · веток: 521 · опций меню: 404
-- contentSha на диске: c2abfc2a775706d1604d261e5ee34305f960689331e194fbc306edb2824d2f96 · в индексе: c2abfc2a775706d1604d261e5ee34305f960689331e194fbc306edb2824d2f96
+- contentSha на диске: 19c053c37b9fe78a590a1bf7360527987909ff65051e38f0f0f1523a5d1283d4 · в индексе: 19c053c37b9fe78a590a1bf7360527987909ff65051e38f0f0f1523a5d1283d4
 - сайдкар: Assets/Rezonance/Data/act1.stage.json (5.7 КиБ) · скелет для сверки id: 19c053c37b9f
 
 ## Вердикт
 
 - ошибок (E-*): **0** — сборка действительна
-- предупреждений (W-*): 160
-- реестры: персонажей 16 · локаций 52 · куэ 65 · fx 2 · мини-игр 12 · глоссарий 25 · состояний 2
-- ссылок на флаги: чтений 8 · записей 4
+- предупреждений (W-*): 164
+- реестры: персонажей 16 · локаций 52 · куэ 65 · fx 0 · мини-игр 12 · глоссарий 25 · состояний 2
+- ссылок на флаги: чтений 4 · записей 2
 
 ## Находки по кодам
 
 ### I-CUE-UNUSED — 1 (справка)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — куэ объявлено, но акт его ни разу не просит: 5 из 65 — это Candidates в звуковой смете, не ошибка
+- `Tmp/skeleton/act1/act.json` — куэ объявлено, но акт его ни разу не просит: 5 из 65 — это Candidates в звуковой смете, не ошибка
 
 ### I-VOICE-CLAMP — 1 (справка)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — персонаж «gloria»: корень 200 прижимается к 95 (окно 52…95)
+- `Tmp/skeleton/act1/act.json` — персонаж «gloria»: корень 200 прижимается к 95 (окно 52…95)
 
 ### W-ART-GAP — 3 (проходит, но видно)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — лиц, запрошенных актом и отсутствующих на диске: 18 из 20 (первые: por_agata_angry, por_agata_calm, por_agata_cold, por_agata_serious, por_agata_soft, por_agata_tired) — смета: node Tools/vn_art_gap.cjs
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — фонов запрошенных и отсутствующих на диске: 48 из 52 (первые: bg_anneks-14, bg_anneks-14_aftermath, bg_anneks-corridor, bg_anneks-corridor_alarm, bg_arhiv, bg_avtoklinika)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — куэ из audioCues без wav-файла: 65 из 65 (первые: amb_cell-roomtone, amb_checkpoint_queue, amb_clinic_queue, amb_club_roomtone, amb_drip-metal)
+- `Tmp/skeleton/act1/act.json` — лиц, запрошенных актом и отсутствующих на диске: 18 из 20 (первые: por_agata_angry, por_agata_calm, por_agata_cold, por_agata_serious, por_agata_soft, por_agata_tired) — смета: node Tools/vn_art_gap.cjs
+- `Tmp/skeleton/act1/act.json` — фонов запрошенных и отсутствующих на диске: 48 из 52 (первые: bg_anneks-14, bg_anneks-14_aftermath, bg_anneks-corridor, bg_anneks-corridor_alarm, bg_arhiv, bg_avtoklinika)
+- `Tmp/skeleton/act1/act.json` — куэ из audioCues без wav-файла: 65 из 65 (первые: amb_cell-roomtone, amb_checkpoint_queue, amb_clinic_queue, amb_club_roomtone, amb_drip-metal)
 
-### W-COND-UNBOUND — 154 (проходит, но видно)
+### W-COND-UNBOUND — 158 (проходит, но видно)
+- `act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001` — условие без expr («Если Вы уже рвали руку:»), движок считает его ложью
 - `act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.r003` — условие без expr («Если Вы уже рвали руку:»), движок считает его ложью, а узел не Conditional
+- `act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001` — условие без expr («Если Вы рвали руку:»), движок считает его ложью
 - `act1.oshibka-pokhozhaya-na-shans.mogu-idem.r003` — условие без expr («Если Вы рвали руку:»), движок считает его ложью, а узел не Conditional
+- `act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002` — условие без expr («Если Вы ждали фиксатор:»), движок считает его ложью
 - `act1.oshibka-pokhozhaya-na-shans.mogu-idem.r005` — условие без expr («Если Вы ждали фиксатор:»), движок считает его ложью, а узел не Conditional
+- `act1.oshibka-pokhozhaya-na-shans.v-koridor.c001` — условие без expr («Если Вы рвали руку:»), движок считает его ложью
 - `act1.oshibka-pokhozhaya-na-shans.v-koridor.r002` — условие без expr («Если Вы рвали руку:»), движок считает его ложью, а узел не Conditional
 - `act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.c001` — условие без expr («Если Вы рвали руку:»), движок считает его ложью
 - `act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r003` — условие без expr («Если Вы рвали руку:»), движок считает его ложью, а узел не Conditional
 - `act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c001` — условие без expr («Если Вы рвали руку:»), движок считает его ложью
 - `act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r002` — условие без expr («Если Вы рвали руку:»), движок считает его ложью, а узел не Conditional
-- `act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c002` — условие без expr («Если Вы не рвали руку:»), движок считает его ложью
-- `act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r003` — условие без expr («Если Вы не рвали руку:»), движок считает его ложью, а узел не Conditional
-- `act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.c001` — условие без expr («Если Вы шли в восточный сектор:»), движок считает его ложью
-- `act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.r009` — условие без expr («Если Вы шли в восточный сектор:»), движок считает его ложью, а узел не Conditional
-- … ещё 142 (полный список: `--all-ids`)
+- … ещё 146 (полный список: `--all-ids`)
 
 ### W-STAGE-INHERITED — 1 (проходит, но видно)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — строк, где режиссуру решил не человек, а правило движка: 5117 (первые: act1.belaya-komnata.intro.n001… — back+state; act1.belaya-komnata.intro.r001… — face+back+state; act1.belaya-komnata.intro.n002… — face+state; act1.belaya-komnata.intro.n003… — face+sfx+state; act1.belaya-komnata.intro.r002… — face+state; act1.belaya-komnata.intro.d001… — face+sfx+state; act1.belaya-komnata.intro.d005… — face+state; act1.belaya-komnata.intro.iv001… — face+sfx+state) — это список того, что стоит посмотреть глазами (§14)
+- `Tmp/skeleton/act1/act.json` — строк, где режиссуру решил не человек, а правило движка: 5117 (первые: act1.belaya-komnata.intro.n001… — back+state; act1.belaya-komnata.intro.r001… — face+back+state; act1.belaya-komnata.intro.n002… — face+state; act1.belaya-komnata.intro.n003… — face+sfx+state; act1.belaya-komnata.intro.r002… — face+state; act1.belaya-komnata.intro.d001… — face+sfx+state; act1.belaya-komnata.intro.d005… — face+state; act1.belaya-komnata.intro.iv001… — face+sfx+state) — это список того, что стоит посмотреть глазами (§14)
 
 ### W-VOICE-COVERAGE — 2 (проходит, но видно)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — персонаж «devushka»: в ростере нет строки с инструментом — голос берётся из кодовой таблицы партитуры (§11)
-- `Assets/Rezonance/Resources/Rezonance/data/acts/act1/act.json` — персонаж «vtoroy-golos»: в ростере нет строки с инструментом — голос берётся из кодовой таблицы партитуры (§11)
+- `Tmp/skeleton/act1/act.json` — персонаж «devushka»: в ростере нет строки с инструментом — голос берётся из кодовой таблицы партитуры (§11)
+- `Tmp/skeleton/act1/act.json` — персонаж «vtoroy-golos»: в ростере нет строки с инструментом — голос берётся из кодовой таблицы партитуры (§11)
 
 ## Чеклист незаполненного (§18 п.1)
 
@@ -119,7 +119,7 @@
 | 60 | oshibka-pokhozhaya-na-shans | chto-so-mnoy-delali | 3 | back+sfx+state | `act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali.d001` | `act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali.d003` |
 | … | | | | ещё 2749 диапазонов, всего 2809 | | |
 
-**Итого по слотам:** `back` 5147 · `cond` 75 · `face` 1437 · `sfx` 4026 · `stage:back` 16 · `stage:cond` 4 · `stage:face` 2 · `stage:fx` 1 · `stage:sfx` 1 · `stage:state` 2 · `state` 5160
+**Итого по слотам:** `back` 5158 · `cond` 75 · `face` 1437 · `sfx` 4026 · `stage:back` 16 · `stage:cond` 4 · `stage:face` 2 · `stage:fx` 1 · `stage:sfx` 1 · `stage:state` 2 · `state` 5160
 
 Полный список диапазонов по id — `Reports/act_slots.tsv` (одна строка = диапазон, колонки: акт, сцена,
 ветка, число строк, слоты, первый id, последний id). Это вход для того, кто заполняет сайдкар: id из

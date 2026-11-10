@@ -1,0 +1,19 @@
+##### «Если Вы уже рвали руку:»   live in: oshibka-pokhozhaya-na-shans
+   scene oshibka-pokhozhaya-na-shans [loc.belaya-komnata-alarm] branches:
+[eval]:16
+      const opts=b.nodes.filter(n=>n.kind==='Menu').flatMap(m=>(m.options||[]).map(o=>o.label+' -> '+o.goto.split('.').slice(2).join('.')));
+                                                                                                            ^
+
+TypeError: Cannot read properties of undefined (reading 'split')
+    at [eval]:16:109
+    at Array.map (<anonymous>)
+    at [eval]:16:80
+    at Array.flatMap (<anonymous>)
+    at [eval]:16:53
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+
+Node.js v24.16.0
