@@ -2,7 +2,9 @@
  "id": "act1.oshibka-pokhozhaya-na-shans",
  "title": "Ошибка, похожая на шанс",
  "location": "loc.belaya-komnata-alarm",
- "openingFx": [],
+ "openingFx": [
+  "fx.dim-half"
+ ],
  "branches": [
   {
    "id": "act1.oshibka-pokhozhaya-na-shans.intro",
@@ -411,7 +413,7 @@
       "seen.act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001"
      ],
      "condition": {
-      "expr": "",
+      "expr": "flag(\"world.hand.torn\")",
       "raw": "Если Вы уже рвали руку:",
       "binding": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001"
      }
@@ -578,7 +580,8 @@
      "backdrop": "inherit",
      "fx": [],
      "stateWrites": [
-      "seen.act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku.r001"
+      "seen.act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku.r001",
+      "world.hand.torn"
      ]
     },
     {
@@ -648,7 +651,8 @@
       }
      ],
      "stateWrites": [
-      "seen.act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam.r001"
+      "seen.act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam.r001",
+      "world.fixator.waited"
      ]
     },
     {
@@ -1818,7 +1822,7 @@
       "seen.act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001"
      ],
      "condition": {
-      "expr": "",
+      "expr": "flag(\"world.hand.torn\")",
       "raw": "Если Вы рвали руку:",
       "binding": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001"
      }
@@ -1932,7 +1936,7 @@
       "seen.act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002"
      ],
      "condition": {
-      "expr": "",
+      "expr": "flag(\"world.fixator.waited\")",
       "raw": "Если Вы ждали фиксатор:",
       "binding": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002"
      }
@@ -2043,7 +2047,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "sfx": [
       {
@@ -2069,13 +2073,13 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.c001"
      ],
      "condition": {
-      "expr": "",
+      "expr": "flag(\"world.hand.torn\")",
       "raw": "Если Вы рвали руку:",
       "binding": "act1.oshibka-pokhozhaya-na-shans.v-koridor.c001"
      }
@@ -2090,7 +2094,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.r002"
@@ -2118,7 +2122,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "sfx": [
       {
@@ -2144,7 +2148,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.r003"
@@ -2160,7 +2164,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "sfx": [
       {
@@ -2189,7 +2193,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.d002"
@@ -2212,7 +2216,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.d003"
@@ -2235,7 +2239,7 @@
       "mode": "set",
       "portrait": "por_irena_calm"
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "stateWrites": [
       "seen.act1.oshibka-pokhozhaya-na-shans.v-koridor.d004"
@@ -2251,7 +2255,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "sfx": [
       {
@@ -2277,7 +2281,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
      "fx": [],
      "sfx": [
       {

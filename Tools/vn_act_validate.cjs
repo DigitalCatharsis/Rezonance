@@ -161,6 +161,13 @@ let stage = null, stageSizeKiB = 0, skeletonSha = '', contentSha = '';
 // ─────────────────────────────────────────────────────────────
 // 4. Состояние (§9, §17 п.4)
 // ─────────────────────────────────────────────────────────────
+// Один и тот же объект, записанный в двух местах, должен сравниваться независимо от порядка ключей.
+function canonical(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v) ?? '';
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  return '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+}
+
 function declareState(st, source) {
   if (!st || !st.id) return;
   if (declaredStates.has(st.id)) {
@@ -827,8 +834,26 @@ if (stage) {
   for (const st of stage.states || []) {
     checkFields(st, D.STAGE_FIELDS.state, S + ' · state ' + (st && st.id), 'E-STAGE-FORMAT');
     if (!st || !st.id) { err('E-STAGE-FORMAT', S, 'state без id'); continue; }
+    // Состояние приезжает в акт из сайдкара (§17), поэтому одна и та же клетка видна дважды: здесь и в
+    // act.json. Совпавшая по-канонически строка — одно объявление, а не два; расхождение — настоящая
+    // поломка (акт правил кто-то руками, или сборка устарела), и её E-STATE-DUP обязан показать.
+    const built = reg.states.get(st.id);
+    if (built && canonical(built) === canonical(st)) continue;
     declareState(st, S + ' · states');
   }
+
+  // Скелет собирается без сайдкара (--no-stage), поэтому effects[] акт ещё не знает: id из самого
+  // сайдкара считаются объявленными и здесь, иначе проверка на скелете ловила бы то, что она сама же
+  // и попросила заполнить.
+  const stageFx = new Set();
+  for (const fx of stage.effects || []) {
+    checkFields(fx, D.STAGE_FIELDS.effect, S + ' · effect ' + (fx && fx.id), 'E-STAGE-FORMAT');
+    if (!fx || !fx.id) { err('E-STAGE-FORMAT', S, 'effect без id'); continue; }
+    if (!String(fx.kind || '').trim()) err('E-STAGE-FORMAT', S, 'effect ' + q(fx.id) + ' без kind');
+    stageFx.add(fx.id);
+    if (!SKELETON_MODE && !reg.effects.has(fx.id)) err('E-FX-NOSUCH', S, 'effect ' + q(fx.id) + ' не попал в собранный акт: пересоберите его');
+  }
+  const knowsFx = (f) => reg.effects.has(f) || stageFx.has(f);
 
   for (const e of stage.scenes || []) {
     checkFields(e, D.STAGE_FIELDS.scene, S + ' · scene ' + (e && e.id), 'E-STAGE-FORMAT');
@@ -836,7 +861,7 @@ if (stage) {
     const sc = scenes.find((x) => x.id === e.id);
     if (!sc) { err('E-SIDECAR-NO-SUCH-ID', S, 'scene ' + q(e.id) + ' в собранном акте нет'); continue; }
     if (e.location && !reg.locations.has(e.location)) err('E-LOCATION-NOSUCH', S, 'scene ' + e.id + ': локация ' + q(e.location) + ' не объявлена');
-    for (const f of e.openingFx || []) if (!reg.effects.has(f)) err('E-FX-NOSUCH', S, 'scene ' + e.id + ': fx ' + q(f) + ' нет в effects');
+    for (const f of e.openingFx || []) if (!knowsFx(f)) err('E-FX-NOSUCH', S, 'scene ' + e.id + ': fx ' + q(f) + ' нет в effects');
     if (sc.json.location && e.location && sc.json.location !== e.location) {
       stageConflicts.push('scene ' + e.id + ': в акте ' + sc.json.location + ', в сайдкаре ' + e.location + ' — победит сайдкар (§17 п.2)');
     }
@@ -850,7 +875,7 @@ if (stage) {
     }
     if (e.backdrop && !reg.locations.has(e.backdrop)) err('E-LOCATION-NOSUCH', S, 'branch ' + e.id + ': backdrop ' + q(e.backdrop) + ' не локация');
     validateFace(e.face, S + ' · branch ' + e.id);
-    for (const f of e.fx || []) if (!reg.effects.has(f)) err('E-FX-NOSUCH', S, 'branch ' + e.id + ': fx ' + q(f) + ' нет в effects');
+    for (const f of e.fx || []) if (!knowsFx(f)) err('E-FX-NOSUCH', S, 'branch ' + e.id + ': fx ' + q(f) + ' нет в effects');
   }
 
   for (const e of stage.lines || []) {
@@ -859,11 +884,17 @@ if (stage) {
     validateFace(e.face, S + ' · line ' + (e.id || e.from));
     if (e.backdrop && !reg.locations.has(e.backdrop)) err('E-LOCATION-NOSUCH', S, 'line ' + (e.id || e.from) + ': backdrop ' + q(e.backdrop) + ' не локация');
     if (e.delivery && !D.EMOTION_SET.has(e.delivery)) err('E-EMOTION-UNKNOWN', S, 'line ' + (e.id || e.from) + ': delivery ' + q(e.delivery) + ' не из 16');
-    for (const f of e.fx || []) if (!reg.effects.has(f)) err('E-FX-NOSUCH', S, 'line ' + (e.id || e.from) + ': fx ' + q(f) + ' нет в effects');
+    for (const f of e.fx || []) if (!knowsFx(f)) err('E-FX-NOSUCH', S, 'line ' + (e.id || e.from) + ': fx ' + q(f) + ' нет в effects');
     for (const sfx of e.sfx || []) {
       checkFields(sfx, D.STAGE_FIELDS.sfx, S + ' · line sfx', 'E-STAGE-FORMAT');
       if (!D.CUE_AT_SET.has(sfx.at)) err('E-FORMAT', S, 'line ' + (e.id || e.from) + ': sfx.at ' + q(sfx.at) + ' вне start/char/end');
-      if (!reg.audioCues.has(sfx.cue)) err('E-CUE-NOSUCH', S, 'line ' + (e.id || e.from) + ': куэ ' + q(sfx.cue) + ' нет в audioCues');
+      if (sfx.at === 'char' && !(Number.isInteger(sfx.index) && sfx.index >= 0)) err('E-FORMAT', S, 'line ' + (e.id || e.from) + ': sfx на символе без целого index');
+      // Новое куэ сайдкара генератор регистрирует в act.json сам; на скелете (--no-stage) его там ещё
+      // нет, и это не ошибка адреса, а заявка на звук — её надо показать справкой, а не блоком сборки.
+      if (!reg.audioCues.has(sfx.cue)) {
+        if (SKELETON_MODE) note('I-STAGE-NEW-CUE', S, 'line ' + (e.id || e.from) + ': куэ ' + q(sfx.cue) + ' придумано сайдкаром — в акт попадёт после финальной сборки, файла wav у него пока нет');
+        else err('E-CUE-NOSUCH', S, 'line ' + (e.id || e.from) + ': куэ ' + q(sfx.cue) + ' нет в audioCues');
+      }
     }
     for (const w of e.stateWrites || []) readWrite(w, S + ' · line ' + (e.id || e.from), 'write', false);
     if (e.markup) {
@@ -890,6 +921,15 @@ if (stage) {
     const o = optionIndex.get(e && e.id);
     if (!o) { err('E-SIDECAR-NO-SUCH-ID', S, 'choice ' + q(e && e.id) + ' в собранном акте нет'); continue; }
     for (const w of e.writes || []) readWrite(w, S + ' · choice ' + e.id, 'write', false);
+    // Честность важнее удобства: VNActProjector (Runtime/Core/VNActProjector.cs:134) переносит из v2-опции
+    // только id/label/branch/returnsToMenu. Клетка, которую движок не читает, не должна выглядеть решением.
+    if ((e.writes || []).length) {
+      warn('W-STAGE-UNSUPPORTED', S, 'choice ' + e.id + ': writes опции в акт записаны, но проектор v2 их не читает ' +
+        '(VNMenuOption не имеет поля записей) — флаг надо писать через stateWrites узла, куда приводит ветка выбора');
+    }
+    if (e.outcome) {
+      warn('W-STAGE-UNSUPPORTED', S, 'choice ' + e.id + ': outcome записан в акт, но проектор его не переносит — в журнале он не появится');
+    }
     if (e.outcome && String(o.option.outcome || '').trim() && String(e.outcome) !== String(o.option.outcome)) {
       stageConflicts.push('choice ' + e.id + ': исход уже записан в акте (' + q(o.option.outcome) + '), сайдкар предлагает ' + q(e.outcome));
     }
@@ -1098,14 +1138,31 @@ for (const w of flagWrites) {
 }
 for (const r of collect.flags) flagReads.push({ flag: r.flag, where: r.where });
 
+// Пространства имён движка (§9). seen. и visit. движок пишет сам (VNRuntime.cs:2163 и :892);
+// chosen.<menuId> и chosen.<optionId> пишет FlagLedger.RecordChoice (265-272), куда рантайм идёт с
+// VNRuntime.cs:455 в момент выбора — то есть chosen("…") и visit("…") > 1 сегодня РАБОТАЮТ.
+// Чтение такого ключа не требует объявления в states; запись из акта — не работает: ApplyStateWrites
+// их пропускает (VNRuntime.cs:992-995), а всё остальное кладёт как флаг=true.
+const ENGINE_NS = /^(seen|visit|chosen|menu|minigame)\./;
+
 for (const r of flagReads) {
-  if (declaredStates.has(r.flag)) continue;
+  if (declaredStates.has(r.flag) || ENGINE_NS.test(r.flag)) continue;
   err('E-FLAG-UNDECLARED', r.where, 'условие читает флаг ' + q(r.flag) + ', которого нет в states (§17 п.4)');
 }
 for (const w of flagWrites) {
   if (declaredStates.has(w.flag)) continue;
   err('E-FLAG-UNDECLARED', w.where, 'пишется флаг ' + q(w.flag) + ', которого нет в states (§17 п.4)');
 }
+
+const namespacedWrites = flagWrites.filter((w) => ENGINE_NS.test(w.flag));
+if (namespacedWrites.length) warn('W-STAGE-UNSUPPORTED', A, 'записей в пространство движка: ' + namespacedWrites.length +
+  ' (первые: ' + namespacedWrites.slice(0, 3).map((w) => w.flag).join(', ') +
+  ') — ApplyStateWrites пропускает такие ключи (VNRuntime.cs:992-995), их ставит сам движок при игре; ' +
+  ' в stateWrites руками их не пишут');
+const intWrites = flagWrites.filter((w) => /[+=<>]|::/.test(w.flag));
+if (intWrites.length) warn('W-STAGE-UNSUPPORTED', A, 'записей вида «флаг = значение» или «флаг += n»: ' + intWrites.length +
+  ' (первые: ' + intWrites.slice(0, 3).map((w) => w.flag).join(', ') + ') — канал act-файла умеет только' +
+  ' flags.Set(w, true) (VNRuntime.cs:976-997), так что это заведёт флаг с именем из всей строки целиком');
 const thisOrder = entry.order === undefined ? 999 : entry.order;
 for (const [id, d] of declaredStates) {
   const reads = flagReads.filter((r) => r.flag === id);

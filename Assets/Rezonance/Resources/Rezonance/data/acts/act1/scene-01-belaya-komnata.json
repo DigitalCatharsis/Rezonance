@@ -15,7 +15,7 @@
      "face": {
       "emotion": "",
       "slot": "auto",
-      "mode": "inherit",
+      "mode": "hide-all",
       "portrait": ""
      },
      "backdrop": "inherit",
@@ -52,6 +52,12 @@
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.r001"
+     ],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
      ]
     },
     {
@@ -64,7 +70,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "sfx": [
       {
@@ -86,7 +92,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.n003"
@@ -104,7 +110,7 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "hold": 1.2,
+     "hold": 2.2,
      "screenText": "7-А / КОНТУР 3",
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.st001"
@@ -120,7 +126,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.n004"
@@ -136,7 +142,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.n005"
@@ -152,7 +158,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.n006"
@@ -168,7 +174,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "sfx": [
       {
@@ -201,7 +207,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.d001"
@@ -224,7 +230,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.d002"
@@ -247,7 +253,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.d003"
@@ -270,7 +276,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.d004"
@@ -293,7 +299,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "sfx": [
       {
@@ -316,7 +322,9 @@
       "portrait": ""
      },
      "backdrop": "inherit",
-     "fx": [],
+     "fx": [
+      "fx.white-bloom"
+     ],
      "sfx": [
       {
        "at": "start",
@@ -344,7 +352,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.iv001"
@@ -360,7 +368,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "stateWrites": [
       "seen.act1.belaya-komnata.intro.r004"
@@ -376,7 +384,7 @@
       "mode": "inherit",
       "portrait": ""
      },
-     "backdrop": "inherit",
+     "backdrop": "loc.belaya-komnata",
      "fx": [],
      "sfx": [
       {
@@ -404,9 +412,9 @@
      },
      "text": "Назовите своё имя.",
      "face": {
-      "emotion": "",
-      "slot": "auto",
-      "mode": "inherit",
+      "emotion": "cold",
+      "slot": "Center",
+      "mode": "set",
       "portrait": ""
      },
      "backdrop": "inherit",

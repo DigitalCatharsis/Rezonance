@@ -1,26 +1,27 @@
 # REZONANCE — сборка акта в формат v2
 
-- прогон (UTC): 2026-11-10T19:01:37.436Z
+- прогон (UTC): 2026-11-10T19:48:15.129Z
 - режим: --from-v1 · акт: act1
 - источник текста: Resonance_ACT_1_Readable_V9.md · sha256 1beb3c3b40145404268160f8e5d75ddfdcf6f50e24d873e7009103ba76fa9dbd
-- результат: Assets/Rezonance/Resources/Rezonance/data/acts/act1 (63 файлов сцен, 49.6 KiB act.json)
-- contentSha: 19c053c37b9fe78a590a1bf7360527987909ff65051e38f0f0f1523a5d1283d4
+- результат: Assets/Rezonance/Resources/Rezonance/data/acts/act1 (63 файлов сцен, 51.0 KiB act.json)
+- contentSha: c2abfc2a775706d1604d261e5ee34305f960689331e194fbc306edb2824d2f96
 
-## Счётчики
+## Счётчики (по собранному акту, то есть после сайдкара)
 - nodes: 5174
 - lines: 3039
-- withFace: 3723
-- inheritFace: 1439
-- hideAllFace: 12
-- backdropExplicit: 0
-- backdropInherit: 5174
-- sfxCues: 1534
+- withFace: 3724
+- inheritFace: 1437
+- hideAllFace: 13
+- backdropExplicit: 25
+- backdropInherit: 5149
+- sfxCues: 1535
 - sfxDropped: 0
 - silentNodes: 4027
 - silentSpoken: 2725
-- fx: 0
+- fx: 1
+- scenesWithOpeningFx: 1
 - conditions: 158
-- unboundConditions: 158
+- unboundConditions: 154
 - voiceEmpty: 198
 - characterCount: 16
 - revealCount: 3
@@ -29,7 +30,23 @@
 
 ## Сайдкар режиссуры (§17)
 
-- файл: `E:/Study/Unity/Rezonance/Assets/Rezonance/Data/act1.stage.json` · применено клеток: 0 · не применено: 0 · состояний объявлено: 0
+- файл: `E:/Study/Unity/Rezonance/Assets/Rezonance/Data/act1.stage.json` · применено клеток: 14 · не применено: 0 · состояний объявлено: 2
+
+### Что решил человек
+- scene act1.oshibka-pokhozhaya-na-shans → openingFx fx.dim-half
+- branch act1.oshibka-pokhozhaya-na-shans.v-koridor → 11 строк (лицо/фон по правилу ветки)
+- line act1.belaya-komnata.intro.n001
+- line act1.belaya-komnata.intro.r001
+- line act1.belaya-komnata.intro.st001
+- line act1.belaya-komnata.intro.r003
+- line act1.belaya-komnata.intro.d006
+- line act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku.r001
+- line act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam.r001
+- range act1.belaya-komnata.intro.n002…act1.belaya-komnata.intro.r005 → 14 строк
+- condition act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001 → expr
+- condition act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001 → expr
+- condition act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002 → expr
+- condition act1.oshibka-pokhozhaya-na-shans.v-koridor.c001 → expr
 
 ## REVEAL-NO-MEETING — раскрытия без момента встречи в этом акте
 

@@ -982,7 +982,14 @@ function stageSlotSfx(node, cues, where) {
   if (!cues || !cues.length) return false;
   const was = (node.sfx || []).map((c) => c.cue).join(',');
   for (const c of cues) if (c && c.cue) registerCue(c.cue, c.bus || 'Sfx', 'из сайдкара режиссуры', false);
-  node.sfx = cues.map((c) => ({ at: c.at || 'start', cue: c.cue }));
+  // at/index/volume переезжают целиком: формат §4 требует целого index у звука на символе, и потерянная
+  // клетка превратила бы «гудок на третьем символе» в «гудок в начале строки».
+  node.sfx = cues.map((c) => {
+    const out = { at: c.at || 'start', cue: c.cue };
+    if (Number.isInteger(c.index) && c.index >= 0) out.index = c.index;
+    if (typeof c.volume === 'number') out.volume = c.volume;
+    return out;
+  });
   if (was) stageSkipped.push(where + ': звук строки выводился из текста (' + was + '), сайдкар поставил свой');
   return true;
 }
@@ -1003,6 +1010,19 @@ function stageSlotWrites(node, writes) {
   for (const w of writes) if (!set.has(w)) { set.add(w); changed = true; }
   if (changed) node.stateWrites = [...set];
   return changed;
+}
+
+function collapseSkipped(from, label) {
+  const added = stageSkipped.length - from;
+  if (added <= 3) return;
+  const tail = stageSkipped.splice(from, added);
+  const reasons = new Map();
+  for (const t of tail) {
+    const at = String(t).indexOf(':');
+    const key = at < 0 ? String(t) : String(t).slice(at + 1).trim();
+    reasons.set(key, (reasons.get(key) || 0) + 1);
+  }
+  for (const [reason, n] of reasons) stageSkipped.push(label + ': отказ на ' + n + ' строках — ' + reason);
 }
 
 if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
@@ -1051,11 +1071,15 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
     const br = byBranch.get(e.id);
     if (!br) { die('E-SIDECAR-NO-SUCH-ID: branch ' + e.id + ' в собранном акте нет'); }
     let hit = 0;
+    const before = stageSkipped.length;
     for (const nd of br.nodes) {
-      if (e.backdrop && !provOf(nd.id).backdrop && stageSlotBackdrop(nd, e.backdrop, 'branch ' + e.id + ' · ' + nd.id)) hit++;
+      // Правилу про «текст сильнее сайдкара» решает сам слот: у строки, которая просто наследует плиту
+      // сцены, авторского утверждения о фоне нет, и режиссура вправе её закрепить.
+      if (e.backdrop && stageSlotBackdrop(nd, e.backdrop, 'branch ' + e.id + ' · ' + nd.id)) hit++;
       if (e.face && stageSlotFace(nd, e.face, 'branch ' + e.id + ' · ' + nd.id)) hit++;
       if (e.fx && stageSlotFx(nd, e.fx, 'branch ' + e.id + ' · ' + nd.id)) hit++;
     }
+    collapseSkipped(before, 'branch ' + e.id);
     if (hit) stageLines.push('branch ' + e.id + ' → ' + hit + ' строк (лицо/фон по правилу ветки)');
   }
 
@@ -1084,7 +1108,9 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
   }
 
   for (const e of stage.lines || []) {
-    if (!e.id || !e.from || !e.to) continue;
+    // У диапазона своего id нет: он опознаётся по паре from/to. Проверка «есть ли id» здесь означала бы
+    // «это явная строка», и диапазон молча пролетал мимо сборки.
+    if (e.id || !e.from || !e.to) continue;
     const a = byNode.get(e.from);
     const b = byNode.get(e.to);
     if (!a || !b) die('E-SIDECAR-NO-SUCH-ID: диапазон ' + e.from + '…' + e.to + ' ссылается на несуществующую строку');
@@ -1092,9 +1118,13 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
     const brB = builtScenes.find((s) => s.json.branches.some((x) => x.nodes.includes(b)));
     if (!brA || !brB || brA !== brB) { die('E-STAGE-SCOPE: диапазон ' + e.from + '…' + e.to + ' идёт через сцены — разрешён только один проход'); }
     const branch = brA.json.branches.find((x) => x.nodes.includes(a));
+    if (!branch.nodes.includes(b)) {
+      die('E-STAGE-SCOPE: диапазон ' + e.from + '…' + e.to + ' переходит край ветки — он ставит значение внутри одного прохода (§17 п.3)');
+    }
     const i = branch.nodes.indexOf(a), j = branch.nodes.indexOf(b);
     if (i > j) { die('E-STAGE-SCOPE: диапазон ' + e.from + '…' + e.to + ' идёт назад по порядку — так нельзя (§17 п.3)'); }
     let hit = 0;
+    const before = stageSkipped.length;
     for (const nd of branch.nodes.slice(i, j + 1)) {
       if (explicit.has(nd.id)) continue;
       const where = 'range ' + e.from + '…' + e.to + ' · ' + nd.id;
@@ -1104,6 +1134,7 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
       if (e.fx && stageSlotFx(nd, e.fx, where)) did = true;
       if (did) hit++;
     }
+    collapseSkipped(before, 'range ' + e.from + '…' + e.to);
     if (hit) stageLines.push('range ' + e.from + '…' + e.to + ' → ' + hit + ' строк');
   }
 
@@ -1144,6 +1175,35 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 10.6. Счётчики режиссуры — по собранному акту, а не по генератору
+// ─────────────────────────────────────────────────────────────
+// До появления сайдкара эти числа считались внутри buildNode и совпадали с истиной. Теперь после
+// buildNode файл может быть другим: отчёт, где «фонов явных 0» стоит рядом с применённой режиссурой,
+// был бы прямой ложью (§17 п.2 требует, чтобы решение человека было видно).
+(function recountStaging() {
+  const fresh = {
+    withFace: 0, inheritFace: 0, hideAllFace: 0, backdropExplicit: 0, backdropInherit: 0,
+    fx: 0, sfxCues: 0, conditions: 0, unboundConditions: 0,
+  };
+  for (const s of builtScenes) {
+    for (const br of s.json.branches) {
+      for (const nd of br.nodes) {
+        const f = nd.face || {};
+        if (f.mode === 'hide-all') fresh.hideAllFace++;
+        else if (f.mode === 'inherit') fresh.inheritFace++;
+        else fresh.withFace++;
+        if (!nd.backdrop || nd.backdrop === 'inherit') fresh.backdropInherit++; else fresh.backdropExplicit++;
+        if ((nd.fx || []).length) fresh.fx++;
+        fresh.sfxCues += (nd.sfx || []).length;
+        if (nd.condition) { fresh.conditions++; if (!String(nd.condition.expr || '').trim()) fresh.unboundConditions++; }
+      }
+    }
+  }
+  Object.assign(stats, fresh);
+  stats.scenesWithOpeningFx = builtScenes.filter((s) => (s.json.openingFx || []).length).length;
+})();
+
+// ─────────────────────────────────────────────────────────────
 // 11. act.json, файлы сцен, index.json
 // ─────────────────────────────────────────────────────────────
 stats.characterCount = characters.length;
@@ -1163,7 +1223,6 @@ const actJson = {
   effects: [...effects.values()].sort((a, b) => a.id < b.id ? -1 : 1),
   audioCues: [...audioCues.values()].sort((a, b) => a.id < b.id ? -1 : 1),
   miniGames: [...miniGames.values()].sort((a, b) => a.id < b.id ? -1 : 1),
-  characters,
   characters,
   // Реестр состояния акта (§14, §17 п.4) приходит только из сайдкара: из читаемого текста флаги
   // не выводятся, а без объявления условия и записи ссылались бы в никуда.
@@ -1231,9 +1290,9 @@ if (WRITE_REPORT) {
     (fs.statSync(ACT_DIR + '/act.json').size / 1024).toFixed(1) + ' KiB act.json)');
   push('- contentSha: ' + contentSha);
   push('');
-  push('## Счётчики');
+  push('## Счётчики (по собранному акту, то есть после сайдкара)');
   for (const k of ['nodes', 'lines', 'withFace', 'inheritFace', 'hideAllFace', 'backdropExplicit', 'backdropInherit',
-    'sfxCues', 'sfxDropped', 'silentNodes', 'silentSpoken', 'fx', 'conditions', 'unboundConditions', 'voiceEmpty',
+    'sfxCues', 'sfxDropped', 'silentNodes', 'silentSpoken', 'fx', 'scenesWithOpeningFx', 'conditions', 'unboundConditions', 'voiceEmpty',
     'characterCount', 'revealCount', 'audioCueCount', 'locationCount'])
     push('- ' + k + ': ' + (stats[k] || 0));
   push('');
@@ -1278,7 +1337,8 @@ if (WRITE_REPORT) {
 say('vn_act_build: режим ' + MODE + ', акт ' + ACT_ID);
 say('  файлов сцен: ' + builtScenes.length + ' · узлов: ' + stats.nodes + ' · реплик: ' + stats.lines);
 say('  face: set ' + stats.withFace + ' · inherit ' + stats.inheritFace + ' · hide-all ' + stats.hideAllFace);
-say('  backdrop: явных ' + stats.backdropExplicit + ' · inherit ' + stats.backdropInherit);
+say('  backdrop: явных ' + stats.backdropExplicit + ' · inherit ' + stats.backdropInherit +
+  ' · сцен с openingFx ' + (stats.scenesWithOpeningFx || 0));
 say('  sfx[] куэ: ' + stats.sfxCues + ' (отброшено без слова в тексте: ' + (stats.sfxDropped || 0) + ') · fx: ' + stats.fx);
 say('  условий: ' + stats.conditions + ' · без expr: ' + stats.unboundConditions);
 say('  персонажей: ' + characters.length + ' · reveal: ' + revealNoMeeting.length + ' · audioCues: ' + audioCues.size + ' · locations: ' + locations.size);

@@ -97,9 +97,12 @@ const FIELDS = {
 
 // §17: форма сайдкара. Неизвестная секция или поле = E-STAGE-FORMAT.
 const STAGE_FIELDS = {
-  root: ['format', 'act', 'skeleton', 'states', 'scenes', 'branches', 'lines', 'choices', 'conditions', 'reveal'],
+  root: ['format', 'act', 'skeleton', 'states', 'effects', 'scenes', 'branches', 'lines', 'choices', 'conditions', 'reveal'],
   state: FIELDS.state,
   tier: FIELDS.tier,
+  // Реестр эффектов акт получает только из сайдкара: ни текст, ни постановочный документ fx не
+  // выводят (§9), а ссылка на необъявленный fx была бы выдумкой (§10).
+  effect: FIELDS.effect,
   scene: ['id', 'location', 'openingFx', 'note'],
   branch: ['id', 'backdrop', 'face', 'fx', 'note'],
   line: ['id', 'from', 'to', 'face', 'backdrop', 'fx', 'sfx', 'markup', 'delivery', 'screenText',

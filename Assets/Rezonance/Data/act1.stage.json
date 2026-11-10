@@ -1,0 +1,118 @@
+{
+  "format": "rezonance.stage/1",
+  "act": "act1",
+  "skeleton": "19c053c37b9fe78a590a1bf7360527987909ff65051e38f0f0f1523a5d1283d4",
+
+  "states": [
+    {
+      "id": "world.hand.torn",
+      "kind": "bool",
+      "default": false,
+      "note": "Левая рука вырвана из фиксатора. Пишется один раз в ветке «Рвануть левую руку», читают три плашки «Если Вы рвали руку». bool, а не int: ApplyStateWrites (VNRuntime.cs:976-997) умеет только flags.Set(w, true), целые счётчики акту писать нечем."
+    },
+    {
+      "id": "world.fixator.waited",
+      "kind": "bool",
+      "default": false,
+      "note": "Фиксатор отпустил сам, пока субъект ждал. Пишется в ветке «Ждать, пока фиксатор отпустит сам», читает плашка «Если Вы ждали фиксатор»."
+    }
+  ],
+
+  "effects": [
+    {
+      "id": "fx.dim-half",
+      "kind": "dim",
+      "intensity": 0.5,
+      "note": "«Сначала гаснет половина света» — первый кадр сцены 2. kind свободный (§8); текущий IEffectDirector записывает id в StubbedEffects и ничего не рисует, то есть это заказ слою, а не обещание кадра."
+    },
+    {
+      "id": "fx.white-bloom",
+      "kind": "flash",
+      "intensity": 0.8,
+      "note": "«Свет становится слишком белым» — реплика r003 сцены 1, перед разрядом."
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans",
+      "openingFx": ["fx.dim-half"],
+      "note": "Сцена открывается затемнением половины панелей: сирена ещё не звучит, света уже нет."
+    }
+  ],
+
+  "branches": [
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.v-koridor",
+      "backdrop": "loc.tehkoridor-uchrezhdeniya-dark",
+      "note": "Ветка уходит из палаты: «За первой же технической дверью…», «Контур обесточен, сирены молчат». Локация сцены при этом остаётся аварийная палата, и все строки ветки наследуют именно её — плиту надо закрепить за веткой."
+    }
+  ],
+
+  "lines": [
+    {
+      "id": "act1.belaya-komnata.intro.n001",
+      "face": { "mode": "hide-all" },
+      "note": "«Экран чёрный.» Никаких лиц до n002 — первое, что игрок слышит, а не видит."
+    },
+    {
+      "id": "act1.belaya-komnata.intro.r001",
+      "sfx": [{ "at": "start", "cue": "sfx_hum_shift" }],
+      "note": "«Вы слышите этот сбой раньше, чем видите что-нибудь ещё» — звук обязан встать в начало строки, а не в конец."
+    },
+    {
+      "id": "act1.belaya-komnata.intro.st001",
+      "hold": 2.2,
+      "note": "Табличка «7-А / КОНТУР 3»: 1.2 с не хватает, чтобы её прочитать, а не мельком увидеть."
+    },
+    {
+      "id": "act1.belaya-komnata.intro.r003",
+      "fx": ["fx.white-bloom"],
+      "note": "Дуга опускается — кадр выбеливает до вспышки."
+    },
+    {
+      "id": "act1.belaya-komnata.intro.d006",
+      "face": { "emotion": "cold", "slot": "Center" },
+      "note": "Первый голос, который требует от игрока ответа, держит центр кадра и не смягчается."
+    },
+    {
+      "from": "act1.belaya-komnata.intro.n002",
+      "to": "act1.belaya-komnata.intro.r005",
+      "backdrop": "loc.belaya-komnata",
+      "note": "Свет включился на n002 и до конца прохода больше не меняется. Диапазон, а не ветка: первые две строки живут в темноте (§17 п.3)."
+    },
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku.r001",
+      "stateWrites": ["world.hand.torn"],
+      "note": "Момент, после которого кровь на полу существует для движка, а не только для рассказчика."
+    },
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam.r001",
+      "stateWrites": ["world.fixator.waited"],
+      "note": "Терпение тоже след в состоянии: оно открывает другую строку в «Могу идти»."
+    }
+  ],
+
+  "conditions": [
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001",
+      "expr": "flag(\"world.hand.torn\")",
+      "why": "Плашка «Если Вы уже рвали руку»: тот же флаг, что ставит ветка рывка."
+    },
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001",
+      "expr": "flag(\"world.hand.torn\")",
+      "why": "«Если Вы рвали руку» — след крови на руке, а не на полу."
+    },
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002",
+      "expr": "flag(\"world.fixator.waited\")",
+      "why": "«Если Вы ждали фиксатор» — рука цела, и реплика про кровь была бы неправдой."
+    },
+    {
+      "id": "act1.oshibka-pokhozhaya-na-shans.v-koridor.c001",
+      "expr": "flag(\"world.hand.torn\")",
+      "why": "«Если Вы рвали руку» — след в коридоре остаётся только после рывка."
+    }
+  ]
+}
