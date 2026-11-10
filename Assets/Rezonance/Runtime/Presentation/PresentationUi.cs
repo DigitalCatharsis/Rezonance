@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - small uGUI/TMP builders shared by the presentation directors.
+﻿// REZONANCE VN ENGINE - small uGUI/TMP builders shared by the presentation directors.
 // They only create objects inside a layer RectTransform handed over by the UI module, never a Canvas.
 using System;
 using Rezonance.VN.Core;

@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - shared opacity ramp plus auto-hide timer for presentation elements.
+﻿// REZONANCE VN ENGINE - shared opacity ramp plus auto-hide timer for presentation elements.
 // Ramps are ticked by PresentationHost with unscaled time, so a paused game never freezes a transition.
 using System;
 using System.Threading;

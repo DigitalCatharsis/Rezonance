@@ -33,7 +33,7 @@ namespace Rezonance.VN.Import
         public int Line;
         /// <summary>True when a blank line separated this item from the previous one (paragraph boundary).</summary>
         public bool GapBefore;
-        /// <summary>True for everything below the "# Глоссарий" heading.</summary>
+        /// <summary>True for everything below the top level "Glossary" heading.</summary>
         public bool InGlossary;
         /// <summary>Speaker label for Dialogue items, term for Glossary items.</summary>
         public string Speaker;
@@ -77,6 +77,12 @@ namespace Rezonance.VN.Import
         public int MenuOptionLines;
         public int SceneIntroBranches;
         public int FuzzyMatchedOptions;
+        /// <summary>Options whose target came from VNMenuBindings.json rather than the title ladder.</summary>
+        public int ManualMatchedOptions;
+        /// <summary>Options the Menu Binder authoring says are questions (the answer hands the same menu back).</summary>
+        public int QuestionOptions;
+        /// <summary>Options whose label reads like a question but that nothing authored - report only, no behaviour.</summary>
+        public readonly List<string> QuestionGuesses = new List<string>();
 
         /// <summary>
         /// Source line of every generated menu option, keyed by option id. VNMenuOption has no line field, so the
@@ -116,19 +122,37 @@ namespace Rezonance.VN.Import
         const string InnerVoiceDelivery = "\u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0438\u0439 \u0433\u043E\u043B\u043E\u0441";
         const string MiniGameMarker = "[\u041C\u0438\u043D\u0438-\u0438\u0433\u0440\u0430]";
         const string MiniGameText = "\u041C\u0438\u043D\u0438-\u0438\u0433\u0440\u0430";
-        const string GlossarySlug = "\u0433\u043B\u043E\u0441\u0441\u0430\u0440\u0438\u0439";
+        const string GlossaryWord = "\u0433\u043B\u043E\u0441\u0441\u0430\u0440\u0438\u0439";              // "Глоссарий"
+        // VNSlug.Of transliterates, so the heading has to be compared with the transliterated form, not the word.
+        static readonly string GlossarySlug = VNSlug.Of(GlossaryWord);                                   // "glossariy"
+        const string GlossarySlugLatin = "glossary";
         const string IntroSlug = "intro";
+
+        static bool IsGlossaryHeading(string text)
+        {
+            var slug = VNSlug.Of(text);
+            return slug == GlossarySlug || slug == GlossarySlugLatin;
+        }
 
         // ---------------------------------------------------------------- public entry
 
         /// <summary>Parses a whole act. actId feeds the id scheme; sourcePath is only stored.</summary>
         public static VNParseResult Parse(string text, string actId, string sourcePath)
         {
+            return Parse(text, actId, sourcePath, null);
+        }
+
+        /// <summary>
+        /// Parses a whole act and resolves the menu options. Authored branch targets from the bindings file win
+        /// over the title ladder, so a hand-fixed option survives every reimport.
+        /// </summary>
+        public static VNParseResult Parse(string text, string actId, string sourcePath, VNMenuBindingFile menuBindings)
+        {
             var lines = SplitLines(text);
             var result = new VNParseResult { SourceLines = lines.Length };
             var items = Tokenize(lines, result);
             var data = Build(items, actId ?? "act1", sourcePath ?? string.Empty, result);
-            ResolveMenus(data, result);
+            ResolveMenus(data, result, menuBindings);
             result.Data = data;
             result.Registry = VNDataRegistry.Build(data);
             return result;
@@ -187,7 +211,7 @@ namespace Rezonance.VN.Import
                 {
                     item.Type = VNItemType.DocTitle;
                     item.Text = s.Substring(2).Trim();
-                    if (VNSlug.Of(item.Text) == GlossarySlug)
+                    if (IsGlossaryHeading(item.Text))
                     {
                         inGlossary = true;
                         item.InGlossary = true;
@@ -241,7 +265,7 @@ namespace Rezonance.VN.Import
                     item.Delivery = delivery;
                     if (IsWholeLineBacktick(payload))
                     {
-                        // "ЭКРАН: `...`" - a diegetic system line that carries a speaker label.
+                        // "EKRAN: `...`" - a diegetic system line that carries a speaker label.
                         item.Type = VNItemType.ScreenText;
                         item.Text = RemoveBacktickChars(payload);
                     }
@@ -291,8 +315,10 @@ namespace Rezonance.VN.Import
 
         static bool IsMenuPrompt(string s)
         {
+            // "**Что делаете Вы:**" - the two stars and the colon are the only markup, so the body must be
+            // star free: the first star after the opening pair is the first of the closing pair.
             if (s.Length <= 5 || !s.StartsWith("**") || !s.EndsWith(":**")) return false;
-            return s.IndexOf('*', 2) == s.Length - 3;
+            return s.IndexOf('*', 2) == s.Length - 2;
         }
 
         static bool IsWholeLineBacktick(string s)
@@ -324,7 +350,7 @@ namespace Rezonance.VN.Import
             return definition.Length > 0;
         }
 
-        /// <summary>Reads "NAME: payload", "NAME (brief): payload" and the "Вы:" player forms.</summary>
+        /// <summary>Reads "NAME: payload", "NAME (brief): payload" and the player form "VY:".</summary>
         public static bool TrySplitSpeaker(string s, out string name, out string delivery, out string payload)
         {
             name = null;
@@ -359,6 +385,12 @@ namespace Rezonance.VN.Import
                     if (c == ' ')
                     {
                         if (i == 0 || head[i - 1] == ' ' || i == head.Length - 1) return false;
+                        continue;
+                    }
+                    if (c == '-')
+                    {
+                        // Hyphenated labels exist: WOMAN-REPAIRMAN, SOMEONE-OF-THE-VISITORS.
+                        if (i == 0 || i == head.Length - 1 || head[i - 1] == '-') return false;
                         continue;
                     }
                     if (!IsUpperLetter(c)) return false;
@@ -786,7 +818,7 @@ namespace Rezonance.VN.Import
 
         // ---------------------------------------------------------------- menu resolution
 
-        static void ResolveMenus(VNScriptData data, VNParseResult res)
+        static void ResolveMenus(VNScriptData data, VNParseResult res, VNMenuBindingFile menuBindings)
         {
             var registry = VNDataRegistry.Build(data);
             for (var s = 0; s < data.scenes.Count; s++)
@@ -807,8 +839,22 @@ namespace Rezonance.VN.Import
                         {
                             var option = node.options[o];
                             string mode;
-                            var target = FindTarget(registry, scene, option.label, out mode);
+                            var target = ManualTarget(registry, option, menuBindings, res, node, out mode);
+                            if (target == null)
+                                target = WordingTarget(registry, scene, option, menuBindings, res, node, out mode, true);
+                            if (target == null) target = FindTarget(registry, scene, option.label, out mode);
+                            if (target == null)
+                                target = WordingTarget(registry, scene, option, menuBindings, res, node, out mode, false);
                             option.matchMode = mode;
+
+                            // Authored question flags are read even when the target came from the title ladder: the
+                            // ladder says where the option goes, only the author says whether arriving there is a
+                            // step or a question that hands the menu back.
+                            var authored = menuBindings == null ? null : menuBindings.Find(option.id);
+                            option.returnsToMenu = authored != null && authored.returnsToMenu;
+                            if (option.returnsToMenu) res.QuestionOptions++;
+                            else if (LooksLikeQuestion(option.label)) res.QuestionGuesses.Add(option.id);
+
                             if (target == null)
                             {
                                 option.resolved = false;
@@ -860,16 +906,112 @@ namespace Rezonance.VN.Import
             }
         }
 
+        /// <summary>
+        /// Authored target of one option. A binding whose branch id no longer exists is reported as stale and
+        /// falls through to the title ladder, so a renamed branch degrades to "unresolved" instead of pointing at
+        /// a dangling id.
+        /// </summary>
+        static VNBranchDef ManualTarget(VNDataRegistry registry, VNMenuOption option, VNMenuBindingFile menuBindings,
+                                        VNParseResult res, VNNode node, out string mode)
+        {
+            mode = string.Empty;
+            var binding = menuBindings == null ? null : menuBindings.Find(option == null ? null : option.id);
+            if (binding == null || string.IsNullOrEmpty(binding.targetBranchId)) return null;
+            VNBranchDef branch;
+            if (!registry.TryGetBranch(binding.targetBranchId, out branch))
+            {
+                res.Issue("MENU_BINDING_STALE", node.sourceLine, node.id,
+                          "Authored target \"" + binding.targetBranchId + "\" of option \"" + option.label +
+                          "\" is not a branch of this act; the title ladder was used instead");
+                return null;
+            }
+            res.ManualMatchedOptions++;
+            mode = binding.mode == VNMenuBindingMode.CrossScene ? "manual-cross-scene" : "manual";
+            return branch;
+        }
+
+        /// <summary>
+        /// Public entry to the title ladder for the binder window: "what would the importer pick for this
+        /// label?" so the author sees the suggestion next to the manual choice.
+        /// </summary>
+        public static VNBranchDef SuggestTarget(VNDataRegistry registry, VNSceneDef scene, string label, out string mode)
+        {
+            return FindTarget(registry, scene, label, out mode);
+        }
+
+        /// <summary>
+        /// Authored row matched by wording instead of generated ids. This is what lets a binding list be written
+        /// from the markdown alone - the author quotes the option and the branch heading, and a later import
+        /// promotes the row to real ids. beforeLadder selects the rows marked as an override, which win even when
+        /// the title ladder is confident; the other half runs only after the ladder gave up.
+        /// </summary>
+        static VNBranchDef WordingTarget(VNDataRegistry registry, VNSceneDef scene, VNMenuOption option,
+                                         VNMenuBindingFile menuBindings, VNParseResult res, VNNode node,
+                                         out string mode, bool beforeLadder)
+        {
+            mode = "unresolved";
+            if (option == null || menuBindings == null) return null;
+            var binding = menuBindings.FindByLabel(option.label, beforeLadder);
+            if (binding == null) return null;
+
+            VNBranchDef branch;
+            if (!string.IsNullOrEmpty(binding.targetBranchId) && registry.TryGetBranch(binding.targetBranchId, out branch))
+            {
+                res.ManualMatchedOptions++;
+                mode = Stem(beforeLadder, SameScene(node, branch));
+                return branch;
+            }
+
+            int candidates;
+            branch = VNMenuBinder.FindBranchByTitle(registry, scene, binding.targetTitle, out candidates);
+            if (branch == null)
+            {
+                res.Issue(candidates > 1 ? "MENU_BINDING_AMBIGUOUS" : "MENU_BINDING_STALE", node.sourceLine, node.id,
+                          "Authored row for option \"" + option.label + "\" points at heading \"" +
+                          binding.targetTitle + "\" that " + (candidates > 1
+                              ? "matches " + VNMenuBinder.Num(candidates) + " branches - keep the row scene local or use a branch id"
+                              : "is not a branch title of this act") + "; the option stays unresolved");
+                return null;
+            }
+            res.ManualMatchedOptions++;
+            mode = Stem(beforeLadder, SameScene(node, branch));
+            return branch;
+        }
+
+        static string Stem(bool beforeLadder, bool sameScene)
+        {
+            var mode = beforeLadder ? "manual-override-label" : "manual-label";
+            return sameScene ? mode : mode + "-cross-scene";
+        }
+
+        static bool SameScene(VNNode node, VNBranchDef branch)
+        {
+            return string.Equals(VNMenuBinder.SceneOf(node == null ? null : node.id),
+                                 new VNNodeId(branch == null ? string.Empty : branch.id).SceneId,
+                                 StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Option label to branch, in the ladder the brief asks for: exact heading, de-quoted and
+        /// de-punctuated phrase, ascii slug, substring, then Levenshtein similarity above 0.72. The winning
+        /// step is reported in VNMenuOption.matchMode, so the report can show how much was guessed.
+        /// </summary>
         static VNBranchDef FindTarget(VNDataRegistry registry, VNSceneDef scene, string label, out string mode)
         {
             mode = "unresolved";
-            if (string.IsNullOrEmpty(label)) return null;
+            if (string.IsNullOrEmpty(label) || scene == null || scene.branches == null) return null;
 
-            var exact = registry.FindBranchByTitle(scene, label);
-            if (exact != null) { mode = "exact"; return exact; }
+            for (var i = 0; i < scene.branches.Count; i++)
+            {
+                if (string.Equals(scene.branches[i].title, label, StringComparison.Ordinal))
+                {
+                    mode = "exact";
+                    return scene.branches[i];
+                }
+            }
 
             var normalized = NormalizePhrase(label);
-            if (normalized.Length == 0 || scene.branches == null) return null;
+            if (normalized.Length == 0) return null;
 
             for (var i = 0; i < scene.branches.Count; i++)
             {
@@ -880,20 +1022,41 @@ namespace Rezonance.VN.Import
                 }
             }
 
+            var labelSlug = VNSlug.Of(label);
+            for (var i = 0; i < scene.branches.Count; i++)
+            {
+                if (VNSlug.Of(scene.branches[i].title) == labelSlug)
+                {
+                    mode = "slug";
+                    return scene.branches[i];
+                }
+            }
+
             var best = 0f;
             VNBranchDef bestBranch = null;
+            var bestContains = -1f;
+            VNBranchDef containsBranch = null;
+            var containsHits = 0;
             for (var i = 0; i < scene.branches.Count; i++)
             {
                 var candidate = NormalizePhrase(scene.branches[i].title);
                 if (candidate.Length == 0) continue;
+                var score = Similarity(normalized, candidate);
                 if (candidate.IndexOf(normalized, StringComparison.Ordinal) >= 0 ||
                     normalized.IndexOf(candidate, StringComparison.Ordinal) >= 0)
                 {
-                    mode = "contains";
-                    return scene.branches[i];
+                    // Several headings can contain the same label; the closest wording wins instead of the first
+                    // one in document order, so moving a branch inside the markdown cannot silently re-route it.
+                    containsHits++;
+                    if (score > bestContains) { bestContains = score; containsBranch = scene.branches[i]; }
                 }
-                var score = Similarity(normalized, candidate);
                 if (score > best) { best = score; bestBranch = scene.branches[i]; }
+            }
+
+            if (containsBranch != null)
+            {
+                mode = containsHits > 1 ? "contains:" + containsHits : "contains";
+                return containsBranch;
             }
 
             if (bestBranch != null && best >= 0.72f)
@@ -903,6 +1066,29 @@ namespace Rezonance.VN.Import
             }
             return null;
         }
+
+        /// <summary>
+        /// Report-only reading of an option label: does it ask something rather than do something. The act never
+        /// marks a question, so nothing about the flow is decided here - the importer only counts how many options
+        /// the author still has to tell apart, and the Menu Binder is where the real flag gets written.
+        /// </summary>
+        public static bool LooksLikeQuestion(string label)
+        {
+            var text = label == null ? string.Empty : label.Trim();
+            if (text.Length == 0) return false;
+            if (text[text.Length - 1] == '?') return true;
+            var normalized = NormalizePhrase(text);
+            for (var i = 0; i < QuestionWords.Length; i++)
+                if (normalized.StartsWith(QuestionWords[i], StringComparison.Ordinal)) return true;
+            return false;
+        }
+
+        static readonly string[] QuestionWords =
+        {
+            "\u0441\u043f\u0440\u043e\u0441\u0438\u0442\u044c",                        // "sprosit'"     = to ask
+            "\u043f\u0435\u0440\u0435\u0441\u043f\u0440\u043e\u0441\u0438\u0442\u044c",   // "peresprosit'" = to ask again
+            "\u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c"                          // "utochnit'"    = to clarify
+        };
 
         /// <summary>Lowercase letters+digits only, single spaces - the fuzzy comparison form.</summary>
         public static string NormalizePhrase(string s)
@@ -971,20 +1157,20 @@ namespace Rezonance.VN.Import
         }
 
         /// <summary>
-        /// Mini game id derived from the node id: "mg_{branch-slug}_{ordinal}". Derived, not stored, so the
-        /// node id scheme stays the single place that has to remain stable.
+        /// Mini game id derived from the node id: "mg_{scene-slug}_{branch-slug}_{ordinal}". Derived, not stored, so
+        /// the node id scheme stays the single place that has to remain stable. The scene part is not decoration:
+        /// V9 has five branches called "intro", and a plain "mg_intro_1" would let one solved puzzle set the flag
+        /// of the other four.
         /// </summary>
         public static string MiniGameId(string nodeId)
         {
             var parsed = new VNNodeId(nodeId);
             var local = parsed.Local;
-            var digits = 0;
-            while (digits < local.Length && local[digits] >= '0' && local[digits] <= '9') digits++;
-            var ordinal = digits > 0 ? local.Substring(digits) : local;
-            var branchSlug = parsed.Branch;
-            var dot = branchSlug.LastIndexOf('.');
-            if (dot >= 0) branchSlug = branchSlug.Substring(dot + 1);
-            return "mg_" + branchSlug + "_" + ordinal;
+            var firstDigit = local.Length;
+            while (firstDigit > 0 && local[firstDigit - 1] >= '0' && local[firstDigit - 1] <= '9') firstDigit--;
+            var ordinal = firstDigit < local.Length ? local.Substring(firstDigit).TrimStart('0') : local;
+            if (ordinal.Length == 0) ordinal = "0";
+            return "mg_" + parsed.Scene + "_" + parsed.Branch + "_" + ordinal;
         }
 
         /// <summary>Localization key of a speaker name plate.</summary>

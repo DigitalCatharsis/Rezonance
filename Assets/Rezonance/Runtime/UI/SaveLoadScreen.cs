@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - save and load screen (UI module).
+﻿// REZONANCE VN ENGINE - save and load screen (UI module).
 // One screen, two modes. Twelve manual slots plus autosave and quicksave, rendered as reusable cards.
 // Corrupted and "from a newer build" rows stay visible so the player can delete them.
 using System;
@@ -45,6 +45,9 @@ namespace Rezonance.VN.UI
         private SaveLoadMode mode = SaveLoadMode.Load;
         private int focusIndex = -1;
         private int pendingDelete = -1;
+
+        /// <summary>Cards the last Refresh actually showed; the pooled list is allowed to be longer.</summary>
+        private int visibleCount;
 
         /// <summary>Save access.</summary>
         public ISaveService Saves { get; set; }
@@ -123,11 +126,13 @@ namespace Rezonance.VN.UI
             titleLabel.raycastTarget = false;
 
             var area = UIBuilder.CreateRect("Area", panel);
+            // Shifted up and shortened so the scroll area stops above the footer: the footer band runs from
+            // 60 to 156 px over the panel bottom, and a symmetric inset left the last card row under its buttons.
             UIBuilder.SetRect(area, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
-                              Vector2.zero, new Vector2(-48f, -200f));
+                              new Vector2(0f, 40f), new Vector2(-48f, -240f));
             scroll = UIBuilder.CreateScrollList("Scroll", area, out content);
             var grid = UIBuilder.SetLayoutGrid(content, new Vector2(480f, 210f), new Vector2(16f, 16f), Columns);
-            grid.padding = new RectOffset(4, 4, 4, 4);
+            if (grid != null) grid.padding = new RectOffset(4, 4, 4, 4);
 
             var footer = UIBuilder.CreateRect("Footer", panel);
             UIBuilder.SetRect(footer, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
@@ -135,8 +140,10 @@ namespace Rezonance.VN.UI
             var hlg = footer.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 16f;
             hlg.childAlignment = TextAnchor.MiddleRight;
-            hlg.childControlWidth = false;
-            hlg.childControlHeight = false;
+            // The footer buttons are created stretched, so they carry no height of their own: the group has to
+            // read the LayoutElement sizes or every caption collapses to zero and the screen looks empty.
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
 
             deleteButton = UIBuilder.CreateButton("ui.save.delete", footer, DeleteFocused);
             deleteButton.GetComponent<LayoutElement>().preferredWidth = 320f;
@@ -145,12 +152,13 @@ namespace Rezonance.VN.UI
             closeButton.GetComponent<LayoutElement>().preferredWidth = 320f;
             closeButton.GetComponent<LayoutElement>().preferredHeight = UiStyle.ButtonHeight;
 
-            hintLabel = UIBuilder.CreateLabel("ui.game.choices_hint", panel, UiStyle.CaptionFontSize, UiStyle.TextDim, true);
+            // Fallback notice for a missing save service; hidden as soon as slots are available.
+            hintLabel = UIBuilder.CreateLabel("ui.save.empty", panel, UiStyle.CaptionFontSize, UiStyle.TextDim, true);
             UIBuilder.SetRect(hintLabel.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f),
                               new Vector2(24f, 60f), new Vector2(700f, 96f));
             hintLabel.alignment = TextAlignmentOptions.MidlineLeft;
             hintLabel.raycastTarget = false;
-            hintLabel.gameObject.SetActive(false); // no canonical hint key for this screen
+            hintLabel.gameObject.SetActive(false);
 
             BuildConfirmation();
             root.gameObject.SetActive(false);
@@ -172,7 +180,7 @@ namespace Rezonance.VN.UI
             UIBuilder.SetRect(card.name.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
                               new Vector2(0f, -8f), new Vector2(-24f, 40f));
             card.name.alignment = TextAlignmentOptions.MidlineLeft;
-            card.name.overflowMode = TextOverflowModes.Shrink;
+            UIBuilder.ShrinkToFit(card.name);
 
             card.timestamp = UIBuilder.CreateText(surface.transform, "Timestamp", UiStyle.CaptionFontSize, UiStyle.TextDim, false);
             UIBuilder.SetRect(card.timestamp.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
@@ -202,6 +210,8 @@ namespace Rezonance.VN.UI
             card.button = surface.gameObject.AddComponent<Button>();
             card.button.targetGraphic = surface;
             card.button.colors = UiStyle.ButtonColors(UiStyle.PanelRaised);
+            // A hand-added Button never goes through UIBuilder.BuildButton, so its press sound lives here.
+            UiSounds.EnsureClick(surface.gameObject);
             var captured = index;
             card.button.onClick.AddListener(() => UIBuilder.Safe("slot." + captured, () => Activate(captured)));
 
@@ -221,6 +231,8 @@ namespace Rezonance.VN.UI
                               Vector2.zero, Vector2.zero);
             text.alignment = TextAlignmentOptions.Center;
             text.raycastTarget = false;
+            // Kept so the same block can ask about an overwrite instead of only about a deletion.
+            confirmText = text;
 
             var yes = UIBuilder.CreateButton("ui.common.yes", rt.transform, ConfirmDelete);
             UIBuilder.SetRect(yes.GetComponent<RectTransform>(), new Vector2(0f, 0.05f), new Vector2(0.5f, 0.35f),
@@ -242,12 +254,18 @@ namespace Rezonance.VN.UI
             {
                 titleLabel.text = UIBuilder.T("ui.save.title");
                 for (var i = 0; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
-                hintLabel.text = UIBuilder.T("ui.save.empty");
+                hintLabel.gameObject.SetActive(true);
                 return;
             }
 
+            hintLabel.gameObject.SetActive(false);
             IReadOnlyList<SaveSlotInfo> slots;
-            try { slots = service.ListSlots(); }
+            try
+            {
+                // The rotated autosave history only makes sense as something to read: offering it in save mode
+                // would let a press overwrite a generation the player never chose.
+                slots = service.ListSlots(mode == SaveLoadMode.Load);
+            }
             catch (Exception e)
             {
                 VNLog.Error("save", "ListSlots failed: " + e.Message);
@@ -256,9 +274,15 @@ namespace Rezonance.VN.UI
 
             for (var i = 0; i < slots.Count; i++) Bind(EnsureCard(i), slots[i], i);
             for (var i = slots.Count; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
+            visibleCount = slots.Count;
             WireNavigation();
 
             UIBuilder.Rebuild(content);
+            if (slots.Count == 0)
+            {
+                focusIndex = -1;
+                return;
+            }
             if (focusIndex < 0 || focusIndex >= slots.Count) SetFocus(0);
             else HighlightFocus();
         }
@@ -266,17 +290,28 @@ namespace Rezonance.VN.UI
         // Cards are created lazily, so the grid links are wired in a second pass once every row exists.
         private void WireNavigation()
         {
-            for (var i = 0; i < cards.Count; i++)
+            // Links only point at rows that are on screen. A selection move onto a hidden card leaves the
+            // keyboard focused on nothing the player can see or press.
+            var live = Mathf.Min(visibleCount, cards.Count);
+            for (var i = 0; i < live; i++)
             {
                 var card = cards[i];
                 if (card == null || card.button == null) continue;
                 var nav = card.button.navigation;
                 nav.mode = Navigation.Mode.Explicit;
-                nav.selectOnDown = i + Columns < cards.Count ? cards[i + Columns].button : null;
+                nav.selectOnDown = i + Columns < live ? cards[i + Columns].button : null;
                 nav.selectOnUp = i - Columns >= 0 ? cards[i - Columns].button : null;
-                nav.selectOnRight = (i % Columns) < Columns - 1 && i + 1 < cards.Count ? cards[i + 1].button : null;
+                nav.selectOnRight = (i % Columns) < Columns - 1 && i + 1 < live ? cards[i + 1].button : null;
                 nav.selectOnLeft = (i % Columns) > 0 ? cards[i - 1].button : null;
                 card.button.navigation = nav;
+            }
+            for (var i = live; i < cards.Count; i++)
+            {
+                var dead = cards[i];
+                if (dead == null || dead.button == null) continue;
+                var nav = dead.button.navigation;
+                nav.mode = Navigation.Mode.None;
+                dead.button.navigation = nav;
             }
         }
 
@@ -300,7 +335,7 @@ namespace Rezonance.VN.UI
             else
             {
                 card.timestamp.text = FormatTimestamp(info.savedAtUtcTicks);
-                card.playtime.text = UIBuilder.T("ui.save.playtime") + " " + FormatPlaytime(info.playtimeSeconds);
+                card.playtime.text = UIBuilder.TF("ui.save.playtime", FormatPlaytime(info.playtimeSeconds));
                 card.scene.text = string.IsNullOrEmpty(info.sceneTitle) ? string.Empty : info.sceneTitle;
                 card.preview.text = string.IsNullOrEmpty(info.previewText) ? info.slotId : info.previewText;
                 card.preview.color = info.corrupted ? UiStyle.Danger : UiStyle.Text;
@@ -338,12 +373,20 @@ namespace Rezonance.VN.UI
         /// <summary>Activates a card: saves into it, loads from it or refuses a broken row.</summary>
         public void Activate(int index)
         {
-            if (index < 0 || index >= cards.Count) return;
+            var live = Mathf.Min(visibleCount, cards.Count);
+            if (index < 0 || index >= live) return;
             var card = cards[index];
             if (card == null || string.IsNullOrEmpty(card.slotId)) return;
             SetFocus(index);
 
-            if (mode == SaveLoadMode.Save) { SaveInto(card.slotId); return; }
+            if (mode == SaveLoadMode.Save)
+            {
+                // A named slot that already holds a save is the one click a player cannot take back, so it asks
+                // first. An empty slot needs no question.
+                if (card.exists) { AskConfirmation(ConfirmKind.Overwrite, index); return; }
+                SaveInto(card.slotId);
+                return;
+            }
             LoadFrom(card.slotId, card.corrupted);
         }
 
@@ -393,25 +436,72 @@ namespace Rezonance.VN.UI
                 return;
             }
 
-            var handler = OnStateChangedLoaded;
-            if (handler == null)
+            if (!ApplyLoadedState(state))
             {
-                VNLog.Warn("save", "No load handler bound - the state was read but not applied");
                 ToastService.Notify("ui.toast.load_failed");
                 return;
             }
-            handler(state);
             ToastService.Notify("ui.toast.loaded");
             CloseRequested();
         }
 
+        // Hands the loaded state to the orchestrator hook first, then to the runtime directly.
+        private bool ApplyLoadedState(VNGameState state)
+        {
+            var handler = OnStateChangedLoaded;
+            if (handler != null)
+            {
+                try { handler(state); return true; }
+                catch (Exception e)
+                {
+                    VNLog.Error("save", "Load handler failed: " + e.Message);
+                    return false;
+                }
+            }
+
+            var runtime = Runtime;
+            if (runtime == null)
+            {
+                VNLog.Warn("save", "No load handler and no runtime - the state was read but not applied");
+                return false;
+            }
+            try
+            {
+                if (runtime.RestoreState(state)) return true;
+                VNLog.Warn("save", "Runtime rejected the restored state");
+                return false;
+            }
+            catch (Exception e)
+            {
+                VNLog.Error("save", "RestoreState failed: " + e.Message);
+                return false;
+            }
+        }
+
         private void DeleteFocused()
         {
-            if (focusIndex < 0 || focusIndex >= cards.Count) return;
+            var live = Mathf.Min(visibleCount, cards.Count);
+            if (focusIndex < 0 || focusIndex >= live) return;
             var card = cards[focusIndex];
             if (card == null || !card.exists) return;
-            pendingDelete = focusIndex;
+            AskConfirmation(ConfirmKind.Delete, focusIndex);
+        }
+
+        /// <summary>What the yes/no block is currently asking about.</summary>
+        private enum ConfirmKind { Delete, Overwrite }
+
+        private ConfirmKind pendingKind;
+        private TextMeshProUGUI confirmText;
+
+        /// <summary>Shows the yes/no block for the card at index; the question depends on the kind.</summary>
+        private void AskConfirmation(ConfirmKind kind, int index)
+        {
+            pendingKind = kind;
+            pendingDelete = index;
             AwaitingConfirmation = true;
+            if (confirmText != null)
+                confirmText.text = UIBuilder.T(kind == ConfirmKind.Overwrite
+                    ? "ui.save.confirm_overwrite" : "ui.save.confirm_delete");
             if (confirmBlock != null) confirmBlock.SetActive(true);
         }
 
@@ -421,10 +511,13 @@ namespace Rezonance.VN.UI
         private void ConfirmDelete()
         {
             var index = pendingDelete;
+            var kind = pendingKind;
             CancelConfirmation();
             if (index < 0 || index >= cards.Count) return;
             var slotId = cards[index] != null ? cards[index].slotId : null;
             if (string.IsNullOrEmpty(slotId)) return;
+
+            if (kind == ConfirmKind.Overwrite) { SaveInto(slotId); return; }
 
             var handler = OnDeleteSlot;
             if (handler != null) { handler(slotId); Refresh(); return; }
@@ -447,17 +540,20 @@ namespace Rezonance.VN.UI
         /// <summary>Moves the highlight by delta and scrolls it into view.</summary>
         public void MoveFocus(int delta)
         {
-            if (cards.Count == 0) return;
-            var next = Mathf.Clamp(focusIndex + delta, 0, cards.Count - 1);
+            var live = Mathf.Min(visibleCount, cards.Count);
+            if (live == 0) return;
+            var next = Mathf.Clamp(focusIndex + delta, 0, live - 1);
             SetFocus(next);
         }
 
         /// <summary>Highlights one card.</summary>
         public void SetFocus(int index)
         {
+            var live = Mathf.Min(visibleCount, cards.Count);
+            if (index < 0 || index >= live) return;
             focusIndex = index;
             HighlightFocus();
-            if (index >= 0 && index < cards.Count && cards[index] != null) UIBuilder.Focus(cards[index].button);
+            if (cards[index] != null) UIBuilder.Focus(cards[index].button);
         }
 
         private void HighlightFocus()

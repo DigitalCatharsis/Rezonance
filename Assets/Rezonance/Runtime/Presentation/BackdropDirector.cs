@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - background layer with crossfade.
+﻿// REZONANCE VN ENGINE - background layer with crossfade.
 // Creates its own two RawImages inside the BackdropLayer rect handed over by the UI module.
 using System;
 using System.Collections.Generic;

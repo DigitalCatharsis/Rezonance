@@ -1,0 +1,401 @@
+{
+    "formatVersion": 1,
+    "actId": "act1",
+    "bindings": [
+        {
+            "nodeId": "act1.beloe.skazat-parol.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-shla-prospektom\")"
+        },
+        {
+            "nodeId": "act1.beloe.skazat-parol.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-shla-cherez-rynok\")"
+        },
+        {
+            "nodeId": "act1.beloe.skazat-parol.c003",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-shla-dvorami\")"
+        },
+        {
+            "nodeId": "act1.chto-brosit-a-komu.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"irena-ostavila-peredatchik-sebe\")"
+        },
+        {
+            "nodeId": "act1.chto-brosit-a-komu.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-sprosili-u-okhrannika-pro-dver\")"
+        },
+        {
+            "nodeId": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-podkhodili-k-ranenomu\")"
+        },
+        {
+            "nodeId": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-pokazyvali-ey-zapyaste\")"
+        },
+        {
+            "nodeId": "act1.dver-za-kotoroy-zhdut.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-shli-naprolom-po-zhurnalu-marshruta\")"
+        },
+        {
+            "nodeId": "act1.dver-za-kotoroy-zhdut.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-snachala-osmotreli-tekhdvor\")"
+        },
+        {
+            "nodeId": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-rvali-ruku\")"
+        },
+        {
+            "nodeId": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-rvali-ruku\")"
+        },
+        {
+            "nodeId": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-rvali-ruku\")"
+        },
+        {
+            "nodeId": "act1.kamera-s-narisovannoy-dveryu.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-shli-v-vostochnyy-sektor\")"
+        },
+        {
+            "nodeId": "act1.kamera-s-narisovannoy-dveryu.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-spuskali-irenu-pervoy-v-laz\")"
+        },
+        {
+            "nodeId": "act1.kamera-s-narisovannoy-dveryu.intro.c003",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-shli-cherez-tambur-pod-kameru\")"
+        },
+        {
+            "nodeId": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-shla-prospektom\")"
+        },
+        {
+            "nodeId": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-polezete-v-terminal-rukami\")"
+        },
+        {
+            "nodeId": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"tolko-potrebovali-pokazat\")"
+        },
+        {
+            "nodeId": "act1.klub-yakor.skhvatit-za-vorotnik.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-do-etogo-ugrozhali-barmenu-i-pokazyvali-emu-c\")"
+        },
+        {
+            "nodeId": "act1.klub-yakor.skhvatit-za-vorotnik.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"do-etogo-vy-uzhe-trebovali-u-barmena-komnatu-sil\") | repeat question, ready term: flag(\"visit.act1.klub-yakor.skhvatit-za-vorotnik\") > 1"
+        },
+        {
+            "nodeId": "act1.komu-nadoelo-pervym.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-uzhe-sprashivali-ee-pro-ryvok-togda-u-vykhoda\") | repeat question, ready term: flag(\"visit.act1.komu-nadoelo-pervym.intro\") > 1"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.dat-zheton.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"zheton-esche-u-vas\")"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.dat-zheton.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"zhetona-uzhe\") | repeat question, ready term: flag(\"visit.act1.kvitantsiya-za-vozdukh.dat-zheton\") > 1"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.masterskaya-brasletov.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"v-kanale-vy-vybrali-cheloveka-kotoryy-razbiraets\")"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.masterskaya-brasletov.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"v-kanale-vy-vybrali-druguyu-dorogu\")"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"zheton-esche-u-vas\")"
+        },
+        {
+            "nodeId": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"zhetona-uzhe\") | repeat question, ready term: flag(\"visit.act1.kvitantsiya-za-vozdukh.predlozhit-pomosch\") > 1"
+        },
+        {
+            "nodeId": "act1.lestnitsa.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"u-gruppy-bumazhnoy-kopii\")"
+        },
+        {
+            "nodeId": "act1.litso-v-tranzitnom-zale.posledniy-kadr.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"kopiyu-ostavili-u-gruppy\")"
+        },
+        {
+            "nodeId": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"peredatchik-ostalsya-lezhat-v-koridore\")"
+        },
+        {
+            "nodeId": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"peredatchik-ostalsya-lezhat-v-koridore\")"
+        },
+        {
+            "nodeId": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-uzhe-pokazyvali-barmenu-chip\") | repeat question, ready term: flag(\"visit.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke\") > 1"
+        },
+        {
+            "nodeId": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-uzhe-pokazyvali-barmenu-chip\") | repeat question, ready term: flag(\"visit.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley\") > 1"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.doprosit-vyzhivshego.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-pozvolili-glorii-brosit-granatu-v-proem\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.doprosit-vyzhivshego.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"vy-pozvolili-glorii-brosit\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-govorili-s-nim-v-protsedurnoy\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-pomogli-agate-sobrat-sumku\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.intro.c003",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-ushli-ostaviv-agatu-dodelyvat-povyazku\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-govorili-s-nim-v-protsedurnoy\")"
+        },
+        {
+            "nodeId": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-pozvolili-glorii-brosit-granatu-v-proem\")"
+        },
+        {
+            "nodeId": "act1.okhrana-uzla.ne-razreshat.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-razreshili-glorii-brosit-banku-v-prokhod\")"
+        },
+        {
+            "nodeId": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-uzhe-rvali-ruku\") | repeat question, ready term: flag(\"visit.act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit\") > 1"
+        },
+        {
+            "nodeId": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-rvali-ruku\")"
+        },
+        {
+            "nodeId": "act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-zhdali-fiksator\")"
+        },
+        {
+            "nodeId": "act1.oshibka-pokhozhaya-na-shans.v-koridor.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-rvali-ruku\")"
+        },
+        {
+            "nodeId": "act1.papka-na-stole.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"papku-otkryvali-srazu\")"
+        },
+        {
+            "nodeId": "act1.papka-na-stole.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"papku-otkryli-srazu\")"
+        },
+        {
+            "nodeId": "act1.papka-na-stole.intro.c003",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"papku-otkryli-srazu\")"
+        },
+        {
+            "nodeId": "act1.papka-na-stole.intro.c004",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"papku-otkryvali-srazu\")"
+        },
+        {
+            "nodeId": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-predlagali-emu-idti-s-vami\")"
+        },
+        {
+            "nodeId": "act1.postavka.vtoroy-zamok.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-uzhe-sprosili-u-barmena-che-eto-zhelezo\") | repeat question, ready term: flag(\"visit.act1.postavka.vtoroy-zamok\") > 1"
+        },
+        {
+            "nodeId": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"shashka-ostalas-u-gruppy\")"
+        },
+        {
+            "nodeId": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"shashki-v-sumke-vy-otdali-ee-irene\") || flag(\"ona-zamknula-v-zhelobe\")"
+        },
+        {
+            "nodeId": "act1.pravo-na-sleduyuschiy-shag.spor.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-predlagali-gloriyu-kak-platu\")"
+        },
+        {
+            "nodeId": "act1.pravo-na-sleduyuschiy-shag.spor.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"predlagali\")"
+        },
+        {
+            "nodeId": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"peredatchik-ostalsya-lezhat-v-koridore\")"
+        },
+        {
+            "nodeId": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"terminal-u-tekhnika-otobrali-siloy\") || flag(\"esli-v-zale-ostalsya-ego-trup\")"
+        },
+        {
+            "nodeId": "act1.schet-posle-reyda.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"zheton-ushel-v-gorode-na-sup-v-ovoschnom-ryadu\") || flag(\"na-turniket\")"
+        },
+        {
+            "nodeId": "act1.schet-posle-reyda.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"zheton-esche-u-gruppy\")"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"doverie-rukhnulo-u-vsekh-srazu-u-ireny-u-glorii\")"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-nachali-zaschischat-liberti-slovami\") || !flag(\"esli-irena-uzhe-reshila-chto-etot-vopros-slovami\") | repeat question, ready term: flag(\"visit.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama\") > 1"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"doverie-gruppy-esche-derzhitsya-treschina-proshl\")"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.c001",
+            "expression": "",
+            "note": "draft, only recorded choices: chosen(\"act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o1\") || chosen(\"act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o2\")"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-vniz.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-ostanovilis-na-logike-terminala\") || !flag(\"esli-irena-do-etogo-proveryala-vashi-resheniya-d\")"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-lozh-pri-zalozhnitse.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-sovrete-pro-sestru-uzhe-pod-rezakom\") | repeat question, ready term: flag(\"visit.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-lozh-pri-zalozhnitse\") > 1"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-ugroza-pri-zalozhnitse.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-prikazhete-irene-brat-ee-uzhe-pod-rezakom\") | repeat question, ready term: flag(\"visit.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-ugroza-pri-zalozhnitse\") > 1"
+        },
+        {
+            "nodeId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-torgovalis-povernulis-k-dveri\") || flag(\"prigrozili-ey-razoblacheniem\")"
+        },
+        {
+            "nodeId": "act1.tsena-ispravlennoy-zapisi.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-prikryla-ego-v-boyu\")"
+        },
+        {
+            "nodeId": "act1.tsena-ispravlennoy-zapisi.obrabotat-ranu-i-dat-kopiyu.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"pozzhe-pri-ukhode\")"
+        },
+        {
+            "nodeId": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"gruppa-zaschischala-postoronnikh\") || flag(\"pomogala-rabotnikam-uzla\")"
+        },
+        {
+            "nodeId": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"zaschischala\")"
+        },
+        {
+            "nodeId": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"chip-uzhe-pokazyvali-barmenu\") | repeat question, ready term: flag(\"visit.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro\") > 1"
+        },
+        {
+            "nodeId": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-ugrozhali-barmenu\") || flag(\"pokazyvali-emu-chip\")"
+        },
+        {
+            "nodeId": "act1.vkhod-ne-dlya-nikh.intro.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"vy-zabrali-plastinu\")"
+        },
+        {
+            "nodeId": "act1.vkhod-ne-dlya-nikh.intro.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"plastinu-zabrali\")"
+        },
+        {
+            "nodeId": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"irena-uzhe-neskolko-raz-ispolzovala-usilennyy-ry\") | repeat question, ready term: flag(\"visit.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu\") > 1"
+        },
+        {
+            "nodeId": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"posle-etogo-potrebovat-ot-nee-vtoroy-ryvok\")"
+        },
+        {
+            "nodeId": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c001",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: !flag(\"tekhnika-na-uzle-ostavili-v-zhivykh-i-prinuzhdal\")"
+        },
+        {
+            "nodeId": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c002",
+            "expression": "",
+            "note": "draft, invented flag names - nothing sets them: flag(\"tekhnika-ubili\") || flag(\"zapugali\")"
+        }
+    ]
+}

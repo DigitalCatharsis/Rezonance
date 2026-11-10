@@ -1,0 +1,1009 @@
+{
+ "id": "act1.spor-o-noske",
+ "title": "Спор о носке",
+ "location": "loc.kladovaya-klub-night",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.spor-o-noske.intro",
+   "title": "(scene intro) Спор о носке",
+   "nodes": [
+    {
+     "id": "act1.spor-o-noske.intro.r001",
+     "kind": "Remark",
+     "text": "Глория пересчитывает носки — те, что достали на разгрузке из ящика с бельём, — проверяет замок, возвращается к носкам.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если ты ещё раз пересчитаешь их, они не размножатся.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Один носок чужой.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Он серый.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Остальные тоже серые. Этот — другой серый.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r002",
+     "kind": "Remark",
+     "text": "Вы смотрите на резинку: у самого шва вышит знак, которого нет ни на одном из остальных.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нас ищет контур извлечения, денег нет, а у нас ещё и чужой носок. Что дальше — вернём его на склад с извинениями?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смейся. Когда он окажется мокрым, жаловаться будешь ты.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я буду жаловаться на всё. Меня от этого не вылечат, я пробовала.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r003",
+     "kind": "Remark",
+     "text": "Глория раскладывает носки парами на бетоне. Чужой оставляет сбоку, на полшага от стопки.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Лишний. Выбрасываем или тащим?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тащим.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Зачем?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он плотнее наших. Хватит на один переход, когда наши промокнут.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы пронесём его через весь город ради одного перехода на лестнице. Мне нравится, как у нас устроена экономика.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Твоя экономика — это два носка на одну ногу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Моя экономика — это то, что я не ношу чужое. Смотрю на это и не ношу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r004",
+     "kind": "Remark",
+     "text": "Ирена трёт кожу между большим и указательным пальцами. Костяшки покраснели от воды и мыла.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Опять руки?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пахли железом.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "От ящика?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "От крови.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знаешь, чьей?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r005",
+     "kind": "Remark",
+     "text": "Последнее слово она произносит слишком быстро. Прячет ладони под рукавами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r006",
+     "kind": "Remark",
+     "text": "Глория перестаёт улыбаться, но не лезет с утешением.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В следующий раз скажи, если понадобится вода. Я могу подержать дверь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дверь я проверю сама.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я и не предлагала проверять. Только подержать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r007",
+     "kind": "Remark",
+     "text": "Ирена не отвечает. Потом кладёт складной нож рядом с носками и проверяет шарнир большим пальцем — руку сводит снова, прежде чем пальцы успевают сомкнуться. Нож уходит обратно в карман, а рука остаётся лежать на колене — раскрытая, пальцы чуть согнуты, будто всё ещё держат рукоять.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Руку опять свело.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пройдёт.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d025"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сколько раз оно уже сегодня \"проходило\"?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d026"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d027",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На один больше, чем ты насчитала.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d027"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r008",
+     "kind": "Remark",
+     "text": "Глория открывает рот, передумывает и снимает с рукава нитку.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d028",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Я не считала.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d028"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r009",
+     "kind": "Remark",
+     "text": "Она снова трогает куртку там, где под ней конверт. На этот раз не выдерживает — достаёт его, держит на коленях закрытым, проводит пальцем по размокшему углу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r009"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d029",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Откроешь?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d029"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d030",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не здесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d030"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d031",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d031"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.d032",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что пока он закрытый, там может быть что угодно. Например, ничего страшного.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.d032"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r010",
+     "kind": "Remark",
+     "text": "Ирена не спорит. Она тянется, берёт у Глории из рук носки и начинает складывать их сама — аккуратно, парами.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r010"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r011",
+     "kind": "Remark",
+     "text": "Чужой носок она кладёт в стопку последним, сверху, и прижимает ладонью, чтобы стопка не распалась. Глория смотрит на это и ничего не говорит.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r011"
+     ]
+    },
+    {
+     "id": "act1.spor-o-noske.intro.r012",
+     "kind": "Remark",
+     "text": "За дверью звук меняется: из зала выносят последнее, и по коридору проходит тележка. Ирена поднимается и встаёт так, чтобы видеть и дверь, и обоих на полу. Свет под дверью становится ровнее — ночь кончилась, и в зале начинают убирать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "none",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.spor-o-noske.intro.r012"
+     ]
+    }
+   ]
+  }
+ ]
+}

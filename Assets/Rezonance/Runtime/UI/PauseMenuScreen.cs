@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - in-game pause menu (UI module).
+﻿// REZONANCE VN ENGINE - in-game pause menu (UI module).
 // Modal panel on ModalLayer with a two-step quit confirmation. Opens and closes own the input capture
 // flag of IVNInput so dialogue commands (space, ctrl, tab) cannot leak through the menu.
 using System;
@@ -23,6 +23,8 @@ namespace Rezonance.VN.UI
         private RectTransform panel;
         private GameObject confirmBlock;
         private TextMeshProUGUI titleLabel;
+        private TextMeshProUGUI playtimeLabel;
+        private Button uiRow;
 
         /// <summary>Text source.</summary>
         public ILocalizer Localizer { get; set; }
@@ -47,6 +49,18 @@ namespace Rezonance.VN.UI
 
         /// <summary>Open settings.</summary>
         public Action OnSettings { get; set; }
+
+        /// <summary>Open the controls reference.</summary>
+        public Action OnHelp { get; set; }
+
+        /// <summary>Switch the reading interface back on (or off) without leaving the menu.</summary>
+        public Action OnToggleUi { get; set; }
+
+        /// <summary>Reports whether the interface is currently hidden; the row caption follows it.</summary>
+        public Func<bool> UiHiddenProvider { get; set; }
+
+        /// <summary>Session clock text, e.g. "0:34". Null keeps the row hidden.</summary>
+        public Func<string> PlaytimeProvider { get; set; }
 
         /// <summary>Return to the title screen.</summary>
         public Action OnQuitToMenu { get; set; }
@@ -85,7 +99,7 @@ namespace Rezonance.VN.UI
 
             panel = UIBuilder.CreateNineSlicePanel("Panel", root, UiStyle.Panel).rectTransform;
             UIBuilder.SetRect(panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                              Vector2.zero, new Vector2(620f, 720f));
+                              Vector2.zero, new Vector2(640f, 800f));
 
             titleLabel = UIBuilder.CreateLabel("ui.menu.title", panel, UiStyle.HeadingFontSize, UiStyle.Text, true);
             UIBuilder.SetRect(titleLabel.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
@@ -94,17 +108,29 @@ namespace Rezonance.VN.UI
             titleLabel.fontStyle = FontStyles.Bold;
             titleLabel.raycastTarget = false;
 
+            // Session clock in the title band: the player weighs "am I about to lose progress" right here.
+            playtimeLabel = UIBuilder.CreateText(panel, "Playtime", UiStyle.CaptionFontSize, UiStyle.TextDim, false);
+            UIBuilder.SetRect(playtimeLabel.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
+                              new Vector2(-24f, -70f), new Vector2(300f, 40f));
+            playtimeLabel.alignment = TextAlignmentOptions.MidlineRight;
+            playtimeLabel.raycastTarget = false;
+
             var column = UIBuilder.CreateRect("Column", panel);
             UIBuilder.SetRect(column, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
                               Vector2.zero, new Vector2(-48f, -140f));
-            UIBuilder.SetLayoutVertical(column, 12f, 0f, false);
+            UIBuilder.SetLayoutVertical(column, 8f, 0f, false);
 
-            buttons.Add(AddRow(column, "ui.menu.resume", Resume));
+            buttons.Add(AddRow(column, "ui.menu.resume", Resume, VNCommand.OpenMenu));
             buttons.Add(AddRow(column, "ui.menu.save", () => Route(OnSaveRequested, SaveLoadScreen.Id, SaveLoadMode.Save)));
             buttons.Add(AddRow(column, "ui.menu.load", () => Route(OnLoadRequested, SaveLoadScreen.Id, SaveLoadMode.Load)));
-            buttons.Add(AddRow(column, "ui.menu.backlog", () => Route(OnBacklog, BacklogScreen.Id, null)));
-            buttons.Add(AddRow(column, "ui.menu.glossary", () => Route(OnGlossary, GlossaryScreen.Id, null)));
-            buttons.Add(AddRow(column, "ui.menu.settings", () => Route(OnSettings, SettingsScreen.Id, null)));
+            buttons.Add(AddRow(column, "ui.menu.backlog", () => Route(OnBacklog, BacklogScreen.Id, null), VNCommand.OpenBacklog));
+            buttons.Add(AddRow(column, "ui.menu.glossary", () => Route(OnGlossary, GlossaryScreen.Id, null), VNCommand.OpenGlossary));
+            buttons.Add(AddRow(column, "ui.menu.settings", () => Route(OnSettings, SettingsScreen.Id, null), VNCommand.OpenSettings));
+            buttons.Add(AddRow(column, "ui.menu.help", () => Route(OnHelp, HelpScreen.Id, null), VNCommand.OpenHelp));
+            // The badge matters most on this row: the key that hides the interface is the one the player has
+            // to know twice, because the second press is the only way back.
+            uiRow = AddRow(column, UiHiddenText(), () => Route(OnToggleUi, null, null), VNCommand.HideUi);
+            buttons.Add(uiRow);
             buttons.Add(AddRow(column, "ui.menu.quit_to_menu", () => AskConfirmation(OnQuitToMenu)));
             buttons.Add(AddRow(column, "ui.menu.quit_game", () => AskConfirmation(QuitApplication)));
 
@@ -113,12 +139,64 @@ namespace Rezonance.VN.UI
             root.gameObject.SetActive(false);
         }
 
-        private Button AddRow(Transform parent, string key, Action onClick)
+        private Button AddRow(Transform parent, string key, Action onClick, VNCommand? hotkey = null)
         {
             var button = UIBuilder.CreateButton(key, parent, () => UIBuilder.Safe("pause." + key, onClick));
             var le = button.GetComponent<LayoutElement>();
-            if (le != null) le.preferredHeight = UiStyle.ButtonHeight;
+            // Ten rows fit the panel only once the touch minimum is lowered to a still-tappable 52 px.
+            if (le != null)
+            {
+                le.minHeight = 52f;
+                le.preferredHeight = 56f;
+            }
+            if (hotkey.HasValue) Badge(button, hotkey.Value);
             return button;
+        }
+
+        /// <summary>
+        /// Prints the key that does the same thing as this row, so the menu teaches the bindings instead of
+        /// hiding them. The text comes from VNControlsTable, the same source the controls screen reads.
+        /// </summary>
+        private static void Badge(Button button, VNCommand command)
+        {
+            if (button == null) return;
+            var row = VNControlsTable.FindByCommand(command);
+            if (row == null) return;
+            var label = UIBuilder.CreateText(button.transform, "Key", UiStyle.CaptionFontSize, UiStyle.TextDim, false);
+            UIBuilder.SetRect(label.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f),
+                              new Vector2(-16f, 0f), new Vector2(150f, 0f));
+            label.alignment = TextAlignmentOptions.MidlineRight;
+            label.raycastTarget = false;
+            label.text = VNControlsTable.KeyText(row.key);
+        }
+
+        /// <summary>Caption of the interface row: it offers the state the player does not have.</summary>
+        private string UiHiddenText()
+        {
+            var hidden = false;
+            try { hidden = UiHiddenProvider != null && UiHiddenProvider(); }
+            catch (Exception e) { VNLog.Warn("menu", "UiHiddenProvider failed: " + e.Message); }
+            return hidden ? "ui.menu.show_ui" : "ui.menu.hide_ui";
+        }
+
+        private void RefreshUiRow()
+        {
+            if (uiRow == null) return;
+            var text = uiRow.GetComponentInChildren<TMP_Text>();
+            if (text == null) return;
+            var key = UiHiddenText();
+            UIBuilder.UnbindLocalized(text);
+            UIBuilder.BindLocalized(text, key);
+        }
+
+        private void RefreshPlaytime()
+        {
+            if (playtimeLabel == null) return;
+            if (PlaytimeProvider == null) { playtimeLabel.text = string.Empty; return; }
+            var seconds = string.Empty;
+            try { seconds = PlaytimeProvider(); }
+            catch (Exception e) { VNLog.Warn("menu", "PlaytimeProvider failed: " + e.Message); }
+            playtimeLabel.text = string.IsNullOrEmpty(seconds) ? string.Empty : UIBuilder.TF("ui.save.playtime", seconds);
         }
 
         private void BuildConfirmation()
@@ -157,6 +235,8 @@ namespace Rezonance.VN.UI
             if (root == null) UIBuilder.Safe("PauseMenuScreen.Build", () => Build(UIBuilder.GetLayer("ModalLayer")));
             CancelConfirmation();
             root.gameObject.SetActive(true);
+            RefreshUiRow();
+            RefreshPlaytime();
             SetCapture(true);
             if (buttons.Count > 0) UIBuilder.Focus(buttons[0]);
         }
@@ -180,6 +260,12 @@ namespace Rezonance.VN.UI
                 input.CaptureUiOnly = on || (router != null && router.IsModalOpen);
             }
             catch (Exception e) { VNLog.Warn("menu", "CaptureUiOnly failed: " + e.Message); }
+        }
+
+        /// <summary>Re-reads the interface row after the player toggles the UI from inside this menu.</summary>
+        public void RefreshUiState()
+        {
+            UIBuilder.Safe("pause.refresh_ui_state", RefreshUiRow);
         }
 
         private void Resume()
@@ -282,6 +368,10 @@ namespace Rezonance.VN.UI
             OnBacklog = null;
             OnGlossary = null;
             OnSettings = null;
+            OnHelp = null;
+            OnToggleUi = null;
+            UiHiddenProvider = null;
+            PlaytimeProvider = null;
             OnQuitToMenu = null;
             OnQuitGame = null;
             pendingAction = null;

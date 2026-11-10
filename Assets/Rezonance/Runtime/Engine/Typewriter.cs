@@ -50,7 +50,18 @@ namespace Rezonance.VN.Engine
             System.Threading.CancellationToken ct,
             Action<int> onChar = null)
         {
-            if (target != null) target.maxVisibleCharacters = 0;
+            var length = content != null ? content.Length : 0;
+            var revealed = Clamp(startVisible, 0, length);
+
+            if (target != null)
+            {
+                // Paint the line, then cap it. The order matters twice over: a cap without the new text would
+                // reveal the previous line, and a host that resets the window on assignment would otherwise
+                // show the finished sentence for the first frame of every reveal.
+                if (target.text != content) target.text = content;
+                target.maxVisibleCharacters = revealed;
+            }
+
             if (string.IsNullOrEmpty(content)) return;
 
             if (cps <= 0f || speedMultiplier <= 0f || ct.IsCancellationRequested)
@@ -59,15 +70,7 @@ namespace Rezonance.VN.Engine
                 return;
             }
 
-            if (target != null) target.text = content;
-            var length = content.Length;
-            var revealed = Clamp(startVisible, 0, length);
-            var lastApplied = -1;
-            if (revealed > 0 && target != null)
-            {
-                target.maxVisibleCharacters = revealed;
-                lastApplied = revealed;
-            }
+            var lastApplied = revealed;
 
             var baseStep = 1f / cps;
             var punctuation = 0;
@@ -139,16 +142,17 @@ namespace Rezonance.VN.Engine
             float speedMultiplier,
             System.Threading.CancellationToken ct)
         {
-            if (target != null) target.maxVisibleCharacters = 0;
             if (string.IsNullOrEmpty(content) || cps <= 0f)
             {
                 ShowAll(target, content);
                 yield break;
             }
 
-            target.text = content;
+            // Same paint-then-cap order as Play, for the same reason: the window closes over the new line.
+            if (target != null) target.text = content;
             var length = content.Length;
             var revealed = 0;
+            if (target != null) target.maxVisibleCharacters = 0;
             var baseStep = 1f / cps;
             var punctuation = 0;
             var nextStep = baseStep;

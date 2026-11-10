@@ -129,14 +129,16 @@ namespace Rezonance.VN.Core
         public VNAudioBus bus;
         public string cueId;
         public float fadeSeconds;
+        public bool loop;
         public bool stop;
 
-        public AudioCue(VNAudioBus bus, string cueId, float fadeSeconds, bool stop = false)
+        public AudioCue(VNAudioBus bus, string cueId, float fadeSeconds, bool stop = false, bool loop = true)
         {
             this.bus = bus;
             this.cueId = cueId;
             this.fadeSeconds = fadeSeconds;
             this.stop = stop;
+            this.loop = loop;
         }
     }
 

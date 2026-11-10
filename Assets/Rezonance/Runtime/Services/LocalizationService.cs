@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - localization service (UI/services module).
+﻿// REZONANCE VN ENGINE - localization service (UI/services module).
 // Reads CSV tables from Resources/Rezonance/l10n/{ru,en,ui}.csv and implements ILocalizer with a
 // RU fallback (ARCHITECTURE.md section 7). Tolerant to BOM, CRLF and broken rows: nothing here throws.
 using System;
@@ -83,8 +83,8 @@ namespace Rezonance.VN.Services
 
             // ui.csv holds the interface strings; optional ui_ru/ui_en split them per language.
             var shared = ReadResource(UiTableResource);
-            var ruUi = ReadResource(ResourceFolder + "/ui_ru");
-            var enUi = ReadResource(ResourceFolder + "/ui_en");
+            var ruUi = ReadOptionalResource(ResourceFolder + "/ui_ru");
+            var enUi = ReadOptionalResource(ResourceFolder + "/ui_en");
 
             interfaceTables[VNLanguage.Ru] = Merge(shared, ruUi);
             interfaceTables[VNLanguage.En] = Merge(shared, enUi);
@@ -98,7 +98,11 @@ namespace Rezonance.VN.Services
         {
             var result = new Dictionary<string, string>(StringComparer.Ordinal);
             CopyInto(result, baseTable);
-            CopyInto(result, overrides);
+            // An empty override means "not translated yet": the base row must survive, otherwise the English
+            // table (same keys, empty text until the translation pass) blanks out the interface.
+            if (overrides != null)
+                foreach (var kv in overrides)
+                    if (!string.IsNullOrEmpty(kv.Value)) result[kv.Key] = kv.Value;
             return result;
         }
 
@@ -106,6 +110,27 @@ namespace Rezonance.VN.Services
         {
             if (source == null) return;
             foreach (var kv in source) target[kv.Key] = kv.Value;
+        }
+
+        /// <summary>
+        /// A table the project is allowed to skip: ui_ru/ui_en only exist when the interface strings are split
+        /// per language, and the single ui.csv convention is the normal state, so a missing file is not a warning.
+        /// </summary>
+        private static Dictionary<string, string> ReadOptionalResource(string path)
+        {
+            var rows = new Dictionary<string, string>(StringComparer.Ordinal);
+            try
+            {
+                var asset = Resources.Load<TextAsset>(path);
+                if (asset == null) return rows;
+                ParseCsv(asset.text, rows);
+                return rows;
+            }
+            catch (Exception e)
+            {
+                VNLog.Warn(Area, "Optional table " + path + " unreadable: " + e.Message);
+                return rows;
+            }
         }
 
         private static Dictionary<string, string> ReadResource(string path)
@@ -157,6 +182,7 @@ namespace Rezonance.VN.Services
             var fields = new List<string>(4);
             var builder = new StringBuilder();
             var inQuotes = false;
+            var rowIndex = 0;
 
             for (var i = 0; i < text.Length; i++)
             {
@@ -184,20 +210,23 @@ namespace Rezonance.VN.Services
                         break;
                     case '\r':
                         if (i + 1 < text.Length && text[i + 1] == '\n') i++;
-                        AddRow(fields, builder, into);
+                        AddRow(fields, builder, into, rowIndex++);
                         break;
                     case '\n':
-                        AddRow(fields, builder, into);
+                        AddRow(fields, builder, into, rowIndex++);
                         break;
                     default:
                         builder.Append(c);
                         break;
                 }
             }
-            AddRow(fields, builder, into);
+            AddRow(fields, builder, into, rowIndex);
         }
 
-        private static void AddRow(List<string> fields, StringBuilder pending, IDictionary<string, string> into)
+        /// <summary>The first row of every generated table; it names the columns, it is not a translation.</summary>
+        const string HeaderKey = "key";
+
+        private static void AddRow(List<string> fields, StringBuilder pending, IDictionary<string, string> into, int rowIndex)
         {
             fields.Add(pending.ToString());
             pending.Clear();
@@ -205,6 +234,8 @@ namespace Rezonance.VN.Services
             if (fields.Count < 2) { fields.Clear(); return; }
             var key = fields[0].Trim();
             if (key.Length == 0 || key[0] == '#') { fields.Clear(); return; }
+            // The header is only skipped when it really is one, so a table written without it keeps every row.
+            if (rowIndex == 0 && string.Equals(key, HeaderKey, StringComparison.OrdinalIgnoreCase)) { fields.Clear(); return; }
             into[key] = fields[1];
             fields.Clear();
         }
@@ -216,8 +247,11 @@ namespace Rezonance.VN.Services
             var combined = new Dictionary<string, string>(StringComparer.Ordinal);
             // Source language first: it is the fallback for every untranslated node (section 7).
             CopyInto(combined, Get(nodeTables, VNLanguage.Ru));
-            CopyInto(combined, Get(interfaceTables, Language));
-            CopyInto(combined, Get(nodeTables, Language));
+            // Interface rows fall back the same way: ui_en.csv only carries what has been translated, and a
+            // missing ui.* row would otherwise show the raw key instead of the russian label.
+            CopyNonEmptyInto(combined, Get(interfaceTables, VNLanguage.Ru));
+            CopyNonEmptyInto(combined, Get(interfaceTables, Language));
+            CopyNonEmptyInto(combined, Get(nodeTables, Language));
 
             current = combined;
 
@@ -229,7 +263,15 @@ namespace Rezonance.VN.Services
 
             missingInCurrent = 0;
             foreach (var k in allKeys)
-                if (!current.ContainsKey(k)) missingInCurrent++;
+                if (!current.TryGetValue(k, out var v) || string.IsNullOrEmpty(v)) missingInCurrent++;
+        }
+
+        /// <summary>Copies rows with text only; empty translations never overwrite a fallback that works.</summary>
+        private static void CopyNonEmptyInto(Dictionary<string, string> target, Dictionary<string, string> source)
+        {
+            if (source == null) return;
+            foreach (var kv in source)
+                if (!string.IsNullOrEmpty(kv.Value)) target[kv.Key] = kv.Value;
         }
 
         private static void AddKeys(HashSet<string> target, Dictionary<string, string> table)

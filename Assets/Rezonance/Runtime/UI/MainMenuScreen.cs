@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - title screen (UI module).
+﻿// REZONANCE VN ENGINE - title screen (UI module).
 // New Game / Continue / Load / Settings / Language / Quit plus the build version. Every string comes
 // from the ui.main.* keys of ARCHITECTURE.md 9.8.
 using System;
@@ -47,6 +47,9 @@ namespace Rezonance.VN.UI
         /// <summary>Player asked for settings.</summary>
         public Action OnSettingsRequested { get; set; }
 
+        /// <summary>Player asked for the controls reference.</summary>
+        public Action OnHelpRequested { get; set; }
+
         /// <summary>Player asked to quit the application.</summary>
         public Action OnQuit { get; set; }
 
@@ -85,7 +88,7 @@ namespace Rezonance.VN.UI
 
             var column = UIBuilder.CreateRect("Column", root);
             UIBuilder.SetRect(column, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                              new Vector2(0f, -60f), new Vector2(UiStyle.ButtonWidth, 520f));
+                              new Vector2(0f, -80f), new Vector2(UiStyle.ButtonWidth, 600f));
             UIBuilder.SetLayoutVertical(column, 14f, 0f, false);
 
             buttons.Add(AddRow(column, "ui.main.new_game", () => OnNewGame?.Invoke()));
@@ -100,6 +103,13 @@ namespace Rezonance.VN.UI
             {
                 if (OnSettingsRequested != null) OnSettingsRequested();
                 else UiRouter.Instance?.Open(SettingsScreen.Id);
+            }));
+            // The title screen is where a first-time player learns the keys, so the reference is reachable here
+            // too - the slash binding belongs to the session and is deliberately deaf while the menu owns input.
+            buttons.Add(AddRow(column, "ui.menu.help", () =>
+            {
+                if (OnHelpRequested != null) OnHelpRequested();
+                else UiRouter.Instance?.Open(HelpScreen.Id);
             }));
             languageButton = AddRow(column, "ui.main.language", ToggleLanguage);
             languageValue = UIBuilder.CreateText(languageButton.transform, "Value", UiStyle.LabelFontSize, UiStyle.Accent, false);

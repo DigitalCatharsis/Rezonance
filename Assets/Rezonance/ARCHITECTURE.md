@@ -163,7 +163,13 @@ Assets/Rezonance/Reports/vn_import_report.md
   `mus_{cue}`, `amb_{cue}`, `sfx_{cue}`.
 - Плейсхолдеры генерируются тулзой: ровная плашка + подпись (TMP/Texture2D), портрет — заглушка с
   кириллической плашкой имени. Реальные арты придут позже и встанут по тому же имени.
--Speaker map: `ИРЕНА → irena`, `ГЛОРИЯ → gloria`, `АГАТА → agata`, `ЛИБЕРТИ → liberty`,
+- Имя файла в проекте = ключ движка, без версии: `bg_rynok.png`, `por_irena_calm.png`. Арт-процесс
+  выдаёт `resonance-bg-rynok-v2.png`; версия и префикс живут у него, перенос под ключ — наша работа
+  (перегенерировать из-за имени нельзя). Словарь `por_*` закрыт 16 эмоциями `PortraitEmotionResolver`.
+- `Rezonance/Tools/Asset Coverage Report` отвечает «что движок просит и чего нет на диске» по
+  ключам; `vn_art_gap.cjs` (вне проекта, рядом с документом постановки) считает то же по
+  `Resonance_ACT_1_UNITY_V1.json` и сверяет с `vibe_images` — результат `ART_GAP_V2.md`.
+- Speaker map: `ИРЕНА → irena`, `ГЛОРИЯ → gloria`, `АГАТА → agata`, `ЛИБЕРТИ → liberty`,
   `ТЕРЕН → teren`, `МИНЕРВА → minerva`, `НИКА → nika`, `РУТА → ruta`, `БАРМЕН → bartender`,
   амбиентные голоса (`ЖЕНЩИНА`, `ГОЛОС ЗА СТЕКЛОМ`, `ВТОРОЙ ГОЛОС`, …) → без портрета, только имя.
 
@@ -171,7 +177,9 @@ Assets/Rezonance/Reports/vn_import_report.md
 
 1. Reimport V9 без ошибок, валидационный отчёт сходится со счётчиками раздела 1.
 2. Play в `VN_Play`-сцене: «Белая комната» читается до первого меню, меню переключает ветки.
-3. Клавиша/тап листает, `Ctrl` — авто, `Tab`/`Esc` — меню, пробел — advance.
+3. Клавиша/тап листает, `Ctrl` — авто, `Tab`/`Esc` — меню, пробел — advance, `Shift` — пропуск
+   удержанием, `Backspace` — прыжок к следующему выбору, `?` — экран управления, `.` — спрятать и
+   тем же вернуть интерфейс.
 4. Save → Load → состояние (узел, флаги, язык, настройки) восстанавливается.
 5. Смена языка в настройках мгновенно переключает реплики и UI, без рестарта.
 6. Фон меняется по cue, портреты появляются/гаснут, экранный текст `…` показывается плашкой.
@@ -186,6 +194,21 @@ Assets/Rezonance/Reports/vn_import_report.md
 синтетических веток, порядок `branches` не портится. Непустой `conditionExpr` у узла без маркера
 означает «ручная привязка из оверлея» — тоже валидно.
 
+Два следствия, которые нельзя терять при правке рантайма.
+
+**Повтор входа в ветку = `visit.<branchId>`.** Узел, пропущенный условием, никогда не помечается
+`seen`, а сам маркер ещё и `IsAutoSkippable`, поэтому условие вида `seen(своего же узла)` не
+откроется никогда. Для формулировок «уже / снова / опять / повторно / ещё раз / второй раз»
+`SetBranch` инкрементирует `flag("visit." + branchId)` до того, как в ветке судится первое
+условие, и готовое выражение — `flag("visit.<branchId>") > 1`. Счётчик пишет рантайм, а не
+сценарист; `VNConditionBinder` только предлагает выражение и никогда не привязывает его сам.
+
+**Вопрос ≠ шаг: `VNMenuOption.returnsToMenu`.** Помеченный пункт — это вопрос: ответ отдаёт то
+же меню обратно, а не продолжает сцену. Реализовано через `resumeStack`: при выборе возвращается
+id самого узла меню (не ветки), записи дедуплицируются, иначе повторный вопрос оставил бы
+лишний возврат и меню открылось после конца акта. Пометку ставит человек в Menu Binder;
+импортёр по формулировке только выдаёт список подозрений (`QuestionGuesses`) и ничего не меняет.
+
 ## 9.6 Слои Canvas (создаёт UI-модуль, потребляет presentation)
 
 Имена фиксированы, порядок снизу вверх:
@@ -195,33 +218,64 @@ Assets/Rezonance/Reports/vn_import_report.md
 InputSystemUIInputModule. Directors получают нужный `RectTransform` в `Init(...)` и сами себе создают
 элементы внутри слоя.
 
-## 9.7 Привязки ввода (единые для движка и для экрана настроек)
+## 9.7 Привязки ввода (единые для движка, экрана «Управление» и подсказок на экране)
+
+Единственный источник — `VNControlsTable`: экран `?`, строка-подсказка под HUD и бейджи в меню паузы
+читают его, поэтому расхождение между ними невозможно. Добавить привязку = добавить строку туда.
 
 | Команда | Клавиатура/мышь | Тач |
 |---|---|---|
 | Advance | Space, Enter, ЛКМ | тап по DialogueLayer |
-| Choose | 1–9 | клик по пункту (UI зовёт `runtime.Choose` сам) |
+| Navigate / Choose | стрелки; 1–9 | клик по пункту (UI зовёт `runtime.Choose` сам) |
+| SkipHoldStart / SkipHoldEnd | Shift (удерживать; отпустил — прежний режим) | кнопка HUD «Пропуск» |
+| SkipToChoice | Backspace | кнопка HUD «До выбора» |
 | ToggleAuto | Ctrl | кнопка HUD |
-| ToggleSkip | Shift | кнопка HUD |
-| ToggleFast | F | — |
-| OpenMenu / CloseMenu | Esc, Tab | кнопка HUD |
-| QuickSave / QuickLoad | F5 / F9 | кнопка HUD |
+| ToggleFast | F | кнопка HUD |
+| ToggleSkip (лач) | — | кнопка HUD |
+| OpenMenu / CloseMenu | Esc, Tab | кнопка HUD «Меню» |
 | OpenBacklog / OpenGlossary | H / J | кнопки меню |
 | OpenSettings | F1 | кнопка меню |
-| HideUi | `.` (точка) | кнопка HUD |
+| OpenHelp | `?` | кнопка HUD «Управление» |
+| HideUi / показать обратно | `.` (точка) | кнопка HUD; пилюля-уведомление внизу справа |
+| QuickSave / QuickLoad | F5 / F9 | кнопка HUD |
 
 Legacy `UnityEngine.Input` не использовать нигде.
+
+Правила, которые появились вместе с QoL-проходом и должны остаться:
+- Спрятанный интерфейс обязан возвращаться двумя путями: клавишей `.` и кликом по пилюле
+  `ui.game.ui_hidden_notice`, которая живёт на HudLayer и остаётся единственной подсказкой.
+- Быстрые режимы (`Fast`, удержанный `Skip`) дописывают уже печатающуюся реплику, а не ждут
+  типврайтер; иначе первое нажатие Shift ничего не делает.
+- `SkipToChoice` пишет один автосейв в точке посадки, а не по одному на пройденную ветку.
+- Подсказка клавиш — отдельная строка под рядом кнопок HUD (чипы занимают
+  `HudChipCount × HudChipWidth` опорных пикселей и делят с ней полосу только сверху вниз), фон —
+  `UiStyle.Toast`, `raycastTarget = false`, чтобы тап по advance не пропадал.
 
 ## 9.8 Ключи локализации интерфейса (канон; импортёр пишет `ui.csv`, UI только читает)
 
 `ui.main.{title,new_game,continue,load,settings,language,quit,version}` ·
-`ui.game.{auto,skip,fast,log,save,load,menu,hide_ui,choices_hint,minigame_placeholder,minigame_continue}` ·
-`ui.menu.{title,resume,save,load,settings,glossary,backlog,quit_to_menu,quit_game}` ·
-`ui.save.{title,slot,autosave,quicksave,empty,delete,confirm_delete,corrupted,newer_version,saved_at,playtime,unknown_scene}` ·
-`ui.settings.{title,master,music,ambience,sfx,voice,text_speed,auto_delay,read_delay,language,fullscreen,show_keys,reset,close}` ·
-`ui.backlog.{title,empty}` · `ui.glossary.{title,search,empty}` ·
-`ui.common.{ok,cancel,close,yes,no,on,off}` · `ui.toast.{saved,loaded,load_failed,settings_saved}` ·
+`ui.game.{auto,skip,fast,advance,choose,skip_to_choice,log,save,load,menu,help,hide_ui,ui_hidden_notice,choices_hint,minigame_placeholder,minigame_continue,end_of_act}` ·
+`ui.menu.{title,resume,save,load,settings,glossary,backlog,help,show_ui,hide_ui,quit_to_menu,quit_game,confirm_quit}` ·
+`ui.save.{title,slot,autosave,quicksave,quickload,empty,delete,confirm_delete,corrupted,newer_version,saved_at,playtime,unknown_scene}` ·
+`ui.settings.{title,master,music,ambience,sfx,voice,text_speed,auto_delay,read_delay,text_scale,key_hints,skip_unread,language,fullscreen,show_keys,reset,close}` ·
+`ui.backlog.{title,empty,load_more}` · `ui.glossary.{title,search,empty}` ·
+`ui.common.{ok,cancel,close,yes,no,on,off}` ·
+`ui.toast.{saved,loaded,load_failed,save_failed,deleted,ui_hidden,ui_shown,jump_failed,settings_saved}` ·
+`ui.key.{space,mouse_left,arrows}` ·
+`ui.help.{reading,modes,screens,saves,note_advance,note_click,note_hop,note_skip_hold,note_auto,note_fast,note_esc,note_log,note_help,note_hide}` ·
 `ui.speaker.{player,inner_voice,system}` · `name.{label-slug}` и `gl.{term-slug}` — генерирует импортёр.
+
+## 9.9 Настройки, которые трогает игрок
+
+Кроме громкости и скорости текста в `VNSettings` живут: `textScale` (кламп 0.8–1.15, sanitize
+обязателен — файл правят руками), `showKeyHints` (по умолчанию включено: новый игрок должен видеть
+привязки), `skipAlsoUnread` (по умолчанию включено; выключенный режим читает только просмотренное),
+`language` и `devShowKeys`. Все три новых поля видны на экране настроек и проверяются self-тестами.
+
+Смена языка переписывает не только обвязку: `VNRuntime.Relocalize()` пересобирает текст узла на
+экране (in-place, без `Render`, чтобы не сбросить состояние «готово к листанию») и весь бэклог по
+`nodeId`. Если строка ещё печатается, переключение дозаписывает её целиком — полуреплика в двух
+алфавитах не читается.
 
 ## 10. Стиль кода
 - Namespace `Rezonance.VN.*`, файлы в кодировке UTF-8 **с** BOM (Unity иначе ломает кириллицу в

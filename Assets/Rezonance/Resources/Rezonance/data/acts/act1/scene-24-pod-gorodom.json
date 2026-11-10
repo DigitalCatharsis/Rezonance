@@ -1,0 +1,3434 @@
+{
+ "id": "act1.pod-gorodom",
+ "title": "Под городом",
+ "location": "loc.kanal",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.pod-gorodom.intro",
+   "title": "(scene intro) Под городом",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.intro.r001",
+     "kind": "Remark",
+     "text": "Вы выходите из техпрохода в служебный двор клуба. Ночью у канала рвало магистраль, и под лампами вода ещё лежит ровным слоем, в котором лампы горят вниз головой. Мусорный бак у стены ещё не вывезли, и он стоит наклонно, на одном колесе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_water-flow",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_undercity",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.r002",
+     "kind": "Remark",
+     "text": "Ирена раскладывает на ящике карту, которую бармен нарисовал на клочке бумаги. На бумаге три линии, две перечёркнуты и восстановлены поверх старых. Вы этот лист видели один раз, у него на стойке, и то мельком: у Ирены в нагрудном кармане он оказался раньше, чем Вы успели спросить, откуда он.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.r003",
+     "kind": "Remark",
+     "text": "Глория развязывает пакет, который переносит от самой двери, и перекладывает в него обе банки наверх — чтобы потом не искать в темноте. Хлеб и пасту она не трогает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Водоотвод. Сухо, темно, но это чья-то территория. Рынок — быстрее, зато пост у колонны. Сервисный подъёмник — если кабина не застрянет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Утешает, что хотя бы один из вариантов может нас убить не сразу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Самый короткий — через прачечную. Но там нас уже ждут.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Откуда знаешь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что бармен дважды пытался не смотреть на эту линию.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Может, у него тик.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.r004",
+     "kind": "Remark",
+     "text": "Ирена не реагирует и смотрит на Вас:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Куда?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.r005",
+     "kind": "Remark",
+     "text": "Она ждёт, убрав ладонь с бумаги. Три линии сходятся у края ящика, и ни на одной из них палец у неё не стоит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pod-gorodom.otdat-banku-edy-gruzchiku"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.intro.m001-o1",
+       "label": "Водоотвод.",
+       "goto": {
+        "branch": "act1.pod-gorodom.vodootvod",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.intro.m001-o1",
+        "chosen.act1.pod-gorodom.intro.m001",
+        "menu.act1.pod-gorodom.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.intro.m001-o2",
+       "label": "Через рынок.",
+       "goto": {
+        "branch": "act1.pod-gorodom.cherez-rynok",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.intro.m001-o2",
+        "chosen.act1.pod-gorodom.intro.m001",
+        "menu.act1.pod-gorodom.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.intro.m001-o3",
+       "label": "Сервисный подъёмник.",
+       "goto": {
+        "branch": "act1.pod-gorodom.servisnyy-podemnik",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.intro.m001-o3",
+        "chosen.act1.pod-gorodom.intro.m001",
+        "menu.act1.pod-gorodom.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.vodootvod",
+   "title": "Водоотвод",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.vodootvod.r001",
+     "kind": "Remark",
+     "text": "Коллектор идёт под кварталом и выводит к каналу. Сухо: магистраль у канала латали ночью и воду на это время перекрыли, но в нишах она стоит. Света нет совсем, Глория идёт за Вами и держится за ремень. Пакет она держит свободной рукой и не даёт ему болтаться.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r002",
+     "kind": "Remark",
+     "text": "Первые шаги Вы считаете вслух — стены здесь повторяются, и без счёта нельзя понять, далеко ли Вы зашли. Ирена обрывает Вас одной фразой, «левая нога в воду не ставь», — и дальше приходится смотреть под ноги.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r003",
+     "kind": "Remark",
+     "text": "На середине Ирена поднимает руку. Впереди решётка, и на решётке что-то висит. Пакет. Не мусор: привязан аккуратно, узлом наружу. Так вешают метку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пакет привязан узлом наружу. Сигнальная метка.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они знают, что мы здесь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Узнают, если заденем. Идём медленно, смотрим под ноги.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r004",
+     "kind": "Remark",
+     "text": "Глория проходит мимо метки боком, прижав пакет с едой к груди. Ткань узла шевелится от её дыхания, и она отходит на шаг раньше, чем узел успевает коснуться её рукава.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r005",
+     "kind": "Remark",
+     "text": "Вы проходите дальше. Никто не выходит. За решёткой коллектор раздваивается: основной ход идёт прямо, но его перегораживает самодельный шлагбаум из поддонов. За ним на перевёрнутом ведре сидит мужик, накинувший на голое тело плотный прорезиненный плащ — из тех, что носят в затопленных отсеках. Рядом шумит туристическая горелка, на деревянном настиле дремлет тощая собака.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek",
+      "labelRaw": "ЧЕЛОВЕК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Сюда — банка тушёнки или шашка. Или разворачивайтесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У нас нет лишней еды.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek",
+      "labelRaw": "ЧЕЛОВЕК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ни у кого нет. У кого нет — чешут в обход, слева через водосброс. По колено в жиже, зато бесплатно. И дольше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если мы просто пройдём?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d007"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek",
+      "labelRaw": "ЧЕЛОВЕК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "«Собака расстроится. А я крикну в сторону выхода. Там ребята чуткие, слушают».",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.d008"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r006",
+     "kind": "Remark",
+     "text": "Собака при этих словах поднимает голову и не лает. Она смотрит на человека у горелки и ждёт, пока он скажет, что делать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.r007",
+     "kind": "Remark",
+     "text": "Горелка шумит ровно. Пахнет жидким топливом и мокрой тканью. За спиной у человека — поддоны, и в щелях поддонов темнеет наломанная на растопку древесина. Всё, что здесь есть, лежит на одном квадратном метре и названо вслух.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.r007"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vodootvod.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vodootvod.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pod-gorodom.cherez-rynok"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.vodootvod.m001-o1",
+       "label": "Отдать банку еды.",
+       "goto": {
+        "branch": "act1.pod-gorodom.otdat-banku-edy",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.vodootvod.m001-o1",
+        "chosen.act1.pod-gorodom.vodootvod.m001",
+        "menu.act1.pod-gorodom.vodootvod.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.vodootvod.m001-o2",
+       "label": "Идти в обход, через водосброс.",
+       "goto": {
+        "branch": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.vodootvod.m001-o2",
+        "chosen.act1.pod-gorodom.vodootvod.m001",
+        "menu.act1.pod-gorodom.vodootvod.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.vodootvod.m001-o3",
+       "label": "Идти напролом.",
+       "goto": {
+        "branch": "act1.pod-gorodom.idti-naprolom",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.vodootvod.m001-o3",
+        "chosen.act1.pod-gorodom.vodootvod.m001",
+        "menu.act1.pod-gorodom.vodootvod.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.otdat-banku-edy",
+   "title": "Отдать банку еды.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy.r001",
+     "kind": "Remark",
+     "text": "Глория достаёт из пакета банку и ставит её на поддон, подальше от собаки. Человек подтягивает банку к себе, не глядя.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy.r002",
+     "kind": "Remark",
+     "text": "Банку он берёт двумя руками за бок и поворачивает этикеткой к себе, хотя в темноте этикетки не видно. Собака за это время не сводит глаз с Глории.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek",
+      "labelRaw": "ЧЕЛОВЕК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Идите. И на решётке наступайте слева — справа скрипит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy.r003",
+     "kind": "Remark",
+     "text": "Вы проходите сухими и быстрыми. За спиной остаётся человек с горелкой, который теперь знает: мимо прошли трое и заплатили едой. Вы не сомневаетесь только в одном — что продаст он это тому, кто первым спросит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy.r004",
+     "kind": "Remark",
+     "text": "Пакет после этого лёгкий, и Глория перекладывает его из руки в руку, прежде чем найти ему место под ремень. Она не говорит, что банка была не последняя, и Вы не спрашиваете.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros",
+   "title": "Идти в обход, через водосброс.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r001",
+     "kind": "Remark",
+     "text": "Водосброс — по колено, дно скользкое. Глория идёт первой, держится за стену; на повороте она мочит низ пакета и дальше несёт его над головой. У Ирены шаг в воде ровный, но на суше она останавливается и держит правую кисть на весу — её потряхивает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r002",
+     "kind": "Remark",
+     "text": "Воду Вы слышите раньше, чем находите: в основном ходу она стоит в нишах тихо, а здесь идёт по наклонному бетону и бьёт во что-то металлическое. Металл — не труба. Это ведро, которое кто-то поставил под капать и забыл.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r003",
+     "kind": "Remark",
+     "text": "Ирена идёт по воде молча и только на выходе говорит, куда ставить ногу, — один раз, коротко. Смотрит она туда, где снова должна быть суша.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r004",
+     "kind": "Remark",
+     "text": "Вы выходите позади шлагбаума. Человек даже не оборачивается. Обход и мокрые ботинки — зато под городом никто не видел Ваших лиц и некому Вас здесь описать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r005",
+     "kind": "Remark",
+     "text": "На выходе из воды Глория переливает в ладонь то, что натекло в пакет, и вытряхивает обратно в коллектор. Она делает это деловито и ни слова не говорит про то, что пакет был её единственной сухой вещью.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r006",
+     "kind": "Remark",
+     "text": "Вы держите чип в руке, потому что в куртке он мокнет, а в кармане вода стоит выше шва. Ирена замечает это только на суше — и отдаёт Вам свою тряпку, не спрашивая, промок ли он. Спрашивает она про чип Сальватора, и ответ ей не нужен: ей важно, горит он или нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros.r006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.idti-naprolom",
+   "title": "Идти напролом.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r001",
+     "kind": "Remark",
+     "text": "Вы не достаёте ни еды, ни шашки. Вы идёте к шлагбауму тем же шагом, каким шли по коллектору, и Ирена оказывается правее Вас раньше, чем Вы успеваете это заметить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r002",
+     "kind": "Remark",
+     "text": "Человек встаёт с ведра. Он ниже Ирены и выше, чем сидя, и прорезиненная ткань на голом теле шуршит так, что слышно над горелкой. Собака встаёт следом и уходит к его ноге.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek",
+      "labelRaw": "ЧЕЛОВЕК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Я сказал — разворачивайтесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r003",
+     "kind": "Remark",
+     "text": "Глория проходит между ним и поддонами и не сбавляет шаг. Он тянет руку к её ремню, находит ткань, не находит, за что ухватиться, и тогда кричит — коротко, в одну сторону, в ту, откуда тянет сквозняком.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r004",
+     "kind": "Remark",
+     "text": "Собака лает один раз. Второй раз она уже молчит: Ирена оказывается у её бока раньше и говорит ей что-то ровным голосом, и собака садится в воду и не идёт за Вами. Собака тощая, и уходить от горелки ей невыгодно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r005",
+     "kind": "Remark",
+     "text": "Он кричит не столько Вам, сколько в сторону выхода — и там, где сквозняк, есть кому этот крик услышать. Что именно он кричит, Вы разбираете уже на ходу: трое, двое крепкие, одна несёт пакет. Теперь у людей на выходе есть приметы, и приметы эти — Ваши.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не бежать. Шагу не менять, пока не кончится эхо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r006",
+     "kind": "Remark",
+     "text": "Вы идёте нормальным шагом, пока эхо Ваших шагов не перестаёт догонять шаги человека за шлагбаумом. Оглянуться Вам не дали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.idti-naprolom.r007",
+     "kind": "Remark",
+     "text": "Пакет у Глории целый — ничего не отдали. Банки в нём тоже целые. Она прижимает его к боку и так идёт до самого выхода — чтобы ни одна не стукнула и её приметы услышали только один раз.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.idti-naprolom.r007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.cherez-rynok",
+   "title": "Через рынок",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r001",
+     "kind": "Remark",
+     "text": "Рынок уже открыт. Людно, шумно, и это хорошо — в толпе сканер цепляется за всех сразу и ни за кого конкретно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r002",
+     "kind": "Remark",
+     "text": "Ирена идёт первой и меняет ряд. Потом ещё раз. На третьем она останавливается: впереди, у колонны, наблюдательный пост — стол, стул, человек с планшетом, который ничем не торгует. Он не ищет никого глазами. Он смотрит на поток и иногда отмечает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r003",
+     "kind": "Remark",
+     "text": "На планшете у него развёрнута ведомость маршрутов и выдачи: он сверяет по строкам и на лица поднимает глаза редко. Рядом на ящике лежит вторая табличка, отпечатанная на служебном принтере, — там написано «как»: трое, идут ближе к стене, одна всё дорогу не выпускает пакет. Отпечатано тем же шрифтом, что ведомость, но бумага не успела пожелтеть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Банки всё ещё при мне.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r004",
+     "kind": "Remark",
+     "text": "Двое в двух рядах от поста смещаются ближе к стене, не сговариваясь. Человек с планшетом поднимает глаза дважды, что-то отмечает и у стола остаётся: уходить ему не за чем, и второй ряд он успевает сверить до того, как те двое скрываются за служебной дверью.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r005",
+     "kind": "Remark",
+     "text": "Ирена сама выходит в поле зрения планшета и останавливается у ящика с табличкой, делая вид, что читает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Назад.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что там?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пост. Отмечает тех, кто не покупает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.r006",
+     "kind": "Remark",
+     "text": "Вы обходите двумя рядами правее, через овощной, где тесно и пахнет так, что люди отступают от прилавка и не смотрят на лица. Глория тянется к двум банкам на краю ящика, но Ирена ловит её за рукав.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.r006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не здесь. На виду у поста ничего не покупаем. Закупимся дальше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.cherez-rynok.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.cherez-rynok.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pod-gorodom.servisnyy-podemnik"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.cherez-rynok.m001-o1",
+       "label": "Взять две банки, пока Ирена держит рукав.",
+       "goto": {
+        "branch": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.cherez-rynok.m001-o1",
+        "chosen.act1.pod-gorodom.cherez-rynok.m001",
+        "menu.act1.pod-gorodom.cherez-rynok.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.cherez-rynok.m001-o2",
+       "label": "Убрать руку и идти к другому краю.",
+       "goto": {
+        "branch": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.cherez-rynok.m001-o2",
+        "chosen.act1.pod-gorodom.cherez-rynok.m001",
+        "menu.act1.pod-gorodom.cherez-rynok.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav",
+   "title": "Взять две банки, пока Ирена держит рукав.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r001",
+     "kind": "Remark",
+     "text": "Вы говорите это вслух, и Глория, не дожидаясь повтора, берёт сразу две банки, кладёт их в пакет и разворачивается спиной к прилавку, чтобы никто не видел движения руки. Банки оказываются в пакете раньше, чем человек у колонны отрывает взгляд от потока и поворачивает голову в Вашу сторону.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r002",
+     "kind": "Remark",
+     "text": "Продавец в овощном ряду замечает другое: все трое сразу перестали смотреть на прилавок. Он не кричит. Он отворачивается к весам и ждёт, пока Вы дойдёте до арки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r003",
+     "kind": "Remark",
+     "text": "У арки Вас догоняет голос торговца — громко, на весь ряд, с интонацией человека, который зовёт своего: «Девятнадцатый ящик пустой, кто взял — вернётся, пусть скажет». Ряд смеётся, и в этом смехе уже ничего не разберёшь, но человек у колонны поднимает голову и смотрит туда, откуда Вы пришли, и смотрит долго.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Две банки. И три лица, которые теперь знают, с какой стороны мы зашли.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зато банки знают, с какой стороны их положили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r004",
+     "kind": "Remark",
+     "text": "Ирена не отвечает и держит арку, пока Вы выходите. Кричали не ради банок: кричали для того, чтобы все трое оглянулись.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu",
+   "title": "Убрать руку и идти к другому краю.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r001",
+     "kind": "Remark",
+     "text": "Вы накрываете ладонью руку Глории, снимаете её с края ящика и отводите в поток, который идёт от весов. Она идёт, не оглядываясь, и банки остаются лежать на краю крышками кверху.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r002",
+     "kind": "Remark",
+     "text": "Ирена проходит между Вами и прилавком так, чтобы Вас с одной стороны не было видно. Она делает это молча и не повторяет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r003",
+     "kind": "Remark",
+     "text": "Позже, в ремонтном ряду, когда за еду отдадут шашку, Глория вспомнит эти две банки одним словом — «дешевле вышло» — и больше к этой теме не вернётся. Вы тоже: две банки, которые Вы не взяли, никто не описал и не запомнил.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r004",
+     "kind": "Remark",
+     "text": "Из рынка Вы выходите с другого края и быстрее, чем пошли бы водой или через подъёмник. Ирена отмечает это одним кивком и вслух о времени не говорит. Но в овощном ряду трое продавцов смотрят Вам вслед. Один, пожилой, в чистом фартуке, смотрит не отрываясь. Уже под аркой Вы оглядываетесь — и видите: он не вернулся к весам, а достал из-под прилавка планшет и тычет в него пальцем, не глядя туда, где Вы стояли.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r005",
+     "kind": "Remark",
+     "text": "Фартук у него чистый. Больше Вы в том ряду ничего не запомнили — только это: в грязном ряду чистый фартук означает должность.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.servisnyy-podemnik",
+   "title": "Сервисный подъёмник",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.r001",
+     "kind": "Remark",
+     "text": "Грузовой лифт клуба выводит не на улицу, а в технический двор, а из двора — на площадку сервисного подъёмника. Кабина открытая, поднимается медленно и скрипит так, что слышно на два этажа.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.r002",
+     "kind": "Remark",
+     "text": "Глория стоит у самого края и смотрит вниз. Ирена смотрит туда же, но на этаж.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дом был выше. Я думала, этажей будет больше.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Больше не надо.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.r003",
+     "kind": "Remark",
+     "text": "На площадке Вас встречают. Дверь в рынок открыта, из неё тянет тёплым воздухом и жареным; у двери, на перевёрнутом ящике, сидит грузчик в жилете поверх куртки, курит и провожает скрипящую кабину взглядом — начиная со второго этажа.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто-то обещал, что нас никто не увидит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я обещала, что кабина скрипит. Остальное — ваши фантазии.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Громкая у вас машина. Слышно аж с того двора.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тихую нам не выдали.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Утром тут клубные ходили, спрашивали, не видел ли кто троих. Я сказал — не видел. И дальше хочу так говорить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d007"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И во сколько тебе обходится эта привычка?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d008"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Для вас — в банку еды. Я с четырёх утра тут сижу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.d009"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.r004",
+     "kind": "Remark",
+     "text": "Сигарета у него не докурена; держит он её на весу, большим и указательным пальцем, и к рту не подносит. За его спиной дверь в рынок держится открытой на упоре, и из неё идёт, кроме жареного, людской шум — ровный, где отдельного голоса не разобрать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.servisnyy-podemnik.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.servisnyy-podemnik.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pod-gorodom.kanal"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o1",
+       "label": "Отдать банку еды грузчику.",
+       "goto": {
+        "branch": "act1.pod-gorodom.otdat-banku-edy-gruzchiku",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001-o1",
+        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001",
+        "menu.act1.pod-gorodom.servisnyy-podemnik.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o2",
+       "label": "Не платить и пройти мимо.",
+       "goto": {
+        "branch": "act1.pod-gorodom.ne-platit-i-proyti-mimo",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001-o2",
+        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001",
+        "menu.act1.pod-gorodom.servisnyy-podemnik.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku",
+   "title": "Отдать банку еды грузчику.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.r001",
+     "kind": "Remark",
+     "text": "Грузчик принимает банку, взвешивает на ладони и убирает в карман жилета. Закуривает снова, не торопясь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Трое прошли через двор. Лиц не разглядел, темно было. Куда пошли — не знаю, у рынка четыре выхода.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Этого достаточно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "За банку — да. Заходите ещё.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.r002",
+     "kind": "Remark",
+     "text": "Он сказал про лица и сказал, что не знает направления. Верьте этому ровно на банку: что трое ушли от клуба в сторону рынка, он подтвердит любому, кто спросит. Это не обман — это то, что он видел. Банка осталась у него в кармане, разговор — у Вас за спиной.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.otdat-banku-edy-gruzchiku.r003",
+     "kind": "Remark",
+     "text": "Пока Вы идёте к арке, Ирена спрашивает Глорию, сколько банок теперь в пакете. Слышит ответ и больше не спрашивает ничего.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.otdat-banku-edy-gruzchiku.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo",
+   "title": "Не платить и пройти мимо.",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.gruzchik",
+      "labelRaw": "ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Дело ваше. Тогда вас уже четверо: трое прошли и один вот стоит, торгуется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.r001",
+     "kind": "Remark",
+     "text": "Он демонстративно медленно достаёт телефон. Ирена уже тянет Вас под арку. Никто не бежит следом — и молчать во дворе тоже никто не останется. Банка осталась в пакете, направление — продано.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.r002",
+     "kind": "Remark",
+     "text": "Телефон он кладёт на ящик экраном кверху и печатает большим пальцем. Поле ввода открыто, и с трёх шагов видно длинную строку сообщения.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы ему должны были меньше, чем он сейчас себе записал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Никто ему не должен. У него нет нас. У него есть двор, четыре выхода и желание выглядеть причастным.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.ne-platit-i-proyti-mimo.r003",
+     "kind": "Remark",
+     "text": "Она говорит это ровно и смотрит Вам в спину, пока Вы идёте к арке. Грузчик после этих слов убирает телефон в карман жилета и докуривает сигарету уже сидя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.ne-platit-i-proyti-mimo.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.kanal",
+   "title": "Канал",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.kanal.r001",
+     "kind": "Remark",
+     "text": "Все три пути выводят к воде.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.r002",
+     "kind": "Remark",
+     "text": "Ирена прислоняется к стене: пальцы дрожат сильнее, чем после первого боя. Она держит нож закрытым — занять руки и проверить дрожь. Глория следит за коридором. Вы проверяете чип. Экран чёрный.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.r003",
+     "kind": "Remark",
+     "text": "Вода здесь стоит неподвижно и держит отражение единственной лампы над служебной дверью рынка. Ирена дышит вслух, чтобы задать себе ритм, и сбивается: ритм не получается даже с ножом в руках.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.r004",
+     "kind": "Remark",
+     "text": "Вы забираете у Глории пакет, чтобы дать её плечу передохнуть. Она отпускает не сразу — Вы оба на миг держитесь за ручку.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не потеряй. Это всё, что у меня есть.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.r005",
+     "kind": "Remark",
+     "text": "Почему-то Вы запоминаете это на миг дольше, чем стоило бы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сальватор молчит.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он написал — не включать чип без необходимости.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А это необходимость.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Всё ещё может быть опасно как для нас, так и для него.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если он нас сюда направил, а потом смылся — значит, нас припарковали. Как сломанную машину во дворе: с глаз долой, а дальше сами.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Маршрут куда?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d007"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. Но я больше не хочу идти только потому, что строчка на чипе сказала \"идите\".",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.d008"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.r006",
+     "kind": "Remark",
+     "text": "Она говорит это в стену. Ирена убирает нож в ножны на поясе, и впервые за сегодня делает это двумя руками.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.r006"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kanal.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kanal.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pod-gorodom.voprosy-u-vody"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.kanal.m001-o1",
+       "label": "Нам нужно понять, как они нас находят.",
+       "goto": {
+        "branch": "act1.pod-gorodom.kak-oni-nas-nakhodyat",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.kanal.m001-o1",
+        "chosen.act1.pod-gorodom.kanal.m001",
+        "menu.act1.pod-gorodom.kanal.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.kanal.m001-o2",
+       "label": "Нам нужен человек, который разбирается в имплантах.",
+       "goto": {
+        "branch": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.kanal.m001-o2",
+        "chosen.act1.pod-gorodom.kanal.m001",
+        "menu.act1.pod-gorodom.kanal.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.kanal.m001-o3",
+       "label": "Нам нужно место, где можно спрятаться, прежде чем думать дальше.",
+       "goto": {
+        "branch": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.kanal.m001-o3",
+        "chosen.act1.pod-gorodom.kanal.m001",
+        "menu.act1.pod-gorodom.kanal.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.kanal.m001-o4",
+       "label": "Сначала выясним, что означает Vae.",
+       "goto": {
+        "branch": "act1.pod-gorodom.chto-oznachaet-vae",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.kanal.m001-o4",
+        "chosen.act1.pod-gorodom.kanal.m001",
+        "menu.act1.pod-gorodom.kanal.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat",
+   "title": "Как они нас находят",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Три профиля не сошлись одновременно. Значит, нас ищут по данным, а не по лицам. Значит, есть узел, который видит все три статуса сразу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И где такой узел?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На рынке. Там чинят браслеты и там же их читают. Мне нужен человек, который умеет смотреть в чужой статус и не задавать вопросов.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Такой человек всегда задаёт вопросы. Просто свои.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.r001",
+     "kind": "Remark",
+     "text": "Ирена складывает карту по старым сгибам, в три сложения, и убирает её в нагрудный карман. Вы видите, какой именно карман она выбрала: тот застёгивается до конца.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.kak-oni-nas-nakhodyat.r002",
+     "kind": "Remark",
+     "text": "Одно имя Вы всё-таки теряете: Ирена спрашивает у Глории, кто в этом ряду чинит, Глория называет один ряд, а Ирена называет вслух другой и кивает в противоположный конец рынка. Разговор об этом больше не идёт, но в ремонтный ряд Вы идёте долгим обходом.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.kak-oni-nas-nakhodyat.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh",
+   "title": "Человек, который разбирается в имплантах",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне нужно знать, что во мне пищит. Не \"что такое имплант\", а что в моём конкретном. Если у них есть ключ к профилю, он может подходить и к моему.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Где?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ряд с браслетами. Там сидят люди, которые чинят то, что система считает исправным.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.r001",
+     "kind": "Remark",
+     "text": "Ирена подчёркивает это сразу:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идём туда, где браслеты. Твои приёмники подождут.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.r002",
+     "kind": "Remark",
+     "text": "Она смотрит на Ваши руки, пока ждёт ответа. Ответа ей не дают, и первая от стены отходит она.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya",
+   "title": "Место, где можно спрятаться",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Наконец-то нормальное предложение.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Рынок — не укрытие. Рынок — это много людей, а много людей это много считывателей.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И много того, за чем можно стоять.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Идём на рынок. Но не в ряд с браслетами, а в ремонтный. Там шумно и там не смотрят на лица.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.r001",
+     "kind": "Remark",
+     "text": "В ремонтном ряду Вы первым делом выходите на Нику.",
+     "face": {
+      "emotion": "worried",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.mesto-gde-mozhno-spryatatsya.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.chto-oznachaet-vae",
+   "title": "Что означает Vae",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.chto-oznachaet-vae.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сотрудник оговорился. Или не оговорился. Проверить можно только там, где есть старые форматы записей. На рынке есть люди, которые читают не текущий профиль, а то, что осталось на носителях. Подскажут, куда смотреть. За деньги или за работу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chto-oznachaet-vae.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chto-oznachaet-vae.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если это действительно фамилия?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chto-oznachaet-vae.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chto-oznachaet-vae.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, под тебя оставили отдельную строчку в реестре. Осталось узнать, в каком.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chto-oznachaet-vae.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.chto-oznachaet-vae.r001",
+     "kind": "Remark",
+     "text": "Слово «реестр» она произносит с тем же ударением, с каким называют марку прибора. Глория слушает Вас обоих и переспрашивает одно: есть ли в этом городе человек, который читает реестры бесплатно. Ирена не отвечает, и этого ответа Глории хватает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.chto-oznachaet-vae.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.voprosy-u-vody",
+   "title": "Вопросы у воды",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.voprosy-u-vody.r001",
+     "kind": "Remark",
+     "text": "Глория садится на корточки у воды и ставит пакет перед собой, чтобы его не пришлось держать. Ирена стоит так, чтобы видеть и воду, и обоих. За поворотом шумит вода — одна она здесь заглушает разговор.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.voprosy-u-vody.r001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.voprosy-u-vody.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.voprosy-u-vody.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.kvitantsiya-za-vozdukh.intro"
+     },
+     "options": [
+      {
+       "id": "act1.pod-gorodom.voprosy-u-vody.m001-o1",
+       "label": "Почему Глория не ушла одна",
+       "goto": {
+        "branch": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.voprosy-u-vody.m001-o1",
+        "chosen.act1.pod-gorodom.voprosy-u-vody.m001",
+        "menu.act1.pod-gorodom.voprosy-u-vody.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.pod-gorodom.voprosy-u-vody.m001-o2",
+       "label": "Почему все продолжают вместе",
+       "goto": {
+        "branch": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.pod-gorodom.voprosy-u-vody.m001-o2",
+        "chosen.act1.pod-gorodom.voprosy-u-vody.m001",
+        "menu.act1.pod-gorodom.voprosy-u-vody.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna",
+   "title": "Почему Глория не ушла одна",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хотела. Ночью, пока вы спали. Потом прикинула: одна я до окраины не дойду, меня возьмут на первой же проверке. Я не горжусь тем, что осталась из-за этого. Но осталась.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если бы дошла?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда от меня бы уже след простыл. Или ты думал, я тут ради твоих красивых глаз ботинки в грязи топчу? Не проверяй меня.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.r001",
+     "kind": "Remark",
+     "text": "Она говорит это ровно и без повтора — называет вещи один раз, чтобы не пришлось повторять при других. Ирена при этих словах поворачивает голову в Вашу сторону и держит взгляд, пока Глория не замолкает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste",
+   "title": "Почему все продолжают вместе",
+   "nodes": [
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "По отдельности мы слабее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d001"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И по отдельности каждый из нас быстрее сойдёт с ума в одиночку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d002"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А вместе?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d003"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А вместе мы бесим друг друга достаточно сильно, чтобы не расслабляться.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d004"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это уж точно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.d005"
+     ]
+    },
+    {
+     "id": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.r001",
+     "kind": "Remark",
+     "text": "Вода в канале держит отражение лампы, и пока Вы говорите, отражение не двигается. Это первое спокойное место за сегодня, и никто из троих не предлагает в нём задержаться.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_water-flow",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_undercity",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.r001"
+     ]
+    }
+   ]
+  }
+ ]
+}

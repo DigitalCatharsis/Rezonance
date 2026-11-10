@@ -102,7 +102,7 @@ namespace Rezonance.VN.Presentation
         }
 
         /// <summary>Starts a coroutine on the host; returns null when the routine cannot run.</summary>
-        public Coroutine Start(IEnumerator routine)
+        public Coroutine StartRoutine(IEnumerator routine)
         {
             if (routine == null) return null;
             try { return StartCoroutine(routine); }

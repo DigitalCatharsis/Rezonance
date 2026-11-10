@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - dialogue view (UI module).
+﻿// REZONANCE VN ENGINE - dialogue view (UI module).
 // Implements IVNRuntimeView: name plate, wrapped body text, mode indicator, blinking advance chevron
 // and the HUD row. Everything is code-built, no prefabs. Layers follow ARCHITECTURE.md 9.6.
 using System;
@@ -20,11 +20,66 @@ namespace Rezonance.VN.UI
         public const string KeyAuto = "ui.game.auto";
         public const string KeySkip = "ui.game.skip";
         public const string KeyFast = "ui.game.fast";
+        public const string KeyHop = "ui.game.skip_to_choice";
         public const string KeyLog = "ui.game.log";
         public const string KeySave = "ui.game.save";
         public const string KeyLoad = "ui.game.load";
         public const string KeyMenu = "ui.game.menu";
+        public const string KeyHelp = "ui.game.help";
         public const string KeyHide = "ui.game.hide_ui";
+
+        /// <summary>Width of one HUD chip and the gap between them; the strip is sized from both.</summary>
+        public const float HudChipWidth = 112f;
+        public const float HudChipSpacing = 8f;
+
+        /// <summary>Floor for <see cref="BuildHud"/> - below this a chip is a dot with a caption nobody reads.</summary>
+        public const float HudChipMinWidth = 64f;
+
+        /// <summary>Number of tiles BuildHud creates - the strip width is derived from it, never guessed.</summary>
+        public const int HudChipCount = 10;
+
+        /// <summary>Distance from the bottom edge of the screen to the bottom edge of the reading box.</summary>
+        public const float PanelBottom = 24f;
+
+        /// <summary>Height of the reading box in reference pixels, measured from <see cref="PanelBottom"/>.</summary>
+        public const float PanelHeight = 420f;
+
+        /// <summary>Distance from the screen bottom to the first line of body text (the top of the text band).</summary>
+        public const float TextBandTop = 372f;
+
+        /// <summary>Distance from the screen bottom to the last pixel of the text band, inside the box.</summary>
+        public const float TextBandBottom = 44f;
+
+        /// <summary>Band the speaker plate and the mode chip share at the top of the box.</summary>
+        public const float PlateBandHeight = 68f;
+
+        /// <summary>
+        /// Width of the speaker plate. The plate holds a face and a name now, so the width is the chip plus its
+        /// two insets plus the room the longest name in the act needs; a plate sized for the text alone clips
+        /// the picture.
+        /// </summary>
+        public const float PlateWidth = 480f;
+
+        /// <summary>Side of the speaker face inside the plate; it is a square, so the height is the same number.</summary>
+        public const float SpeakerChipSize = 56f;
+
+        /// <summary>Gap between the plate edge and the face, top to bottom and on the left.</summary>
+        public const float SpeakerChipInset = 6f;
+
+        /// <summary>Where the name starts: past the face and both insets, so a long name never crosses a chin.</summary>
+        public const float SpeakerNameLeftInset = SpeakerChipSize + SpeakerChipInset * 2f;
+
+        /// <summary>Gap between the top of the reading panel and the choices hint.</summary>
+        public const float HintGap = 6f;
+
+        /// <summary>Live chip width for this canvas; BuildHud shrinks it on a narrow screen.</summary>
+        private float hudChipWidth = HudChipWidth;
+
+        /// <summary>Canvas width, in reference pixels, that <see cref="FitHudToCanvas"/> last fitted against.</summary>
+        private float hudCanvasUnits = -1f;
+
+        /// <summary>Every HUD tile's layout element, kept so a resize can re-fit the whole strip.</summary>
+        private readonly List<LayoutElement> hudChips = new List<LayoutElement>();
 
         private Transform dialogueLayer;
         private Transform hudLayer;
@@ -33,6 +88,8 @@ namespace Rezonance.VN.UI
         private Image panel;
         private GameObject speakerPlate;
         private Image speakerPlateImage;
+        private Image speakerFace;
+        private GameObject speakerFaceObject;
         private TextMeshProUGUI speakerLabel;
         private TextMeshProUGUI bodyLabel;
         private Image chevron;
@@ -41,6 +98,19 @@ namespace Rezonance.VN.UI
         private GameObject hintObject;
         private Button advanceButton;
         private RectTransform hudRow;
+        private TextMeshProUGUI keyHintLabel;
+        private RectTransform keyHintStrip;
+        private GameObject hiddenNotice;
+        private Button hiddenNoticeButton;
+
+        /// <summary>True while the settings want the permanent key strip on screen.</summary>
+        private bool showKeyHints = true;
+
+        /// <summary>Whether the current line wants a name plate, kept across HideUi.</summary>
+        private bool plateVisible;
+
+        /// <summary>True while a modal screen covers the stage; it owns the HUD visibility too.</summary>
+        private bool modalCoversHud;
 
         private readonly Button[] modeButtons = new Button[3];
 
@@ -49,6 +119,14 @@ namespace Rezonance.VN.UI
 
         /// <summary>Text source; null means labels keep their keys (integration fallback).</summary>
         public ILocalizer Localizer { get; set; }
+
+        /// <summary>
+        /// Asks the presentation layer for the face of a speaker: takes the script label and the emotion of the
+        /// line, returns the sprite to show or null when nobody has drawn that person. Bound by the bootstrap,
+        /// because the UI module is not allowed to know the asset library - the same seam the interface sounds
+        /// leave through. Null means the plate carries names only.
+        /// </summary>
+        public Func<string, string, Sprite> SpeakerFaceProvider { get; set; }
 
         /// <summary>Choice surface fed by <see cref="ShowChoices"/>.</summary>
         public ChoiceScreen Choices { get; set; }
@@ -77,19 +155,45 @@ namespace Rezonance.VN.UI
         /// <summary>Current playback mode mirrored from SetRunMode.</summary>
         public VNRunMode Mode { get; private set; } = VNRunMode.Manual;
 
+        /// <summary>
+        /// The label the runtime reveals characters in. The typewriter works by capping the visible character
+        /// count of a TMP component, so it needs the component itself - Render() only ever paints whole lines.
+        /// </summary>
+        public TMP_Text TypingTarget => bodyLabel;
+
         /// <summary>UI hidden by the HideUi command.</summary>
         public bool UiHidden { get; private set; }
 
+        /// <summary>
+        /// Shows or hides the permanent key strip. The settings own it; a test or the orchestrator may set it
+        /// directly, and the strip still disappears with HideUi and behind any modal screen.
+        /// </summary>
+        public bool ShowKeyHints
+        {
+            get => showKeyHints;
+            set
+            {
+                if (showKeyHints == value) return;
+                showKeyHints = value;
+                RefreshHud();
+            }
+        }
+
         private float fontSize = UiStyle.DialogueFontSize;
 
-        /// <summary>Body text size, clamped into the readable 36..44 band.</summary>
+        /// <summary>
+        /// Body text size, clamped into the 30..44 band the dialogue box fits. The label auto-sizes, so this is
+        /// the ceiling it may use: a paragraph that needs more lines than the band holds still shrinks to fit.
+        /// </summary>
         public float TextFontSize
         {
             get => fontSize;
             set
             {
                 fontSize = Mathf.Clamp(value, UiStyle.DialogueFontSizeMin, UiStyle.DialogueFontSizeMax);
-                if (bodyLabel != null) bodyLabel.fontSize = fontSize;
+                if (bodyLabel == null) return;
+                bodyLabel.fontSizeMax = fontSize;
+                if (!bodyLabel.enableAutoSizing) bodyLabel.fontSize = fontSize;
             }
         }
 
@@ -118,30 +222,54 @@ namespace Rezonance.VN.UI
             rootGroup = gameObject.AddComponent<CanvasGroup>();
 
             panel = UIBuilder.CreateNineSlicePanel("DialoguePanel", rt, UiStyle.DialogueBackdrop);
-            UIBuilder.SetRect(panel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                              new Vector2(0f, 24f), new Vector2(1600f, 320f));
+            // Stretched sideways with a fixed margin instead of a fixed pixel width: a 1600 px box is cut on both
+            // sides of a portrait or a 20:9 canvas, and the reference resolution is not the screen the player has.
+            //
+            // 420 px, not the old 360: measured with the shipped font at the default 38 px the band holds about
+            // 62 Cyrillic characters a line, and Act I has 264 lines longer than four lines. A box that cannot
+            // hold the paragraph the author wrote is the reason the text used to run out of it in both directions.
+            UIBuilder.SetRect(panel.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                              new Vector2(0f, PanelBottom), new Vector2(-320f, PanelHeight));
             panel.raycastTarget = false;
 
+            // The plate owns the top band of the box, so the body text starts under it: the first version
+            // let both occupy the same 68 pixels and the speaker name was painted through the first line.
+            //
+            // The paragraph is laid out from the TOP of that band, not from its bottom. Bottom alignment kept
+            // the block's lower edge fixed, so every wrap moved the first sentence up half a line and the
+            // player's eye had to find the reading position again on every single click. Top alignment pins the
+            // first line to one place: a wrap adds a line below it, and short lines leave the free space under
+            // them, where the chevron already lives.
+            //
+            // The paragraph is painted into the label and only then capped character by character, so the layout
+            // - and with it the position of the first line - is final before the first character is visible.
+            // Nothing ever re-flows under the reader's eye.
             bodyLabel = UIBuilder.CreateText(rt, "DialogueText", fontSize, UiStyle.Text, true);
-            UIBuilder.SetRect(bodyLabel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                              new Vector2(0f, 166f), new Vector2(1480f, 200f));
+            UIBuilder.SetRect(bodyLabel.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                              new Vector2(0f, TextBandBottom), new Vector2(-440f, TextBandTop - TextBandBottom));
             bodyLabel.alignment = TextAlignmentOptions.TopLeft;
             bodyLabel.overflowMode = TextOverflowModes.Overflow;
-            bodyLabel.enableWordWrapping = true;
-            bodyLabel.margin = new Vector4(70f, 24f, 70f, 24f);
+            bodyLabel.textWrappingMode = TextWrappingModes.Normal;
+            bodyLabel.margin = new Vector4(70f, 12f, 70f, 12f);
             bodyLabel.lineSpacing = 8f;
+            // A paragraph longer than the band shrinks instead of running off the screen. The size only ever
+            // drops for the few lines that need it; the band keeps the player's chosen size as its ceiling.
+            bodyLabel.enableAutoSizing = true;
+            bodyLabel.fontSizeMin = UiStyle.DialogueFontSizeFitMin;
+            bodyLabel.fontSizeMax = fontSize;
             bodyLabel.raycastTarget = false;
 
             chevron = UIBuilder.CreateRect("Chevron", rt).gameObject.AddComponent<Image>();
             chevron.sprite = UIBuilder.Chevron;
             chevron.color = UiStyle.AccentWarm;
             chevron.raycastTarget = false;
-            UIBuilder.SetRect(chevron.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                              new Vector2(700f, 46f), new Vector2(28f, 18f));
+            UIBuilder.SetRect(chevron.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                              new Vector2(-64f, 46f), new Vector2(28f, 18f));
 
             hintLabel = UIBuilder.CreateText(rt, "ChoicesHint", UiStyle.CaptionFontSize, UiStyle.TextDim, true);
-            UIBuilder.SetRect(hintLabel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                              new Vector2(0f, 372f), new Vector2(1200f, 40f));
+            // In the gap between the top of the box and the lowest choice tile, clear of the HUD strip on the right.
+            UIBuilder.SetRect(hintLabel.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                              new Vector2(0f, PanelBottom + PanelHeight + HintGap), new Vector2(-1120f, 40f));
             hintLabel.alignment = TextAlignmentOptions.Midline;
             hintLabel.raycastTarget = false;
             UIBuilder.BindLocalized(hintLabel, "ui.game.choices_hint");
@@ -149,9 +277,11 @@ namespace Rezonance.VN.UI
             hintObject.SetActive(false);
 
             modeLabel = UIBuilder.CreateText(rt, "ModeLabel", UiStyle.CaptionFontSize, UiStyle.Accent, false);
-            UIBuilder.SetRect(modeLabel.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f),
-                              new Vector2(32f, 356f), new Vector2(420f, 36f));
-            modeLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            // Top-right of the box, in the same band as the speaker plate: the body text now grows downward
+            // from the plate, so a chip in the bottom-left used to sit under the sixth line of a long paragraph.
+            UIBuilder.SetRect(modeLabel.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                              new Vector2(-184f, PanelBottom + PanelHeight - PlateBandHeight + 16f), new Vector2(360f, 36f));
+            modeLabel.alignment = TextAlignmentOptions.MidlineRight;
             modeLabel.raycastTarget = false;
 
             // Invisible click surface over the whole dialogue area: tap equals Advance.
@@ -168,40 +298,61 @@ namespace Rezonance.VN.UI
 
             BuildSpeakerPlate();
             BuildHud();
-            BuildMiniGamePlaceholder();
+            BuildKeyHints();
+            BuildHiddenNotice();
             SetRunMode(Mode);
         }
 
         private void BuildSpeakerPlate()
         {
             var plateRt = UIBuilder.CreateNineSlicePanel("SpeakerPlate", panel.transform, UiStyle.PanelActive);
+            // Anchored to the top-left corner of the box and pulled inside it (a positive y would push the
+            // plate above the panel, straight into the first line of the text).
+            // The plate carries a face as well as a name, so it is a chip wider than the name alone needs.
             UIBuilder.SetRect(plateRt.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                              new Vector2(28f, 22f), new Vector2(420f, 68f));
+                              new Vector2(28f, -6f), new Vector2(PlateWidth, PlateBandHeight));
             speakerPlateImage = plateRt;
             speakerPlate = plateRt.gameObject;
 
+            // The face of whoever speaks, in the corner of the plate: the answer to "who is talking" before the
+            // eye reaches the name. It is the chat art of the roster, and it stays hidden for a line nobody has
+            // drawn a face for - a coloured box with an asset key in it is not a portrait.
+            var chipRt = UIBuilder.CreatePanel("SpeakerFace", plateRt.transform, Color.white);
+            UIBuilder.SetRect(chipRt.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                              new Vector2(SpeakerChipInset, 0f), new Vector2(SpeakerChipSize, SpeakerChipSize));
+            chipRt.preserveAspect = true;
+            chipRt.raycastTarget = false;
+            speakerFace = chipRt;
+            speakerFaceObject = chipRt.gameObject;
+            speakerFaceObject.SetActive(false);
+
             speakerLabel = UIBuilder.CreateText(plateRt.transform, "SpeakerName", UiStyle.SpeakerFontSize, UiStyle.Text, false);
-            UIBuilder.Stretch(speakerLabel.rectTransform, 24f, 24f, 4f, 4f);
+            UIBuilder.Stretch(speakerLabel.rectTransform, SpeakerNameLeftInset, 24f, 4f, 4f);
             speakerLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            speakerLabel.overflowMode = TextOverflowModes.Shrink;
+            UIBuilder.ShrinkToFit(speakerLabel);
             speakerLabel.raycastTarget = false;
         }
 
         private void BuildHud()
         {
             hudRow = UIBuilder.CreateRect("DialogueHud", hudLayer);
-            UIBuilder.SetRect(hudRow, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
-                              new Vector2(-24f, 360f), new Vector2(8f, 64f));
+            hudChips.Clear();
+            // Ten chips with their gaps: a fixed width that does not match the tiles pushes the last chip off
+            // the right edge of the screen, and the layout group never reports that as an error.
+            // The strip lives in the top-right corner: the key-hint line got its own row underneath it.
             var hlg = hudRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 8f;
+            hlg.spacing = HudChipSpacing;
             hlg.childAlignment = TextAnchor.UpperRight;
-            hlg.childControlWidth = false;
-            hlg.childControlHeight = false;
+            // HudButton gives every tile a LayoutElement width and height; a created rect is stretched, so with
+            // the control flags off the tiles collapse to 0x0 and the whole HUD disappears.
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
             hlg.reverseArrangement = true;
 
             modeButtons[0] = HudButton(KeyAuto, VNCommand.ToggleAuto);
             modeButtons[1] = HudButton(KeySkip, VNCommand.ToggleSkip);
             modeButtons[2] = HudButton(KeyFast, VNCommand.ToggleFast);
+            HudButton(KeyHop, VNCommand.SkipToChoice);
             HudButton(KeyLog, VNCommand.OpenBacklog);
             HudButton(KeySave, VNCommand.OpenSettings, () =>
             {
@@ -214,7 +365,129 @@ namespace Rezonance.VN.UI
                 else OpenRouted(SaveLoadScreen.Id, SaveLoadMode.Load);
             });
             HudButton(KeyMenu, VNCommand.OpenMenu);
+            HudButton(KeyHelp, VNCommand.OpenHelp);
             HudButton(KeyHide, VNCommand.HideUi);
+
+            FitHudToCanvas();
+        }
+
+        /// <summary>Full width of the strip for a given chip width, including padding.</summary>
+        public static float HudStripWidth(float chipWidth)
+        {
+            return HudChipCount * chipWidth + (HudChipCount - 1) * HudChipSpacing + 16f;
+        }
+
+        /// <summary>
+        /// Width one HUD chip gets on a canvas that is <paramref name="canvasUnits"/> reference pixels wide.
+        ///
+        /// Pure and public so the self-tests can assert the fit for a screen they cannot build: a full-width
+        /// canvas keeps the designed chip, a portrait canvas gives width up, and the touch floor is never
+        /// crossed - below it the strip overflows on purpose rather than become dots nobody can read.
+        /// </summary>
+        public static float HudChipWidthFor(float canvasUnits)
+        {
+            if (canvasUnits <= 1f) return HudChipWidth;
+            if (canvasUnits - 48f >= HudStripWidth(HudChipWidth)) return HudChipWidth;
+            return Mathf.Max(HudChipMinWidth,
+                (canvasUnits - 48f - (HudChipCount - 1) * HudChipSpacing - 16f) / HudChipCount);
+        }
+
+        /// <summary>
+        /// Size the strip and the ten tiles against the canvas they are actually drawn on.
+        ///
+        /// Measuring once at build time is not enough: the editor Game view is resizable, a phone rotates, and
+        /// the first frames can report the boot resolution before the scaler settles. A strip that keeps the
+        /// widths measured at 1920 units pushes the left-hand chips - menu, help and "hide interface" - past the
+        /// left edge on a portrait canvas, and the player loses the way out of the dialogue with no warning.
+        /// </summary>
+        private void FitHudToCanvas()
+        {
+            if (hudRow == null) return;
+            var available = UIBuilder.CanvasWidthInUnits(hudRow);
+            if (available <= 1f) return;
+            hudCanvasUnits = available;
+            hudChipWidth = HudChipWidthFor(available);
+
+            UIBuilder.SetRect(hudRow, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
+                              new Vector2(-24f, -24f), new Vector2(HudStripWidth(hudChipWidth), 64f));
+            for (var i = 0; i < hudChips.Count; i++)
+            {
+                var le = hudChips[i];
+                if (le == null) continue;
+                le.minWidth = hudChipWidth;
+                le.preferredWidth = hudChipWidth;
+            }
+            // Rebuilt only while the strip is on screen: an inactive RectTransform cannot be laid out, and
+            // Unity answers the attempt with an error every time the HUD is hidden.
+            if (hudRow.gameObject.activeInHierarchy)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(hudRow);
+        }
+
+        private void BuildKeyHints()
+        {
+            // Its own row below the HUD chips. The ten tiles are HudChipCount * HudChipWidth reference pixels
+            // wide, which reaches past the middle of a 1920 screen, so any strip that shares their band is drawn
+            // underneath them - and the row above the dialogue box belongs to the options.
+            keyHintStrip = UIBuilder.CreateNineSlicePanel("KeyHints", hudLayer, UiStyle.Toast).rectTransform;
+            // A reminder, not a control: clicks have to fall through to the advance layer behind it.
+            keyHintStrip.GetComponent<Image>().raycastTarget = false;
+            // The chip row occupies y -24..-88 (64 px tall from a -24 offset), so the strip starts under it.
+            // Width follows the canvas instead of a fixed 1180 - on a narrow screen the reference width simply
+            // falls off the right edge and the last key on every line disappears.
+            UIBuilder.SetRect(keyHintStrip, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f),
+                              new Vector2(24f, -100f), new Vector2(-48f, 48f));
+
+            keyHintLabel = UIBuilder.CreateText(keyHintStrip, "Text", UiStyle.CaptionFontSize - 2f, UiStyle.TextDim, false);
+            UIBuilder.Stretch(keyHintLabel.rectTransform, 16f, 16f, 2f, 2f);
+            keyHintLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            // One line, clipped with an ellipsis if a language makes the strip too long: TMP has no "shrink"
+            // overflow mode, and auto-sizing would fight the fixed 40 px band.
+            keyHintLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            keyHintLabel.overflowMode = TextOverflowModes.Ellipsis;
+            keyHintLabel.raycastTarget = false;
+            RebuildKeyHintText();
+        }
+
+        /// <summary>
+        /// One line of "key action" pairs built from the binding table, so the strip and the controls screen
+        /// can never disagree. Re-read on every language switch.
+        /// </summary>
+        private void RebuildKeyHintText()
+        {
+            if (keyHintLabel == null) return;
+            var rows = VNControlsTable.StripRows();
+            var sb = new System.Text.StringBuilder(160);
+            for (var i = 0; i < rows.Count; i++)
+            {
+                if (i > 0) sb.Append("   ");
+                sb.Append(VNControlsTable.KeyText(rows[i].key)).Append(' ').Append(UIBuilder.T(rows[i].labelKey));
+            }
+            keyHintLabel.text = sb.ToString();
+        }
+
+        private void BuildHiddenNotice()
+        {
+            // The only affordance left when HideUi takes everything else away, so it lives on HudLayer and is
+            // switched on by UiHidden itself. It doubles as the touch path back for a device without a keyboard.
+            hiddenNotice = UIBuilder.CreateNineSlicePanel("UiHiddenNotice", hudLayer, UiStyle.Toast).gameObject;
+            var rt = hiddenNotice.transform as RectTransform;
+            // Stretched horizontally instead of a fixed 760: on a portrait canvas that plate reached past the
+            // left edge and the only way back from HideUi hung off screen.
+            UIBuilder.SetRect(rt, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                              new Vector2(-24f, 20f), new Vector2(-48f, 64f));
+
+            var label = UIBuilder.CreateLabel("ui.game.ui_hidden_notice", rt.transform, UiStyle.CaptionFontSize, UiStyle.Text, true);
+            UIBuilder.Stretch(label.rectTransform, 20f, 20f, 6f, 6f);
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            UIBuilder.ShrinkToFit(label);
+            label.raycastTarget = false;
+
+            hiddenNoticeButton = hiddenNotice.AddComponent<Button>();
+            hiddenNoticeButton.targetGraphic = hiddenNotice.GetComponent<Image>();
+            hiddenNoticeButton.colors = UiStyle.ButtonColors(UiStyle.Toast);
+            hiddenNoticeButton.onClick.AddListener(() => UIBuilder.Safe("notice.show_ui", () => CommandSink?.Invoke(VNCommand.HideUi)));
+            UiSounds.EnsureClick(hiddenNotice, UiSounds.CueBack);
+            hiddenNotice.SetActive(false);
         }
 
         /// <summary>Opens a registered modal screen; a no-op with a warning when the router is absent.</summary>
@@ -239,16 +512,21 @@ namespace Rezonance.VN.UI
         {
             var rt = UIBuilder.CreateNineSlicePanel("Hud_" + key, hudRow, UiStyle.Panel);
             var le = rt.gameObject.AddComponent<LayoutElement>();
-            le.minWidth = UiStyle.HudButtonSize;
+            // A square tile is right for an icon and wrong for a Cyrillic caption: "Скрыть интерфейс" broke
+            // into three stacked fragments. The chip keeps the touch height and buys the caption two lines.
+            // hudChipWidth is the reference width shrunk to fit a narrow canvas - see BuildHud.
+            le.minWidth = hudChipWidth;
             le.minHeight = UIBuilder.MinTouchSize;
-            le.preferredWidth = UiStyle.HudButtonSize;
+            le.preferredWidth = hudChipWidth;
             le.preferredHeight = UiStyle.HudButtonSize;
+            // Kept so FitHudToCanvas can re-fit the strip when the canvas changes size under us.
+            hudChips.Add(le);
 
             var label = UIBuilder.CreateLabel(key, rt.transform, 18f, UiStyle.Text, false);
             UIBuilder.Stretch(label.rectTransform, 4f, 4f, 4f, 4f);
             label.alignment = TextAlignmentOptions.Center;
-            label.overflowMode = TextOverflowModes.Shrink;
-            label.enableWordWrapping = true;
+            UIBuilder.ShrinkToFit(label);
+            label.textWrappingMode = TextWrappingModes.Normal;
             label.raycastTarget = false;
 
             var button = rt.gameObject.AddComponent<Button>();
@@ -259,34 +537,14 @@ namespace Rezonance.VN.UI
                 if (overrideAction != null) overrideAction();
                 else CommandSink?.Invoke(command);
             }));
+            // Hand-built tile, so the sound has to be attached here rather than by UIBuilder.BuildButton.
+            UiSounds.EnsureClick(rt.gameObject);
             return button;
         }
 
-        private GameObject miniGamePanel;
-        private TextMeshProUGUI miniGameLabel;
-
-        private void BuildMiniGamePlaceholder()
-        {
-            miniGamePanel = UIBuilder.CreateNineSlicePanel("MiniGameStub", transform, UiStyle.Panel).gameObject;
-            var rt = miniGamePanel.transform as RectTransform;
-            UIBuilder.SetRect(rt, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                              Vector2.zero, new Vector2(900f, 320f));
-
-            miniGameLabel = UIBuilder.CreateLabel("ui.game.minigame_placeholder", miniGamePanel.transform,
-                                                  UiStyle.HeadingFontSize, UiStyle.Text, true);
-            UIBuilder.SetRect(miniGameLabel.rectTransform, new Vector2(0f, 0.35f), new Vector2(1f, 1f),
-                              new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-            miniGameLabel.alignment = TextAlignmentOptions.Center;
-
-            var cont = UIBuilder.CreateButton("ui.game.minigame_continue", miniGamePanel.transform, () =>
-            {
-                HideMiniGame();
-                CommandSink?.Invoke(VNCommand.Advance);
-            });
-            UIBuilder.SetRect(cont.GetComponent<RectTransform>(), new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.08f),
-                              new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(420f, UiStyle.ButtonHeight));
-            miniGamePanel.SetActive(false);
-        }
+        // The mini-game screen belongs to MiniGameStubHost, which raises its own modal panel in ModalLayer and
+        // answers with the real completion callback. A second placeholder here used to hide itself and forward a
+        // plain Advance: with a mini-game pending the machine ignores that, so its button would have done nothing.
 
         // ---------------------------------------------------------------- IVNRuntimeView
 
@@ -305,20 +563,74 @@ namespace Rezonance.VN.UI
 
             var text = context.text;
             if (string.IsNullOrEmpty(text) && context.node != null) text = context.node.text;
-            bodyLabel.text = text ?? string.Empty;
+            PaintLine(text ?? string.Empty);
 
             var showPlate = ShouldShowPlate(context);
-            speakerPlate.SetActive(showPlate);
+            plateVisible = showPlate;
+            speakerPlate.SetActive(showPlate && !UiHidden);
             if (showPlate)
             {
                 speakerLabel.text = ResolveSpeaker(context);
                 speakerPlateImage.color = UiStyle.WithAlpha(UiStyle.AccentForRole(context.role), 210);
             }
+            UpdateSpeakerFace(context, showPlate);
 
             ChoicePending = context.choicePending;
             TypingComplete = false;
             SetBusy(true);
             UpdateChevron();
+        }
+
+        /// <summary>
+        /// Swaps the visible line for the same line in another language. Render() is the wrong tool here: it
+        /// resets the typing state, so a finished line would lose its "click to continue" chevron on every
+        /// language flip.
+        /// </summary>
+        public void UpdateLineText(string text)
+        {
+            if (bodyLabel == null) return;
+            PaintLine(text ?? string.Empty);
+            if (LastContext != null) LastContext.text = bodyLabel.text;
+        }
+
+        /// <summary>
+        /// Writes the body label and opens the whole line. Assigning the text is not enough on its own: the
+        /// typewriter hides the tail of a line by capping maxVisibleCharacters, and that cap survives the next
+        /// assignment - a 40-character line would leave a 60-character one ending after character forty.
+        /// StartTyping re-caps in the same frame, so a line that is being revealed never flashes whole.
+        /// </summary>
+        private void PaintLine(string text)
+        {
+            bodyLabel.text = text;
+            bodyLabel.maxVisibleCharacters = text.Length;
+        }
+
+        /// <summary>
+        /// Puts the face of the speaker in the corner of the plate, or takes the corner away.
+        /// The question goes to the presentation layer as the script writes it - the label and the emotion the
+        /// runtime heard - so the picture in the plate and the note of the line are decided from the same two
+        /// facts. A line whose speaker has no face drawn gets no picture: a placeholder square in the corner of
+        /// the text box reads as a broken game, and an empty corner reads as a person nobody has drawn yet.
+        /// Narration and screen text have no speaker at all, so the corner follows the plate.
+        /// </summary>
+        private void UpdateSpeakerFace(VNRenderContext context, bool showPlate)
+        {
+            if (speakerFaceObject == null) return;
+            var label = context.node != null ? context.node.speaker : null;
+            Sprite face = null;
+            if (showPlate && !string.IsNullOrEmpty(label) && SpeakerFaceProvider != null)
+            {
+                try
+                {
+                    face = SpeakerFaceProvider(label, context.speakerEmotion);
+                }
+                catch (Exception e)
+                {
+                    VNLog.Warn(Area, "SpeakerFaceProvider failed for '" + label + "': " + e.Message);
+                }
+            }
+            if (speakerFace != null && !ReferenceEquals(face, speakerFace.sprite)) speakerFace.sprite = face;
+            if (speakerFaceObject.activeSelf != (face != null)) speakerFaceObject.SetActive(face != null);
         }
 
         private static bool ShouldShowPlate(VNRenderContext context)
@@ -428,6 +740,16 @@ namespace Rezonance.VN.UI
             UpdateChevron();
         }
 
+        /// <summary>
+        /// Short engine message (quicksave, quickload). Toasts live above the modal stack, so the player hears
+        /// about a quicksave even with the pause menu open; outside play mode they only reach the log.
+        /// </summary>
+        public void Notify(string localizationKey)
+        {
+            if (string.IsNullOrEmpty(localizationKey)) return;
+            ToastService.Notify(localizationKey);
+        }
+
         private void SetBusy(bool busy)
         {
             if (IsBusy == busy) return;
@@ -463,8 +785,26 @@ namespace Rezonance.VN.UI
 
         private float blink;
 
+        /// <summary>Countdown to the next HUD width probe; the size it guards against changes rarely.</summary>
+        private float hudFitCheck;
+
         private void Update()
         {
+            // The canvas can change size under a running story: the editor Game view, a rotated phone, a window
+            // drag. BuildHud measured once, so the strip has to be re-measured against the screen it is now
+            // drawn on. Sampled four times a second because the probe walks up to the canvas and its scaler.
+            if (hudRow != null)
+            {
+                hudFitCheck -= Time.unscaledDeltaTime;
+                if (hudFitCheck <= 0f)
+                {
+                    hudFitCheck = 0.25f;
+                    var units = UIBuilder.CanvasWidthInUnits(hudRow);
+                    if (units > 1f && Mathf.Abs(units - hudCanvasUnits) >= 1f)
+                        UIBuilder.Safe("hud.refit", FitHudToCanvas);
+                }
+            }
+
             if (chevron == null || !chevron.enabled) return;
             blink += Time.unscaledDeltaTime;
             var a = 0.35f + 0.65f * Mathf.PingPong(blink * 2.2f, 1f);
@@ -475,36 +815,26 @@ namespace Rezonance.VN.UI
         public void ShowPlaceholder(string text)
         {
             if (bodyLabel == null) return;
-            bodyLabel.text = string.IsNullOrEmpty(text)
+            PaintLine(string.IsNullOrEmpty(text)
                 ? UIBuilder.T("ui.backlog.empty")
-                : text;
+                : text);
             if (speakerPlate != null) speakerPlate.SetActive(false);
+            // A placeholder line has no speaker, so the plate must not come back when HideUi is lifted later.
+            plateVisible = false;
             TypingComplete = true;
             SetBusy(false);
             UpdateChevron();
-        }
-
-        /// <summary>Shows the "[Mini-igra]" stub panel; the real host replaces it later.</summary>
-        public void ShowMiniGame(string miniGameId)
-        {
-            if (miniGamePanel == null) return;
-            miniGamePanel.SetActive(true);
-            VNLog.Info(Area, "Mini game placeholder: " + miniGameId);
-        }
-
-        /// <summary>Hides the mini game stub.</summary>
-        public void HideMiniGame()
-        {
-            if (miniGamePanel != null) miniGamePanel.SetActive(false);
         }
 
         /// <summary>HideUi: the reading text stays, everything else disappears.</summary>
         public void SetUiHidden(bool hidden)
         {
             UiHidden = hidden;
-            if (hudRow != null) hudRow.gameObject.SetActive(!hidden);
+            RefreshHud();
             if (panel != null) panel.enabled = !hidden;
-            if (speakerPlate != null) speakerPlate.SetActive(!hidden && speakerPlate.activeSelf);
+            // The plate is remembered, not probed: reading activeSelf here would ask a hidden object whether it
+            // is visible, get false, and leave the speaker name off the screen until the next line.
+            if (speakerPlate != null) speakerPlate.SetActive(!hidden && plateVisible);
             if (modeLabel != null) modeLabel.gameObject.SetActive(!hidden);
             SetChevronVisible(!hidden && !IsBusy && !ChoicePending);
         }
@@ -513,12 +843,30 @@ namespace Rezonance.VN.UI
         public void SetVisible(bool visible)
         {
             gameObject.SetActive(visible);
+            RefreshHud();
+        }
+
+        /// <summary>
+        /// The HUD lives on the shared HudLayer so it survives between screens. It follows three owners:
+        /// the reading surface (SetVisible), HideUi, and the modal stack - a menu that covers the stage
+        /// has to hide the reading buttons too, or they float on top of it.
+        /// </summary>
+        private void RefreshHud()
+        {
+            var live = gameObject.activeSelf && !modalCoversHud;
+            if (hudRow != null) hudRow.gameObject.SetActive(live && !UiHidden);
+            if (keyHintStrip != null) keyHintStrip.gameObject.SetActive(live && !UiHidden && showKeyHints);
+
+            // The notice is the opposite of the HUD: it only exists while the interface is switched off, and it
+            // has to survive a modal so the pause menu can see the state it is reporting.
+            if (hiddenNotice != null) hiddenNotice.SetActive(UiHidden && gameObject.activeSelf);
         }
 
         /// <summary>Re-reads every localized string on the HUD after a language switch.</summary>
         public void RefreshLocalized()
         {
             UIBuilder.Relocalize();
+            RebuildKeyHintText();
             SetRunMode(Mode);
         }
 
@@ -529,6 +877,14 @@ namespace Rezonance.VN.UI
             {
                 try { loc.LanguageChanged += OnLanguageChanged; } catch (Exception e) { VNLog.Warn(Area, e.Message); }
             }
+            var router = UiRouter.Instance;
+            if (router != null)
+            {
+                router.ScreenOpened += OnRouterStackChanged;
+                router.ScreenClosed += OnRouterStackChanged;
+                modalCoversHud = router.IsModalOpen;
+            }
+            RefreshHud();
         }
 
         private void OnDisable()
@@ -538,6 +894,20 @@ namespace Rezonance.VN.UI
             {
                 try { loc.LanguageChanged -= OnLanguageChanged; } catch (Exception e) { VNLog.Warn(Area, e.Message); }
             }
+            var router = UiRouter.Instance;
+            if (router != null)
+            {
+                router.ScreenOpened -= OnRouterStackChanged;
+                router.ScreenClosed -= OnRouterStackChanged;
+            }
+            modalCoversHud = false;
+        }
+
+        private void OnRouterStackChanged(IVNScreen screen)
+        {
+            var router = UiRouter.Instance;
+            modalCoversHud = router != null && router.IsModalOpen;
+            RefreshHud();
         }
 
         private void OnLanguageChanged(VNLanguage language)

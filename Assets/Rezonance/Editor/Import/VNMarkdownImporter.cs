@@ -66,9 +66,28 @@ namespace Rezonance.VN.Import
                     SourceBytes = bytes.LongLength
                 };
 
-                run.Parse = VNMarkdownParser.Parse(text, settings.actId, settings.sourcePath);
+                var menuBindings = VNMenuBinder.LoadOrCreate(settings.MenuBindingsPath, settings.actId);
+                run.Parse = VNMarkdownParser.Parse(text, settings.actId, settings.sourcePath, menuBindings);
                 run.Parse.Data.sourceSha = sha;
                 run.Parse.Data.importedAtUtc = DateTime.UtcNow;
+                run.MenuAudit = VNMenuBinder.Audit(run.Parse.Data, menuBindings);
+                if (run.MenuAudit.Stale > 0)
+                    run.ContractTodos.Add(run.MenuAudit.Stale + " menu bindings point at option ids that are no longer " +
+                                          "in the source (a renumbered menu); first: " + run.MenuAudit.StaleIds[0]);
+                if (run.MenuAudit.UnusedRows > 0)
+                    run.ContractTodos.Add(run.MenuAudit.UnusedRows + " menu bindings were not used by any option - " +
+                                          "their wording no longer matches the source; first: " +
+                                          run.MenuAudit.UnusedRowText[0]);
+
+                // Rows written from the markdown carry wording instead of ids; once the parser has matched one, the
+                // generated ids go back into the file so the next import takes the fast path.
+                var registry = VNDataRegistry.Build(run.Parse.Data);
+                run.BindingsPromoted = VNMenuBinder.Promote(run.Parse.Data, menuBindings, registry);
+                if (run.BindingsPromoted > 0)
+                {
+                    VNMenuBinder.Save(settings.MenuBindingsPath, menuBindings);
+                    run.MenuAudit = VNMenuBinder.Audit(run.Parse.Data, menuBindings);
+                }
 
                 var map = VNSpeakerMapGenerator.LoadOrCreate(settings.SpeakerMapPath);
                 run.SpeakerSeed = VNSpeakerMapGenerator.Seed(map, run.Parse);
@@ -95,6 +114,9 @@ namespace Rezonance.VN.Import
 
                 if (forcePlaceholderArt) settings.overwritePlaceholderArt = true;
                 if (settings.generatePlaceholderArt) VNPlaceholderArt.Generate(settings, run.ArtNotes, forcePlaceholderArt);
+
+                // The handoff sheet for the art and sound pass: which keys the runtime asks for and which files exist.
+                run.ArtNotes.Add(VNAssetCoverage.Write(settings, overlay, map));
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
@@ -194,14 +216,17 @@ namespace Rezonance.VN.Import
 
         static void CollectContractNotes(VNImportRun run)
         {
-            run.ContractTodos.Add("ConditionEvaluator grammar is not written yet: the binder drafts flag(\"slug\") " +
-                                  "and chosen(\"slug\") terms, the engine must accept exactly these names");
+            run.ContractTodos.Add("Condition grammar is live (seen/flag/chosen + comparisons). chosen(\"x\") reads " +
+                                  "the flag chosen.{x}: pass a generated option id for a boolean test, a menu node id " +
+                                  "with == N for the picked index. The binder drafts against option ids, an author " +
+                                  "renaming a menu breaks chosen() references silently - reimport and re-run tests");
             run.ContractTodos.Add("VNGlossaryEntry has no term_en field, so EN term names go through the extra " +
                                   "key gl.{slug}.term in ui.csv");
             run.ContractTodos.Add("VNNode has no miniGameId field: the id is derived from the node id " +
                                   "(mg_{branch}_{ordinal}) and stored in VNStageOverlay rows");
-            run.ContractTodos.Add("ARCHITECTURE 1 lists 77 conditional markers, V9 has a different number; the " +
-                                  "source is treated as the truth");
+            run.ContractTodos.Add("ARCHITECTURE 1 lists 77 conditional markers; a line count of V9 gives 79 " +
+                                  "*(Если …:)* rows, and the grep of the source agrees. The source is the truth and " +
+                                  "VNExpectedCounts carries 79 - ARCHITECTURE needs the number corrected by the Editor");
             run.ContractTodos.Add("ARCHITECTURE 10 asks for UTF-8 with BOM in .cs files while the build brief says " +
                                   "no BOM; the Cyrillic literals are kept in data tables only and the report prints " +
                                   "RuTableChecksum so a mangling accident is visible");

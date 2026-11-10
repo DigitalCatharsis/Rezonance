@@ -18,7 +18,6 @@ namespace Rezonance.VN.Engine
     {
         // Interface keys (ARCHITECTURE.md 9.8); the engine never prints a literal sentence.
         public const string KeyChoicesHint = "ui.game.choices_hint";
-        public const string KeyMinigamePlaceholder = "ui.game.minigame_placeholder";
         public const string KeySpeakerPlayer = "ui.speaker.player";
         public const string KeySpeakerInnerVoice = "ui.speaker.inner_voice";
         public const string KeySpeakerSystem = "ui.speaker.system";
@@ -30,6 +29,8 @@ namespace Rezonance.VN.Engine
         public const string SceneFlagPrefix = "scene.";
         public const string ChapterFlagPrefix = "chapter.";
         public const string MiniGameFlagPrefix = "minigame.";
+        // Entries into one branch, per branch id: the counter a "you already asked her about this" line needs.
+        public const string VisitFlagPrefix = "visit.";
 
         // Pacing and ranges.
         public const float PunctuationHoldScale = 0.25f;
@@ -39,7 +40,23 @@ namespace Rezonance.VN.Engine
         public const float ReadDelayMin = 0.05f;
         public const float ReadDelayMax = 1f;
         public const float SkipStepSeconds = 0.02f;
-        public const float TextCpsMax = 120f;
+
+        /// <summary>
+        /// Poll interval used while a modal owns the screen, so auto and skip re-arm themselves when it closes.
+        /// </summary>
+        public const float UiWaitSeconds = 0.25f;
+
+        /// <summary>Slowest readable crawl; anything below this on the slider means "instant" (see CpsFor).</summary>
+        public const float TextCpsMin = VNSettings.InstantBelowCps;
+        public const float TextCpsMax = VNSettings.MaxTextSpeedCps;
+
+        /// <summary>How long a diegetic screen line stays before the engine walks on by itself.</summary>
+        public const float PlateHoldMin = 1.6f;
+        public const float PlateHoldMax = 8f;
+
+        // One-shot interface cues owned by the engine (naming canon, ARCHITECTURE.md 8).
+        public const string CueAdvance = "sfx_text_advance";
+        public const string CueScreenText = "sfx_screen_text";
         public const int BacklogMin = 16;
         public const int BacklogMax = 2000;
         public const int TraversalCap = 20000;
@@ -61,6 +78,11 @@ namespace Rezonance.VN.Engine
         private readonly VNRenderContext context = new VNRenderContext();
 
         private VNRunMode mode = VNRunMode.Manual;
+        /// <summary>Mode the player was in before the skip key went down; given back when it comes up.</summary>
+        private VNRunMode modeBeforeHold = VNRunMode.Manual;
+        private bool skipHeld;
+        /// <summary>True while one hop-to-choice walks the script without showing anything.</summary>
+        private bool hopToChoice;
         private VNBranchDef currentBranch;
         private VNSceneDef currentScene;
         private VNNode currentNode;
@@ -68,10 +90,13 @@ namespace Rezonance.VN.Engine
         private string currentText = string.Empty;
         private int nodeIndexInBranch;
         private bool choicePending;
+        /// <summary>Frame the last answer was taken in; an advance press in that same frame belongs to the choice.</summary>
+        private int chooseFrame = -1;
         private bool typing;
         private bool typingResolved;
         private bool miniGamePending;
         private bool finished;
+        private bool viewWarned;
         private bool disposed;
         private bool suppressBacklog;
         private bool autoWireInput = true;
@@ -98,9 +123,6 @@ namespace Rezonance.VN.Engine
         /// <inheritdoc/>
         public event Action Finished;
 
-        /// <inheritdoc/>
-        public event Action<string> MiniGameRequested;
-
         /// <summary>Creates the machine. Only Registry is required; anything else degrades to a warning.</summary>
         public VNRuntime(VNRuntimeDependencies deps)
         {
@@ -110,7 +132,7 @@ namespace Rezonance.VN.Engine
             clock = this.deps.Clock ?? new VNRuntimeClock(this.deps);
             this.deps.Clock = clock;
 
-            var missing = this.deps.Missing();
+            var missing = this.deps.Missing(false);
             if (missing.Length > 0) VNLog.Warn(logArea, "dependencies not supplied: " + missing);
 
             if (this.deps.Settings != null)
@@ -128,8 +150,9 @@ namespace Rezonance.VN.Engine
         }
 
         /// <summary>
-        /// TMP component the typewriter reveals into. The view usually animates its own label; binding it
-        /// here lets the engine drive the reveal directly. Null = timing only, no per-character painting.
+        /// TMP component the typewriter reveals into. GameBootstrap binds the dialogue body label here;
+        /// unbound, the engine still paces each line but the whole sentence appears at once and the first
+        /// click of a line only finishes a reveal nobody can see.
         /// </summary>
         public TMP_Text TargetText { get; set; }
 
@@ -223,6 +246,15 @@ namespace Rezonance.VN.Engine
             }
 
             finished = false;
+            if (deps.View == null && !viewWarned)
+            {
+                viewWarned = true;
+                VNLog.Warn(logArea, "no IVNRuntimeView mounted - the act advances but nothing is painted on screen");
+            }
+            // A new run starts at the pace the player will choose from now on, not at the pace the last one was
+            // left in: reaching the menu with auto on, picking "New game" and watching the first line walk past
+            // on its own reads as a broken start.
+            ResetRunMode();
             lastAutosaveKey = null;
             seen.Clear();
             seenOrder.Clear();
@@ -277,6 +309,7 @@ namespace Rezonance.VN.Engine
 
             finished = false;
             CancelPendingTimers();
+            ResetRunMode();
             CloseMenuUi();
             resumeStack.Clear();
             if (!string.IsNullOrEmpty(resumeBranchId) && !string.Equals(resumeBranchId, branchId, StringComparison.Ordinal))
@@ -322,6 +355,15 @@ namespace Rezonance.VN.Engine
                 return;
             }
             if (deps.Input != null && deps.Input.CaptureUiOnly) return;
+            // The press that answered a question is still in the air for the rest of this frame. The token is
+            // spent on the first advance that meets it: a test harness walking the script in one synchronous
+            // loop never moves to a new frame, and a guard that just compares would freeze the story on the
+            // answer forever. In play the duplicate arrives in the same frame as the choice, so nothing is lost.
+            if (Time.frameCount == chooseFrame)
+            {
+                chooseFrame = -1;
+                return;
+            }
             if (miniGamePending)
             {
                 WarnOnce("advance-minigame", "Advance ignored: a mini-game owns the screen");
@@ -337,13 +379,33 @@ namespace Rezonance.VN.Engine
                 CompleteTyping();
                 return;
             }
+            PlayAdvanceCue();
             AdvanceCurrent();
+        }
+
+        /// <summary>
+        /// The soft sound that tells the player the engine heard the press. Only a deliberate press in manual or
+        /// auto gets it: auto-play, skip and fast walk are machine steps and would machine-gun the ear at the
+        /// pace of the skip timer, and the typewriter already sounds through the voice blips.
+        /// </summary>
+        private void PlayAdvanceCue()
+        {
+            if (mode != VNRunMode.Manual && mode != VNRunMode.Auto) return;
+            deps.Audio?.Play(VNAudioBus.Sfx, VNDefaults.CueAdvance, 0f, false);
         }
 
         /// <inheritdoc/>
         public void Choose(int optionIndex)
         {
             var menu = currentNode;
+            // The keyboard path already refuses to choose under a modal (VNInput.OnChoose), but the option tiles
+            // are pressed by the mouse straight through ChoiceScreen. A panel that only dims the choices behind it
+            // would let a click through the dim land a decision the player never saw, so the machine guards it.
+            if (deps.Input != null && deps.Input.CaptureUiOnly)
+            {
+                WarnOnce("choose-modal", "Choose(" + optionIndex + ") ignored: a modal owns the screen");
+                return;
+            }
             if (!choicePending || menu == null || menu.kind != VNNodeKind.Menu || menu.options == null)
             {
                 WarnOnce("choose-no-menu", "Choose(" + optionIndex + ") with no menu open");
@@ -390,14 +452,54 @@ namespace Rezonance.VN.Engine
                 var following = registry != null ? registry.NextBranch(currentBranch) : null;
                 resume = following != null ? following.id : null;
             }
-            if (!string.IsNullOrEmpty(resume) && !string.Equals(resume, option.targetBranchId, StringComparison.Ordinal))
+
+            if (option.returnsToMenu)
+            {
+                // A question, not a step: the answer branch hands this very menu back, so reading an answer does
+                // not move the scene on. The resume entry is the menu node id, which lands the player on the
+                // choice itself instead of replaying the lines that led to it.
+                // Asking the same question twice must stack one return, not two: a leftover entry would reopen
+                // the menu after the story already moved past it.
+                while (resumeStack.Contains(menu.id)) resumeStack.Remove(menu.id);
+                resumeStack.Add(menu.id);
+                flags.SetText(VNDefaults.MenuFlagPrefix + menu.id + ".return", menu.id);
+            }
+            else if (!string.IsNullOrEmpty(resume) && !string.Equals(resume, option.targetBranchId, StringComparison.Ordinal))
             {
                 resumeStack.Add(resume);
                 flags.SetText(VNDefaults.MenuFlagPrefix + menu.id + ".resume", resume);
             }
 
             CloseMenuUi();
+            // One press, one action: the Enter or Space that answered the question is still being read by the
+            // advance binding in the same frame, and without this the first line of the answer branch would be
+            // "completed" the moment it appeared - the player never sees it typed.
+            chooseFrame = Time.frameCount;
             EnterBranch(target, 0);
+        }
+
+        /// <summary>
+        /// Puts the pacing back to the plain click-through default and stops anything still counting down.
+        /// A fresh run and a trip back to the main menu both mean "the machine is not walking by itself".
+        /// </summary>
+        private void ResetRunMode()
+        {
+            mode = VNRunMode.Manual;
+            modeBeforeHold = VNRunMode.Manual;
+            skipHeld = false;
+            hopToChoice = false;
+            BeginGeneration();
+            deps.View?.SetRunMode(mode);
+        }
+
+        /// <inheritdoc/>
+        public void Halt()
+        {
+            // Order matters: CancelPendingTimers retires the generation the running timer belongs to, and
+            // ResetRunMode then hands the HUD back the plain click-through chip. Doing it the other way round
+            // would paint Manual over a line the old Auto task is still scheduling.
+            CancelPendingTimers();
+            ResetRunMode();
         }
 
         /// <inheritdoc/>
@@ -407,7 +509,19 @@ namespace Rezonance.VN.Engine
             mode = runMode;
             deps.View?.SetRunMode(mode);
 
-            if (runMode == VNRunMode.Fast && typing) CompleteTyping();
+            // Both fast modes are a request to stop watching characters appear, so entering them finishes the
+            // line that is mid-animation instead of waiting for it - otherwise the first Shift press does nothing
+            // until the typewriter runs out on its own.
+            if ((runMode == VNRunMode.Fast || runMode == VNRunMode.SkipUnseen) && typing) CompleteTyping();
+
+            // A countdown left over from auto or skip must die with the mode that asked for it: without this the
+            // player presses the manual chip, the story keeps walking on its own for one more line and the click
+            // that was meant to stop it lands on the next node instead.
+            if (!WalksByItself(runMode) && (previous == VNRunMode.Auto || previous == VNRunMode.SkipUnseen))
+            {
+                BeginGeneration();
+                if (pendingCts != null) pendingCts.Cancel();
+            }
 
             if (runMode == VNRunMode.SkipUnseen && previous != runMode &&
                 !choicePending && !miniGamePending && !typing && !finished)
@@ -425,10 +539,102 @@ namespace Rezonance.VN.Engine
         {
             if (!typing) return;
             typing = false;
+            deps.Voices?.End();
             if (typingCts != null && !typingCts.IsCancellationRequested) typingCts.Cancel();
             if (TargetText != null) Typewriter.Finish(TargetText, currentText);
             ResolveTyping();
             ScheduleContinuation();
+        }
+
+        /// <summary>True while the skip key is physically held.</summary>
+        public bool SkipHeld => skipHeld;
+
+        /// <summary>
+        /// Re-resolves the line on screen and the whole backlog after a language switch. The strings are
+        /// resolved once when a node is shown, so without this the chrome changes language and the text the
+        /// player is reading stays in the old one - the first thing a bilingual player does is flip and look.
+        /// </summary>
+        public void Relocalize()
+        {
+            if (currentNode != null)
+            {
+                var text = LocalizedText(currentNode);
+                var body = BodyText(currentNode, text);
+                currentText = text;
+                context.text = body;
+                context.speakerName = ResolveSpeaker(currentNode);
+                if (body.Length == 0 && text.Length > 0) deps.ScreenText?.ShowPersistent(text);
+                if (typing)
+                {
+                    // A half-revealed line written in two alphabets is unreadable, so the switch finishes it;
+                    // CompleteTyping paints currentText, which is already the new language.
+                    CompleteTyping();
+                }
+                else deps.View?.UpdateLineText(body);
+            }
+
+            var entries = history.Entries;
+            for (var i = 0; i < entries.Count; i++)
+            {
+                var entry = entries[i];
+                if (entry == null || string.IsNullOrEmpty(entry.nodeId)) continue;
+                var node = deps.Registry != null ? deps.Registry.GetNode(entry.nodeId) : null;
+                if (node == null) continue;
+                entry.text = LocalizedText(node);
+                entry.speakerName = ResolveSpeaker(node);
+            }
+        }
+
+        /// <inheritdoc/>
+        public void SetSkipHeld(bool held)
+        {
+            if (held == skipHeld) return;
+            skipHeld = held;
+
+            if (held)
+            {
+                if (finished || deps.Input != null && deps.Input.CaptureUiOnly) return;
+                if (mode == VNRunMode.SkipUnseen) return;
+                if (choicePending || miniGamePending) return;
+                modeBeforeHold = mode;
+                SetMode(VNRunMode.SkipUnseen);
+                return;
+            }
+
+            // The release always returns the mode, even if the press was swallowed by a menu, so a session can
+            // never be left walking forward on its own.
+            var backTo = modeBeforeHold == VNRunMode.SkipUnseen ? VNRunMode.Manual : modeBeforeHold;
+            modeBeforeHold = VNRunMode.Manual;
+            if (mode == VNRunMode.SkipUnseen) SetMode(backTo);
+        }
+
+        /// <inheritdoc/>
+        public void SkipToNextChoice()
+        {
+            if (finished) return;
+            if (deps.Input != null && deps.Input.CaptureUiOnly) return;
+            if (deps.Registry == null || currentBranch == null)
+            {
+                WarnOnce("advance-no-start", "SkipToNextChoice before StartAct/RestoreState does nothing");
+                return;
+            }
+            if (choicePending) return;
+            if (miniGamePending)
+            {
+                WarnOnce("advance-minigame", "SkipToNextChoice ignored: a mini-game owns the screen");
+                return;
+            }
+
+            CancelPendingTimers();
+            typingResolved = false;
+            hopToChoice = true;
+            VNLog.Info(logArea, "hopping to the next choice");
+            Traverse(true);
+            // No menu and no title card left in the act: Traverse stopped wherever the story did.
+            hopToChoice = false;
+            // The hop writes one save at the landing point instead of one per branch it crossed, so "Continue"
+            // drops the player on the menu they stopped at rather than in the middle of a skipped stretch.
+            Autosave(true);
         }
 
         /// <inheritdoc/>
@@ -492,10 +698,10 @@ namespace Rezonance.VN.Engine
             var branch = ResolveBranch(registry, state);
             if (branch == null)
             {
-                VNLog.Warn(logArea, "RestoreState: branch '" + (state.branchId ?? "<null>") + "' is gone, falling back to the act start");
-                mode = VNRunMode.Manual;
-                deps.View?.SetRunMode(mode);
-                StartAct(state.sceneId);
+                // The save points at a branch that no longer exists - the usual symptom of content that changed
+                // after somebody pressed Save. Starting the act from scene one here looked like a load and really
+                // did destroy the autosave, so the caller keeps the menu and the player keeps both saves.
+                VNLog.Warn(logArea, "RestoreState: branch '" + (state.branchId ?? "<null>") + "' is gone, nothing was loaded");
                 return false;
             }
 
@@ -558,7 +764,10 @@ namespace Rezonance.VN.Engine
                 Show(node);
                 return;
             }
-            VNLog.Warn(logArea, "traversal hit the " + VNDefaults.TraversalCap + " node guard, stopping to stay responsive");
+            VNLog.Error(logArea, "traversal hit the " + VNDefaults.TraversalCap + " node guard, stopping to stay responsive");
+            // A loop in the data (a resume branch that points back at itself) means the click did nothing at all,
+            // which the player reads as a crash. Ending the act here is the only visible, escapable answer.
+            FinishAct();
         }
 
         private bool MoveNext()
@@ -582,6 +791,19 @@ namespace Rezonance.VN.Engine
                 {
                     SetBranch(resume, 0);
                     return true;
+                }
+
+                // A resume written as a node id is the question that asked to come back: land on that very node
+                // - the open menu - instead of replaying the lines that led to it.
+                var landing = registry != null ? registry.GetNode(resumeId) : null;
+                if (landing != null)
+                {
+                    var host = FindBranchOf(registry, landing, resumeId);
+                    if (host != null)
+                    {
+                        SetBranch(host, IndexOf(host, resumeId));
+                        return true;
+                    }
                 }
                 VNLog.Warn(logArea, "resume branch '" + resumeId + "' is missing, continuing on the mainline");
             }
@@ -634,6 +856,11 @@ namespace Rezonance.VN.Engine
             flags.Inc(VNDefaults.ChapterFlagPrefix + "visited", 1L);
             if (!string.IsNullOrEmpty(branch.sceneId)) flags.Set(VNDefaults.SceneFlagPrefix + branch.sceneId, true);
             if (!string.IsNullOrEmpty(branch.id)) flags.Set(VNDefaults.ChapterFlagPrefix + branch.id, true);
+            // How many times this very branch has been entered. "chapter.<id>" only says the branch was reached at
+            // least once, so an authored line about asking the same question again has nothing to read; this counter
+            // is what makes "if you already asked her" a condition the engine can answer, and it is written before
+            // the first node of the visit is judged, so the second entry reads as 2.
+            if (!string.IsNullOrEmpty(branch.id)) flags.Inc(VNDefaults.VisitFlagPrefix + branch.id, 1L);
             Autosave(false);
             return true;
         }
@@ -664,6 +891,7 @@ namespace Rezonance.VN.Engine
             currentCues = cues;
             var text = LocalizedText(node);
             currentText = text;
+            var body = BodyText(node, text);
 
             MarkSeen(node);
 
@@ -671,7 +899,7 @@ namespace Rezonance.VN.Engine
             ApplyPresentation(node, cues, text);
 
             if (!suppressBacklog) history.Add(node, ResolveSpeaker(node), text);
-            EmitNode(node, cues, text);
+            EmitNode(node, cues, body);
 
             if (node.kind == VNNodeKind.MiniGame)
             {
@@ -679,8 +907,26 @@ namespace Rezonance.VN.Engine
                 return;
             }
 
-            if (node.kind == VNNodeKind.Menu) OpenMenu(node);
-            StartTyping(text, cues);
+            if (node.kind == VNNodeKind.Menu && !OpenMenu(node)) return;
+            StartTyping(body, cues);
+        }
+
+        /// <summary>
+        /// What the dialogue box gets for this node. A screen-text node whose line was not staged separately
+        /// speaks only through the diegetic plate, so the box stays empty - printing the sentence in both places
+        /// is what looked like a mystery textbox appearing on its own.
+        /// </summary>
+        private string BodyText(VNNode node, string text)
+        {
+            if (node == null || node.kind != VNNodeKind.ScreenText || string.IsNullOrEmpty(text)) return text;
+            if (currentCues != null && !string.IsNullOrEmpty(currentCues.screenText)) return text;
+            return string.Empty;
+        }
+
+        /// <summary>Soft mechanical sound for a plate that just lit up; silent when nobody authored the cue.</summary>
+        private void PlayScreenTextCue()
+        {
+            deps.Audio?.Play(VNAudioBus.Sfx, VNDefaults.CueScreenText, 0f, false);
         }
 
         private VNStageCues CuesFor(VNNode node)
@@ -706,8 +952,19 @@ namespace Rezonance.VN.Engine
             var screenText = deps.ScreenText;
             if (screenText != null)
             {
-                if (!string.IsNullOrEmpty(cues.screenText)) screenText.Show(cues.screenText, ScreenTextSeconds(cues));
-                else if (node.kind == VNNodeKind.ScreenText && !string.IsNullOrEmpty(text)) screenText.Show(text, ScreenTextSeconds(cues));
+                if (!string.IsNullOrEmpty(cues.screenText))
+                {
+                    // Staged plate over a spoken line: it glows for its own duration and the box keeps the text.
+                    screenText.Show(cues.screenText, ScreenTextSeconds(cues));
+                    PlayScreenTextCue();
+                }
+                else if (node.kind == VNNodeKind.ScreenText && !string.IsNullOrEmpty(text))
+                {
+                    // The plate is the line and the dialogue box is empty, so a timed fade would delete the only
+                    // words the player came here to read. It stays until the engine walks past this node.
+                    screenText.ShowPersistent(text);
+                    PlayScreenTextCue();
+                }
                 else screenText.Hide();
             }
 
@@ -739,18 +996,69 @@ namespace Rezonance.VN.Engine
             if (portraits == null) return;
             if (cues.hideAllPortraits) portraits.HideAll(cues.fadeSeconds);
             var refs = cues.portraits;
-            if (refs == null || refs.Length == 0) return;
 
             var speakingSlot = PortraitSlot.None;
-            for (var i = 0; i < refs.Length; i++)
+            if (refs != null)
             {
-                var p = refs[i];
-                if (!p.IsValid) continue;
-                portraits.Show(p, cues.fadeSeconds);
-                if (SpeakingMatch(node, p)) speakingSlot = p.slot;
+                for (var i = 0; i < refs.Length; i++)
+                {
+                    var p = refs[i];
+                    if (!p.IsValid) continue;
+                    portraits.Show(p, cues.fadeSeconds);
+                    if (SpeakingMatch(node, p)) speakingSlot = p.slot;
+                }
             }
+
+            // Staging rows win, but an unstyled scene still has to show who is talking: the speaker map gives
+            // the slot, the delivery brief gives the emotion. Repeating the same portrait is a no-op inside the
+            // director, so this runs on every line without restarting the fade.
+            if (!cues.hideAllPortraits)
+            {
+                var spoken = SpokenPortrait(node, speakingSlot);
+                if (spoken.HasValue && spoken.Value.IsValid)
+                {
+                    portraits.Show(spoken.Value, cues.fadeSeconds);
+                    speakingSlot = spoken.Value.slot;
+                }
+            }
+
             if (speakingSlot != PortraitSlot.None)
                 portraits.SetFocus(speakingSlot, Clamp(settings.portraitDimming, 0f, 1f));
+        }
+
+        /// <summary>
+        /// Portrait of the speaking character: the staged slot when one exists, otherwise the slot authored in
+        /// the speaker map. Null when the node is not a spoken line or the label has no portrait (ambient voice).
+        /// </summary>
+        private PortraitRef? SpokenPortrait(VNNode node, PortraitSlot stagedSlot)
+        {
+            var emotions = deps.Emotions;
+            if (emotions == null || node == null) return null;
+            if (node.kind != VNNodeKind.Dialogue) return null;
+            if (string.IsNullOrEmpty(node.speaker)) return null;
+            var forced = stagedSlot == PortraitSlot.None ? (PortraitSlot?)null : stagedSlot;
+            return emotions.ResolvePortrait(node.speaker, node.delivery, null, forced);
+        }
+
+        /// <summary>
+        /// Mode of the spoken line for the voice score: the emotion the staging put on this character's
+        /// portrait when staging has one, otherwise whatever the delivery brief says. Narration and screen
+        /// text have no voice, so they get nothing and cost nothing.
+        /// </summary>
+        private string VoiceEmotion(VNNode node, VNStageCues cues)
+        {
+            if (node == null || node.kind != VNNodeKind.Dialogue || string.IsNullOrEmpty(node.speaker)) return null;
+            var staged = cues != null ? cues.portraits : null;
+            if (staged != null)
+            {
+                for (var i = 0; i < staged.Length; i++)
+                {
+                    var p = staged[i];
+                    if (p.IsValid && SpeakingMatch(node, p)) return p.emotionId;
+                }
+            }
+            var emotions = deps.Emotions;
+            return emotions != null ? emotions.EmotionFor(node.speaker, node.delivery, null) : null;
         }
 
         /// <summary>Best-effort "who is talking" test between a speaker label and a portrait asset key.</summary>
@@ -768,6 +1076,7 @@ namespace Rezonance.VN.Engine
             context.speakerName = ResolveSpeaker(node);
             context.role = node.role;
             context.delivery = node.delivery;
+            context.speakerEmotion = VoiceEmotion(node, cues);
             context.choicePending = node.kind == VNNodeKind.Menu;
             context.mode = mode;
             context.cues = cues;
@@ -776,13 +1085,32 @@ namespace Rezonance.VN.Engine
             deps.View?.Render(context);
         }
 
-        private void OpenMenu(VNNode menu)
+        /// <summary>
+        /// Puts a question on screen. False means the menu was unusable and the engine already walked past it, so
+        /// the caller must not type the menu line or wait for an answer.
+        /// </summary>
+        private bool OpenMenu(VNNode menu)
         {
+            var options = menu.options;
+            var count = options != null ? options.Count : 0;
+            var usable = 0;
+            for (var i = 0; i < count; i++)
+                if (OptionAvailable(options[i])) usable++;
+
+            if (usable == 0)
+            {
+                // A question nobody can answer is not a stop, it is a hole in the data: every option points at a
+                // branch that is missing or the list is empty. Waiting here would freeze the game with the click
+                // dead and the autosave already overwritten, so the line is dropped with a loud error instead.
+                VNLog.Error(logArea, "menu '" + menu.id + "' has " + count + " option(s) and none of them points at " +
+                                     "a branch that exists - the act cannot continue here, advancing past it");
+                AdvanceCurrent();
+                return false;
+            }
+
             choicePending = true;
             clock.SetPaused(VNRuntimeClock.PauseSource.Menu, true);
 
-            var options = menu.options;
-            var count = options != null ? options.Count : 0;
             var labels = new List<string>(count);
             var enabled = new List<bool>(count);
             for (var i = 0; i < count; i++)
@@ -796,6 +1124,7 @@ namespace Rezonance.VN.Engine
             deps.View?.ShowChoices(menu, labels, enabled);
             MenuOpened?.Invoke(menu);
             Autosave(true);
+            return true;
         }
 
         private void CloseMenuUi()
@@ -821,22 +1150,28 @@ namespace Rezonance.VN.Engine
         private void StartTyping(string text, VNStageCues cues)
         {
             var cps = CpsFor(cues);
-            if (cps <= 0f || string.IsNullOrEmpty(text) || mode == VNRunMode.Fast)
+            if (cps <= 0f || string.IsNullOrEmpty(text) || IsInstantText())
             {
+                // Nothing appears letter by letter, so there is nothing to beep under: instant text with a
+                // strobe of blips is the sound of a machine gun, not of a character talking.
+                deps.Voices?.End();
                 typing = false;
                 ResolveTyping();
                 ScheduleContinuation();
                 return;
             }
 
+            deps.Voices?.Begin(currentNode != null ? currentNode.speaker : null,
+                               currentNode != null ? currentNode.role : VNSpeakerRole.Unknown,
+                               text, VoiceEmotion(currentNode, cues));
             typing = true;
             deps.View?.NotifyBusy(true);
             if (typingCts != null) typingCts.Cancel();
             typingCts = new CancellationTokenSource();
-            PlayTyping(text, cps, typingCts.Token, generation).Forget();
+            PlayTyping(text, cps, typingCts.Token, generation, text.Length).Forget();
         }
 
-        private async UniTaskVoid PlayTyping(string text, float cps, CancellationToken ct, int gen)
+        private async UniTaskVoid PlayTyping(string text, float cps, CancellationToken ct, int gen, int length)
         {
             try
             {
@@ -845,10 +1180,20 @@ namespace Rezonance.VN.Engine
                     TargetText,
                     cps,
                     Clamp(SettingsNow().autoReadDelaySeconds, VNDefaults.ReadDelayMin, VNDefaults.ReadDelayMax),
-                    mode == VNRunMode.Fast ? VNDefaults.FastMultiplier : 1f,
+                    mode == VNRunMode.Fast || mode == VNRunMode.SkipUnseen ? VNDefaults.FastMultiplier : 1f,
                     0,
                     ct,
-                    null);
+                    // The reading pause that follows the last character is a pause, not unfinished text. Once the
+                    // sentence is on screen the line counts as done, otherwise that pause swallows the next click
+                    // as a "finish the reveal" press on text the player has already read.
+                    revealed =>
+                    {
+                        if (gen != generation) return;
+                        // The blips ride the very hook that painted the letter, so sound and glyph cannot drift
+                        // apart - the player hears exactly the characters appearing on screen.
+                        deps.Voices?.OnCharacter(revealed);
+                        if (revealed >= length) TypingRevealed();
+                    });
             }
             catch (OperationCanceledException)
             {
@@ -864,6 +1209,14 @@ namespace Rezonance.VN.Engine
             ScheduleContinuation();
         }
 
+        private void TypingRevealed()
+        {
+            if (!typing) return;
+            typing = false;
+            deps.Voices?.End();
+            ResolveTyping();
+        }
+
         private void ResolveTyping()
         {
             if (typingResolved) return;
@@ -874,9 +1227,25 @@ namespace Rezonance.VN.Engine
 
         private float CpsFor(VNStageCues cues)
         {
+            // The switch on the settings page is the player talking, the cue on the node is the author talking,
+            // and a reader who asked for the whole line at once is not served by either of them being slow.
+            if (SettingsNow().instantText) return 0f;
             var cps = cues != null && cues.typingSpeed > 0f ? cues.typingSpeed : SettingsNow().textSpeedCps;
             if (float.IsNaN(cps) || float.IsInfinity(cps)) return 0f;
-            return Clamp(cps, 0f, VNDefaults.TextCpsMax);
+            // The bottom of the slider is a request, not a speed: what the player means by zero or by the two
+            // per cent crawl left over from the old range is "no typewriter at all", and 0 makes StartTyping take
+            // the instant path. Anything above the floor is clamped to the readable band.
+            if (cps < VNDefaults.TextCpsMin) return 0f;
+            return Clamp(cps, VNDefaults.TextCpsMin, VNDefaults.TextCpsMax);
+        }
+
+        /// <summary>
+        /// Fast and skip never animate the typewriter - a player who asked to move on must not be held by the
+        /// character counter. The same holds for one hop-to-choice, which never shows a node anyway.
+        /// </summary>
+        private bool IsInstantText()
+        {
+            return hopToChoice || mode == VNRunMode.Fast || mode == VNRunMode.SkipUnseen;
         }
 
         private float ScreenTextSeconds(VNStageCues cues)
@@ -910,6 +1279,12 @@ namespace Rezonance.VN.Engine
             }
         }
 
+        /// <summary>True for the modes that walk the story without being told to, auto and skip.</summary>
+        private static bool WalksByItself(VNRunMode runMode)
+        {
+            return runMode == VNRunMode.Auto || runMode == VNRunMode.SkipUnseen;
+        }
+
         private void Schedule(float seconds)
         {
             BeginGeneration();
@@ -932,7 +1307,14 @@ namespace Rezonance.VN.Engine
             }
             if (gen != generation || disposed) return;
             if (finished || choicePending || miniGamePending) return;
-            if (deps.Input != null && deps.Input.CaptureUiOnly) return;
+            if (deps.Input != null && deps.Input.CaptureUiOnly)
+            {
+                // A modal stole the screen while the countdown ran. Auto and skip must come back on their own
+                // once it closes - silently returning here left the story frozen in auto after one trip to the
+                // settings, which reads as "auto is broken".
+                if (WalksByItself(mode)) Schedule(VNDefaults.UiWaitSeconds);
+                return;
+            }
             AdvanceCurrent();
         }
 
@@ -941,6 +1323,11 @@ namespace Rezonance.VN.Engine
             generation++;
             if (pendingCts != null) pendingCts.Cancel();
             pendingCts = new CancellationTokenSource();
+            // A live typewriter belongs to the generation that started it. Without this cancel the old task
+            // keeps painting its sentence letter by letter on top of the line the player is now shown, which is
+            // what happened when a choice was taken while the menu line was still animating.
+            if (typingCts != null) typingCts.Cancel();
+            deps.Voices?.End();
         }
 
         private void CancelPendingTimers()
@@ -948,7 +1335,24 @@ namespace Rezonance.VN.Engine
             generation++;
             if (pendingCts != null) pendingCts.Cancel();
             if (typingCts != null) typingCts.Cancel();
+            // Anything that steers the machine by hand (jump, restore, hop) also ends an in-flight hop - and the
+            // blips under it, or a restore would leave a half-spoken line still ticking away over the new one.
+            deps.Voices?.End();
             typing = false;
+            // The HUD chevron and the busy flag follow the typing state, so a hand-steered line has to release
+            // them too - a jump that left IsBusy true made the game look frozen while it was waiting for a click.
+            ResolveTyping();
+            hopToChoice = false;
+
+            // A puzzle panel that outlived the node which opened it is a dead screen: its button now talks to a
+            // caller that no longer exists, so the player is stuck under it until they find the Esc key. The
+            // pending flag goes first - the close reports failure, and that report must not walk the new state on.
+            if (miniGamePending)
+            {
+                miniGamePending = false;
+                clock.SetPaused(VNRuntimeClock.PauseSource.MiniGame, false);
+                deps.MiniGames?.Cancel();
+            }
         }
 
         // ------------------------------------------------------------------ mini-games
@@ -981,7 +1385,8 @@ namespace Rezonance.VN.Engine
 
             miniGamePending = true;
             clock.SetPaused(VNRuntimeClock.PauseSource.MiniGame, true);
-            MiniGameRequested?.Invoke(id);
+            // The host owns the screen: MiniGameStubHost raises its own modal panel in ModalLayer, so there is
+            // deliberately no second placeholder on the dialogue side and no event for one to subscribe to.
             host.Launch(id, completed => OnMiniGameCompleted(id, completed));
         }
 
@@ -1018,12 +1423,19 @@ namespace Rezonance.VN.Engine
             return result;
         }
 
-        /// <summary>SkipUnseen walks past every node the player has already read and stops on menus.</summary>
+        /// <summary>
+        /// What the current mode walks past. A hop to the next choice swallows everything except the beats the
+        /// player asked to stop on; skip takes the read-already rule unless the settings say otherwise.
+        /// Menu, mini-game and title card never get swallowed - they are where a skip stops by contract.
+        /// </summary>
         private bool IsSkippedByMode(VNNode node)
         {
+            if (node == null) return false;
+            if (node.kind == VNNodeKind.Menu || node.kind == VNNodeKind.MiniGame || node.kind == VNNodeKind.ScreenText)
+                return false;
+            if (hopToChoice) return true;
             if (mode != VNRunMode.SkipUnseen) return false;
-            if (node.kind == VNNodeKind.Menu || node.kind == VNNodeKind.MiniGame) return false;
-            return IsSeen(node.id);
+            return SettingsNow().skipAlsoUnread || IsSeen(node.id);
         }
 
         /// <summary>Spacer and structural nodes never stop the reader; empty lines are dropped too.</summary>
@@ -1135,6 +1547,15 @@ namespace Rezonance.VN.Engine
                 case VNCommand.ToggleSkip:
                     SetMode(mode == VNRunMode.SkipUnseen ? VNRunMode.Manual : VNRunMode.SkipUnseen);
                     break;
+                case VNCommand.SkipHoldStart:
+                    SetSkipHeld(true);
+                    break;
+                case VNCommand.SkipHoldEnd:
+                    SetSkipHeld(false);
+                    break;
+                case VNCommand.SkipToChoice:
+                    SkipToNextChoice();
+                    break;
                 case VNCommand.ToggleFast:
                     SetMode(mode == VNRunMode.Fast ? VNRunMode.Manual : VNRunMode.Fast);
                     break;
@@ -1170,12 +1591,25 @@ namespace Rezonance.VN.Engine
                 WarnOnce("no-quicksave-slot", "ISaveService.QuicksaveSlotId is empty");
                 return;
             }
-            if (save.Save(slot, CaptureState())) VNLog.Info(logArea, "quicksaved to " + slot);
+            if (save.Save(slot, CaptureState()))
+            {
+                VNLog.Info(logArea, "quicksaved to " + slot);
+                deps.View?.Notify("ui.toast.saved");
+            }
+            else deps.View?.Notify("ui.toast.save_failed");
         }
 
         /// <summary>Reads the quickslot; a broken one only warns, the current state stays on screen.</summary>
         public void QuickLoad()
         {
+            // Loading replaces the whole session under the player's feet: an open save, settings or pause screen
+            // keeps showing a state that no longer exists, and a mini-game panel stays on top of the new line.
+            // Saving is still allowed - it changes nothing on screen - so a quick save from the pause menu works.
+            if (deps.Input != null && deps.Input.CaptureUiOnly)
+            {
+                WarnOnce("quickload-modal", "QuickLoad refused: a screen owns the input, close it first");
+                return;
+            }
             var save = deps.Save;
             if (save == null)
             {
@@ -1191,9 +1625,11 @@ namespace Rezonance.VN.Engine
             if (!save.TryLoad(slot, out var state))
             {
                 VNLog.Warn(logArea, "quickload failed from " + slot);
+                deps.View?.Notify("ui.toast.load_failed");
                 return;
             }
             RestoreState(state);
+            deps.View?.Notify("ui.toast.loaded");
         }
 
         // ------------------------------------------------------------------ autosave
@@ -1202,6 +1638,9 @@ namespace Rezonance.VN.Engine
         {
             var save = deps.Save;
             if (save == null) return;
+            // A hop crosses dozens of branches; saving each one would only bury the real landing point, which
+            // SkipToNextChoice writes with force once the walk stops.
+            if (hopToChoice && !force) return;
             var slot = save.AutosaveSlotId;
             if (string.IsNullOrEmpty(slot))
             {

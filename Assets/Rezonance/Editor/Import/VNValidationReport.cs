@@ -19,10 +19,13 @@ namespace Rezonance.VN.Import
         public VNSpeakerSeedResult SpeakerSeed;
         public VNOverlaySeedResult OverlaySeed;
         public VNConditionApplyResult ConditionApply;
+        public VNMenuSeedResult MenuAudit;
         public string SourceSha256 = string.Empty;
         public long SourceBytes;
         public int LocalizationKeys;
         public int RolesStamped;
+        /// <summary>Authored menu rows that were keyed by wording and got their generated ids written back.</summary>
+        public int BindingsPromoted;
         public string Determinism = "not measured";
         public string RuChecksum;
         public readonly List<string> ArtNotes = new List<string>();
@@ -34,7 +37,11 @@ namespace Rezonance.VN.Import
     public static class VNExpectedCounts
     {
         public const int Scenes = 63;
-        public const int Branches = 457;
+        /// <summary>
+        /// 458 "### " headings plus one implicit "(scene intro)" branch per scene (63), see IMPLICIT_BRANCH.
+        /// The 458th is «Камера, из которой никто не вышел» - the scene that brings Рем into the act.
+        /// </summary>
+        public const int Branches = 521;
         public const int Menus = 111;
         public const int Conditionals = 79;
         public const int MiniGames = 12;
@@ -69,7 +76,7 @@ namespace Rezonance.VN.Import
             Line(sb, "| artifact | actual | expected (V9) |");
             Line(sb, "| --- | ---: | ---: |");
             Counter(sb, "scenes (`## `)", scenes, VNExpectedCounts.Scenes);
-            Counter(sb, "branches (`### `)", branches, VNExpectedCounts.Branches);
+            Counter(sb, "branches (`### ` + scene intros)", branches, VNExpectedCounts.Branches);
             Counter(sb, "menu blocks", menus, VNExpectedCounts.Menus);
             Counter(sb, "conditional markers", conditionals, VNExpectedCounts.Conditionals);
             Counter(sb, "mini-game markers", miniGames, VNExpectedCounts.MiniGames);
@@ -81,6 +88,9 @@ namespace Rezonance.VN.Import
             Line(sb, "| localization keys | " + Num(run.LocalizationKeys) + " | - |");
             Line(sb, "| implicit scene-intro branches | " + Num(res.SceneIntroBranches) + " | - |");
             Line(sb, "| fuzzy matched options | " + Num(res.FuzzyMatchedOptions) + " | - |");
+            Line(sb, "| manually bound options | " + Num(res.ManualMatchedOptions) + " | - |");
+            Line(sb, "| options authored as questions | " + Num(res.QuestionOptions) + " | - |");
+            Line(sb, "| question-shaped options awaiting a tick | " + Num(res.QuestionGuesses.Count) + " | - |");
             Line(sb, string.Empty);
             Line(sb, "> ARCHITECTURE.md section 1 quotes 77 conditional markers while V9 has " + Num(conditionals) +
                       "; the source wins, the document line is stale.");
@@ -100,10 +110,12 @@ namespace Rezonance.VN.Import
             WriteResume(sb, res);
             WriteIssues(sb, "## 7. Other parser findings", res, new HashSet<string>(StringComparer.Ordinal)
             {
-                "DUP_ID", "EMPTY_TEXT", "MENU_UNRESOLVED", "RESUME_FALLBACK", "RESUME_NONE"
+                "DUP_ID", "EMPTY_TEXT", "MENU_UNRESOLVED", "RESUME_FALLBACK", "RESUME_NONE", "MENU_BINDING_STALE",
+                "MENU_BINDING_AMBIGUOUS"
             });
             WriteSpeakers(sb, run);
             WriteConditionals(sb, run);
+            WriteMenuBindings(sb, run);
             WriteTools(sb, run);
             WriteTodos(sb, run);
 
@@ -174,7 +186,7 @@ namespace Rezonance.VN.Import
             Line(sb, "## 5. Menu options without a branch");
             Line(sb, string.Empty);
             if (found.Count == 0) Line(sb, "- none: every option resolves to a branch");
-            else for (var i = 0; i < found.Count; i++) Line(sb, found[i]);
+            else for (var i = 0; i < found.Count; i++) Line(sb, "- unresolved (L" + Num(found[i].Line) + ") " + found[i].Text);
             Line(sb, string.Empty);
         }
 
@@ -188,6 +200,23 @@ namespace Rezonance.VN.Import
                 Line(sb, "- the rule worked for every menu: no fallbacks");
             for (var i = 0; i < fallback.Count; i++) Line(sb, "- fallback (L" + Num(fallback[i].Line) + ") " + fallback[i].Text);
             for (var i = 0; i < none.Count; i++) Line(sb, "- no resume at all (L" + Num(none[i].Line) + ") " + none[i].Text);
+
+            // The rule above assumes every option is a step. An option that only asks something should hand the
+            // same menu back, and the act text does not say which is which - the flag is authored per option in
+            // Rezonance/Menu Binder, and this block says how many the author still has to look at.
+            Line(sb, string.Empty);
+            Line(sb, "- options authored as questions (answer returns to the menu): " + Num(res.QuestionOptions));
+            Line(sb, "- labels that read as a question and are not authored yet: " + Num(res.QuestionGuesses.Count));
+            for (var i = 0; i < res.QuestionGuesses.Count && i < 60; i++)
+            {
+                var id = res.QuestionGuesses[i];
+                int line;
+                res.OptionLines.TryGetValue(id, out line);
+                Line(sb, "  - L" + Num(line) + " " + id);
+            }
+            if (res.QuestionGuesses.Count > 60) Line(sb, "  - (+ " + Num(res.QuestionGuesses.Count - 60) + " more)");
+            Line(sb, "> Reading is a heuristic on the wording (\"ask\", \"clarify\", a trailing \"?\"); nothing about the");
+            Line(sb, "> flow changes until the option is ticked in the Menu Binder and the act is reimported.");
             Line(sb, string.Empty);
         }
 
@@ -237,6 +266,8 @@ namespace Rezonance.VN.Import
             if (map != null)
             {
                 Line(sb, "- new rows seeded: " + Num(map.NewRows) + ", existing rows refreshed: " + Num(map.RefreshedRows));
+                if (map.RepairedRows > 0)
+                    Line(sb, "- rows that had no identity and got one from the named cast: " + Num(map.RepairedRows));
                 if (map.NewLabels.Count > 0)
                 {
                     Line(sb, "- seeded:");
@@ -273,7 +304,9 @@ namespace Rezonance.VN.Import
             if (apply != null)
             {
                 Line(sb, "- bound by the bindings file: " + Num(apply.Bound));
-                Line(sb, "- defaulted to \"true\": " + Num(apply.DefaultedTrue));
+                Line(sb, "- markers defaulted to \"true\": " + Num(apply.DefaultedTrue));
+                if (apply.DefaultedNodes != apply.DefaultedTrue)
+                    Line(sb, "- lines opened by those markers (they share one token): " + Num(apply.DefaultedNodes));
                 if (apply.UnboundIds.Count > 0)
                 {
                     Line(sb, "- without a binding:");
@@ -289,6 +322,34 @@ namespace Rezonance.VN.Import
             Line(sb, string.Empty);
         }
 
+        static void WriteMenuBindings(StringBuilder sb, VNImportRun run)
+        {
+            var audit = run.MenuAudit;
+            Line(sb, "## 10. Menu option bindings");
+            Line(sb, string.Empty);
+            Line(sb, "- authored file: `" + run.Settings.MenuBindingsPath + "` (Rezonance/Menu Binder edits it, the importer applies it)");
+            if (audit == null)
+            {
+                Line(sb, "- audit missing: the run did not reach the menu pass");
+                Line(sb, string.Empty);
+                return;
+            }
+            Line(sb, "- options: " + Num(audit.Options) + ", resolved by the title ladder: " +
+                      Num(audit.Options - audit.Unresolved - audit.Authored) + ", fuzzy: " + Num(audit.Fuzzy) +
+                      ", authored: " + Num(audit.Authored) + " (of them " + Num(audit.ByWording) +
+                      " matched by wording), unresolved: " + Num(audit.Unresolved));
+            Line(sb, "- bindings with a target: " + Num(audit.NonEmptyRows) + ", stale (option id gone): " +
+                      Num(audit.Stale) + ", unused (wording no longer in the source): " + Num(audit.UnusedRows) +
+                      ", ids written back this pass: " + Num(run.BindingsPromoted));
+            for (var i = 0; i < audit.StaleIds.Count; i++) Line(sb, "  - stale " + audit.StaleIds[i]);
+            for (var i = 0; i < audit.UnusedRowText.Count; i++) Line(sb, "  - unused " + audit.UnusedRowText[i]);
+            var stale = Collect(run.Parse, "MENU_BINDING_STALE");
+            for (var i = 0; i < stale.Count; i++) Line(sb, "  - L" + Num(stale[i].Line) + " " + stale[i].Text);
+            var ambiguous = Collect(run.Parse, "MENU_BINDING_AMBIGUOUS");
+            for (var i = 0; i < ambiguous.Count; i++) Line(sb, "  - L" + Num(ambiguous[i].Line) + " " + ambiguous[i].Text);
+            Line(sb, string.Empty);
+        }
+
         static int CountKind(VNParseResult res, VNNodeKind kind)
         {
             var n = 0;
@@ -299,7 +360,7 @@ namespace Rezonance.VN.Import
 
         static void WriteTools(StringBuilder sb, VNImportRun run)
         {
-            Line(sb, "## 10. Asset tools");
+            Line(sb, "## 11. Asset tools");
             Line(sb, string.Empty);
             if (run.OverlaySeed != null)
             {
@@ -316,7 +377,7 @@ namespace Rezonance.VN.Import
 
         static void WriteTodos(StringBuilder sb, VNImportRun run)
         {
-            Line(sb, "## 11. TODO(contract) and assumptions");
+            Line(sb, "## 12. TODO(contract) and assumptions");
             Line(sb, string.Empty);
             if (run.ContractTodos.Count == 0) Line(sb, "- none");
             for (var i = 0; i < run.ContractTodos.Count; i++) Line(sb, "- " + run.ContractTodos[i]);

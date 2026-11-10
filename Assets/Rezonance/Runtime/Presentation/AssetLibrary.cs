@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - key based asset access over Resources with deterministic placeholders.
+﻿// REZONANCE VN ENGINE - key based asset access over Resources with deterministic placeholders.
 // Paths follow ARCHITECTURE.md 4.1 and are given WITHOUT the "Resources/" prefix.
 // A missing asset never returns null and never throws: callers get a stable placeholder plus one warning.
 using System;

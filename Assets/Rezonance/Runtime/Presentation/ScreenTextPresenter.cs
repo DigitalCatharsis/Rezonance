@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - diegetic on-screen text plate (the backtick lines of the script).
+﻿// REZONANCE VN ENGINE - diegetic on-screen text plate (the backtick lines of the script).
 // Builds its own plate inside the ScreenTextLayer rect handed over by the UI module.
 using System;
 using Rezonance.VN.Core;

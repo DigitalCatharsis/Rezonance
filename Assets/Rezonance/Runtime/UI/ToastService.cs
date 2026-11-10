@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - toast notifications (UI module).
+﻿// REZONANCE VN ENGINE - toast notifications (UI module).
 // Short, queued, non-blocking messages ("saved", "loaded", "load failed"). The host CanvasGroup
 // never intercepts raycasts, so a toast cannot eat an advance tap.
 using System;
@@ -16,6 +16,12 @@ namespace Rezonance.VN.UI
     {
         private const string Area = "toast";
         private const int MaxVisible = 3;
+
+        /// <summary>
+        /// Waiting messages kept after the screen is full. The cap is what stops a held key or a failing save loop
+        /// from building an endless queue the player would still be reading a minute later.
+        /// </summary>
+        private const int MaxPending = 8;
 
         /// <summary>Live instance created together with the canvas.</summary>
         public static ToastService Instance { get; private set; }
@@ -89,7 +95,7 @@ namespace Rezonance.VN.UI
             vlg.padding = new RectOffset(0, 0, 0, 0);
             vlg.childAlignment = TextAnchor.UpperCenter;
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
             vlg.childForceExpandWidth = false;
             vlg.childForceExpandHeight = false;
 
@@ -163,12 +169,19 @@ namespace Rezonance.VN.UI
                 visible[visible.Count - 1].remaining = item.seconds;
                 return;
             }
-            if (visible.Count >= MaxVisible) pending.Enqueue(item);
+            if (visible.Count >= MaxVisible)
+            {
+                while (pending.Count >= MaxPending) pending.Dequeue();
+                pending.Enqueue(item);
+            }
             else ShowNow(item);
         }
 
         private void ShowNow(Pending item)
         {
+            // The message is announced, not only written: the "_failed" suffix of the ui.toast canon decides
+            // between the good-news and the bad-news click, so the player hears a save that did not happen.
+            UiSounds.Toast(item.key);
             var row = Acquire();
             row.text.text = item.raw;
             row.remaining = item.seconds;
@@ -204,7 +217,7 @@ namespace Rezonance.VN.UI
             row.text = UIBuilder.CreateText(rowRt, "Text", UiStyle.CaptionFontSize + 2f, UiStyle.Text, true);
             UIBuilder.Stretch(row.text.rectTransform, 24f, 24f, 8f, 8f);
             row.text.alignment = TextAlignmentOptions.MidlineLeft;
-            row.text.overflowMode = TextOverflowModes.Shrink;
+            UIBuilder.ShrinkToFit(row.text);
             row.rect.localScale = Vector3.one;
             return row;
         }

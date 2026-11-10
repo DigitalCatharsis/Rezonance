@@ -1,7 +1,8 @@
-// REZONANCE VN ENGINE - single source of UI design tokens (UI module).
+﻿// REZONANCE VN ENGINE - single source of UI design tokens (UI module).
 // Every colour, size and spacing the interface uses lives here; other UI files must not hardcode
 // palette constants. Direction: dark clinical bunker panel, SIGNALIS-flavoured cold accent.
 using UnityEngine;
+using UnityEngine.UI;
 using Rezonance.VN.Core;
 
 namespace Rezonance.VN.UI
@@ -85,14 +86,32 @@ namespace Rezonance.VN.UI
         /// <summary>Padding inside a panel.</summary>
         public const float PanelPadding = 24f;
 
-        /// <summary>Dialogue body size; clamped to 36..44 by DialogueScreen.</summary>
+        /// <summary>Dialogue body size; clamped to 30..44 by DialogueScreen.</summary>
         public const float DialogueFontSize = 38f;
 
-        /// <summary>Smallest allowed dialogue size.</summary>
-        public const float DialogueFontSizeMin = 36f;
+        /// <summary>
+        /// Smallest dialogue size the text-size setting can ask for. The band holds six lines at the reference
+        /// size, so the scale can only go down as far as the reader needs: 30 px keeps a long Cyrillic line
+        /// inside the panel.
+        /// </summary>
+        public const float DialogueFontSizeMin = 30f;
 
         /// <summary>Largest allowed dialogue size.</summary>
         public const float DialogueFontSizeMax = 44f;
+
+        /// <summary>
+        /// Floor the dialogue label may fall to on its own when a paragraph needs more lines than the band
+        /// holds. Under it a Cyrillic line stops being comfortable to read, and a line that overflows by one is
+        /// the cheaper failure than text nobody can read.
+        /// <para>
+        /// Measured with the shipped font in the shipped band (328 px, 304 between the margins, 8 px line
+        /// spacing): 360 characters are six lines at the full 38 px; 470 need 35.8; 620 need 31.3; 900 need
+        /// 25.6; Act I's longest single paragraph, the 1249-character narration opening of «Вход не для них»,
+        /// needs 22.7. The floor therefore sits just under the deepest real need: every paragraph the act
+        /// contains is painted whole inside the box, and nothing has to scroll, page or be cut.
+        /// </para>
+        /// </summary>
+        public const float DialogueFontSizeFitMin = 22f;
 
         /// <summary>Speaker plate font.</summary>
         public const float SpeakerFontSize = 30f;

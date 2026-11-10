@@ -1,9 +1,10 @@
-// REZONANCE VN ENGINE - safe area adapter (UI module).
+﻿// REZONANCE VN ENGINE - safe area adapter (UI module).
 // The canvas root rect is driven by Unity in Screen Space Overlay, so the insets are applied to the
 // fixed layer roots of ARCHITECTURE.md 9.6. On desktop Screen.safeArea equals the display, which
 // makes this a no-op; on a 20:9 phone with a notch it pulls every layer inside the visible area.
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Rezonance.VN.UI
 {

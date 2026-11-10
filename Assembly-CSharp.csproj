@@ -65,8 +65,12 @@
     <Analyzer Include="E:\UnityEngine\6000.6.0f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Rezonance\Runtime\Bootstrap\GameBootstrap.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\ToastService.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Presentation\VNVoiceScore.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNTextMarkup.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PresentationRoot.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNCharacterRoster.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PortraitDirector.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\VNRuntimeDependencies.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\UiRouter.cs" />
@@ -76,17 +80,21 @@
     <Compile Include="Assets\Rezonance\Runtime\UI\DialogueScreen.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Services\SaveService.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNDataV2.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNInputContract.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\GlossaryScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\FlagLedger.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Services\SettingsStore.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNIds.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\UI\VNControlsTable.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PortraitEmotionResolver.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\UI\HelpScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\SettingsScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\MainMenuScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\UIBuilder.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PresentationUi.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\ConditionEvaluator.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNStageOverlay.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\Backlog.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\ChoiceScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\Typewriter.cs" />
@@ -102,16 +110,49 @@
     <Compile Include="Assets\Rezonance\Runtime\Engine\VNInput.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\PauseMenuScreen.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Services\LocalizationService.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNActProjector.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\VNRuntime.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\AssetLibrary.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\SaveLoadScreen.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\UI\UiSounds.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Presentation\VoiceBlipPlayer.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Bootstrap\VNContent.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNSpeakerMap.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\BackdropDirector.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNData.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets\Rezonance\Reports\act1_json_fingerprint.txt" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditor.uss" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SpaceWarp.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
+    <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorLight.uss" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SpaceWarp.shader" />
+    <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD SpaceWarp.shader" />
+    <None Include="Assets\Rezonance\Localization\ui_keys_missing.txt" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
+    <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorDark.uss" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD SpaceWarp.shader" />
+    <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -742,12 +783,12 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Mono.Cecil">
-      <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Android.Types">
@@ -1454,10 +1495,6 @@
       <HintPath>Library\ScriptAssemblies\Unity.Profiling.Core.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.RenderPipelines.GPUDriven.Runtime">
-      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.GPUDriven.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="MCPForUnity.Editor">
       <HintPath>Library\ScriptAssemblies\MCPForUnity.Editor.dll</HintPath>
       <Private>False</Private>
@@ -1468,6 +1505,10 @@
     </Reference>
     <Reference Include="Unity.VisualScripting.State.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.GPUDriven.Runtime">
+      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.GPUDriven.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime">

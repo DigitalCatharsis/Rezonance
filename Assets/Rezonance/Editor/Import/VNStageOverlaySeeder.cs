@@ -15,6 +15,8 @@ namespace Rezonance.VN.Import
     {
         public int NewSceneRows;
         public int NewMiniGameRows;
+        /// <summary>Rows whose derived mini game id changed, for example after the id scheme gained the scene part.</summary>
+        public int RefreshedMiniGameIds;
         public int TouchedSceneRows;
         public readonly List<string> MiniGameIds = new List<string>();
     }
@@ -27,6 +29,7 @@ namespace Rezonance.VN.Import
         {
             var overlay = AssetDatabase.LoadAssetAtPath<VNStageOverlay>(assetPath);
             if (overlay != null) return overlay;
+            VNAssetRepair.ReplaceUnresolvedAsset(assetPath);
             overlay = ScriptableObject.CreateInstance<VNStageOverlay>();
             overlay.name = "VNStageOverlay";
             AssetDatabase.CreateAsset(overlay, assetPath);
@@ -80,7 +83,19 @@ namespace Rezonance.VN.Import
                         var node = branch.nodes[n];
                         if (node == null || node.kind != VNNodeKind.MiniGame) continue;
                         var miniGameId = VNImportNaming.MiniGameId(node.id);
-                        if (FindRow(overlay, VNMatchKind.Node, node.id) != null) continue;
+                        var existing = FindRow(overlay, VNMatchKind.Node, node.id);
+                        if (existing != null)
+                        {
+                            // The id is derived, so a scheme change has to reach the rows that already exist;
+                            // an old row would otherwise keep a stale id and the flag of a different puzzle.
+                            if (existing.miniGameId != miniGameId)
+                            {
+                                existing.miniGameId = miniGameId;
+                                result.RefreshedMiniGameIds++;
+                                EditorUtility.SetDirty(overlay);
+                            }
+                            continue;
+                        }
                         overlay.UpsertRow(new VNStageCueRow
                         {
                             match = VNMatchKind.Node,

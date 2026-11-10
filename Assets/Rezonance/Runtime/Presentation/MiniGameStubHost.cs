@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - modal stub host for the "[Mini-igra]" markers.
+﻿// REZONANCE VN ENGINE - modal stub host for the "[Mini-igra]" markers.
 // The prototype ships no real games: Launch shows a modal panel and waits for its button.
 using System;
 using System.Collections.Generic;
@@ -36,6 +36,9 @@ namespace Rezonance.VN.Presentation
 
         private readonly Dictionary<string, Action<string, Action<bool>>> games =
             new Dictionary<string, Action<string, Action<bool>>>(StringComparer.Ordinal);
+
+        // Ids the script references without a real game behind them; they play the stub panel.
+        private readonly HashSet<string> stubs = new HashSet<string>(StringComparer.Ordinal);
 
         private readonly AssetLibrary assets;
         private Func<string, string> localize;
@@ -168,10 +171,45 @@ namespace Rezonance.VN.Presentation
             if (!string.IsNullOrEmpty(miniGameId)) games.Remove(miniGameId);
         }
 
-        /// <summary>False for every id until a real game registers itself.</summary>
+        /// <summary>
+        /// Declares an id that the script references but no real game implements yet. Has() answers true so the
+        /// engine reaches Launch() and the player gets the stub panel instead of a silent skip, and the solved
+        /// flag is written like a real game would write it.
+        /// </summary>
+        public void RegisterStub(string miniGameId)
+        {
+            if (string.IsNullOrEmpty(miniGameId)) return;
+            stubs.Add(miniGameId);
+        }
+
+        /// <summary>Forgets a stub declaration; the id becomes unknown again unless a real game registered.</summary>
+        public void UnregisterStub(string miniGameId)
+        {
+            if (!string.IsNullOrEmpty(miniGameId)) stubs.Remove(miniGameId);
+        }
+
+        /// <summary>Declared stub ids, sorted so a report or a test can compare them deterministically.</summary>
+        public List<string> StubIds
+        {
+            get
+            {
+                var list = new List<string>(stubs);
+                list.Sort(StringComparer.Ordinal);
+                return list;
+            }
+        }
+
+        /// <summary>Drops every stub declaration (real registrations stay). Used when a new act is loaded.</summary>
+        public void ClearStubs()
+        {
+            stubs.Clear();
+        }
+
+        /// <summary>True for a registered game or for an id the script declared as a stub.</summary>
         public bool Has(string miniGameId)
         {
-            return !string.IsNullOrEmpty(miniGameId) && games.ContainsKey(miniGameId);
+            if (string.IsNullOrEmpty(miniGameId)) return false;
+            return games.ContainsKey(miniGameId) || stubs.Contains(miniGameId);
         }
 
         /// <summary>

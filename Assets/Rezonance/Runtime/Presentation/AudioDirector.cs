@@ -1,5 +1,5 @@
-// REZONANCE VN ENGINE - four bus audio with unscaled-time fades.
-// Music and ambience crossfade between two sources, sfx uses a small pool, voice is single shot.
+﻿// REZONANCE VN ENGINE - four bus audio with unscaled-time fades.
+// Music and ambience crossfade between two sources, sfx uses a small pool, voice uses a plucked-string pool.
 using System;
 using System.Collections.Generic;
 using Rezonance.VN.Core;
@@ -18,6 +18,13 @@ namespace Rezonance.VN.Presentation
 
         private const string LogArea = "audio";
         private const int SfxPoolSize = 4;
+
+        /// <summary>
+        /// Voices are plucked strings now, not beeps: a note rings for 120-235 ms while the next one arrives
+        /// every ~75 ms, so a line is a small arpeggio of overlapping strings. One slot would cut every ring
+        /// short, which is what a real instrument does not do.
+        /// </summary>
+        public const int VoicePoolSize = 6;
 
         private static readonly VNAudioBus[] BusOrder =
         {
@@ -91,8 +98,8 @@ namespace Rezonance.VN.Presentation
             if (channel == null) return;
 
             var seconds = fadeSeconds > 0f ? fadeSeconds : (channel.Crossfade ? DefaultFadeSeconds : 0f);
-            // TODO(contract): AudioCue carries no loop flag (VNAudioRow.loop is dropped by the overlay merge),
-            // so music and ambience loop unless the caller explicitly passes loop = false with a stop cue.
+            // Music and ambience loop unless the authored row turned it off (AudioCue.loop);
+            // sfx and voice only loop when a caller explicitly asks for it.
             var shouldLoop = loop || channel.Crossfade;
 
             if (channel.Crossfade)
@@ -111,13 +118,11 @@ namespace Rezonance.VN.Presentation
             }
 
             // sfx and voice: single shot, no looping unless the caller insists.
+            // Voice used to kill its other slots on every note, which stopped each pluck mid-ring; with a
+            // string bank the notes of a line have to overlap, so the only limit is the pool itself -
+            // PickFreeSlot steals the oldest ring when a fast line outruns it.
             var free = channel.PickFreeSlot();
             Start(channel, free, cueId, shouldLoop, seconds);
-            if (bus == VNAudioBus.Voice)
-            {
-                for (var i = 0; i < channel.Slots.Length; i++)
-                    if (i != free) Fade(channel, i, 0f, 0f, true);
-            }
         }
 
         /// <summary>Stops every cue on a bus with a fade.</summary>
@@ -323,7 +328,8 @@ namespace Rezonance.VN.Presentation
             var go = new GameObject(ElementName + "_" + bus.ToString().ToLowerInvariant());
             if (parent != null) go.transform.SetParent(parent, false);
 
-            var slotCount = bus == VNAudioBus.Sfx ? SfxPoolSize : bus == VNAudioBus.Voice ? 1 : 2;
+            var slotCount = bus == VNAudioBus.Sfx ? SfxPoolSize
+                            : bus == VNAudioBus.Voice ? VoicePoolSize : 2;
             var slots = new Slot[slotCount];
             for (var i = 0; i < slotCount; i++)
             {

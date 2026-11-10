@@ -23,8 +23,14 @@ namespace Rezonance.VN.Engine
         /// <summary>Portrait layer.</summary>
         public IPortraitDirector Portraits;
 
+        /// <summary>Delivery brief to portrait variant; null = every line shows the staged default pose.</summary>
+        public IVNEmotionResolver Emotions;
+
         /// <summary>Audio buses.</summary>
         public IAudioDirector Audio;
+
+        /// <summary>Beep speech for the typewriter; null = lines reveal in silence.</summary>
+        public IVoiceBlips Voices;
 
         /// <summary>Diegetic on-screen text layer.</summary>
         public IScreenTextPresenter ScreenText;
@@ -56,8 +62,18 @@ namespace Rezonance.VN.Engine
         /// <summary>Lists the fields that are null. Optional services only warn; Registry is required.</summary>
         public string Missing()
         {
+            return Missing(true);
+        }
+
+        /// <summary>
+        /// Same list without the view: a composition root that constructs the screens after the machine (which is
+        /// what GameBootstrap does, because the dialogue screen needs the runtime) would otherwise be warned about
+        /// a dependency it is about to supply.
+        /// </summary>
+        public string Missing(bool viewIncluded)
+        {
             var s = new System.Text.StringBuilder(96);
-            Append(s, "View", View);
+            if (viewIncluded) Append(s, "View", View);
             Append(s, "Localizer", Localizer);
             Append(s, "Overlay", Overlay);
             Append(s, "Backdrop", Backdrop);

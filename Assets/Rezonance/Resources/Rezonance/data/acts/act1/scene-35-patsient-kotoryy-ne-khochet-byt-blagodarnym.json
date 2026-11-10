@@ -1,0 +1,1498 @@
+{
+ "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym",
+ "title": "Пациент, который не хочет быть благодарным",
+ "location": "loc.proceduralnaya",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro",
+   "title": "(scene intro) Пациент, который не хочет быть благодарным",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r001",
+     "kind": "Remark",
+     "text": "Перед уходом из Аннекса мужчина, с которым работала Агата, просит поговорить с Вами без неё. Его зовут Терен. Он не хочет идти с группой и не хочет, чтобы его спасали.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_monitor-hum",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_teren",
+       "stop": false
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r002",
+     "kind": "Remark",
+     "text": "Он говорит это в дверь, не поворачивая головы: он сидит на кушетке и держит забинтованную руку на колене, потому что сам не умеет оценить, слабо ли затянута повязка.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она сказала, что вы можете помочь мне выйти отсюда.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она сказала, что может помочь нам уйти.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот. Даже сейчас вы говорите о себе.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r003",
+     "kind": "Remark",
+     "text": "Вам нечего возразить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я пришёл сюда сам. После процедуры я перестал просыпаться от паники. Я снова мог работать. Я перестал орать на сестру. Потом она снова приходит домой пьяная и бьёт меня, а я стою и ничего не чувствую. Я говорил Агате. Она отвечала, что адаптация займёт время.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты хочешь, чтобы она ответила за это?",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она смотрит на меня, будто я испортился и надо решить, можно ли ещё пользоваться. А я иногда хочу, чтобы она снова орала. Тогда я хотя бы понимал, что происходит.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r004",
+     "kind": "Remark",
+     "text": "Он достаёт из кармана чайную ложку, держит её в кулаке и убирает обратно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В карте у меня стоит \"стабильный\". Я это слово теперь слышу, когда мою посуду.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro.d007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu",
+   "title": "Что ответить Терену",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.chto-znachit-pomoch.intro"
+     },
+     "options": [
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o1",
+       "label": "Ты хочешь, чтобы мы помогли тебе найти сестру?",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o1",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o2",
+       "label": "Ты хочешь вернуть прежние чувства, даже если вернётся паника?",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o2",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o3",
+       "label": "Ты хочешь, чтобы Агата ушла?",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o3",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o4",
+       "label": "Идёшь с нами?",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o4",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o5",
+       "label": "Позвать Агату.",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o5",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o6",
+       "label": "Попрощаться и не вмешиваться.",
+       "goto": {
+        "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o6",
+        "chosen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001",
+        "menu.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru",
+   "title": "«Ты хочешь, чтобы мы помогли тебе найти сестру?»",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. Если найдёте её, не говорите, что я просил. Я не хочу, чтобы она подумала, что я опять без неё не могу.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если она сама спросит?",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда пусть спросит.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты ей звонил?",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Два раза. Один раз она подняла. Сказала: \"Ты же в порядке, вот и хорошо\". И положила.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.r001",
+     "kind": "Remark",
+     "text": "Глория больше не спрашивает. Она записывает что-то на обратной стороне банки из-под еды — не имя, потом она сотрёт.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.r002",
+     "kind": "Remark",
+     "text": "Вы успеваете увидеть только начало строки и маршрут: не адрес, а номер кольца и номер рейса. Глория замечает, что Вы смотрите, и переворачивает банку дном к Вам.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.r002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У него есть хотя бы автобус.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli",
+   "title": "«Ты хочешь вернуть прежние чувства, даже если вернётся паника?»",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хочу. И боюсь. Я помню, что паника была ужасной. Я также помню, что она предупреждала меня, когда что-то было не так. Теперь я не знаю, когда надо уходить, а когда я просто терплю.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Агата может это вернуть?",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она говорит, что нет. Я ей верю. Она единственная, кто говорит мне \"нет\" прямо.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тебе нужен врач.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне нужен кто-то, кто спросит, хочу ли я. Она спрашивает. Только она спрашивает дважды, и я не знаю, кому из нас это нужнее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.r001",
+     "kind": "Remark",
+     "text": "Ирена садится на край ящика напротив него. Она слушает до конца и не поправляет повязку, к которой уже тянулась.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты держишь ложку в руке, когда говоришь про сестру. Я это заметила.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d006"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она мне не мешает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d007"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я и не говорю, что мешает.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli.d008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla",
+   "title": "«Ты хочешь, чтобы Агата ушла?»",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не хочу, чтобы она исчезла. Хочу, чтобы она перестала называть это помощью, пока не спросит меня.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она сегодня спросила.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сегодня здесь стреляли. Сегодня легко спрашивать.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.r001",
+     "kind": "Remark",
+     "text": "Он говорит это спокойно, без обиды, и это хуже, чем обида. Глория в дверях процедурной не находит, что ответить, и ответ находит Терен.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы ведь тоже сегодня спросили. Я не помню, чтобы Вам было легко.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami",
+   "title": "«Идёшь с нами?»",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Здесь небезопасно.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Здесь моя карта, моя кушетка и мой вторник. Вы предлагаете мне пойти туда, где у меня ничего этого нет, потому что вам так удобнее.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нам не удобнее.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда тем более.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.r001",
+     "kind": "Remark",
+     "text": "Он говорит это без злости. Он просто не идёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.r002",
+     "kind": "Remark",
+     "text": "Он кладёт ложку на колено и показывает головой один раз: нет. Повторять он не собирается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu",
+   "title": "Позвать Агату",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r001",
+     "kind": "Remark",
+     "text": "Вы открываете дверь в приёмную. Агата входит не сразу: входит не спеша, так, чтобы никто не принял её скорость за испуг.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вернуть не могу. Могу собрать записи. Выбирать за тебя не буду.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему я должен верить тебе?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не должен.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо. Тогда оставь мне документы и уходи.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r002",
+     "kind": "Remark",
+     "text": "Агата достаёт из сумки то, что может отдать: бумажную копию трёх страниц, направление к специалисту, который ещё принимает, и номер архивного запроса, по которому Терен может сам поднять свою карту. Она кладёт это на кушетку, а не в руку.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запрос могут держать шесть недель. Если откажут, пришлют номер отказа. По нему можно подать жалобу. Её тоже будут рассматривать шесть недель.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты это серьёзно?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d006"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Серьёзнее не бывает.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.d007"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r003",
+     "kind": "Remark",
+     "text": "Она выходит. Терен садится на кушетку, перекладывает три страницы, чтобы края совпадали, и прижимает уголок ложкой.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.c001",
+     "kind": "Conditional",
+     "text": "Если Вы предлагали ему идти с Вами:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы предлагали ему идти с Вами:",
+      "binding": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.c001"
+     }
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r004",
+     "kind": "Remark",
+     "text": "Он отказывается. Вы уходите, и он не выходит провожать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r004"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы предлагали ему идти с Вами:",
+      "binding": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu.r004"
+     }
+    }
+   ]
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya",
+   "title": "Попрощаться и не вмешиваться",
+   "nodes": [
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы уходим. Береги себя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вам легко. У вас тут нет вторника.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d003"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Идите.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d004"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r001",
+     "kind": "Remark",
+     "text": "Он пожимает Вам руку — коротко, чуть сильнее, чем нужно. Потом отходит к кушетке и садится.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r001"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r002",
+     "kind": "Remark",
+     "text": "Глория оборачивается уже в дверях.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r002"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы его бросаем.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d005"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы его не забираем. Он сам остался.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.d006"
+     ]
+    },
+    {
+     "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r003",
+     "kind": "Remark",
+     "text": "О его сестре Вы не спросили ни слова, хотя она уже была в этом разговоре. Вещи остались при Вас. Он сидит на своей кушетке, в своём вторнике — там, где сам хотел остаться.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_monitor-hum",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_teren",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya.r003"
+     ]
+    }
+   ]
+  }
+ ]
+}

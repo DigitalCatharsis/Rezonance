@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - settings persistence (UI/services module).
+﻿// REZONANCE VN ENGINE - settings persistence (UI/services module).
 // JsonUtility DTO on Application.persistentDataPath. Loading is tolerant: a broken or unknown file
 // yields defaults instead of an exception (ARCHITECTURE.md sections 6 and 10).
 using System;
@@ -165,11 +165,15 @@ namespace Rezonance.VN.Services
             s.ambienceVolume = Clamp01(s.ambienceVolume);
             s.sfxVolume = Clamp01(s.sfxVolume);
             s.voiceVolume = Clamp01(s.voiceVolume);
-            s.textSpeedCps = Clamp(s.textSpeedCps, 0f, 400f);
+            // Same ceiling the settings slider offers: a value above it could only ever be typed faster than the
+            // eye reads, and a stored 200 next to a handle parked at the top of the bar looked like a control
+            // that ignored the player.
+            s.textSpeedCps = Clamp(s.textSpeedCps, 0f, VNSettings.MaxTextSpeedCps);
             s.autoNodeDelaySeconds = Clamp(s.autoNodeDelaySeconds, 0.1f, 20f);
             s.autoReadDelaySeconds = Clamp(s.autoReadDelaySeconds, 0f, 20f);
             s.backlogMaxEntries = (int)Clamp(s.backlogMaxEntries, 20f, 5000f);
             s.portraitDimming = Clamp01(s.portraitDimming);
+            s.textScale = Clamp(s.textScale, 0.8f, 1.15f);
             return s;
         }
 

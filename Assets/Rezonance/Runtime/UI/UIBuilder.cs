@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - runtime UI factory (UI module).
+﻿// REZONANCE VN ENGINE - runtime UI factory (UI module).
 // There are no prefabs in the project: every element is built here in code, so the interface needs
 // no art and no GUID references. See ARCHITECTURE.md 9.6 for the layer contract and 10 for logging.
 using System;
@@ -109,6 +109,22 @@ namespace Rezonance.VN.UI
 
         // ---------------------------------------------------------------- text tables
 
+        /// <summary>
+        /// Localized string with its {0} placeholders filled. Appending the value after the translated row
+        /// instead leaves the token on screen - "Слот {0} 0" - because the tables carry the placeholder.
+        /// </summary>
+        public static string TF(string key, params object[] args)
+        {
+            var text = T(key);
+            if (args == null || args.Length == 0 || string.IsNullOrEmpty(text)) return text;
+            try { return string.Format(System.Globalization.CultureInfo.InvariantCulture, text, args); }
+            catch (FormatException e)
+            {
+                VNLog.Warn(Area, "TF(" + key + ") is not a valid format string: " + e.Message);
+                return text;
+            }
+        }
+
         /// <summary>Localized string for a key; returns the key itself when no localizer is bound.</summary>
         public static string T(string key)
         {
@@ -181,7 +197,8 @@ namespace Rezonance.VN.UI
                 var go = new GameObject(CanvasName, typeof(RectTransform));
                 var uiLayer = LayerMask.NameToLayer("UI");
                 go.layer = uiLayer >= 0 ? uiLayer : 5;
-                UnityEngine.Object.DontDestroyOnLoad(go);
+                // Play mode only: Unity throws outside it, and the self tests build screens in the editor.
+                if (Application.isPlaying) UnityEngine.Object.DontDestroyOnLoad(go);
                 canvas = go.AddComponent<Canvas>();
                 existing = go;
             }
@@ -228,8 +245,62 @@ namespace Rezonance.VN.UI
             return canvas;
         }
 
+        /// <summary>
+        /// Width of the canvas this element sits on, in scaled units (1920 at the reference resolution).
+        /// Computed from the scaler settings rather than from <c>rect</c>, because a layout built during
+        /// Awake has not been laid out yet and would report the design width of an unsized parent.
+        /// </summary>
+        public static float CanvasWidthInUnits(RectTransform relativeTo)
+        {
+            var host = relativeTo != null ? relativeTo.GetComponentInParent<Canvas>() : null;
+            if (host == null) return UiStyle.ReferenceWidth;
+            var root = host.rootCanvas != null ? host.rootCanvas : host;
+            var scaler = root.GetComponent<CanvasScaler>();
+            if (scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
+            {
+                // No scaler (or a constant-pixel one): the canvas rect is the size the children see.
+                var rootRt = root.transform as RectTransform;
+                return rootRt != null && rootRt.rect.width > 1f ? rootRt.rect.width : UiStyle.ReferenceWidth;
+            }
+
+            var reference = scaler.referenceResolution;
+            if (reference.x < 1f) reference.x = UiStyle.ReferenceWidth;
+            if (reference.y < 1f) reference.y = UiStyle.ReferenceHeight;
+            if (Screen.width < 1 || Screen.height < 1) return UiStyle.ReferenceWidth;
+
+            // Mirror ScaleWithScreenSize. Unity interpolates the two screen ratios in the logarithmic domain
+            // (log of width ratio and log of height ratio, lerped by matchWidthOrHeight, then raised back),
+            // not linearly - the two only agree at the reference aspect. Measured on this canvas: a 500x838
+            // Game view with a 1920x1080 scaler at match 0.5 reports scaleFactor 0.4495, which is
+            // sqrt(0.2604 * 0.7759); a linear lerp answers 0.5182, thirteen percent too small a canvas, and
+            // anything fitted to it lands in the wrong place on any screen that is not 16:9.
+            var sx = (float)Screen.width / reference.x;
+            var sy = (float)Screen.height / reference.y;
+            float scale;
+            if (scaler.screenMatchMode == CanvasScaler.ScreenMatchMode.MatchWidthOrHeight)
+            {
+                var match = Mathf.Clamp01(scaler.matchWidthOrHeight);
+                scale = Mathf.Pow(sx, 1f - match) * Mathf.Pow(sy, match);
+            }
+            else if (scaler.screenMatchMode == CanvasScaler.ScreenMatchMode.Expand)
+            {
+                scale = Mathf.Min(sx, sy);
+            }
+            else
+            {
+                scale = Mathf.Max(sx, sy);
+            }
+            // The scaler multiplies by its own pixels-per-unit; the default 100 is a no-op, but a project that
+            // changes it would otherwise get a width the layout never sees.
+            var ppu = scaler.referencePixelsPerUnit <= 0f ? 100f : scaler.referencePixelsPerUnit;
+            scale *= ppu / 100f;
+            if (scale <= 0.0001f) return UiStyle.ReferenceWidth;
+            return Screen.width / scale;
+        }
+
         private static void DontDestroyOnLoadKeep(GameObject go)
         {
+            if (!Application.isPlaying) return;
             try { UnityEngine.Object.DontDestroyOnLoad(go); }
             catch (Exception e) { VNLog.Warn(Area, "DontDestroyOnLoad skipped: " + e.Message); }
         }
@@ -246,9 +317,14 @@ namespace Rezonance.VN.UI
             }
 
             var stale = GameObject.Find("EventSystem");
-            if (stale != null && stale.GetComponent<EventSystem>() != null)
+            var found = stale == null ? null : stale.GetComponent<EventSystem>();
+            if (found != null)
             {
-                EventSystem.current = stale.GetComponent<EventSystem>();
+                // The registry EventSystem.current checks itself against is filled in OnEnable, which never runs
+                // in Edit mode - assigning there logs "Failed setting EventSystem.current to unknown EventSystem"
+                // every time an editor tool touches the UI. Nothing in Edit mode needs the pointer running, so
+                // the reuse stays a play-mode thing.
+                if (Application.isPlaying) EventSystem.current = found;
             }
             else
             {
@@ -401,7 +477,8 @@ namespace Rezonance.VN.UI
                 tex.Apply();
                 var b = (float)(size / 2 - radius);
                 roundedSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f,
-                                              new Vector4(b, b, b, b), "vn_round_panel");
+                                              0u, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+                roundedSprite.name = "vn_round_panel";
                 roundedSprite.hideFlags = HideFlags.DontUnloadUnusedAsset;
                 return roundedSprite;
             }
@@ -425,7 +502,8 @@ namespace Rezonance.VN.UI
                     }
                 }
                 tex.Apply();
-                chevronSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, Vector4.zero, "vn_chevron");
+                chevronSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect, Vector4.zero);
+                chevronSprite.name = "vn_chevron";
                 chevronSprite.hideFlags = HideFlags.DontUnloadUnusedAsset;
                 return chevronSprite;
             }
@@ -452,7 +530,7 @@ namespace Rezonance.VN.UI
             var tmp = rt.gameObject.AddComponent<TextMeshProUGUI>();
             tmp.fontSize = size;
             tmp.color = color;
-            tmp.enableWordWrapping = wordWrap;
+            tmp.textWrappingMode = wordWrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             tmp.overflowMode = TextOverflowModes.Overflow;
             tmp.alignment = TextAlignmentOptions.MidlineLeft;
             tmp.richText = false;
@@ -503,12 +581,15 @@ namespace Rezonance.VN.UI
 
             var label = CreateText(rt, "Text", UiStyle.LabelFontSize, UiStyle.Text, true);
             label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.overflowMode = TextOverflowModes.Shrink;
-            label.enableWordWrapping = false;
+            ShrinkToFit(label);
+            label.textWrappingMode = TextWrappingModes.NoWrap;
             label.margin = new Vector4(20f, 8f, 20f, 8f);
             if (isKey) BindLocalized(label, text); else label.text = text ?? string.Empty;
 
             btn.onClick.AddListener(() => Safe(name, onClick));
+            // Every button in the game gets its press sound from here rather than from a call site that could
+            // forget it: a silent click reads as a dead control, which is the worst thing an interface can say.
+            UiSounds.EnsureClick(rt.gameObject);
             return btn;
         }
 
@@ -532,7 +613,7 @@ namespace Rezonance.VN.UI
             SetRect(caption.rectTransform, new Vector2(0, 0.55f), new Vector2(0.6f, 1f), new Vector2(0, 0.5f),
                     Vector2.zero, new Vector2(-8f, 0f));
             caption.alignment = TextAlignmentOptions.MidlineLeft;
-            caption.overflowMode = TextOverflowModes.Shrink;
+            ShrinkToFit(caption);
 
             valueLabel = CreateText(row, "Value", UiStyle.LabelFontSize, UiStyle.Accent, false);
             SetRect(valueLabel.rectTransform, new Vector2(0.6f, 0.55f), new Vector2(1f, 1f), new Vector2(1f, 0.5f),
@@ -579,6 +660,7 @@ namespace Rezonance.VN.UI
             slider.wholeNumbers = false;
             slider.colors = UiStyle.ButtonColors(UiStyle.PanelRaised);
             slider.onValueChanged.AddListener(v => Safe(sliderRt.name, () => onChange?.Invoke(v)));
+            UiSounds.EnsureSliderCommit(sliderRt.gameObject);
             return slider;
         }
 
@@ -600,7 +682,7 @@ namespace Rezonance.VN.UI
             var caption = CreateLabel(key, root, UiStyle.LabelFontSize, UiStyle.Text, false);
             caption.name = "Label";
             caption.alignment = TextAlignmentOptions.MidlineLeft;
-            caption.overflowMode = TextOverflowModes.Shrink;
+            ShrinkToFit(caption);
             caption.margin = new Vector4(20f, 4f, 40f, 4f);
 
             var arrow = CreateRect("Arrow", root);
@@ -665,7 +747,7 @@ namespace Rezonance.VN.UI
             SetRect(itemLabel.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(0.5f, 0.5f),
                     Vector2.zero, Vector2.zero);
             itemLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            itemLabel.overflowMode = TextOverflowModes.Shrink;
+            ShrinkToFit(itemLabel);
             itemLabel.margin = new Vector4(20f, 6f, 20f, 6f);
             itemLabel.raycastTarget = false;
 
@@ -680,7 +762,14 @@ namespace Rezonance.VN.UI
                 dropdown.ClearOptions();
                 dropdown.AddOptions(new List<string>(options));
             }
-            dropdown.onValueChanged.AddListener(i => Safe(root.name, () => onChange?.Invoke(i)));
+            dropdown.onValueChanged.AddListener(i => Safe(root.name, () =>
+            {
+                UiSounds.Choose();
+                onChange?.Invoke(i);
+            }));
+            // The list itself is opened by TMP_Dropdown's own pointer handler; this adds the press sound the
+            // player expects from a control that looks exactly like the buttons around it.
+            UiSounds.EnsureClick(root.gameObject);
             return dropdown;
         }
 
@@ -714,7 +803,7 @@ namespace Rezonance.VN.UI
             SetRect(label.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(0.5f, 0.5f),
                     Vector2.zero, new Vector2(-24f, 0f));
             label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.overflowMode = TextOverflowModes.Shrink;
+            ShrinkToFit(label);
             label.margin = new Vector4(72f, 6f, 12f, 6f);
 
             var toggle = row.gameObject.AddComponent<Toggle>();
@@ -722,7 +811,14 @@ namespace Rezonance.VN.UI
             toggle.graphic = checkImg;
             toggle.isOn = false;
             toggle.colors = UiStyle.ButtonColors(UiStyle.Border);
-            toggle.onValueChanged.AddListener(on => Safe(row.name, () => onChange?.Invoke(on)));
+            // The two states sound different on purpose: the player who cannot see the checkbox still has to
+            // hear whether the switch went on or off.
+            toggle.onValueChanged.AddListener(on => Safe(row.name, () =>
+            {
+                UiSounds.Toggle(on);
+                onChange?.Invoke(on);
+            }));
+            UiSounds.EnsureHover(row.gameObject);
             return toggle;
         }
 
@@ -752,7 +848,7 @@ namespace Rezonance.VN.UI
             vlg.spacing = UiStyle.ItemSpacing;
             vlg.padding = new RectOffset(0, 0, 0, 0);
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
             var fitter = content.gameObject.AddComponent<ContentSizeFitter>();
@@ -773,7 +869,10 @@ namespace Rezonance.VN.UI
             vlg.spacing = spacing;
             vlg.padding = new RectOffset((int)padding, (int)padding, (int)padding, (int)padding);
             vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
+            // Every row of this project is created stretched and carries a LayoutElement instead, so the group
+            // has to control the height: with childControlHeight off a stretched child keeps its zero height and
+            // whole menus render as blank space.
+            vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
             vlg.childAlignment = TextAnchor.UpperCenter;
@@ -792,8 +891,25 @@ namespace Rezonance.VN.UI
         /// <summary>GridLayoutGroup for card walls (the save slot grid).</summary>
         public static GridLayoutGroup SetLayoutGrid(RectTransform target, Vector2 cell, Vector2 spacing, int columns)
         {
+            if (target == null)
+            {
+                VNLog.Error(Area, "SetLayoutGrid: target is null - the card wall was not built");
+                return null;
+            }
+
+            // A GameObject carries one LayoutGroup only: CreateScrollList puts a VerticalLayoutGroup on the content
+            // it hands back, so a card wall has to replace it - AddComponent would answer null for the second
+            // layout group and the caller would crash on the next line.
+            var other = target.GetComponent<LayoutGroup>();
+            if (other != null && !(other is GridLayoutGroup)) UnityEngine.Object.DestroyImmediate(other);
+
             var grid = target.GetComponent<GridLayoutGroup>();
             if (grid == null) grid = target.gameObject.AddComponent<GridLayoutGroup>();
+            if (grid == null)
+            {
+                VNLog.Error(Area, "SetLayoutGrid: no GridLayoutGroup could be added to " + target.name);
+                return null;
+            }
             grid.cellSize = cell;
             grid.spacing = spacing;
             grid.padding = new RectOffset((int)spacing.x, (int)spacing.x, (int)spacing.y, (int)spacing.y);
@@ -820,6 +936,17 @@ namespace Rezonance.VN.UI
             catch (Exception e) { VNLog.Warn(Area, "Focus failed: " + e.Message); }
         }
 
+        /// <summary>Sizes text down until it fits: TMP has no Shrink overflow mode, auto sizing is the equivalent.</summary>
+        public static void ShrinkToFit(TMP_Text text, float minRatio = 0.62f)
+        {
+            if (text == null) return;
+            var base0 = text.fontSize;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = Mathf.Max(12f, base0 * minRatio);
+            text.fontSizeMax = base0;
+            text.overflowMode = TextOverflowModes.Truncate;
+        }
+
         /// <summary>Adds a navigation link so arrows walk a list of controls.</summary>
         public static void ChainNavigation(IList<Button> buttons)
         {
@@ -829,7 +956,7 @@ namespace Rezonance.VN.UI
                 var b = buttons[i];
                 if (b == null) continue;
                 var nav = b.navigation;
-                nav.wrapMode = true;
+                nav.wrapAround = true;
                 nav.selectOnUp = buttons[(i - 1 + buttons.Count) % buttons.Count];
                 nav.selectOnDown = buttons[(i + 1) % buttons.Count];
                 nav.mode = Navigation.Mode.Explicit;

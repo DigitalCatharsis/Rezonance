@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - character portrait layer.
+﻿// REZONANCE VN ENGINE - character portrait layer.
 // Five normalized slots pinned to the bottom of the PortraitLayer rect the UI module hands over.
 using System;
 using System.Collections.Generic;
@@ -86,6 +86,13 @@ namespace Rezonance.VN.Presentation
                 return;
             }
 
+            if (ready && root == layerRect) return;
+            for (var v = 0; v < views.Length; v++)
+            {
+                if (views[v]?.rect != null) PresentationUi.Destroy(views[v].rect.gameObject);
+                views[v] = null;
+            }
+
             root = layerRect;
             for (var i = 0; i < SlotOrder.Length; i++)
             {
@@ -118,7 +125,7 @@ namespace Rezonance.VN.Presentation
             var view = ViewOf(portrait.slot);
             if (view == null || view.group == null) return;
 
-            var key = portrait.AssetKey;
+            var key = SceneKeyOf(portrait);
             assets.HintKey(key);
             var sprite = assets.GetSprite(key);
             var isPlaceholder = assets.IsPlaceholderSprite(key);
@@ -261,6 +268,18 @@ namespace Rezonance.VN.Presentation
             }
             root = null;
             ready = false;
+        }
+
+        /// <summary>
+        /// Art key a portrait reference ends up drawing. The cast table can name a different file for a person
+        /// and an emotion - that is where a full figure goes once the art exists - and an authored cell wins.
+        /// Otherwise the reference keeps its own convention key, placeholder plate and all, because a director
+        /// has to be able to see what the staging decision asked for before anybody has drawn it.
+        /// </summary>
+        private string SceneKeyOf(PortraitRef portrait)
+        {
+            var authored = VNCharacterRoster.SceneOverrideFor(portrait.characterId, portrait.emotionId);
+            return string.IsNullOrEmpty(authored) ? portrait.AssetKey : authored;
         }
 
         private void Relayout(SlotView view)

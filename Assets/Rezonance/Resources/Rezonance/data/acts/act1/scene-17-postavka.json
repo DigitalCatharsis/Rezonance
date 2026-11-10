@@ -1,0 +1,4322 @@
+{
+ "id": "act1.postavka",
+ "title": "Поставка",
+ "location": "loc.klub-yakor-sluzhebnyj-vkhod",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.postavka.intro",
+   "title": "(scene intro) Поставка",
+   "nodes": [
+    {
+     "id": "act1.postavka.intro.r001",
+     "kind": "Remark",
+     "text": "Грузовик встаёт задом к служебному входу. Двое грузчиков выкатывают тележку и начинают считать ящики вслух, не глядя на содержимое.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_loading",
+       "stop": false
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.r002",
+     "kind": "Remark",
+     "text": "Ящики содержат бельё, зарядные шашки и пакеты одноразовой медицинской одежды. Бармен проверяет электронную запись, но к грузу приложена бумажная накладная. Экран показывает: ПРОИСХОЖДЕНИЕ ГРУЗА: МЕДИЦИНСКИЙ СЕКТОР / ДОСТУП ОГРАНИЧЕН.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.st001",
+     "kind": "ScreenText",
+     "text": "ПРОИСХОЖДЕНИЕ ГРУЗА: МЕДИЦИНСКИЙ СЕКТОР / ДОСТУП ОГРАНИЧЕН",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ПРОИСХОЖДЕНИЕ ГРУЗА: МЕДИЦИНСКИЙ СЕКТОР / ДОСТУП ОГРАНИЧЕН",
+     "stateWrites": [
+      "seen.act1.postavka.intro.st001"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.r003",
+     "kind": "Remark",
+     "text": "На накладной — печатный штамп и рукописная отметка КОНТУР 3. Чернила смазаны у цифры. Рядом — вторая пометка, совсем короткая: три-четыре буквы, нацарапанные шариковой ручкой под углом, поверх сгиба бумаги. Вы вертите накладную к свету. Прочесть не удаётся: то ли инициалы, то ли сокращение, то ли чья-то подпись.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.st002",
+     "kind": "ScreenText",
+     "text": "КОНТУР 3",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "КОНТУР 3",
+     "stateWrites": [
+      "seen.act1.postavka.intro.st002"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.r004",
+     "kind": "Remark",
+     "text": "Считалка грузчиков идёт по кругу: он называет число, ставит галку на листе, повторяет число. К третьему кругу Вы знаете, сколько строк в его списке, и сколько ящиков уже стоит у стены.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему груз медицинский, если это прачечная?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что половина города носит медицинскую одежду, даже когда думает, что работает на заводе.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это должно звучать нормально?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это должно звучать так, чтобы вы перестали задавать вопросы и подняли ящик.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.intro.m001-o1",
+       "label": "Осмотреть накладную.",
+       "goto": {
+        "branch": "act1.postavka.osmotret-nakladnuyu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.intro.m001-o1",
+        "chosen.act1.postavka.intro.m001",
+        "menu.act1.postavka.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.intro.m001-o2",
+       "label": "Поговорить с курьером.",
+       "goto": {
+        "branch": "act1.postavka.pogovorit-s-kurerom",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.intro.m001-o2",
+        "chosen.act1.postavka.intro.m001",
+        "menu.act1.postavka.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.intro.m001-o3",
+       "label": "Помочь Ирене.",
+       "goto": {
+        "branch": "act1.postavka.pomoch-irene",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.intro.m001-o3",
+        "chosen.act1.postavka.intro.m001",
+        "menu.act1.postavka.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.intro.m001-o4",
+       "label": "Отстать от группы и пойти за старшим грузчиком.",
+       "goto": {
+        "branch": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.intro.m001-o4",
+        "chosen.act1.postavka.intro.m001",
+        "menu.act1.postavka.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.intro.m001-o5",
+       "label": "Продолжать носить и не считать.",
+       "goto": {
+        "branch": "act1.postavka.prodolzhat-nosit-i-ne-schitat",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.intro.m001-o5",
+        "chosen.act1.postavka.intro.m001",
+        "menu.act1.postavka.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.osmotret-nakladnuyu",
+   "title": "Осмотреть накладную",
+   "nodes": [
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.r001",
+     "kind": "Remark",
+     "text": "Отметка КОНТУР 3 совпадает с частью надписи на Вашем браслете. Обозначения 7-А на накладной нет. Вы не комментируете совпадение вслух — только проводите по нему пальцем и опускаете руку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.st001",
+     "kind": "ScreenText",
+     "text": "КОНТУР 3",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "КОНТУР 3",
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.st001"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.st002",
+     "kind": "ScreenText",
+     "text": "7-А",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "7-А",
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.st002"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.r002",
+     "kind": "Remark",
+     "text": "Вторая пометка не читается. Вы пробуете посмотреть её на просвет, под лампой служебного входа. Бумага тонкая, сгиб съел половину штрихов. Остаётся то ли «V», то ли зачеркнутое «N».",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты снова переворачиваешь эту бумажку. Там не будет лучше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Там будет так же. Меня интересует, кто писал от руки.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Потому что печать ставит машина. А руку кто-то приложил.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.r003",
+     "kind": "Remark",
+     "text": "Глория смотрит на накладную, потом на ящики — и принимает решение не спорить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.osmotret-nakladnuyu.r004",
+     "kind": "Remark",
+     "text": "Снизу, через край тележки, накладную видно и бармену. Вы не видите, что он делает с этим знанием, — только то, как его взгляд ложится на бумагу, на Вашу руку, на планшет и обратно на зал. Этого достаточно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.osmotret-nakladnuyu.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.pogovorit-s-kurerom",
+   "title": "Поговорить с курьером",
+   "nodes": [
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.kurer",
+      "labelRaw": "КУРЬЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Я не знаю, что внутри. Мне платят за доставку, не за понимание.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Никогда не спрашивал?",
+     "face": {
+      "emotion": "worried",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.kurer",
+      "labelRaw": "КУРЬЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Спрашивал. Потом понял, что ответ не увеличивает оплату.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.r001",
+     "kind": "Remark",
+     "text": "Он кивает на последний ящик — он легче остальных и запечатан не лентой, а термошвом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.kurer",
+      "labelRaw": "КУРЬЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Этот отдельно. Не мой. Мне сказали передать и не считать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.r002",
+     "kind": "Remark",
+     "text": "Ирена проходит мимо грузчика, который отвлёкся на накладную. Она смотрит не на его лицо и не на руки, а на нагрудный карман, где торчит кончик фломастера, и идёт дальше. Вы успеваете понять только одно: ей нужно, чем писать, и она уже знает, где брать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А кто велел не считать?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.r003",
+     "kind": "Remark",
+     "text": "Курьер уже обходит грузовик сзади, чтобы закрыть борт. Он слышит вопрос и не оборачивается; он отвечает через борт, наполовину поднятый.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pogovorit-s-kurerom.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.kurer",
+      "labelRaw": "КУРЬЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Тот, кто платит за молчание, обычно не представляется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pogovorit-s-kurerom.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom",
+   "title": "Отстать от группы и пойти за старшим грузчиком",
+   "nodes": [
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r001",
+     "kind": "Remark",
+     "text": "Когда тележка уже у стены, старший грузчик — тот, что считал вслух, — возвращается в грузовик один. Выходит оттуда с коробкой поменьше, заклеенной скотчем крест-накрест, и ставит её не в общую кучу, а за ящики, у котла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r002",
+     "kind": "Remark",
+     "text": "Вы это видите. Он видит, что Вы это видите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Чего встал? Ящики сами себя не занесут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Этой коробки в счёте не было.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r003",
+     "kind": "Remark",
+     "text": "Грузчик смотрит сначала на коробку, потом на Вас. Не торопится отвечать. Из грузовика доносится короткий сигнал заднего хода; водитель уже собирается уезжать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Какой коробки?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Той, что ты поставил за ящики.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "А. Эта.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r004",
+     "kind": "Remark",
+     "text": "Он будто вспоминает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Шашки. Десять штук. На улице одна стоит три единицы. Можешь сам посчитать, сколько тут денег.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d006"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы уже посчитали. Поэтому и заметили.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d007"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r005",
+     "kind": "Remark",
+     "text": "Грузчик переводит взгляд на неё. Глория продолжает складывать бельё, будто сказала что-то про погоду.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r005"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Тогда считайте дальше. Коробки нет, вы её не видели, а я не видел, как вы тут дышите. Утром разойдёмся. Вам — должок, мне — тишина.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d008"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы тебе ничего не должны.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d009"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Пока — нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d010"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r006",
+     "kind": "Remark",
+     "text": "Он подходит ближе и говорит тише.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.r006"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Но если сейчас пойдёте к бармену, я скажу, что это вы её вынесли. В журнале есть ваши лица. Моя подпись тоже есть. Пятилетний стаж против трёх временных. Как думаешь, что он выберет?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.d011"
+     ]
+    },
+    {
+     "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.prodolzhat-nosit-i-ne-schitat"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o1",
+       "label": "Согласиться. Промолчать и остаться должником.",
+       "goto": {
+        "branch": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o1",
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
+        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o2",
+       "label": "Отказаться и сказать бармену про коробку.",
+       "goto": {
+        "branch": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o2",
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
+        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o3",
+       "label": "Отказаться и промолчать.",
+       "goto": {
+        "branch": "act1.postavka.otkazatsya-i-promolchat",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o3",
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
+        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o4",
+       "label": "Ирена: подойти и тихо объяснить ему, где стоит коробка.",
+       "goto": {
+        "branch": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o4",
+        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
+        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom",
+   "title": "Согласиться. Промолчать и остаться «должником».",
+   "nodes": [
+    {
+     "id": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r001",
+     "kind": "Remark",
+     "text": "Он удовлетворённо кивает и хлопает Вас по плечу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r002",
+     "kind": "Remark",
+     "text": "Коробка за ящиками исчезает до конца разгрузки. Никаких шашек утром никто Вам, разумеется, не выдаёт. А на выходе он придерживает дверь и спрашивает бармена — громко, чтобы слышали все: «Временных-то проверяли? Город сегодня тихий, но мало ли.»",
+     "face": {
+      "emotion": "worried",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r003",
+     "kind": "Remark",
+     "text": "Лица и количество он сдаёт бесплатно, на всякий случай. Мало ли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku",
+   "title": "Отказаться и сказать бармену про коробку.",
+   "nodes": [
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Коробка на учёте, я расписался за каждую.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.r001",
+     "kind": "Remark",
+     "text": "Он слушает, не сходя с места.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты видел коробку. Я коробку не видел. Если я его позову, а он скажет, что выносили вы, — в журнале записано, что вы тут были. Про него там не записано ничего.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И что нам делать?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То, за что вам выдали еду. Носить. Если к утру учёт сойдётся — значит, грузчики у меня честные. Мне это дороже десяти шашек.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.r002",
+     "kind": "Remark",
+     "text": "К концу разгрузки учёт сходится: коробку он выносит сам, молча, и только у тележки смотрит на Вас долгим взглядом. Он Вас запомнил. Лица он запоминает отлично.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.otkazatsya-i-promolchat",
+   "title": "Отказаться и промолчать.",
+   "nodes": [
+    {
+     "id": "act1.postavka.otkazatsya-i-promolchat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Умный. Или трусливый. Мне без разницы — ты теперь всё равно мой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-promolchat.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-promolchat.r001",
+     "kind": "Remark",
+     "text": "Коробка исчезает за ящиками до утра. Учёт не сходится на одну позицию — но грузчиков никто не спрашивает: в журнале записано, что в зале были ещё трое временных. Когда бармен у тележки окидывает взглядом лица, грузчик первым кивает в Вашу сторону.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-promolchat.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkazatsya-i-promolchat.r002",
+     "kind": "Remark",
+     "text": "Ирена перехватывает этот кивок. Бармен слушает грузчика, потом смотрит на открытый журнал дольше, чем смотрел на кого-либо из Вас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkazatsya-i-promolchat.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor",
+   "title": "Ирена: подойти и тихо объяснить ему, где стоит коробка.",
+   "nodes": [
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r001",
+     "kind": "Remark",
+     "text": "Ирена подходит вплотную и говорит тихо, чтобы слышал только он:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Коробка за ящиками, у котла. Десять шашек. Верни её в общую кучу до подписи бармена.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.starshii-gruzchik",
+      "labelRaw": "СТАРШИЙ ГРУЗЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "А если нет?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скажу ему при всех, где она была. Потом можешь объяснять, почему спрятал. Я не собираюсь с тобой спорить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r002",
+     "kind": "Remark",
+     "text": "Грузчик смотрит на неё долго. Сплёвывает под тележку. К концу разгрузки коробка стоит в общей куче.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r003",
+     "kind": "Remark",
+     "text": "На выходе он придерживает дверь перед всеми — кроме Вас троих. Он Вас запомнил. Больше ему тут делать нечего.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat",
+   "title": "Продолжать носить и не считать.",
+   "nodes": [
+    {
+     "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat.r001",
+     "kind": "Remark",
+     "text": "Ящики идут через Вас один за другим, и к седьмому Вы перестаёте их различать. Тележка уходит вверх по лестнице дважды. Грузчик заканчивает свою считалку на том числе, с которого начал, и оба грузчика выдыхают раньше, чем бармен закрывает борт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.prodolzhat-nosit-i-ne-schitat.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat.r002",
+     "kind": "Remark",
+     "text": "Коробку за ящиками Вы не видите: когда старший уходит к грузовику, Вы стоите спиной к нему и держите ящик на уровне глаз. Позже учёт в клубе не сойдётся на одну позицию, и Вы услышите это по тому, как долго бармен держит взгляд на журнале.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.prodolzhat-nosit-i-ne-schitat.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat.r003",
+     "kind": "Remark",
+     "text": "На лестнице Ирена идёт так, чтобы видеть Вас сбоку, и заговаривает первой.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.prodolzhat-nosit-i-ne-schitat.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты за весь вечер не сказал ни числа. Это не похоже на тебя.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.prodolzhat-nosit-i-ne-schitat.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.prodolzhat-nosit-i-ne-schitat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я считал. Просто вслух не выходило.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.prodolzhat-nosit-i-ne-schitat.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.pomoch-irene",
+   "title": "Помочь Ирене",
+   "nodes": [
+    {
+     "id": "act1.postavka.pomoch-irene.r001",
+     "kind": "Remark",
+     "text": "Ирена берёт тяжёлый ящик — и не может разжать пальцы. Улыбается, будто ничего не произошло.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Руки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Покажи.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не сейчас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты обещала сказать, когда почувствуешь, что теряешь контроль.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не теряю контроль. Я не могу разжать руку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d006"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это не лучше.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d007"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знаю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.d008"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-irene.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-irene.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.otkryt-posledniy-yaschik"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.pomoch-irene.m001-o1",
+       "label": "Помочь: забрать ящик, не комментируя.",
+       "goto": {
+        "branch": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.pomoch-irene.m001-o1",
+        "chosen.act1.postavka.pomoch-irene.m001",
+        "menu.act1.postavka.pomoch-irene.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.pomoch-irene.m001-o2",
+       "label": "Дать пространство: отойти, но остаться в поле зрения.",
+       "goto": {
+        "branch": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.pomoch-irene.m001-o2",
+        "chosen.act1.postavka.pomoch-irene.m001",
+        "menu.act1.postavka.pomoch-irene.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya",
+   "title": "Помочь: забрать ящик, не комментируя.",
+   "nodes": [
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.r001",
+     "kind": "Remark",
+     "text": "Вы подхватываете ящик снизу. Вес сразу уходит в плечо; Ирена отпускает край не сразу, а когда убеждается, что Вы удержали его. Её пальцы задевают Ваше запястье. Она убирает руку и проверяет её, сгибая пальцы по одному.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Спасибо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не за что.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не говори так, если потом собираешься припоминать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я не собираюсь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.r002",
+     "kind": "Remark",
+     "text": "Она смотрит на Вас, будто проверяет ответ, потом берётся за другой край ящика.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni",
+   "title": "Дать пространство: отойти, но остаться в поле зрения.",
+   "nodes": [
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r001",
+     "kind": "Remark",
+     "text": "Вы отходите на два шага и встаёте так, чтобы между ней и грузчиками была Ваша спина. Не помогаете. Не смотрите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r002",
+     "kind": "Remark",
+     "text": "Ящик стоит на тележке раньше, чем Вы успели бы помочь. Ирена вытирает ладонь о штанину.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мог бы и не отходить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мог.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r003",
+     "kind": "Remark",
+     "text": "Бармен заканчивает сверку у борта и возвращается в коридор с двумя листами: электронный в руке, бумажный подмышкой. Машина закрывает борт раньше, чем он успевает задать кому-либо вопрос, и в коридоре остаётся один ящик, который никто не занёс.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.podnyatsya-v-kladovuyu-molcha"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o1",
+       "label": "Открыть последний ящик.",
+       "goto": {
+        "branch": "act1.postavka.otkryt-posledniy-yaschik",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o1",
+        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001",
+        "menu.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o2",
+       "label": "Занести его в кладовку запечатанным.",
+       "goto": {
+        "branch": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o2",
+        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001",
+        "menu.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.otkryt-posledniy-yaschik",
+   "title": "Открыть последний ящик.",
+   "nodes": [
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r001",
+     "kind": "Remark",
+     "text": "Последний ящик — тот, что легче и запечатан термошвом. Курьер уехал, не подписав его в накладной. Бармен толкает его носком ботинка к стене.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это на хранение, не моё. Откройте сами, раз уж вы тут.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r002",
+     "kind": "Remark",
+     "text": "Ирена срезает шов. Внутри не бельё: прозрачные пакеты по числу, каждый подписан снаружи маркером — номер, не имя. Одежда. Обувь. Мелочи. Сверху лежит бумажный лист с шапкой, которую никто из Вас троих не хочет дочитывать до конца:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.st001",
+     "kind": "ScreenText",
+     "text": "ЛИЧНЫЕ ВЕЩИ / ВОЗВРАТ / НЕ ВОСТРЕБОВАНО",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ЛИЧНЫЕ ВЕЩИ / ВОЗВРАТ / НЕ ВОСТРЕБОВАНО",
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.st001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.st002",
+     "kind": "ScreenText",
+     "text": "ОТПРАВИТЕЛЬ: МЕДИЦИНСКИЙ СЕКТОР, КОНТУР 3",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ОТПРАВИТЕЛЬ: МЕДИЦИНСКИЙ СЕКТОР, КОНТУР 3",
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.st002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r003",
+     "kind": "Remark",
+     "text": "Глория перестаёт дышать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r004",
+     "kind": "Remark",
+     "text": "Она находит свой пакет не по номеру — по обуви. Тянется, достаёт из него размокший по углу бумажный конверт, держит его двумя пальцами, как чужую вещь, которая может оказаться её.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это моё.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда забери.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они прислали это сюда. В прачечную. Через клуб.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сюда много чего присылают. Я не читаю.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r005",
+     "kind": "Remark",
+     "text": "Она не открывает конверт. Прячет его под куртку, ближе к спине, и застёгивает молнию до конца. Потом берёт ящик — тяжёлый, не свой — и несёт его вверх по лестнице первая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r005"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r006",
+     "kind": "Remark",
+     "text": "Ирена смотрит ей вслед, пока та не скрывается за поворотом лестницы, и только потом отводит глаза. Ничего не говорит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r006"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r007",
+     "kind": "Remark",
+     "text": "Вы стоите над раскрытым мешком, пока Глория не позовёт Вас по имени. В пакетах — чужие часы, чужой ремень, чужие очки в треснувшем футляре. Все подписаны номерами. Вашего номера среди них нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r007"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Их вещи отправили обратно. Значит, их больше нет там, где они эти вещи носили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.iv001"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.iv002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Моего пакета нет. Значит, меня никто не собирался возвращать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.iv002"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.r008",
+     "kind": "Remark",
+     "text": "Бармен переворачивает лист шапкой вниз, придвигает планшет экраном к бумаге и закрывает им последние две строчки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.r008"
+     ]
+    },
+    {
+     "id": "act1.postavka.otkryt-posledniy-yaschik.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Лист пойдёт в транспортную папку. Папка — в ящик, ящик под замок, замок у меня. К утру про него забудем.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.otkryt-posledniy-yaschik.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym",
+   "title": "Занести его в кладовку запечатанным.",
+   "nodes": [
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r001",
+     "kind": "Remark",
+     "text": "Ирена убирает нож за пояс и говорит, не повышая голоса:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чужую запайку режем там, где есть на кого сослаться. Здесь не на кого.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r002",
+     "kind": "Remark",
+     "text": "Ящик уходит на третий первым — лёгкий настолько, что Вы дважды перекладываете его с руки на руку, пока поднимаетесь. У бармена на него нет ни подписи, ни строки в накладной: он смотрит, как его заносят, и отворачивается к стойке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r003",
+     "kind": "Remark",
+     "text": "Глория всю разгрузку держится так, чтобы ящик не выходил у неё из поля зрения: смотрит на него на поворотах лестницы и не просит никого нести его вместо неё. В кладовой она ставит его к стене и садится напротив.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r004",
+     "kind": "Remark",
+     "text": "Что внутри — никто из троих вслух не говорит. То, как бармен поставил ящик ручкой к двери, Вы заметили только на лестнице: так ставят то, что собираются отдать с рук в руки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r005",
+     "kind": "Remark",
+     "text": "После разгрузки бармен достаёт из-под стойки журнал, ключ на проволочном кольце и выставляет на стойку пакет с едой — хлеб, паста, две банки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r005"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Расписываемся. Временные грузчики, ночная смена, разгрузка без замечаний.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r006",
+     "kind": "Remark",
+     "text": "Ирена первой тянется к журналу, берёт со стойки фломастер — тот, что бармен держит под рукой для таких, — и, не спрашивая, расписывается: «грузчик». Ручку кладёт обратно на то же место, сверху, чтобы её не искали.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r006"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Спрашивать дешевле, чем запоминать. За вас я уже записал трое. Теперь и за ручку.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "\"Грузчик\" — это у меня теперь фамилия?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "До утра сойдёт. Кладовая на третьем, угловая. Еда — на дорогу. Шашки из поставки даже не думайте: они на учёте.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r007",
+     "kind": "Remark",
+     "text": "Он ещё стоит у журнала, потом достаёт из-под стойки потёртый металлический жетон с выбитым номером и кладёт его на стойку — не рядом с пакетом, а отдельно, чтобы было видно, что это не сдача.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r007"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "За то, что учёт сошёлся. Одна ночь. Если кто-то спросит — вы временные грузчики. Другого я не видел.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d006"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r008",
+     "kind": "Remark",
+     "text": "Ирена забирает жетон первой.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r008"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если спросят именно о нас?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d007"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда посчитаю, сколько стоит правда.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.d008"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r009",
+     "kind": "Remark",
+     "text": "Вы считаете подписи в журнале: три. Экран за стойкой держит четыре оплаченных места. Бармен закрывает ящик и ничего не говорит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.r009"
+     ]
+    },
+    {
+     "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.vtoroy-zamok"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o1",
+       "label": "Подняться в кладовую молча.",
+       "goto": {
+        "branch": "act1.postavka.podnyatsya-v-kladovuyu-molcha",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o1",
+        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001",
+        "menu.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o2",
+       "label": "Спросить, почему на кладовой без товара стоит электронный замок.",
+       "goto": {
+        "branch": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o2",
+        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001",
+        "menu.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.podnyatsya-v-kladovuyu-molcha",
+   "title": "Подняться в кладовую молча.",
+   "nodes": [
+    {
+     "id": "act1.postavka.podnyatsya-v-kladovuyu-molcha.r001",
+     "kind": "Remark",
+     "text": "Лестница на третий — одна, узкая, с металлическими ступенями. На второй площадке Ирена останавливается и пропускает Вас вперёд, чтобы видеть и лестницу вверх, и лестницу вниз одновременно. Глория идёт последней, ставя ботинки на ступени целиком.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.podnyatsya-v-kladovuyu-molcha.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele",
+   "title": "Спросить, почему на кладовой без товара стоит электронный замок.",
+   "nodes": [
+    {
+     "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У вас кладовая под картридером. Товар в ней ночует или кто-то другой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.r001",
+     "kind": "Remark",
+     "text": "Бармен ставит стакан на стойку и смотрит на лестницу, прежде чем ответить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Замок не мой. Здание сдаётся секциями, и электрику навешали те, кто платит за неё. Я платил один раз — и один раз объяснял в управе, что людям на складе нужен замок, который не открывают картой с улицы. Мне не объяснили ничего, и замок оставили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто платит за электрику?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тот, кто не бывает здесь ночью. Запомните: чем меньше человек бывает в месте, тем больше там железа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.vtoroy-zamok",
+   "title": "Второй замок",
+   "nodes": [
+    {
+     "id": "act1.postavka.vtoroy-zamok.r001",
+     "kind": "Remark",
+     "text": "Кладовая на третьем — угловая. Ключ проворачивается в нижнем замке, но рядом второй, электронный, с картридером. Индикатор не горит. Дверь не поддаётся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Замечательный город. У вас тут даже кладовки под охраной государства.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.c001",
+     "kind": "Conditional",
+     "text": "Если Вы уже спросили у бармена, чьё это железо:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже спросили у бармена, чьё это железо:",
+      "binding": "act1.postavka.vtoroy-zamok.c001"
+     }
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Железо не его. Значит, у двери есть хозяин, а у хозяина — отчёт. Спрашивать, почему она не открывается, уже поздно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.iv001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже спросили у бармена, чьё это железо:",
+      "binding": "act1.postavka.vtoroy-zamok.iv001"
+     }
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.r002",
+     "kind": "Remark",
+     "text": "Ирена спускается вниз — спросить у бармена про замок. Вы остаётесь у двери кладовой и слышите за спиной лестничные шаги: сначала одни, следом вторые. Обернуться Вы не успеваете: на площадке уже стоит бармен — проверить, что ничего не вынесли, а за ним человек в куртке поверх растянутой футболки, с карманом, полным отвёрток. Он останавливается в двух шагах от кладовой и скрещивает руки на груди.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.r003",
+     "kind": "Remark",
+     "text": "Человек в куртке — клубный техник. Бармен называет его по имени, и имя это Семён.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы ещё ничего не попросили.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я тут четвёртый год, я по лицам вижу, что попросят. Нет. Каждое открытие идёт в городской журнал с моей карты. Я туда что напишу — \"четыре утра, трое неизвестных\"?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нам нужен пол и дверь. Шесть часов. Мы ничего не тронем.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Все всегда \"ничего не тронут\". А утром инспектор спросит, почему моя карта открывала склад ночью. Пойдёте вместо меня отвечать? Нет? Тогда разговор окончен.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d006"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.r004",
+     "kind": "Remark",
+     "text": "Он разворачивается, чтобы уйти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сколько?",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d007"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дело не в деньгах.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d008"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.r005",
+     "kind": "Remark",
+     "text": "Он останавливается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.r005"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хотя нет, в деньгах тоже. Усилитель в зале гудит третью неделю. В ля-бемоль, между прочим, — завсегдатаи думают, что это фишка заведения. Жлоб внизу денег на мастера не даёт: \"работает — и ладно\". Почините усилитель — открою. Как техобслуживание. Техобслуживание в город не уходит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d009"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мой усилитель в это не впутывай.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d010"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда пусть спят в зале, на диванах, вместе с завсегдатаями. Меня и так и так устраивает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.d011"
+     ]
+    },
+    {
+     "id": "act1.postavka.vtoroy-zamok.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.vtoroy-zamok.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.kladovaya-bez-okna.intro"
+     },
+     "options": [
+      {
+       "id": "act1.postavka.vtoroy-zamok.m001-o1",
+       "label": "Починить усилитель.",
+       "goto": {
+        "branch": "act1.postavka.pochinit-usilitel",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.vtoroy-zamok.m001-o1",
+        "chosen.act1.postavka.vtoroy-zamok.m001",
+        "menu.act1.postavka.vtoroy-zamok.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.vtoroy-zamok.m001-o2",
+       "label": "Нажать через бармена: Открой. Он с тобой расплатится.",
+       "goto": {
+        "branch": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.vtoroy-zamok.m001-o2",
+        "chosen.act1.postavka.vtoroy-zamok.m001",
+        "menu.act1.postavka.vtoroy-zamok.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.postavka.vtoroy-zamok.m001-o3",
+       "label": "Ирена: осмотреть картридер самой.",
+       "goto": {
+        "branch": "act1.postavka.irena-osmotret-kartrider-samoy",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.postavka.vtoroy-zamok.m001-o3",
+        "chosen.act1.postavka.vtoroy-zamok.m001",
+        "menu.act1.postavka.vtoroy-zamok.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.pochinit-usilitel",
+   "title": "Починить усилитель.",
+   "nodes": [
+    {
+     "id": "act1.postavka.pochinit-usilitel.r001",
+     "kind": "Remark",
+     "text": "Усилитель живёт в звуковой будке за залом: пыль, паутина кабелей и вздувшийся конденсатор, от которого пахнет горелым орехом. Семён держит над Вами лампу и молчит, пока Вы ищете пробой, — потом начинает подавать инструмент раньше, чем Вы просите.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.r002",
+     "kind": "Remark",
+     "text": "Полночи вместо сна. Когда гудение пропадает и в зале звенит тишина, Семён дважды крутит ручку громкости.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Техобслуживание.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.r003",
+     "kind": "Remark",
+     "text": "Он открывает кладовую своей картой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Руки у тебя откуда такие?",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не помню.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Удобно.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.r004",
+     "kind": "Remark",
+     "text": "Он пишет на клочке бумаги с барной стойки семь цифр и протягивает Вам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Понадобится мастер — звони. Только не говори, от кого номер.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.pochinit-usilitel.r005",
+     "kind": "Remark",
+     "text": "Глория забирает у Вас бумажку раньше, чем Вы находите для неё место, и прячет в карман куртки. Ничего она не комментирует и руку из кармана убирает не сразу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.pochinit-usilitel.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati",
+   "title": "Нажать через бармена: «Открой. Он с тобой расплатится.»",
+   "nodes": [
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Семён. Открой и иди в свою будку.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мою карту — в журнал? Пусть тогда жлоб…",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r001",
+     "kind": "Remark",
+     "text": "Он смотрит на бармена и поправляется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пусть администрация подпишет наряд на ночное обслуживание. При двух свидетелях.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Господи.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d004"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r002",
+     "kind": "Remark",
+     "text": "Он подписывает на клочке бумаги, не глядя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Техобслуживание.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d005"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r003",
+     "kind": "Remark",
+     "text": "Он проводит картой; замок щёлкает. Ни на кого из Вас он не смотрит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В журнале теперь время, моя карта и ваши лица — камера в холле пишет всю ночь. Я вас всех троих сосчитал. И запомнил.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.d006"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r004",
+     "kind": "Remark",
+     "text": "Бармен рвёт клочок пополам и одну половину отдаёт Семёну, вторую кладёт в ящик под стойкой. Он закрывает ящик не сразу — так, чтобы Вы видели, куда легла бумага.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.r004"
+     ]
+    },
+    {
+     "id": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Теперь у бумаги два хозяина. Один не сможет сказать, что её не было.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati.iv001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.postavka.irena-osmotret-kartrider-samoy",
+   "title": "Ирена: осмотреть картридер самой.",
+   "nodes": [
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.r001",
+     "kind": "Remark",
+     "text": "Ирена приседает у замка, светит в щель телефоном и встаёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.r001"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Исключено. Журнал пишется на городской сервер, а не в замок. Ковырнём — до утра сюда едет бригада, и не та, которая чинит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.d001"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Умная.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.d002"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.r002",
+     "kind": "Remark",
+     "text": "Он не уходит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.r002"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "semen",
+      "labelKey": "name.semen",
+      "labelRaw": "СЕМЁН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Усилитель у меня тоже умный. Всё равно гудит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.d003"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.r003",
+     "kind": "Remark",
+     "text": "В итоге всё упирается в усилитель. Ночь вместо сна, горелый орех и паук в будке — и Семён открывает кладовую своей картой, уже без разговоров.",
+     "face": {
+      "emotion": "neutral",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_semen_neutral"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.r003"
+     ]
+    },
+    {
+     "id": "act1.postavka.irena-osmotret-kartrider-samoy.r004",
+     "kind": "Remark",
+     "text": "Свет её телефона остаётся в щели картридера: она убирает его только тогда, когда замок уже открыт. Вы запоминаете это нарочно — привычка держать в голове чужие мелкие решения.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_loading",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "none",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.postavka.irena-osmotret-kartrider-samoy.r004"
+     ]
+    }
+   ]
+  }
+ ]
+}

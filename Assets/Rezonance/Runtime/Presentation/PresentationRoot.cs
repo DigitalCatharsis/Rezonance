@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - composition root of the presentation module.
+﻿// REZONANCE VN ENGINE - composition root of the presentation module.
 // Finds the Canvas layers by name and hands each director its target rect. It never creates a Canvas
 // and holds no dialogue logic: the engine drives the directors through the Core contracts.
 using System;
@@ -32,6 +32,9 @@ namespace Rezonance.VN.Presentation
 
         /// <summary>Audio bus director.</summary>
         public AudioDirector Audio { get; private set; }
+
+        /// <summary>Beep speech for the typewriter, riding the Voice bus.</summary>
+        public VoiceBlipPlayer Voices { get; private set; }
 
         /// <summary>Diegetic screen text presenter.</summary>
         public ScreenTextPresenter ScreenText { get; private set; }
@@ -99,7 +102,11 @@ namespace Rezonance.VN.Presentation
 
             if (Backdrop != null)
             {
+                // Re-binding with a new overlay or map has to reach the two helpers that cache them.
+                if (Emotions != null) Emotions.SpeakerMap = map;
+                if (Voices != null) Voices.SetSpeakerMap(map);
                 RebindLayers();
+                RegisterDeclaredMiniGames();
                 return;
             }
 
@@ -113,7 +120,9 @@ namespace Rezonance.VN.Presentation
             ScreenText = new ScreenTextPresenter(Host);
             MiniGames = new MiniGameStubHost(null, Assets, Host);
             Audio = new AudioDirector(Assets, Host);
-            Emotions = new PortraitEmotionResolver(map);
+            Voices = new VoiceBlipPlayer(Audio, Assets, map);
+            Emotions = new PortraitEmotionResolver(map, Assets);
+            RegisterDeclaredMiniGames();
 
             disposable.Add(Backdrop);
             disposable.Add(Portraits);
@@ -123,6 +132,22 @@ namespace Rezonance.VN.Presentation
 
             RebindLayers();
             Audio.BindSettings(Settings);
+        }
+
+        /// <summary>
+        /// Declares every mini-game id the overlay references. Without the declaration the engine finds the id
+        /// unknown, writes a "unknown" flag and skips the node, so the player never sees the puzzle marker at all.
+        /// A real game replaces the declaration with MiniGameStubHost.Register().
+        /// </summary>
+        void RegisterDeclaredMiniGames()
+        {
+            if (MiniGames == null || Overlay == null || Overlay.Rows == null) return;
+            var rows = Overlay.Rows;
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var row = rows[i];
+                if (row != null && !string.IsNullOrEmpty(row.miniGameId)) MiniGames.RegisterStub(row.miniGameId);
+            }
         }
 
         /// <summary>
@@ -183,7 +208,7 @@ namespace Rezonance.VN.Presentation
                     var cue = cues.audio[i];
                     if (string.IsNullOrEmpty(cue.cueId)) continue;
                     if (cue.stop) Audio.Stop(cue.bus, cue.fadeSeconds);
-                    else Audio.Play(cue.bus, cue.cueId, cue.fadeSeconds, LoopByDefault(cue.bus));
+                    else Audio.Play(cue.bus, cue.cueId, cue.fadeSeconds, LoopByDefault(cue.bus) && cue.loop);
                 }
             }
 
@@ -204,6 +229,24 @@ namespace Rezonance.VN.Presentation
         {
             if (node == null || Emotions == null) return null;
             return Emotions.ResolvePortrait(node.speaker, node.delivery, overlayEmotion, forcedSlot);
+        }
+
+        /// <summary>
+        /// Face for the speaker plate of a line: the first key the cast table offers for this person and this
+        /// emotion that actually has art behind it. Null means the speaker has no drawn face yet, which the UI
+        /// reads as "show the name only" - a placeholder plate belongs on the stage, where it tells the artist
+        /// what is missing, not in the corner of the text the player is trying to read.
+        /// </summary>
+        public Sprite SpeakerFace(string speakerLabel, string emotionId)
+        {
+            if (Assets == null || string.IsNullOrEmpty(speakerLabel)) return null;
+            var candidates = VNCharacterRoster.ChatKeysFor(speakerLabel, emotionId);
+            for (var i = 0; i < candidates.Count; i++)
+            {
+                if (!Assets.Has(candidates[i])) continue;
+                return Assets.GetSprite(candidates[i]);
+            }
+            return null;
         }
 
         /// <summary>Stops every animation and clears the screen, for example before loading a save.</summary>
@@ -267,6 +310,7 @@ namespace Rezonance.VN.Presentation
             ScreenText = null;
             MiniGames = null;
             Audio = null;
+            Voices = null;
             Emotions = null;
             IsBound = false;
             if (current == this) current = null;

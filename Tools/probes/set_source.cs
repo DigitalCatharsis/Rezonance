@@ -1,0 +1,15 @@
+var settings = Rezonance.VN.Import.VNImportSettings.LoadOrCreate();
+settings.sourcePath = Rezonance.VN.Import.VNImportSettings.DefaultSourcePath;
+settings.authoringFolder = string.Empty;
+settings.samplePackFolder = string.Empty;
+UnityEditor.EditorUtility.SetDirty(settings);
+UnityEditor.AssetDatabase.SaveAssets();
+var abs = Rezonance.VN.Import.VNImportSettings.ToAbsolute(settings.sourcePath);
+var sb = new System.Text.StringBuilder();
+sb.Append("settings asset: " + UnityEditor.AssetDatabase.GetAssetPath(settings)).Append('\n');
+sb.Append("sourcePath=").Append(settings.sourcePath).Append('\n');
+sb.Append("absolute=").Append(abs).Append('\n');
+sb.Append("file exists=").Append(System.IO.File.Exists(abs)).Append('\n');
+sb.Append("inside project=").Append(Rezonance.VN.Import.VNImportSettings.IsInsideProject(settings.sourcePath)).Append('\n');
+sb.Append("project root=").Append(Rezonance.VN.Import.VNImportSettings.ProjectRoot);
+return sb.ToString();

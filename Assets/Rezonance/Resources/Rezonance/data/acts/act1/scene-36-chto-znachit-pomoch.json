@@ -1,0 +1,503 @@
+{
+ "id": "act1.chto-znachit-pomoch",
+ "title": "Что значит «помочь»",
+ "location": "loc.dvory",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.chto-znachit-pomoch.intro",
+   "title": "(scene intro) Что значит «помочь»",
+   "nodes": [
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r001",
+     "kind": "Remark",
+     "text": "Группа выходит в коридор. Агата на ходу проверяет наружный датчик: отметка на крыше ушла.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_yard-distant",
+       "stop": false
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Доклад уже пишут. Вернутся составом от четырёх до шести, до смены патруля. Час, может полтора.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, уходим сейчас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r002",
+     "kind": "Remark",
+     "text": "Глория возвращается к тому, о чём молчала все два квартала.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы его бросаем.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r003",
+     "kind": "Remark",
+     "text": "Ответ она уже слышала — и не принимает его повторно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скажи это его сестре.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r004",
+     "kind": "Remark",
+     "text": "Ирена не отвечает. У двери она встаёт в пол-оборота к спору, сумка на плече.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ирена. А тебя? Тебя бы спросили — или вытащили?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Когда я сидела там, я хотела, чтобы меня вытащили без вопросов. Терену повезло: у него спросили.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Агата, а тот, в приёмной? Которого гранатой?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Жив будет. Осколок задел спину. Я остановила кровь, пока вы спорили, вытаскивать меня или нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Бросала я.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, бросали вы. В акте будет и ваша фамилия — ту, кстати, вы мне так и не назвали.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r005",
+     "kind": "Remark",
+     "text": "Глория молчит до самого выхода.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хуже всего, что она и правда может в это верить. Или это тоже часть работы.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тебе какая разница?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне — есть.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда не спрашивай. Иди.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r006",
+     "kind": "Remark",
+     "text": "На выходе Агата оборачивается на здание один раз. Не прощается.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r007",
+     "kind": "Remark",
+     "text": "Двор со стороны служебного подъезда пуст: следы от ботинок на песке идут к стене и обрываются, потому что дальше бетон. Ирена идёт у стенки и держит правую руку на уровне пояса, не опуская: опустить — значит снова её нагружать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r008",
+     "kind": "Remark",
+     "text": "Про окно Ники Вы думаете всё время, даже когда говорите о другом. Срок Агаты короче Вашего, и пока они перекрываются, окно у Вас одно; вслух Вы не называете ни одного.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.chto-znachit-pomoch.intro.r009",
+     "kind": "Remark",
+     "text": "Половинку листа с тремя словами Вы не достаёте. Вы только прижимаете ладонь к карману, и Глория принимает этот жест на свой счёт — она думает, что Вы про банку с её записью.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_yard-distant",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "none",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chto-znachit-pomoch.intro.r009"
+     ]
+    }
+   ]
+  }
+ ]
+}

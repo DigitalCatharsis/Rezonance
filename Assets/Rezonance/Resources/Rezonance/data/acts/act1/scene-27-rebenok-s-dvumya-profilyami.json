@@ -1,0 +1,1666 @@
+{
+ "id": "act1.rebenok-s-dvumya-profilyami",
+ "title": "Ребёнок с двумя профилями",
+ "location": "loc.stoika-provery",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.intro",
+   "title": "(scene intro) Ребёнок с двумя профилями",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.r001",
+     "kind": "Remark",
+     "text": "Рем стоит у выхода из перехода — там, откуда можно было свернуть из соседнего ряда. Он больше не объясняет, откуда знает дорогу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_checkpoint_queue",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_registry",
+       "stop": false
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "rem",
+      "labelKey": "name.rem",
+      "labelRaw": "РЕМ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не вмешивайся сразу. Сначала пусть они сами скажут, кого считают настоящим.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.r002",
+     "kind": "Remark",
+     "text": "Вы задерживаете взгляд на двух анкетах в руках опекуна. Ирена кладёт ладонь Вам на плечо и говорит, не поворачивая головы:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не решай у стойки. Отойдём — скажешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я ещё не выбрал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.r003",
+     "kind": "Remark",
+     "text": "В переходе, у стойки проверки, очередь. В очереди — мальчик лет девяти и сотрудник. Между ними планшет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Я не могу выбрать, кто из взрослых имеет право тебя забрать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.malchik",
+      "labelRaw": "МАЛЬЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Но я знаю, к кому хочу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Это не тот параметр, который я могу подтвердить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.malchik",
+      "labelRaw": "МАЛЬЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "А какой тот?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Тот, который подтверждён.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.r004",
+     "kind": "Remark",
+     "text": "Ирена хочет пройти мимо. Глория останавливается.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он сказал, к кому хочет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И сотрудник не может принять это за документ.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Можно помочь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Можно. Если вмешаемся, система запишет контакт с профилем ребёнка, а у нас троих профили красные. Если один из опекунов опасен — вернём не тому. Если не вмешаемся, он будет стоять здесь, пока взрослые не договорятся через процедуру.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сколько это займёт?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Долго. Опекунские споры в этих кварталах висят годами. Пошли.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.r005",
+     "kind": "Remark",
+     "text": "Сотрудник не торопит. Он держит планшет обеими руками и ждёт, пока очередь решит сама: процедура уже запущена, и закрывать её без подписи он не собирается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro"
+     },
+     "options": [
+      {
+       "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
+       "label": "Помочь мальчику связаться с опекуном, которого он назвал.",
+       "goto": {
+        "branch": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
+        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
+       "label": "Попросить сотрудника дать мальчику поговорить с обоими взрослыми до подтверждения.",
+       "goto": {
+        "branch": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
+        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o3",
+       "label": "Не вмешиваться.",
+       "goto": {
+        "branch": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o3",
+        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
+        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom",
+   "title": "Связаться с выбранным опекуном",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r001",
+     "kind": "Remark",
+     "text": "Вы подходите к локальному терминалу — не к служебному, а к тому, что для очереди, — и помогаете мальчику набрать. Вы ничего не взламываете: терминал просто разрешает позвонить тому, кто стоит рядом с ребёнком.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r002",
+     "kind": "Remark",
+     "text": "Палец у него маленький и попадает по клавише дважды там, где нужен один набор. Вы держите трубку на уровне его плеча, чтобы он не тянулся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r003",
+     "kind": "Remark",
+     "text": "Взрослый отвечает не сразу. Мальчик улыбается. Потом перестаёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.malchik",
+      "labelRaw": "МАЛЬЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ты опять не пришёл.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r004",
+     "kind": "Remark",
+     "text": "Он слушает ещё немного и кладёт трубку сам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Вот. Теперь я могу зафиксировать отказ контакта. Это ускорит процедуру.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.malchik",
+      "labelRaw": "МАЛЬЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Он не отказал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Система зафиксирует отказ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r005",
+     "kind": "Remark",
+     "text": "Мальчик не плачет. Он очень старается не плакать, и это видно всей очереди.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы сделали хуже.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "soft",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_soft"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы сделали то, что он попросил. Дальше не наше дело.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d006"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дальше его.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.d007"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r006",
+     "kind": "Remark",
+     "text": "«Ты опять не пришёл». Почти те же слова Вы слышали раньше — их сказали Вам. Мальчик говорит их в трубку, и Вы стоите рядом, и на миг у Вас пропадает слух: не глохнет, а переключается туда, где жёлтый служебный аппарат, двухтональный звонок и смена до шести.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r006"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r007",
+     "kind": "Remark",
+     "text": "Экран терминала мигает и обновляет строку: звонок зафиксирован, дата, время, профиль ребёнка — и профиль того, кто стоял рядом с ним. Три красных отметки легли в локальную сеть ведомства вместе с записью о звонке. Сотрудник что-то допечатывает, не торопясь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r007"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r008",
+     "kind": "Remark",
+     "text": "Женщина в конце очереди смотрит на Ваши лица, потом на планшет, потом снова на Ваши лица. Глория замечает это первой и разворачивает пакет так, чтобы своего лица не давать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r008"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r009",
+     "kind": "Remark",
+     "text": "На выходе из перехода Ирена придерживает Вас за плечо и называет вслух, что теперь лежит в сети ведомства: три профиля, один звонок, одна дата. Голос у неё ровный — ей важно, чтобы Вы сами это услышали.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom.r009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi",
+   "title": "Попросить поговорить с обоими",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Можно оформить уточнение данных? Пусть поговорит с обоими, и вы зафиксируете, с кем он соглашается идти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Это не предусмотрено.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это предусмотрено как \"уточнение\". Я видел такую строку в терминале.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r001",
+     "kind": "Remark",
+     "text": "Сотрудник смотрит на Вас — первый раз за весь разговор смотрит на лицо, а не в планшет. Потом нажимает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Уточнение данных. Десять минут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r002",
+     "kind": "Remark",
+     "text": "Занимает это вдвое больше. Оба взрослых отвечают. Мальчик говорит с каждым по очереди и с каждым по-разному: с одним быстро, с другим медленно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r003",
+     "kind": "Remark",
+     "text": "Он не благодарит. Он сердится, потому что его заставили снова объяснять очевидное.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.malchik",
+      "labelRaw": "МАЛЬЧИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Все меня спрашивают, к кому я хочу. Потом всё равно делают как надо им.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r004",
+     "kind": "Remark",
+     "text": "Сотрудник подтверждает того, с кем мальчик говорил дольше. Мальчик уходит, держа его за рукав, и не оглядывается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ну, хотя бы его не запрут здесь до утра.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d006"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зато нас могут запереть. Мы потратили на это половину того, что было в запасе, а в системе остался след об инициации \"уточнения\" с нашего терминала. Шевелитесь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.d007"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r005",
+     "kind": "Remark",
+     "text": "На экране стойки ещё висит строка: УТОЧНЕНИЕ ДАННЫХ — ИНИЦИИРОВАНО ИЗ ОЧЕРЕДИ, а под ней дата и время. Сотрудник нажимает кнопку, и строка гаснет. Гаснет она только на экране: в журнал перехода она уже ушла — трое неизвестных меняли протокол. Это знаете Вы, это знает сотрудник, и этого довольно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.r005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.st001",
+     "kind": "ScreenText",
+     "text": "УТОЧНЕНИЕ ДАННЫХ — ИНИЦИИРОВАНО ИЗ ОЧЕРЕДИ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "УТОЧНЕНИЕ ДАННЫХ — ИНИЦИИРОВАНО ИЗ ОЧЕРЕДИ",
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.st001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya"
+     },
+     "options": [
+      {
+       "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o1",
+       "label": "Спросить, кого именно подтвердили.",
+       "goto": {
+        "branch": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o1",
+        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001",
+        "menu.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o2",
+       "label": "Промолчать и идти.",
+       "goto": {
+        "branch": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o2",
+        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001",
+        "menu.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili",
+   "title": "Спросить, кого именно подтвердили",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r001",
+     "kind": "Remark",
+     "text": "Вы успеваете задать вопрос прежде, чем планшет уйдёт под стойку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тот, второй, — он был в списке раньше?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Оба в списке с прошлого года.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда почему он стоял здесь один?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r002",
+     "kind": "Remark",
+     "text": "Сотрудник поднимает глаза от планшета и смотрит на Вас ровно столько, сколько нужно, чтобы дочитать строку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Потому что второй не подтверждён. Пока он не придёт и не приложится, для системы он не родитель.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r003",
+     "kind": "Remark",
+     "text": "Голос у него тот же, что и когда он отказывал мальчику.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r004",
+     "kind": "Remark",
+     "text": "Ирена берёт Вас за локоть и разворачивает к выходу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы узнали ровно то, что нам не нужно. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.d005"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r005",
+     "kind": "Remark",
+     "text": "Глория проходит мимо стеклоблока с расписанием переходов и останавливается на полшага дольше, чем нужно. Ближайший рейс с этой стороны уходит после смены. Она запоминает и не говорит, зачем.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti",
+   "title": "Промолчать и идти",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r001",
+     "kind": "Remark",
+     "text": "Вы не задаёте вопроса. Сотрудник уже закрыл планшет, и последняя строка гаснет раньше, чем Вы успеваете её прочитать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r002",
+     "kind": "Remark",
+     "text": "Мальчик с сотрудником остаются за спиной: Вы видите их краем глаза — один сидит на полу у стойки, второй дописывает журнал. Слышно только ручку по бумаге: Вас никто не окликает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r003",
+     "kind": "Remark",
+     "text": "Ирена ведёт Вас назад через ремонтный ряд, а не через главный выход, потому что главный выход теперь знает, с какой стороны Вы зашли. Двор по этой стороне сырой, и шашки садятся в сырости быстрее, чем положено.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.promolchat-i-idti.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya",
+   "title": "Не вмешиваться",
+   "nodes": [
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r001",
+     "kind": "Remark",
+     "text": "Группа проходит мимо. Через стекло Вы видите, как мальчик садится на пол, закрыв голову руками. Программа на планшете сотрудника продолжает висеть в режиме ожидания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r002",
+     "kind": "Remark",
+     "text": "Перед тем как сесть, он убирает руки с головы и смотрит на дверь — туда, где взрослые проходят без остановки. Глория идёт впереди и держит темп, Ирена не поднимает головы и не сбавляет шаг.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r003",
+     "kind": "Remark",
+     "text": "За спиной никто не свистит, не поднимает тревогу и не окликает Вас. Стойка работает в своём ритме: очередь двигается, планшет пищит, сотрудник что-то допечатывает, и никого из Вас в его журнале нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_alarm_burst"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r004",
+     "kind": "Remark",
+     "text": "Позже, уже в другом ряду, Глория глухо бросает через плечо:",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Жалко мелкого. Зря не вписались.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d001"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы сэкономили время и не засветили профили. Это всё, что сейчас имеет значение.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d002"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тебе вообще спаться нормально будет?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d003"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нормально. Логику включи, Глория, — мы сами без пяти минут отказники. Шаг прибавь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.d004"
+     ]
+    },
+    {
+     "id": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r005",
+     "kind": "Remark",
+     "text": "Вы не возвращаетесь. До конца дня Глория об этом больше не говорит.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_checkpoint_queue",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_registry",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r005"
+     ]
+    }
+   ]
+  }
+ ]
+}

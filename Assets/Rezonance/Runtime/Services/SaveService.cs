@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - save game persistence (UI/services module).
+﻿// REZONANCE VN ENGINE - save game persistence (UI/services module).
 // Layout (ARCHITECTURE.md section 6): persistentDataPath/Rezonance/saves/slot_0..slot_11.json,
 // autosave.json, quicksave.json plus autosave_1..3 rotation generations.
 using System;
@@ -457,7 +457,7 @@ namespace Rezonance.VN.Services
         private string DisplayName(string slotId)
         {
             if (IsManualSlot(slotId))
-                return T("ui.save.slot") + " " + slotId.Substring(5);
+                return TF("ui.save.slot", slotId.Substring(5));
             if (slotId == AutosaveSlot) return T("ui.save.autosave");
             if (slotId == QuicksaveSlot) return T("ui.save.quicksave");
             if (slotId.StartsWith(AutosaveSlot + "_", StringComparison.Ordinal))
@@ -531,6 +531,22 @@ namespace Rezonance.VN.Services
             {
                 VNLog.Warn(Area, "Localizer failed for " + key + ": " + e.Message);
                 return key;
+            }
+        }
+
+        /// <summary>
+        /// Localized string with its {0} placeholders filled. The tables carry the token ("Слот {0}"),
+        /// so appending the number instead of formatting leaves it on screen.
+        /// </summary>
+        private string TF(string key, params object[] args)
+        {
+            var text = T(key);
+            if (args == null || args.Length == 0 || string.IsNullOrEmpty(text)) return text;
+            try { return string.Format(System.Globalization.CultureInfo.InvariantCulture, text, args); }
+            catch (FormatException e)
+            {
+                VNLog.Warn(Area, "TF(" + key + ") is not a valid format string: " + e.Message);
+                return text;
             }
         }
 

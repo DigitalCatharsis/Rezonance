@@ -21,7 +21,15 @@ namespace Rezonance.VN.Core
         OpenGlossary = 10,
         OpenSettings = 11,
         HideUi = 12,
-        Navigate = 13
+        Navigate = 13,
+        /// <summary>Skip starts: the player pressed and holds the skip key. Paired with <see cref="SkipHoldEnd"/>.</summary>
+        SkipHoldStart = 14,
+        /// <summary>Skip ends: the key was released. Always delivered, even under a modal, so a mode can never stick.</summary>
+        SkipHoldEnd = 15,
+        /// <summary>Fast-forward to the next menu (or title card) instead of stepping node by node.</summary>
+        SkipToChoice = 16,
+        /// <summary>Open the controls screen that lists every binding.</summary>
+        OpenHelp = 17
     }
 
     /// <summary>

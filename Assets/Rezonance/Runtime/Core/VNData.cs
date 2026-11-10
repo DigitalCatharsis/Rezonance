@@ -10,7 +10,14 @@ namespace Rezonance.VN.Core
     /// <summary>Serialization version of the generated script data. Bump on breaking shape changes.</summary>
     public static class VNDataFormat
     {
+        /// <summary>Format the flat model above and the save envelope are written in. Deliberately stays 1.</summary>
         public const int Version = 1;
+
+        /// <summary>
+        /// Highest act-file format this engine can play (Docs/ACT_FORMAT_V2.md). Format 2 files are projected
+        /// onto the same Version-1 model, so nothing else about the save or the script shape changes.
+        /// </summary>
+        public const int EngineFormat = 2;
     }
 
     /// <summary>One selectable line inside a choice menu.</summary>
@@ -25,6 +32,11 @@ namespace Rezonance.VN.Core
         public bool resolved;
         /// <summary>True when the option was matched by exact heading, false when fuzzy - see validation report.</summary>
         public string matchMode;
+        /// <summary>
+        /// Authored by the Menu Binder: the option is a question, not a step. Its branch answers and hands the same
+        /// menu back instead of continuing the scene, so asking is not the same as acting.
+        /// </summary>
+        public bool returnsToMenu;
     }
 
     /// <summary>Single script node. Localization key equals <see cref="id"/>.</summary>
@@ -57,6 +69,13 @@ namespace Rezonance.VN.Core
 
         public VNNodeId Parsed => new VNNodeId(id);
         public bool HasOptions => options != null && options.Count > 0;
+
+        /// <summary>
+        /// Format-2 payload attached by <see cref="VNActProjector"/>: the raw v2 node plus the few values the
+        /// projector already resolved. Null for every format-1 node, so all v2 behaviour in the engine is a
+        /// "payload present" branch and the legacy path stays byte-identical.
+        /// </summary>
+        [NonSerialized] public VNNodeV2Payload v2;
     }
 
     /// <summary>Branch = one "###" block. Menu targets and their continuations are branches too.</summary>
@@ -117,6 +136,17 @@ namespace Rezonance.VN.Core
         private readonly Dictionary<string, int> branchOrder = new Dictionary<string, int>();
         private readonly List<VNSceneDef> sceneList = new List<VNSceneDef>();
         private readonly HashSet<string> speakerLabels = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> stubSceneIds = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Called by <see cref="EnsureScene"/> for a scene registered as a stub (format-2 lazy loading):
+        /// loads and projects the scene file and returns the finished scene. Null means every scene is already
+        /// materialized - the whole format-1 path is untouched.
+        /// </summary>
+        public Func<string, VNSceneDef> SceneMaterializer;
+
+        /// <summary>True when the act resource tables behind the lazy scenes exist (format-2 content).</summary>
+        public VNActDataV2 Act;
 
         public VNScriptData Data { get; private set; }
         public IReadOnlyList<VNSceneDef> Scenes => sceneList;

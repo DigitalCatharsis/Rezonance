@@ -1,0 +1,1977 @@
+{
+ "id": "act1.paltsy-ne-razzhimayutsya",
+ "title": "Пальцы не разжимаются",
+ "location": "loc.kladovaya-klub-night",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya.intro",
+   "title": "(scene intro) Пальцы не разжимаются",
+   "nodes": [
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r001",
+     "kind": "Remark",
+     "text": "За ночь это третий раз — но это не рывок, это пальцы. Первые два прошли сами, и она оба раза сказала, что пройдёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_hands",
+       "stop": false
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r002",
+     "kind": "Remark",
+     "text": "Нож падает на бетон. Ирена наклоняется за ним, но пальцы не разгибаются. Она пробует другой рукой отогнуть большой палец; тот почти не двигается.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r003",
+     "kind": "Remark",
+     "text": "Глория замечает, что случилось. Перекладывает снимки, потом возвращает тот, что положила вверх ногами, в прежнюю стопку.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не смотри.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я могу помочь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не просила.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r004",
+     "kind": "Remark",
+     "text": "Её локоть ударяется о край ящика. Она сдерживает звук, но дыхание срывается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r005",
+     "kind": "Remark",
+     "text": "На углу ящика остаётся вмятина. Ирена смотрит на неё раньше, чем поднимает глаза.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что с рукой?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это они.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r006",
+     "kind": "Remark",
+     "text": "Больше ничего. Не объясняет. Вы ждёте продолжения — его нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.r007",
+     "kind": "Remark",
+     "text": "Глория поднимает глаза. Смотрит на согнутые пальцы Ирены — долго, без вопроса. Потом опускает взгляд обратно на снимки. Не спрашивает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro"
+     },
+     "options": [
+      {
+       "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o1",
+       "label": "Остаться и помочь разогнуть пальцы.",
+       "goto": {
+        "branch": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o1",
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
+        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o2",
+       "label": "Оставить её в покое.",
+       "goto": {
+        "branch": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o2",
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
+        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o3",
+       "label": "Использовать момент: Что с тобой сделали?",
+       "goto": {
+        "branch": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o3",
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
+        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o4",
+       "label": "Поднять нож и убрать.",
+       "goto": {
+        "branch": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o4",
+        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
+        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy",
+   "title": "Остаться и помочь разогнуть пальцы.",
+   "nodes": [
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r001",
+     "kind": "Remark",
+     "text": "Вы садитесь рядом на корточки, берёте её кисть обеими руками и разгибаете пальцы по одному, начиная с мизинца. Медленно. Она не отнимает руку, но и не помогает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты умеешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Так держать кисть. Ты умеешь. Не спрашивай меня, откуда я знаю, что умеешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я держу эту кисть, как держат не впервые. Значит, держал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.iv001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r002",
+     "kind": "Remark",
+     "text": "Когда доходит до указательного, спазм отпускает. Ирена сжимает кулак, разжимает, сжимает снова — три раза, проверяя.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проходит. Всегда проходит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это побочка?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это они. Я сказала.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r003",
+     "kind": "Remark",
+     "text": "Она забирает руку — аккуратно, без рывка.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r004",
+     "kind": "Remark",
+     "text": "Потом поворачивает её ладонью вверх и держит так, пока Вы разглядываете пальцы: большой почти слушается, указательный возвращается с задержкой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запомни порядок. Сначала мизинец. В следующий раз не гадай.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r005",
+     "kind": "Remark",
+     "text": "Она переставляет ножны так, чтобы рукоять смотрела назад, и протягивает Вам ремешок на проверку. Вы затягиваете. Больше за ночь она ни о чём не попросит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У тебя хорошо получилось.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d008"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У меня?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d009"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Я бы так не смогла. Я бы начала задавать вопросы, и они бы её разозлили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d010"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r006",
+     "kind": "Remark",
+     "text": "Глория кладёт ладонь плашмя на стопку снимков и держит её там, пока говорит.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она тебя не оттолкнула. Я считала — оттолкнёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d011"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оттолкнула бы того, кто мешает.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d012"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я всего лишь комментирую. Это моя работа, за неё мне не платят.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.d013"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r007",
+     "kind": "Remark",
+     "text": "Ирена поднимается, опираясь ладонью о колено, и первым делом идёт к двери — проверить, не открылась ли она сама. Пакет с едой она переставляет ближе к стене, чтобы до него можно было дотянуться левой, и не объясняет, зачем.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy.r007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe",
+   "title": "Оставить её в покое.",
+   "nodes": [
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r001",
+     "kind": "Remark",
+     "text": "Вы отходите к раковине и включаете воду на полную — пусть в комнате будет хоть какой-то звук, кроме её дыхания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r002",
+     "kind": "Remark",
+     "text": "Ирена сидит согнувшись, пока спазм не отпускает сам.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проходит. Всегда проходит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r003",
+     "kind": "Remark",
+     "text": "Она поднимает нож и убирает его. Не благодарит и не огрызается. Когда Вы возвращаетесь, она уже чистит шарнир — чистой тряпкой, хотя он чистый.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В следующий раз не отходи.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что вода шумит, а я не слышу дверь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r004",
+     "kind": "Remark",
+     "text": "Вы выключаете воду. В тишине слышно, как в зале закрывают железный щит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r005",
+     "kind": "Remark",
+     "text": "Ирена придвигает ящик с бельём к косяку так, что он закрывает нижнюю половину двери, и садится рядом спиной к стене.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь сюда. Сиди и не шуми под собой.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r006",
+     "kind": "Remark",
+     "text": "Вы сидите. Один раз по коридору проходит тележка, второй — человек без тележки, и Ирена поднимает голову раньше, чем Вы успеваете её о чём-то спросить. Она слушает, как удаляются шаги, и опускает голову.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не тот.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.d006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r007",
+     "kind": "Remark",
+     "text": "Она не говорит, почему «не тот». Вы считаете, что дело в шаге, и не спрашиваете.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r008",
+     "kind": "Remark",
+     "text": "До того как в зале зажигают рабочий свет, Вы не спите. Ирена тоже: она лежит у стены с открытыми глазами и моргает реже, чем нужно спящему. Глория засыпает последней и открывает глаза первой.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe.r008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali",
+   "title": "Использовать момент: «Что с тобой сделали?»",
+   "nodes": [
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r001",
+     "kind": "Remark",
+     "text": "Ирена поднимает на Вас глаза. Пальцы у неё всё ещё согнуты.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я уже говорила.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Говорила. Не все.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И именно сейчас ты решил спросить снова?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что я не могу встать?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Потому что ты не уйдёшь от ответа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r002",
+     "kind": "Remark",
+     "text": "Она смотрит на Вас. Слышно только воду в трубах за стеной.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Потому что ты решил, что сейчас удобный момент.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d008"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Тогда слушай. Таблетки. Уколы. Бег, пока не упаду. Потом ещё. Названий не знаю. Спрашивала — не отвечали.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d009"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что ещё?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d010"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Всё, разговор окончен. Рука не работает, а ты навис надо мной. Это плохие условия для разговора. И я предупреждаю: не хочешь, чтобы условия стали плохими для твоей рожи, — отъебись!",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d011"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r003",
+     "kind": "Remark",
+     "text": "Глория переворачивает чужой снимок лицом вниз.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она права.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d012"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r004",
+     "kind": "Remark",
+     "text": "Вы отходите. Ирена немного погодя берётся за дрожащую кисть другой рукой, с силой выпрямляя пальцы. Взгляд у неё уже спокойный, голос — ровный:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Будет время — сама всё расскажу. Если посчитаю нужным.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d013"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r005",
+     "kind": "Remark",
+     "text": "Она поднимается, опираясь ладонью о колено. Проверяет дверь и возвращается на своё место — между Вами и выходом, как стояла до этого. Больше за ночь она не отвечает Вам первым словом: только «да», «нет» и «не сейчас».",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r006",
+     "kind": "Remark",
+     "text": "Глория держит снимок лицом вниз, пока Ирена не выпрямится. Потом переворачивает его обратно: надобность в этом жесте прошла.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.r006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я тебя не уговаривала быть вежливым. Но и не думала, что ты полезешь в открытую рану с вопросом.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d014"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она бы не сказала.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d015"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она бы сказала. Просто не тебе.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali.d016"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat",
+   "title": "Поднять нож и убрать.",
+   "nodes": [
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r001",
+     "kind": "Remark",
+     "text": "Вы поднимаете нож с бетона, складываете его и кладёте на полку — подальше от её руки, но так, чтобы она видела, где он.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зачем?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d001"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Чтобы ты не пыталась его поднять, пока пальцы не работают.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r002",
+     "kind": "Remark",
+     "text": "Ирена смотрит на полку. Потом на свою руку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r002"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r003",
+     "kind": "Remark",
+     "text": "Это единственное слово, которое она говорит Вам за остаток ночи. Когда спазм отпускает, она первым делом забирает нож с полки и проверяет шарнир — и только потом разгибает и сжимает кулак.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r003"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r004",
+     "kind": "Remark",
+     "text": "Ирена поднимает голову — Вы слишком громко шевелитесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что ты считаешь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d004"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Замок.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не считай за меня. Считальщик не успевает помочь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r005",
+     "kind": "Remark",
+     "text": "Она встаёт, проходит в коридор и возвращается. В руках у неё ничего нет, но дверь за ней закрыта так, что щели не осталось.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r005"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У нас теперь есть дежурный по дверям. Мне нравится, как у нас устроена служба.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r006",
+     "kind": "Remark",
+     "text": "Когда спазм отпускает окончательно, Глория молча переворачивает снимок обратно — тот, что лежал вверх ногами. Причал, собака, край чьей-то ноги.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r006"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Девять.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d008"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что — девять?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d009"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Снимков. Вы двое так выразительно молчите, что я опять сбилась. Начинаем заново.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.d010"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r007",
+     "kind": "Remark",
+     "text": "Ирена не отвечает. Но садится в полуметре от неё — так, чтобы видеть и её, и дверь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r007"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r008",
+     "kind": "Remark",
+     "text": "Палец Глории ходит по своей ладони — по той стороне, где кожа после жести так и не затянулась. Снимок под локтем она не трогает. Замечает, что Вы смотрите, и убирает руку под колено.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r008"
+     ]
+    },
+    {
+     "id": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r009",
+     "kind": "Remark",
+     "text": "Вы лежите у стены. До шести вечера ещё почти целые сутки — и ни одной зацепки, куда идти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_hands",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r009"
+     ]
+    }
+   ]
+  }
+ ]
+}

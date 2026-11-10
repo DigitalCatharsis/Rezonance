@@ -1,0 +1,294 @@
+{
+    "formatVersion": 1,
+    "actId": "act1",
+    "bindings": [
+        {
+            "optionId": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
+            "optionLabel": "Почему ты сохранила этот снимок?",
+            "targetBranchId": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila",
+            "targetTitle": "Почему сохранила",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10727 -> ветка L10733 сцены «Фотографии, которые не оправдывают»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
+            "optionLabel": "Помочь Глории убрать фотографии в сухой конверт.",
+            "targetBranchId": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii",
+            "targetTitle": "Помочь убрать фотографии",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10731 -> ветка L10765 сцены «Фотографии, которые не оправдывают»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o2",
+            "optionLabel": "Почему ты думаешь, что она не может сама выйти?",
+            "targetBranchId": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti",
+            "targetTitle": "Почему не может сама выйти",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10198 -> ветка L10213 сцены ««Функционирует»»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o5",
+            "optionLabel": "Ты хочешь спасти её или вернуть прежнюю?",
+            "targetBranchId": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu",
+            "targetTitle": "Спасти или вернуть прежнюю",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10201 -> ветка L10237 сцены ««Функционирует»»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o1",
+            "optionLabel": "Спросить, что именно она знала о ручных правках.",
+            "targetBranchId": "act1.imya-v-zhurnale.sprosit-pro-ruchnye-pravki",
+            "targetTitle": "Спросить про ручные правки",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11563 -> ветка L11567 сцены «Имя в журнале»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o2",
+            "optionLabel": "Сказать, что её молчание тоже имело последствия.",
+            "targetBranchId": "act1.imya-v-zhurnale.skazat-pro-molchanie",
+            "targetTitle": "Сказать про молчание",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11564 -> ветка L11583 сцены «Имя в журнале»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o3",
+            "optionLabel": "Не обвинять её до появления исходника.",
+            "targetBranchId": "act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika",
+            "targetTitle": "Не обвинять до исходника",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11565 -> ветка L11601 сцены «Имя в журнале»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.kladovaya-bez-okna.intro.m001-o2",
+            "optionLabel": "Что с нами делали?",
+            "targetBranchId": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali",
+            "targetTitle": "«Что именно с нами делали?»",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 4588 -> ветка L4703 сцены «Кладовая без окна»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o1",
+            "optionLabel": "Почему вы помогаете Агате, если не доверяете ей?",
+            "targetBranchId": "act1.komnata-nad-masterskoy.pochemu-pomogaete-agate",
+            "targetTitle": "Почему помогаете Агате",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10590 -> ветка L10597 сцены «Комната над мастерской»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o3",
+            "optionLabel": "Почему вы не отключите импланты всем, кто просит?",
+            "targetBranchId": "act1.komnata-nad-masterskoy.pochemu-ne-otklyuchite-implanty-vsem",
+            "targetTitle": "Почему не отключите импланты всем",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10592 -> ветка L10615 сцены «Комната над мастерской»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o3",
+            "optionLabel": "Что здесь называют нестабильными?",
+            "targetBranchId": "act1.kvitantsiya-za-vozdukh.nestabilnye",
+            "targetTitle": "«Нестабильные»",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 6796 -> ветка L6823 сцены «Квитанция за воздух»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o6",
+            "optionLabel": "Ты можешь скрыть наши сигналы?",
+            "targetBranchId": "act1.kvitantsiya-za-vozdukh.mozhet-li-skryt-signaly",
+            "targetTitle": "Может ли скрыть сигналы",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 6799 -> ветка L6861 сцены «Квитанция за воздух»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o7",
+            "optionLabel": "Ты знаешь мастерские, где чинят приёмники и утюги?",
+            "targetBranchId": "act1.kvitantsiya-za-vozdukh.masterskie-gde-chinyat-priemniki-i-utyugi",
+            "targetTitle": "Мастерские, где чинят приёмники и утюги",
+            "mode": 0,
+            "overrideLadder": true,
+            "note": "лесенка ведёт в «Мастерские, где чинят приёмники и утюги» L6883 (contains:2), адрес закреплён автором; ветка L6883"
+        },
+        {
+            "optionId": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o8",
+            "optionLabel": "Кто здесь работает со старыми форматами записей?",
+            "targetBranchId": "act1.kvitantsiya-za-vozdukh.kto-rabotaet-so-starymi-formatami",
+            "targetTitle": "Кто работает со старыми форматами",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 6801 -> ветка L6871 сцены «Квитанция за воздух»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.okhrana-uzla.ekzokostyum.m001-o1",
+            "optionLabel": "Разрешить Глории бросить банку в проход.",
+            "targetBranchId": "act1.okhrana-uzla.razreshit-brosit",
+            "targetTitle": "Разрешить бросить",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9795 -> ветка L9798 сцены «Охрана узла»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o1",
+            "optionLabel": "Ты считаешь, что я должен был помочь?",
+            "targetBranchId": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch",
+            "targetTitle": "Должен ли был помочь",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10092 -> ветка L10097 сцены «Разговор на лестнице»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o2",
+            "optionLabel": "Если сестра не захочет возвращаться, ты оставишь её?",
+            "targetBranchId": "act1.razgovor-na-lestnitse.ostavish-li-ee",
+            "targetTitle": "Оставишь ли её",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10093 -> ветка L10107 сцены «Разговор на лестнице»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o3",
+            "optionLabel": "Ты всегда говоришь так, будто споришь сама с собой?",
+            "targetBranchId": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy",
+            "targetTitle": "Всегда споришь сама с собой",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10094 -> ветка L10115 сцены «Разговор на лестнице»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
+            "optionLabel": "Помочь мальчику связаться с опекуном, которого он назвал.",
+            "targetBranchId": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom",
+            "targetTitle": "Связаться с выбранным опекуном",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 7138 -> ветка L7142 сцены «Ребёнок с двумя профилями»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
+            "optionLabel": "Попросить сотрудника дать мальчику поговорить с обоими взрослыми до подтверждения.",
+            "targetBranchId": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi",
+            "targetTitle": "Попросить поговорить с обоими",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 7139 -> ветка L7176 сцены «Ребёнок с двумя профилями»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o3",
+            "optionLabel": "Передать только технические метаданные, не сам документ.",
+            "targetBranchId": "act1.salvator-ne-rad.peredat-tolko-metadannye",
+            "targetTitle": "Передать только метаданные",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11903 -> ветка L11943 сцены «Сальватор не рад»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o1",
+            "optionLabel": "Ты использовал нас как приманку?",
+            "targetBranchId": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu",
+            "targetTitle": "Использовал ли он группу",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11866 -> ветка L11871 сцены «Сальватор не рад»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o2",
+            "optionLabel": "Ты знаешь, что произошло в К-9?",
+            "targetBranchId": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo",
+            "targetTitle": "Знает ли он, что произошло",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11867 -> ветка L11875 сцены «Сальватор не рад»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o1",
+            "optionLabel": "Иногда человека надо остановить, даже если он не согласен.",
+            "targetBranchId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.inogda-nado-ostanovit",
+            "targetTitle": "Иногда надо остановить",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9189 -> ветка L9192 сцены «Сделка, которая может закончиться ничем»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o1",
+            "optionLabel": "Я передумал. Быстро сдать назад, аннулировать договор с Либерти и поддержать Ирену.",
+            "targetBranchId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.skazat-chto-peredumal",
+            "targetTitle": "Сказать, что передумал",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9600 -> ветка L9604 сцены «Сделка, которая может закончиться ничем»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o2",
+            "optionLabel": "Нам нужен этот терминал. Попробовать надавить на логику выживания и остудить её пыл без драки.",
+            "targetBranchId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostudit-logikoy",
+            "targetTitle": "Остудить логикой",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9601 -> ветка L9634 сцены «Сделка, которая может закончиться ничем»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o3",
+            "optionLabel": "Ирена, не надо. Защитить Либерти и попытаться успокоить Ирену словами.",
+            "targetBranchId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-ne-trogat-liberti",
+            "targetTitle": "Попросить не трогать Либерти",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9602 -> ветка L9640 сцены «Сделка, которая может закончиться ничем»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o3",
+            "optionLabel": "Что будет, если ты найдёшь её, а она не захочет возвращаться?",
+            "targetBranchId": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.esli-ona-ne-zakhochet-vozvraschatsya",
+            "targetTitle": "Если она не захочет возвращаться",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9150 -> ветка L9173 сцены «Сделка, которая может закончиться ничем»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o1",
+            "optionLabel": "Он злится, потому что мы ошиблись или потому что план сорвался?",
+            "targetBranchId": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan",
+            "targetTitle": "Злится на нас или на план",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 10369 -> ветка L10375 сцены «Строки после тишины»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.tsena-ispravlennoy-zapisi.intro.m001-o2",
+            "optionLabel": "Убедить его отложить отправку на десять минут.",
+            "targetBranchId": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku",
+            "targetTitle": "Убедить отложить отправку",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 9971 -> ветка L9998 сцены «Цена исправленной записи»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o2",
+            "optionLabel": "Подняться на технологическую лестницу и пройти над ними.",
+            "targetBranchId": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse",
+            "targetTitle": "По технологической лестнице",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11684 -> ветка L11700 сцены «Выход, который ничего не стирает»; импортёр подставит id сам"
+        },
+        {
+            "optionId": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o4",
+            "optionLabel": "Отправить Ирену вперёд, чтобы она прорвала проход одна.",
+            "targetBranchId": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu",
+            "targetTitle": "Отправить Ирену одну",
+            "mode": 0,
+            "overrideLadder": false,
+            "note": "строка 11686 -> ветка L11720 сцены «Выход, который ничего не стирает»; импортёр подставит id сам"
+        }
+    ]
+}

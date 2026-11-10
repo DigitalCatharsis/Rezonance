@@ -1,0 +1,4151 @@
+{
+ "id": "act1.klub-yakor",
+ "title": "Клуб «Якорь»",
+ "location": "loc.klub-yakor-zal",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.klub-yakor.intro",
+   "title": "(scene intro) Клуб «Якорь»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.intro.r001",
+     "kind": "Remark",
+     "text": "Зал на девять столов, стойка в три пролёта, эстрада в глубине. Из шести настенных часов идут трое, и все трое показывают разное. Над краном висит экран заказа напитков; из-за стены доносится низкое гудение усилителя — ровное, без перебоев, на одной ноте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_club_roomtone",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_yakor_room",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.intro.r002",
+     "kind": "Remark",
+     "text": "Под стойкой ящик. Бармен вынимает из него тетрадь в бумажной обложке и прячет обратно быстрее, чем Вы успеваете прочитать корешок.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нам обещали место на ночь. Посредник должен был оставить ключ.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Посредник, значит. Удобно. Даже имя не нужно, если всё пойдёт хорошо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.intro.r003",
+     "kind": "Remark",
+     "text": "Бармен смотрит сперва на Ирену, а затем на Вас: ждёт, кто начнёт врать первым.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.klub-yakor.nazvat-salvatora"
+     },
+     "options": [
+      {
+       "id": "act1.klub-yakor.intro.m001-o1",
+       "label": "Ты сейчас откроешь нам комнату. И не заставляй повторять.",
+       "goto": {
+        "branch": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o1",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o2",
+       "label": "Покажи журнал бронирования, иначе найду сам.",
+       "goto": {
+        "branch": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o2",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o3",
+       "label": "Схватить за воротник.",
+       "goto": {
+        "branch": "act1.klub-yakor.skhvatit-za-vorotnik",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o3",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o4",
+       "label": "Кто обычно бронирует комнаты?",
+       "goto": {
+        "branch": "act1.klub-yakor.kto-obychno-broniruet-komnaty",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o4",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o5",
+       "label": "Вы давно здесь работаете?",
+       "goto": {
+        "branch": "act1.klub-yakor.vy-davno-zdes-rabotaete",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o5",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o6",
+       "label": "У вас часто бывают люди без документов?",
+       "goto": {
+        "branch": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o6",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o7",
+       "label": "Ферма. Слышали это слово?",
+       "goto": {
+        "branch": "act1.klub-yakor.ferma-slyshali-eto-slovo",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o7",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o8",
+       "label": "Предложить оплату, не называя Сальватора.",
+       "goto": {
+        "branch": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o8",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.intro.m001-o9",
+       "label": "Человек обещал нам место. Проверьте ещё раз.",
+       "goto": {
+        "branch": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.intro.m001-o9",
+        "chosen.act1.klub-yakor.intro.m001",
+        "menu.act1.klub-yakor.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay",
+   "title": "«Ты сейчас откроешь нам комнату. И не заставляй повторять.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r001",
+     "kind": "Remark",
+     "text": "Бармен слушает Вас до конца, не переставая работать, — отвечает он уже без обычной скороговорки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Комнаты нет. Есть кладовая и поставка, которую надо разгрузить. Угрожать мне можно — у меня лицензия дороже нервов. Но учти: я запоминаю, кто со мной как разговаривал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r002",
+     "kind": "Remark",
+     "text": "Он не зовёт охрану и не повышает голос. Смотрит на Ваши руки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r003",
+     "kind": "Remark",
+     "text": "Бармен достаёт планшет, нажимает пару раз и кладёт рядом с кассой экраном вниз. Он не объясняет, что сделал, и больше не поворачивается к Вам спиной.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r004",
+     "kind": "Remark",
+     "text": "Сделку он не предлагает. Придётся спрашивать самому — и он внесёт в журнал, что спрашивали после угрозы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.r004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Планшет он под руку не убрал. То есть теперь мы под просмотром.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam",
+   "title": "«Покажи журнал бронирования, иначе найду сам.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Журнал вот.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r001",
+     "kind": "Remark",
+     "text": "Он разворачивает терминал к залу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смотри. Только учти: терминал клубный, и если ты его сломаешь — чинить будешь за ту цену, которую я назову.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r002",
+     "kind": "Remark",
+     "text": "В журнале за сутки четыре брони, все оплачены заранее. Ни одной на троих. Ни имени посредника, ни пометки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Значит, никто ничего не бронировал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, кто-то сказал вам то, что вы хотели услышать. Я в таких разговорах не участвую.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я спросил про четыре строчки. Ты ответил про нас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r003",
+     "kind": "Remark",
+     "text": "Бармен дослушивает, поворачивает терминал на четверть оборота, чтобы стало видно каждую строку, и убирает руку с края.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сказал: ни одной на вас. Не говорил, что на сегодня пусто. Квота клуба — четыре ночёвки, они вписаны в лицензию, и пятой у меня не будет, сколько ни плати. Все четыре оплачены. Ни одна не названа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Четыре строчки, каждая на одного. Нас трое. Значит, платили не за компанию: за четверых — или за троих и одного про запас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.iv001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Названа — кем?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d007"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пришедшим. Плативший имени не даёт, он даёт деньги. Имя даёт тот, кто явился, и имя уходит в терминал. А терминал читает не бармен.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d008"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И что страшного в терминале?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d009"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ничего, если у тебя есть карточка. Без карточки город не посчитает вас несуществующими — он посчитает вас потерянными и станет искать. Искать начнут там, где вас в последний раз внесли в учёт.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d010"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r004",
+     "kind": "Remark",
+     "text": "Он придвигает терминал обратно к себе и накрывает его салфеткой — так, чтобы со стойки было не видно ни строки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне лицензия нужна. Не ваша благодарность и не ваши имена.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d011"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r005",
+     "kind": "Remark",
+     "text": "Слово «журнал» он применяет к обеим вещам: и к экрану, где лежат брони, и к бумаге в ящике под стойкой. Различает их только он.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c001",
+     "kind": "Conditional",
+     "text": "Если Вы полезете в терминал руками:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы полезете в терминал руками:",
+      "binding": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c001"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r006",
+     "kind": "Remark",
+     "text": "Бронь пустая. Но терминал клубный: бармен видит попытку с экрана за стойкой. Он молча разворачивает терминал экраном к залу и кладёт на него руку — теперь при Вас он этого не сделает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r006"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы полезете в терминал руками:",
+      "binding": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r006"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c002",
+     "kind": "Conditional",
+     "text": "Если только потребовали показать:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если только потребовали показать:",
+      "binding": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.c002"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r007",
+     "kind": "Remark",
+     "text": "Бармен торгуется.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r007"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если только потребовали показать:",
+      "binding": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.r007"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь вы его видели. Хотите кладовую до утра — через двадцать минут разгрузите поставку. Справедливо?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam.d012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.skhvatit-za-vorotnik",
+   "title": "Схватить за воротник.",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r001",
+     "kind": "Remark",
+     "text": "Бармен не сопротивляется. Смотрит на Вашу руку и ждёт — ровно, как человек, который уже прикинул, сколько это стоит. Из зала встают двое постоянных посетителей. Не охрана — просто завсегдатаи.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r002",
+     "kind": "Remark",
+     "text": "Один из них берёт со стола бутылку за донышко.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.c001",
+     "kind": "Conditional",
+     "text": "Если Вы до этого не угрожали бармену и не показывали ему чип:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы до этого не угрожали бармену и не показывали ему чип:",
+      "binding": "act1.klub-yakor.skhvatit-za-vorotnik.c001"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отпусти. Он не тот, кого надо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.d001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы до этого не угрожали бармену и не показывали ему чип:",
+      "binding": "act1.klub-yakor.skhvatit-za-vorotnik.d001"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r003",
+     "kind": "Remark",
+     "text": "Она не трогает Вас. Просто встаёт так, что между Вами и залом оказывается она, и двое за столами садятся обратно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r004",
+     "kind": "Remark",
+     "text": "Бутылка возвращается на стол горлышком к краю. Бармен спокойно снимает Вашу руку со своего воротника, кладёт её на стойку рядом с собой и держит там, пока двое не садятся.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.c002",
+     "kind": "Conditional",
+     "text": "Если до этого Вы уже требовали у бармена комнату силой:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если до этого Вы уже требовали у бармена комнату силой:",
+      "binding": "act1.klub-yakor.skhvatit-za-vorotnik.c002"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r005",
+     "kind": "Remark",
+     "text": "Ирена молчит и не мешает. Двое у столиков подходят ближе. Бармен вынимает из-под стойки терминал и набирает на нём три цифры. Сделка о разгрузке после этого в силе — но терминал он кладёт рядом с кассой, экраном вниз, и до конца ночи не спускает с Вас глаз.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r005"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если до этого Вы уже требовали у бармена комнату силой:",
+      "binding": "act1.klub-yakor.skhvatit-za-vorotnik.r005"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.skhvatit-za-vorotnik.r006",
+     "kind": "Remark",
+     "text": "На пальце у одного то же простое железное кольцо, что у второго: завсегдатаи тут ходят парами и встают по одному слову.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.skhvatit-za-vorotnik.r006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty",
+   "title": "«Кто обычно бронирует комнаты?»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Те, кто платит заранее. Те, кто умеет договариваться. И те, кто входит с лицом \"сейчас мы расскажем трагическую историю, а вы дадите бесплатную комнату\". Угадайте, какая категория чаще.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.r001",
+     "kind": "Remark",
+     "text": "Ирена отходит на полшага и встаёт боком к залу: теперь у неё в поле зрения и стойка, и спина Глории.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И всё-таки — кто именно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто с карточкой. Мне не нужны имена, мне нужен номер, по которому придёт счёт. Без карточки у меня в доме никто не спит: проснётся не бармен, а проверка.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тот, кто обещал нам место, карточку оставить должен.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.kto-obychno-broniruet-komnaty.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Или оставить у входа. Тогда бы я вас пускал, а не слушал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.kto-obychno-broniruet-komnaty.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.vy-davno-zdes-rabotaete",
+   "title": "«Вы давно здесь работаете?»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Достаточно, чтобы знать: у людей, которые приходят втроём и оглядываются на каждую дверь, обычно нет хорошей истории.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Какое тонкое чтение языка тела. Вам бы путеводители писать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.r001",
+     "kind": "Remark",
+     "text": "Бармен не отвечает. Ирена тоже. Глория выдерживает паузу и добавляет, тише:",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Шутка была плохая.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А у людей, которые задают такие вопросы, обычно есть плохая причина.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Может быть.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.r002",
+     "kind": "Remark",
+     "text": "Он называет четыре категории и ни разу не спрашивает, к какой Вы себя относите. Ирена берёт с соседнего стола меню, кладёт его перед Вами обложкой вверх и не открывает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Двенадцать лет — это много смен. В зале девять столов, и три из них накрыты. Что вы убираете перед проверкой?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Откуда вы про накрытые?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d007"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он считает лучше, чем вы отвечаете. Так считают то, что нельзя показывать лишним глазам.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d008"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.r003",
+     "kind": "Remark",
+     "text": "Бармен наливает себе и не предлагает никому. Отвечает, глядя в кружку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Возили людей. Тихих, в чистом, и никто из них не заказывал. Я не спрашивал — за вопросы здесь тоже приходит счёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.d009"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vy-davno-zdes-rabotaete.r004",
+     "kind": "Remark",
+     "text": "Ирена запоминает ответ и больше к бармену с вопросами не возвращается. До конца ночи она держится так, чтобы видеть служебный вход, а не только зал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vy-davno-zdes-rabotaete.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov",
+   "title": "«У вас часто бывают люди без документов?»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Каждый божий день. Этот город кишит призраками, которые забыли свои имена, но отлично помнят, как пить мой дешёвый коньяк. Если карточка не читается терминалом, для системы ты — куча углерода, которая занимает место у стойки. Определись со своим статусом, приятель.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это ответ или предупреждение?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пока — разговор.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.r001",
+     "kind": "Remark",
+     "text": "Бармен выносит из-под стойки журнал, кладёт его плашмя и разглаживает обложку ладонью.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Таких, как вы, у меня четыре на каждые десять. Я их зову бумажные: вы есть, пока в этом ящике лежит ваша подпись. Заберу подпись — и вас не было.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И это тебя защищает?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Терминал запомнит номер карты, сумму и время. Бумага запомнит, что вы тут были и кто за вас ответил. Мне с бумагой разговаривать проще: она не уходит в город и не возвращается с проверкой.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть ты нас прячешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d007"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я веду учёт. Подпишетесь перед поставкой — тогда и сравните, где вас больше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov.d008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.ferma-slyshali-eto-slovo",
+   "title": "«Ферма». Слышали это слово?",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.ferma-slyshali-eto-slovo.r001",
+     "kind": "Remark",
+     "text": "Бармен не отвечает сразу. Он ставит стакан дном на край стойки — единственный ответ, который Вам даёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ferma-slyshali-eto-slovo.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ferma-slyshali-eto-slovo.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Слыхал такое. Что это значит — не знаю и знать не хочу. Спрашивайте про комнаты.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ferma-slyshali-eto-slovo.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ferma-slyshali-eto-slovo.r002",
+     "kind": "Remark",
+     "text": "Больше к слову «ферма» при Вас он не возвращается и другим не велит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ferma-slyshali-eto-slovo.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora",
+   "title": "Предложить оплату, не называя Сальватора.",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Место на ночь. Оплата будет, имена при этом не нужны.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r001",
+     "kind": "Remark",
+     "text": "Бармен дослушивает, не поднимая глаз.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Разумно. Кто назвал имя первым, тот им и платит до конца ночи.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r002",
+     "kind": "Remark",
+     "text": "Он ставит перед Вами пустую кружку и разворачивает её ручкой к Вам: места у стойки он Вам ещё не дал, но и не выгнал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r003",
+     "kind": "Remark",
+     "text": "Бармен отвинчивает вентиль под стойкой и ставит вторую кружку — с водой, из той же ёмкости, что он наливает платным. Он не предлагает сесть за стол, но котёл придвигает ближе к Вам.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вода моя, тепло моё. Значит, вы у меня не на улице, а на содержании. Я записал: трое, проверка смены. Спросит кто — вы мои и до обеда.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "\"На содержании\" — это то, за что вы потом запросите работу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это то, за что я спрошу, кто вы. Работу предложите сами.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz",
+   "title": "«Человек обещал нам место. Проверьте ещё раз.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.r001",
+     "kind": "Remark",
+     "text": "Бармен проверяет терминал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Брони нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.r002",
+     "kind": "Remark",
+     "text": "Ирена открывает рот. Вы можете остановить её или позволить назвать имя.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch"
+     },
+     "options": [
+      {
+       "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o1",
+       "label": "Назвать Сальватора.",
+       "goto": {
+        "branch": "act1.klub-yakor.nazvat-salvatora",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o1",
+        "chosen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001",
+        "menu.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o2",
+       "label": "Не втягивать Сальватора: Посредник обещал ключ.",
+       "goto": {
+        "branch": "act1.klub-yakor.ne-vtyagivat-salvatora",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o2",
+        "chosen.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001",
+        "menu.act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.nazvat-salvatora",
+   "title": "Назвать Сальватора",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сальватор. Он писал, что здесь знают, что делать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.r001",
+     "kind": "Remark",
+     "text": "Бармен перестаёт работать. Пауза — короткая, но настоящая.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю такого.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты врёшь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Конечно. Но не обязательно тебе.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.r002",
+     "kind": "Remark",
+     "text": "Он кладёт тряпку на стойку, берёт планшет и вносит в него одну строку. Чью — не говорит; Вас он при этом не спрашивает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nazvat-salvatora.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Имя ушло в чужой планшет. Он не переспросил — значит, ему есть куда его записать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nazvat-salvatora.iv001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.ne-vtyagivat-salvatora",
+   "title": "Не втягивать Сальватора",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Человек, который обещал помочь. Имя тут ничего не изменит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот тут ты ошибаешься. Иногда имя меняет всё. Но ладно. Пока оставим его при тебе.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.r001",
+     "kind": "Remark",
+     "text": "Планшет под стойкой остаётся незакрытым: строку он всё-таки ведёт, но графу \"кто\" оставляет пустой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Правильно.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.r002",
+     "kind": "Remark",
+     "text": "Брони нет. Бармен не спрашивает, откуда трое без документов взялись в клубе в четыре утра. Ему достаточно того, что они здесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нам нужно место на ночь. Мы заплатим.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чем?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.r003",
+     "kind": "Remark",
+     "text": "У Ирены нет денег. У Глории пустые карманы. У Вас есть чип, который Вы пока не достаёте.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.ne-vtyagivat-salvatora.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku"
+     },
+     "options": [
+      {
+       "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o1",
+       "label": "Мы разгрузим поставку. Трое на одну ночь.",
+       "goto": {
+        "branch": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001-o1",
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+        "menu.act1.klub-yakor.ne-vtyagivat-salvatora.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o2",
+       "label": "Спроси, сколько стоит молчание.",
+       "goto": {
+        "branch": "act1.klub-yakor.sprosi-skolko-stoit-molchanie",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001-o2",
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+        "menu.act1.klub-yakor.ne-vtyagivat-salvatora.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o3",
+       "label": "У меня есть вещь ценнее денег.",
+       "goto": {
+        "branch": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001-o3",
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+        "menu.act1.klub-yakor.ne-vtyagivat-salvatora.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o4",
+       "label": "Глория может остаться с вами на ночь.",
+       "goto": {
+        "branch": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001-o4",
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+        "menu.act1.klub-yakor.ne-vtyagivat-salvatora.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o5",
+       "label": "Ничего. Уходим.",
+       "goto": {
+        "branch": "act1.klub-yakor.nichego-ukhodim",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001-o5",
+        "chosen.act1.klub-yakor.ne-vtyagivat-salvatora.m001",
+        "menu.act1.klub-yakor.ne-vtyagivat-salvatora.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch",
+   "title": "«Мы разгрузим поставку. Трое на одну ночь.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Поставка идёт. Не задаёте вопросов и не ломаете ящики — получите кладовую до утра. Не комнату. Не кровать. Дверь, замок и пол.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Подойдёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне тоже.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.c001",
+     "kind": "Conditional",
+     "text": "Если группа шла проспектом:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если группа шла проспектом:",
+      "binding": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.c001"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r001",
+     "kind": "Remark",
+     "text": "Бармен поворачивает к Вам планшет экраном наружу: кадр со сканера у перехода, три силуэта, Ваш в центре. Держит ровно столько, сколько нужно, чтобы Вы успели узнать собственные плечи.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если группа шла проспектом:",
+      "binding": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r001"
+     }
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне это скинули до вас. Значит, вы обходитесь мне вдвое дороже. Плата одна: до утра из кладовой не выходите. Я вас не видел, и картинка у меня не была.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы не выходим. Мы спим.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот и договорились.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r002",
+     "kind": "Remark",
+     "text": "Он убирает планшет и возвращается к своим условиям — уже без торга.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Условия вы ещё не слышали. Расписываетесь в журнале — временные грузчики. Шашки из ящиков не трогать: они на учёте, я расписался за каждую. И кто до утра высунется за служебный вход — с тем я сделку не помню.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d007"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Расписываться кровью или фломастером?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d008"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Можно фломастером.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d009"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если откажемся?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d010"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Будете искать другое место. Я не держу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.d011"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r003",
+     "kind": "Remark",
+     "text": "Ирена слышит про подпись, смотрит на ящик под стойкой и больше не предлагает денег.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie",
+   "title": "«Спроси, сколько стоит молчание.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Молчание дороже комнаты.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сколько?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зависит от того, что я должен не слышать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нам не нужна ваша лояльность. Нужна дверь, которая закрывается.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда разгрузите поставку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.sprosi-skolko-stoit-molchanie.r001",
+     "kind": "Remark",
+     "text": "Он не называет цену молчания и не спрашивает, чего именно не должен слышать. Стакан снова у него в руке, и разговор вернулся к поставке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.sprosi-skolko-stoit-molchanie.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg",
+   "title": "«У меня есть вещь ценнее денег.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r001",
+     "kind": "Remark",
+     "text": "Вы достаёте чип. Бармен не касается его. Экран над стойкой на мгновение меняет цвет, и он закрывает интерфейс ладонью.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Уберите.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Вы знаете, что это?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знаю, что мне не платят за любопытство.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r002",
+     "kind": "Remark",
+     "text": "Вы придвигаете чип ближе — не к нему, к свету. Бармен закрывает экран над стойкой ладонью целиком, так, чтобы стало видно только его руку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хотите пережить ночь — не показывайте эту вещь в помещении, где половина людей подключена к общему узлу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r003",
+     "kind": "Remark",
+     "text": "Он наклоняется ближе и впервые за разговор говорит тише.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не видел у вас ничего в руках. Запомните это, если доживёте до утра.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.u-menya-est-vesch-tsennee-deneg.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch",
+   "title": "«Глория может остаться с вами на ночь.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r001",
+     "kind": "Remark",
+     "text": "Глория ещё не успевает ответить, когда Ирена встаёт между Вами и бьёт Вас в лицо. Вы падаете на колено. Во рту появляется кровь, челюсть немеет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты совсем ебанулся?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r002",
+     "kind": "Remark",
+     "text": "Ирена сжимает зубы, затем разжимает ладонь. На запястье остались следы ногтей.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она не вещь. Ещё раз предложишь кого-то из нас в оплату — сначала проверь, сможешь ли потом жевать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Даже не говори, что просто искал выход. Ты прикинул, сколько я стою, и не спросил, согласна ли я.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "…",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не молчи теперь. Ты же только что назвал цену.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В комнату не пущу. И не сделаю вид, что не слышал. Хотите крышу — разгрузка. Отдельно от неё. Нет — дверь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r003",
+     "kind": "Remark",
+     "text": "Глория отходит к краю стойки, пока Вы поднимаетесь. До конца ночи она не смотрит на Вас. В кладовой ложится у стены спиной к Вам.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r004",
+     "kind": "Remark",
+     "text": "Ирена держит Вас за подбородок и поворачивает голову на свет, смотрит на дёсны. Руку убирает, как только убедилась, что челюсть на месте.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.nichego-ukhodim",
+   "title": "«Ничего. Уходим.»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.r001",
+     "kind": "Remark",
+     "text": "Снаружи разворачивают временный кордон: городская служба проверяет импланты после сетевого сбоя. Это не спецназ, но сканера лучше избежать. Можно уйти, однако придётся ждать или идти под ветром. Дверь клуба остаётся открытой; никто не пытается Вас остановить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.r002",
+     "kind": "Remark",
+     "text": "Вы ждёте под навесом. Ирена молчит. Потом Глория говорит:",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты же вернёшься.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему ты так думаешь?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что ты уже придумал, что скажешь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.nichego-ukhodim.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.nichego-ukhodim.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.klub-yakor.mozhno-pozvonit"
+     },
+     "options": [
+      {
+       "id": "act1.klub-yakor.nichego-ukhodim.m001-o1",
+       "label": "Вернуться в клуб и взять разгрузку.",
+       "goto": {
+        "branch": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.nichego-ukhodim.m001-o1",
+        "chosen.act1.klub-yakor.nichego-ukhodim.m001",
+        "menu.act1.klub-yakor.nichego-ukhodim.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.nichego-ukhodim.m001-o2",
+       "label": "Пойти к другому служебному входу и дождаться утра там.",
+       "goto": {
+        "branch": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.nichego-ukhodim.m001-o2",
+        "chosen.act1.klub-yakor.nichego-ukhodim.m001",
+        "menu.act1.klub-yakor.nichego-ukhodim.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku",
+   "title": "Вернуться в клуб и взять разгрузку.",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.r001",
+     "kind": "Remark",
+     "text": "Вы входите тем же бетонным коридором. Бармен не удивляется и не поднимает головы: на стойке уже стоят три чистые кружки и четвёртая, придвинутая к краю ближе к Вам. Вы пришли не мокрые — он делает вид, что не заметил разницы.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мокрый груз в журнал не вносят. Сушитесь у котла и ждите: поставка придёт, когда придёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.r002",
+     "kind": "Remark",
+     "text": "Ирена садится у котла напротив и кладёт руки на колени. Что решение было Ваше, она не говорит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya",
+   "title": "Пойти к другому служебному входу и дождаться утра там.",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r001",
+     "kind": "Remark",
+     "text": "У ворот с наветренной стороны стоят двое в жилетах городской службы со сканером на треноге. Проверка выборочная: берут каждого третьего и всех, кто идёт быстро. Трое идут медленно, против ветра, и всё равно попадают в выборку — Ирена встаёт к треноге первой и требует, чтобы начали с неё, а Вы успеваете отвернуться к стене. Ни одно Ваше запястье не проверили. Один из служащих заносит что-то в планшет, глядя Вам в спину.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r002",
+     "kind": "Remark",
+     "text": "Ни один из четырёх проулков не даёт крыши. Ветер не стихает, и Глория перестаёт шутить раньше, чем Ирена перестаёт искать. Ветреная улица добирает гарь, шашки садятся быстрее, чем обещали, а менять их не на что.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r003",
+     "kind": "Remark",
+     "text": "Обратно идут той же дорогой, что и пришли: через прачечную, где подросток уже закрыл кассу и спит за стойкой на сложенном одеяле. Дверь ему открыли не Вы, и он не спросил, откуда Вы с улицы в таком виде.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Условия те же. Только теперь вы трое пахнете улицей, и я это внесу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r004",
+     "kind": "Remark",
+     "text": "Бармен отпускает Вас от двери и показывает на стойку: ждать поставки придётся стоя и у него на виду.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.r004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.postavka.intro"
+     },
+     "options": [
+      {
+       "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o1",
+       "label": "Можно позвонить?",
+       "goto": {
+        "branch": "act1.klub-yakor.mozhno-pozvonit",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o1",
+        "chosen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001",
+        "menu.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o2",
+       "label": "Дождаться поставки.",
+       "goto": {
+        "branch": "act1.klub-yakor.dozhdatsya-postavki",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o2",
+        "chosen.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001",
+        "menu.act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.mozhno-pozvonit",
+   "title": "«Можно позвонить?»",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.r001",
+     "kind": "Remark",
+     "text": "У кассы стоит старый жёлтый телефон с диском и потёртой трубкой. Рядом табличка: СЛУЖЕБНЫЙ. ТОЛЬКО ЗАКАЗЫ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.st001",
+     "kind": "ScreenText",
+     "text": "СЛУЖЕБНЫЙ. ТОЛЬКО ЗАКАЗЫ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "СЛУЖЕБНЫЙ. ТОЛЬКО ЗАКАЗЫ",
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.st001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Можно позвонить?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нельзя.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я заплачу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d003"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дело не в деньгах. Это линия клуба. По ней я заказываю пиво и вызываю ремонт. Всё, что в неё сказано, уходит в журнал поставщика, а журнал поставщика читает не поставщик.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d004"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если я не буду ничего говорить?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d005"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда зачем тебе телефон?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d006"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.r002",
+     "kind": "Remark",
+     "text": "Вы не отвечаете. Бармен возвращается к стойке.",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.r002"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Который час?",
+     "face": {
+      "emotion": "calm",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.d007"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.mozhno-pozvonit.r003",
+     "kind": "Remark",
+     "text": "На часах у кассы без пяти четыре. Вы считаете только для себя: до шести утра — ничего, до шести вечера — сутки, а у Вас нет даже одних.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.klub-yakor.mozhno-pozvonit.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.klub-yakor.dozhdatsya-postavki",
+   "title": "Дождаться поставки",
+   "nodes": [
+    {
+     "id": "act1.klub-yakor.dozhdatsya-postavki.r001",
+     "kind": "Remark",
+     "text": "Он ставит на стойку часы экраном к Вам и отходит к кассе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.dozhdatsya-postavki.r001"
+     ]
+    },
+    {
+     "id": "act1.klub-yakor.dozhdatsya-postavki.r002",
+     "kind": "Remark",
+     "text": "Из-за двери доносится задний сигнал грузовика. Бармен оставляет стойку, берёт со стола два листа и выходит в коридор. В коридоре он останавливается и ждёт, пока Вы пойдёте первыми: поставку он один не бросает, и Вас одних не поведёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_bartender_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_club_roomtone",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_yakor_room",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.klub-yakor.dozhdatsya-postavki.r002"
+     ]
+    }
+   ]
+  }
+ ]
+}

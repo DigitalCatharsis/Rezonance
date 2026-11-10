@@ -1,0 +1,1855 @@
+{
+ "id": "act1.istoriya-agaty-ne-ispoved-a-dopros",
+ "title": "История Агаты: не исповедь, а допрос",
+ "location": "loc.proceduralnaya",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro",
+   "title": "(scene intro) История Агаты: не исповедь, а допрос",
+   "nodes": [
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r001",
+     "kind": "Remark",
+     "text": "Агата выключает терминал, снимает очки для чтения носителей и бросает короткий взгляд на дверь процедурной. Из-за перегородки слышится тяжелый, неровный выдох.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_monitor-hum",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_agata",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Терапевтическое окно закрывается. Мне нужно обновить фиксирующий материал у пациента. Можете оставаться здесь, если не будете создавать лишнего шума.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r002",
+     "kind": "Remark",
+     "text": "Она берет со стола стерильный лоток, рулон марли и скрывается за дверью. Вы с Иреной и Глорией молча заходите следом. В процедурной пахнет подсохшей кровью и дешевым антисептиком. Пациент — мужчина с бледной, серой кожей — сидит на кушетке, уставившись в пол.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r003",
+     "kind": "Remark",
+     "text": "Ирена становится так, чтобы видеть и дверь, и кушетку. Глория садится на корточки у лотка, потому что стул один, и он занят. Агата это замечает и ничего не говорит.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r004",
+     "kind": "Remark",
+     "text": "Агата меняет повязку на предплечье пациента. Сначала спрашивает, можно ли коснуться руки. Он кивает, но когда она подносит марлю, отдёргивается. Агата сразу убирает руку. Ждёт, пока он сам подвинет локоть обратно.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Больно?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А когда сгибаешь?",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сказал, что нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r005",
+     "kind": "Remark",
+     "text": "Она кивает и берёт новую полоску бинта. Глория замечает, что Агата всё ещё держит старую упаковку, хотя та уже пустая.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты всегда перепроверяешь симптомы по два раза, когда тебе уже ответили?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Как?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты задаёшь один вопрос дважды, даже когда тебе уже ответили. Вот и отвечаю дважды.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r006",
+     "kind": "Remark",
+     "text": "Агата медленно кладёт пустую упаковку в лоток. Не выбрасывает — просто кладёт.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Дома тоже так делала. С дочерью.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что с ней случилось?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r007",
+     "kind": "Remark",
+     "text": "Агата оставляет Ваш вопрос без ответа и переключает всё внимание на рану: бинт, виток, узел — в механику целиком, только бы не продолжать эту тему. Пальцы её заметно напрягаются. Она накладывает бинт и на одном витке затягивает слишком туго. Терен шумно втягивает воздух и дергает плечом.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Прости. Скажи, если пережала.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сейчас нормально. Завязывай уже.",
+     "delivery": "cold",
+     "face": {
+      "emotion": "cold",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r008",
+     "kind": "Remark",
+     "text": "Она заканчивает повязку и отходит к столу. На нём лежит старая карточка процедуры. Надпись «коррекция стрессовой реакции» выцветшая по краям. Агата переворачивает карточку, но не убирает.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она не хотела, чтобы трогали память. Я убедила её, что это единственный способ купировать деструктивное состояние. Я умела рассчитывать риски и говорить убедительно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И она подписала согласие?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r009",
+     "kind": "Remark",
+     "text": "Ответ выходит быстро. Следующий — нет. Агата открывает ящик, ищет что-то среди инструментов, хотя ничего не потеряла.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r009"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "После первой сессии она меня не узнала. Через час когнитивные функции восстановились. На следующий день на обходе снова спросила, кто я. Я зафиксировала это как временную девиацию.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знала, что это не временно?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я видела отрицательную динамику. Но точный масштаб поражения не оценила. Это не оправдание, просто фиксация ошибки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты могла остановить процедуру.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могла.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Но не остановила.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r010",
+     "kind": "Remark",
+     "text": "Терен протягивает руку, чтобы проверить повязку. Агата не помогает ему, пока он сам не попросит. Он дёргает бинт, морщится и отпускает.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r010"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "teren",
+      "labelKey": "name.teren",
+      "labelRaw": "ТЕРЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нормально. Оставь.",
+     "face": {
+      "emotion": "cold",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r011",
+     "kind": "Remark",
+     "text": "Агата убирает ножницы. Теперь её руки заняты, и она не может снова полезть в ящик.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r011"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В карте написали, что реакция укладывается в ожидаемый диапазон. Клиническая картина говорила об обратном. Я могла подать отказ и остановить следующие процедуры. Вместо этого подписала следующий лист.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d025"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d026"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d027",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что уже подписала первый. Потому что боялась, что если остановлю, всё, что с ней случилось, окажется моей ответственностью.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d027"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d028",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А сейчас?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d028"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d029",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сейчас это всё равно моя ответственность.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d029"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r012",
+     "kind": "Remark",
+     "text": "Она берёт карточку, складывает пополам и убирает в карман. Не рвёт и не выбрасывает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.r012"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d030",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Файлы должны были остаться в архиве. Если их не подчистили, там будет больше. Я не стану пересказывать то, чего вы не можете проверить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.d030"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pochemu-za-agatoy-prishli.intro"
+     },
+     "options": [
+      {
+       "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o1",
+       "label": "Ты могла отказаться?",
+       "goto": {
+        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o1",
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
+        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o2",
+       "label": "Ищешь искупления?",
+       "goto": {
+        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o2",
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
+        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o3",
+       "label": "Показать Агате данные передатчика.",
+       "goto": {
+        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o3",
+        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
+        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya",
+   "title": "Ты могла отказаться",
+   "nodes": [
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Был бы пересмотр, комиссия, отметка в личном деле. Меня бы отстранили от нескольких процедур.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А её передали бы другому?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скорее всего.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ты решила, что лучше сделаешь сама.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я решила, что смогу удержать процесс под контролем. Не смогла.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Удобно — считать, что другой сделал бы хуже.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Удобно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.d007"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.r001",
+     "kind": "Remark",
+     "text": "Агата не спорит. Она проверяет, не пережат ли бинт, но останавливает руку, не касаясь его. Терен сам показывает большой палец: терпимо.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.r001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.r002",
+     "kind": "Remark",
+     "text": "Глория сидит на корточках и не шутит. Она поднимает пустую упаковку из лотка, кладёт её обратно на стол ровно перед Агатой и только тогда выпрямляется.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya",
+   "title": "Ищешь искупления?",
+   "nodes": [
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда зачем рассказываешь?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хотели анамнез — получили. Я могла соврать. Опыт в этом у меня уже есть.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r001",
+     "kind": "Remark",
+     "text": "Она смотрит на карточку, выпирающую из кармана халата.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И если вы собираетесь решать за кого-то, как ему будет лучше, хотя бы остановитесь перед подписью. Не ради чистой совести. А чтобы потом нельзя было сказать, будто вы не заметили клинической картины.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты сейчас нас учишь?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Я пытаюсь не повторить это в следующий раз.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты же сказала, что больше не работаешь.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d007"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Работа тут ни при чём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.d008"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r002",
+     "kind": "Remark",
+     "text": "Терен протягивает ей пустую упаковку от бинта. Она берёт её, потом понимает, что это мусор, и выбрасывает. Никто не комментирует.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r003",
+     "kind": "Remark",
+     "text": "Ирена держит руки в карманах и смотрит в пол. Она за весь разговор не перебивает, и по тому, как она при этом сидит, видно: она считает, сколько из этих слов можно будет применить к себе.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika",
+   "title": "Показать Агате данные передатчика",
+   "nodes": [
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r001",
+     "kind": "Remark",
+     "text": "Вы кладёте носитель на стол экраном вверх. Агата смотрит на него, но не берёт.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.st001",
+     "kind": "ScreenText",
+     "text": "V.V. / ручная сверка / К-9",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "V.V. / ручная сверка / К-9",
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.st001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это из моего архива?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d001"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда зачем показываешь мне то, что я сама скопировала?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты сказала, что по одной строке выводы не делают. Но здесь указан сектор К-9 и дата аварии. Сложи два совпадения.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r002",
+     "kind": "Remark",
+     "text": "Агата садится. Не сразу — сначала отодвигает стул ножкой, потом всё-таки опускается на сиденье.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r002"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Графа без заголовка. Такие поля открываются в системе только при активации аварийного протокола.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r003",
+     "kind": "Remark",
+     "text": "Она замечает замешательство в лице Глории:",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r003"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Его запускают в режиме ЧС. Автоматика блокирует любые действия, пока в эту ячейку не впишут конкретное имя. Без ответственного лица система просто не даст начать ликвидацию.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "То есть козла отпущения назначали ещё до того, как начали разгребать завалы.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d007"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Системе плевать на вину. Ей нужна подпись под актом о списании человеческих ресурсов и закрытии отчётов.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d008"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И чей маркер туда вбили в итоге?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d009"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r004",
+     "kind": "Remark",
+     "text": "Агата снова смотрит на строку.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r004"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "V.V. Я не знаю этого кода. Но если этот человек подписал протокол в К-9 — живым его искать уже нет смысла.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.d010"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r005",
+     "kind": "Remark",
+     "text": "Терен за спиной Агаты поднимает глаза с пола. Это первый раз за всё время, когда он смотрит на кого-то из Вас, а не в свою руку.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r005"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r006",
+     "kind": "Remark",
+     "text": "Вы держите ладонь на кармане, где под подкладкой лежит чип, и не замечаете, что держите её там всё время, пока Агата говорит. Глория замечает. Она смотрит на Вашу руку, потом на строку на экране и ничего не спрашивает.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r006"
+     ]
+    },
+    {
+     "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r007",
+     "kind": "Remark",
+     "text": "Ирена поднимается первой и держит дверь процедурной открытой, пока Агата не закрывает терминал.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_monitor-hum",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_agata",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika.r007"
+     ]
+    }
+   ]
+  }
+ ]
+}

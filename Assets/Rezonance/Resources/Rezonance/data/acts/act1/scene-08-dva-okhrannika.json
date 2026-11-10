@@ -1,0 +1,1788 @@
+{
+ "id": "act1.dva-okhrannika",
+ "title": "Два охранника",
+ "location": "loc.kladovaya-uchrezhdeniya",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.dva-okhrannika.intro",
+   "title": "(scene intro) Два охранника",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.intro.r001",
+     "kind": "Remark",
+     "text": "За дверью — шаги. Ирена показывает два пальца, указывает на себя и Глорию. Вам — жест: остаться у стены, смотреть на проход.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_drip-metal",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не геройствуй. Если смотрят на тебя — я отвлекаю. Если на меня — уходи. Глория, гранату только в дальний угол. Не в людей: гвозди не выбирают. Поняли?",
+     "delivery": "soft",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я поняла с первого раза.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сказала всем.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я тоже понял.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда не заставляй повторять.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.r002",
+     "kind": "Remark",
+     "text": "Дверь открывается. Два охранника, один с переносным сканером.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.okhrannik",
+      "labelRaw": "ОХРАННИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Стоять. Руки-",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.r003",
+     "kind": "Remark",
+     "text": "Ирена у косяка, слева. Глория — в полутора шагах от проёма, лицом к дальней решётке, рука в кармане с корпусом. Вы справа у стены, между Вами и охранниками — пол, по которому они идут. У одного переносной сканер, у второго рука на вороте. Впереди — только этот проём.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.mg001",
+     "kind": "MiniGame",
+     "text": "Мини-игра",
+     "face": {
+      "emotion": "",
+      "slot": "",
+      "mode": "hide-all",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.mg001",
+      "minigame.mg_dva-okhrannika_intro_1"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.r004",
+     "kind": "Remark",
+     "text": "Гранату Глория так и не бросила: корпус лежит у неё на ладони, и она смотрит на него, а не на коридор.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.r005",
+     "kind": "Remark",
+     "text": "После боя один охранник пытается доползти до тревожной панели на стене — красная кнопка под стеклом в двух метрах от его пальцев. Ирена не вмешивается. Она смотрит на раненого, потом на Вас и ждёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.r006",
+     "kind": "Remark",
+     "text": "У стены Глория сидит на корточках и смотрит на своё запястье: там красный след от чужих пальцев. Она касается его тыльной стороной другой руки и отдёргивает её, шипя.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen"
+     },
+     "options": [
+      {
+       "id": "act1.dva-okhrannika.intro.m001-o1",
+       "label": "Позволить ему доползти.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.pozvolit-emu-dopolzti",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.intro.m001-o1",
+        "chosen.act1.dva-okhrannika.intro.m001",
+        "menu.act1.dva-okhrannika.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.intro.m001-o2",
+       "label": "Оттолкнуть его от панели.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.ottolknut-ego-ot-paneli",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.intro.m001-o2",
+        "chosen.act1.dva-okhrannika.intro.m001",
+        "menu.act1.dva-okhrannika.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.intro.m001-o3",
+       "label": "Забрать сканер.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.zabrat-skaner",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.intro.m001-o3",
+        "chosen.act1.dva-okhrannika.intro.m001",
+        "menu.act1.dva-okhrannika.intro.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.intro.m001-o4",
+       "label": "Помочь раненому: перевернуть, проверить дыхание.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.intro.m001-o4",
+        "chosen.act1.dva-okhrannika.intro.m001",
+        "menu.act1.dva-okhrannika.intro.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti",
+   "title": "Позволить ему доползти",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.r001",
+     "kind": "Remark",
+     "text": "Вы не двигаетесь. Он доползает, разбивает стекло локтем, жмёт кнопку и остаётся лежать, прижав ладонь к панели.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зачем?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Пусть вызывают. Мы всё равно уйдём раньше, чем они дойдут.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты считаешь их медленными.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я считаю, что вызов пойдёт в службу этого здания. А служба этого здания уже горит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.r002",
+     "kind": "Remark",
+     "text": "Ирена смотрит на Вас молча, прикидывая что-то про себя.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Уходим.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.r003",
+     "kind": "Remark",
+     "text": "Сирена поднимается за спиной — в здании, а не на улице. Она идёт ярусами: сначала тот, где Вы стояли, потом выше, потом вниз, и каждая очередь звучит от отдельного динамика. Ни один из троих не оборачивается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.r003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.r004",
+     "kind": "Remark",
+     "text": "Ирена на третьем ярусе всё-таки останавливается и считает — вслух, одними губами, пока не понимает, что очередь идёт с задержкой между этажами.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.r004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pozvolit-emu-dopolzti.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Между ярусами есть ход. Сирена нас догоняет, но не опережает. Если пойдём под платформой, мы уйдём из-под её юбки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pozvolit-emu-dopolzti.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli",
+   "title": "Оттолкнуть его от панели",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.r001",
+     "kind": "Remark",
+     "text": "Вы наступаете ему на край разгрузки и придавливаете к полу. До панели остаётся метр, а у него не работает нога — он тянется руками и достаёт только стену.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.okhrannik",
+      "labelRaw": "ОХРАННИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ты… ты понимаешь, что они придут?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Они уже пришли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо. Меньше шума.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.r002",
+     "kind": "Remark",
+     "text": "Он перестаёт тянуться к панели и начинает тянуться к Вам — за штанину. Вы успеваете отступить. Ирена успевает раньше и закрывает ему руку ладонью у запястья, не сжимая.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не трогай его. Он уже знает твоё лицо и теперь считает, какое из двух твоих колен ему сломать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.d004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ottolknut-ego-ot-paneli.r003",
+     "kind": "Remark",
+     "text": "Панель под стеклом остаётся нетронутой, но в крыле через проход включается свет и идёт по стене к Вам. Тише, чем сирена, и заметно быстрее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_alarm_burst"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ottolknut-ego-ot-paneli.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.zabrat-skaner",
+   "title": "Забрать сканер",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.r001",
+     "kind": "Remark",
+     "text": "Вы поднимаете сканер с пола первым. Он тёплый, чужой. На экране — план крыла: две мигающие точки идут по восточному коридору, третья стоит на месте — там, где Вы только что были.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Показывай.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.r002",
+     "kind": "Remark",
+     "text": "Она смотрит, запоминает и кивает — коротко.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дай сюда. Он пищит при каждом запросе — нас по нему найдут раньше, чем мы дойдём до дренажа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.r003",
+     "kind": "Remark",
+     "text": "Она листает план двумя пальцами, смотрит, возвращает сканер Вам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.r003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запомнил? Теперь положи его в тот ящик, откуда он не будет орать на весь коридор.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.r004",
+     "kind": "Remark",
+     "text": "Вы оставляете сканер в открытом электрощите у поворота — он ещё мигает, когда Вы уходите, и мигает в ту сторону, где Вас уже нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.r004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если они нас по нему видели?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, видели, как мы идём не туда, куда надо. Это тоже польза.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.r005",
+     "kind": "Remark",
+     "text": "Прежде чем закрыть щит, Вы успеваете увидеть на плане ещё одну точку: она идёт Вам навстречу по тому же крылу, метка горит ровно и не мигает — смена четыре. Ирена видит, что Вы её заметили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.r005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.zabrat-skaner.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Четвёртая смена идёт не на нас. Она идёт за тем, кто не вернулся с поста. Запоминай, где мы были, и не возвращайся туда.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.zabrat-skaner.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie",
+   "title": "Помочь раненому: перевернуть, проверить дыхание",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.r001",
+     "kind": "Remark",
+     "text": "Вы переворачиваете его на бок, освобождаете дыханию ход, проверяете, что язык не запал и что под ним нет крови, которой не было видно. Он стонет и пытается оттолкнуть Вашу руку — слабо, скорее по привычке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.r002",
+     "kind": "Remark",
+     "text": "Ирена не подходит. Смотрит на Ваши руки, потом на раненого. Ждёт, пока Вы закончите.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro"
+     },
+     "options": [
+      {
+       "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o1",
+       "label": "Потому что он больше не опасен.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o1",
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
+        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o2",
+       "label": "Потому что так надо.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.potomu-chto-tak-nado",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o2",
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
+        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o3",
+       "label": "Не знаю.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.ne-znayu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o3",
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
+        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o4",
+       "label": "Оставить вопрос без ответа.",
+       "goto": {
+        "branch": "act1.dva-okhrannika.ostavit-vopros-bez-otveta",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o4",
+        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
+        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen",
+   "title": "«Потому что он больше не опасен.»",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если бы был опасен?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда бы я его не переворачивал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.r001",
+     "kind": "Remark",
+     "text": "Больше не спрашивает. Но и не помогает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.r002",
+     "kind": "Remark",
+     "text": "Пока Вы возитесь, она успевает осмотреть коридор в обе стороны и возвращает Вас за плечо одним движением — вовремя: свет в крыле уже идёт к повороту.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.potomu-chto-tak-nado",
+   "title": "«Потому что так надо.»",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-tak-nado.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кому надо?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-tak-nado.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-tak-nado.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мне.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-tak-nado.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-tak-nado.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ну хоть не \"человечеству\". Ладно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-tak-nado.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-tak-nado.r001",
+     "kind": "Remark",
+     "text": "Она отходит к двери и держит её плечом, пока Вы заканчиваете.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-tak-nado.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.potomu-chto-tak-nado.r002",
+     "kind": "Remark",
+     "text": "Он приходит в себя раньше, чем Вы ожидаете, и первым делом ищет Вас — не Ирену, не Глорию. Находит и шевелит губами без звука. Вы понимаете только одно слово: «журнал».",
+     "face": {
+      "emotion": "serious",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.potomu-chto-tak-nado.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.ne-znayu",
+   "title": "«Не знаю.»",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.ne-znayu.r001",
+     "kind": "Remark",
+     "text": "Ирена слушает этот ответ дольше, чем сам вопрос.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ne-znayu.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ne-znayu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо. Тогда не рассказывай об этом другим. У нас и так слишком много людей, которые делают что-то, не зная зачем.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ne-znayu.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ne-znayu.r002",
+     "kind": "Remark",
+     "text": "Она держит дверь плечом, чтобы Вы могли встать, и первой выходит в проход. Глория задерживается у раненого ровно столько, сколько нужно, чтобы положить рядом с его рукой скатанную валиком полосу ткани — свою манжету, ту самую рваную.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ne-znayu.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ne-znayu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не считай это дружбой. Просто у него кровь на куртке, а у меня — нет.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ne-znayu.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta",
+   "title": "Оставить вопрос без ответа",
+   "nodes": [
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r001",
+     "kind": "Remark",
+     "text": "Вы не отвечаете. Ирена ждёт, понимает, что ответа не будет, и идёт к двери.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо. Я не тороплюсь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d001"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r002",
+     "kind": "Remark",
+     "text": "Она не торопится ровно до того момента, пока за поворотом не хлопает створка. Тогда она оказывается у Вас за спиной быстрее, чем Вы успели бы назвать причину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Встали. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d002"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.c001",
+     "kind": "Conditional",
+     "text": "Если Вы не подходили к раненому:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не подходили к раненому:",
+      "binding": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.c001"
+     }
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r003",
+     "kind": "Remark",
+     "text": "Ирена отталкивает ботинком руку охранника от панели. Затем смотрит на Ваши руки.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r003"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не подходили к раненому:",
+      "binding": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r003"
+     }
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В следующий раз не жди, что я буду подтирать за тобой чужую кровь. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d003"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r004",
+     "kind": "Remark",
+     "text": "Она говорит это ровно — без упрёка, как ставят отметку. Глория проходит мимо раненого и не смотрит на него вовсе.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r005",
+     "kind": "Remark",
+     "text": "Раненый остаётся лежать с открытыми глазами и провожает Вас взглядом до порога. Губы он шевелит так тихо, что слышно только ему самому.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r005"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.r006",
+     "kind": "Remark",
+     "text": "Глория у порога останавливает Вас двумя пальцами за рукав и показывает подбородком на панель: стекло разбито, кнопка не нажата. Она считает, что это Ваша работа, и ей это явно неприятно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.r006"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он дышит. Я это заметила, потому что он дышит громко. И не надо делать вид, что это был мой выбор.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d004"
+     ]
+    },
+    {
+     "id": "act1.dva-okhrannika.ostavit-vopros-bez-otveta.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дышит — значит встанет и расскажет. Теперь у них есть три описания вместо одного. Запиши себе в актив и идём.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_drip-metal",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "none",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d005"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -61,6 +61,13 @@ namespace Rezonance.VN.Core
         public string speakerName;
         public VNSpeakerRole role;
         public string delivery;
+        /// <summary>
+        /// Emotion the speaker of this line is playing, the same one the voice score hears. Computed by the
+        /// runtime because deciding it needs the staging cues and the delivery brief; the view uses it to pick
+        /// the face in the name plate, so the picture and the note of a line never disagree.
+        /// Null when the node has no speaker.
+        /// </summary>
+        public string speakerEmotion;
         public bool choicePending;
         public VNRunMode mode;
         public VNStageCues cues;
@@ -79,12 +86,22 @@ namespace Rezonance.VN.Core
     public interface IVNRuntimeView
     {
         void Render(VNRenderContext context);
+        /// <summary>
+        /// Replaces the body text of the line already on screen without touching typing or advance state.
+        /// A language switch mid-line uses it, so the text being read follows the interface.
+        /// </summary>
+        void UpdateLineText(string text);
         void ShowChoices(VNNode menuNode, IReadOnlyList<string> localizedLabels, IReadOnlyList<bool> enabledFlags);
         void HideChoices();
         void SetRunMode(VNRunMode mode);
         /// <summary>Called when typing animation completes (or is skipped) - runtime may use it for auto timing.</summary>
         void NotifyTypingFinished();
         void NotifyBusy(bool busy);
+        /// <summary>
+        /// Short, non-blocking message for the player (quicksave result, jump failure). The key is a
+        /// canonical ui.* localization key; the view resolves it and drops it when nothing can show toasts.
+        /// </summary>
+        void Notify(string localizationKey);
     }
 
     /// <summary>The dialogue machine. UI and bootstrap drive it; it drives view and directors.</summary>
@@ -105,17 +122,29 @@ namespace Rezonance.VN.Core
         event Action<VNBranchDef> BranchChanged;
         event Action<VNSceneDef> SceneChanged;
         event Action Finished;
-        event Action<string> MiniGameRequested;
 
         void StartAct(string sceneId = null);
         bool StartBranch(string branchId, string resumeBranchId = null);
         bool JumpToNode(string nodeId);
         /// <summary>Advance one node. Ignored while a choice is pending or text is still typing (unless skip requested).</summary>
         void Advance();
+        /// <summary>
+        /// Leaves the session: nothing keeps counting down and the pace goes back to Manual. The title screen is
+        /// not a modal, so without this an Auto or Skip timer that was already running can walk the story
+        /// behind the menu until the next StartAct.
+        /// </summary>
+        void Halt();
         void Choose(int optionIndex);
         void SetMode(VNRunMode mode);
         /// <summary>Finish typing instantly (input: tap / space during animation).</summary>
         void CompleteTyping();
+        /// <summary>
+        /// Hold-to-skip: true enters the skip mode remembering what the player was doing, false leaves it
+        /// again. A release is never dropped, so no session can stay stuck in skip.
+        /// </summary>
+        void SetSkipHeld(bool held);
+        /// <summary>Fast-forward until the next menu or title card, whatever the player has already read.</summary>
+        void SkipToNextChoice();
         VNGameState CaptureState();
         bool RestoreState(VNGameState state);
     }
@@ -138,6 +167,23 @@ namespace Rezonance.VN.Core
         void SetFocus(PortraitSlot speaking, float dimTo);
     }
 
+    /// <summary>
+    /// Turns "who speaks and how" into the portrait variant to show. The delivery brief of a line
+    /// ("шёпотом", "сквозь зубы") is the mood; the implementation also downgrades to drawn art, so an
+    /// emotion the artist has not produced yet never paints a placeholder plate over the speaking slot.
+    /// </summary>
+    public interface IVNEmotionResolver
+    {
+        PortraitRef? ResolvePortrait(string speakerLabel, string delivery, string overlayEmotion = null,
+                                     PortraitSlot? forcedSlot = null);
+
+        /// <summary>
+        /// Emotion id of a line without any portrait arithmetic: which mode the voice score plays it in.
+        /// Never null; a line nobody styled is "neutral".
+        /// </summary>
+        string EmotionFor(string speakerLabel, string delivery, string overlayEmotion = null);
+    }
+
     /// <summary>Four-channel audio with fades. Silent placeholder clips until real assets arrive.</summary>
     public interface IAudioDirector
     {
@@ -147,10 +193,36 @@ namespace Rezonance.VN.Core
         float GetBusVolume(VNAudioBus bus);
     }
 
+    /// <summary>
+    /// Plucked-string speech: one note per few revealed characters, the note owned by the speaker and the mode
+    /// owned by the emotion, so a line sounds like somebody is talking without the project carrying a voiced
+    /// script. Only the tempo is implied - the engine keeps revealing the text, and a line the player never
+    /// animates (fast, skip, instant) never sounds at all.
+    /// </summary>
+    public interface IVoiceBlips
+    {
+        /// <summary>
+        /// Starts one line; null or unknown speakers stay silent for the whole reveal. The emotion id picks the
+        /// mode the line is played in; null means the score's neutral mode.
+        /// </summary>
+        void Begin(string speakerLabel, VNSpeakerRole role, string text, string emotion = null);
+        /// <summary>Called for every character the typewriter reveals; the player decides whether this one sounds.</summary>
+        void OnCharacter(int revealedIndex);
+        /// <summary>The line is over: finished, cancelled, jumped or muted. Must be safe to call twice.</summary>
+        void End();
+    }
+
     /// <summary>Diegetic on-screen text (the backtick lines in the script).</summary>
     public interface IScreenTextPresenter
     {
         void Show(string text, float seconds);
+
+        /// <summary>
+        /// Shows the plate with no timer of its own: it stays until Hide or the next Show. Used when the plate is
+        /// the line itself, so nothing can erase the only text on screen while the player is still reading it.
+        /// </summary>
+        void ShowPersistent(string text);
+
         void Hide();
     }
 
@@ -159,6 +231,12 @@ namespace Rezonance.VN.Core
     {
         bool Has(string miniGameId);
         void Launch(string miniGameId, Action<bool> onComplete);
+
+        /// <summary>
+        /// Closes a panel the player no longer owns - a load, a jump or the end of the act happened underneath it.
+        /// Reports failure to the callback it was launched with, so the engine never waits on a vanished screen.
+        /// </summary>
+        void Cancel();
     }
 
     /// <summary>Key based text tables. Keys equal node ids for script text and "ui.*" for interface.</summary>
@@ -233,6 +311,13 @@ namespace Rezonance.VN.Core
     {
         void Initialize();
         IReadOnlyList<SaveSlotInfo> ListSlots();
+
+        /// <summary>
+        /// Same rows, plus the rotated autosave generations. The load screen asks for them because reading an
+        /// older autosave is a feature; the save screen must not, or a press would write over a generation the
+        /// player never chose.
+        /// </summary>
+        IReadOnlyList<SaveSlotInfo> ListSlots(bool includeAutosaveHistory);
         bool Save(string slotId, VNGameState state);
         bool TryLoad(string slotId, out VNGameState state);
         bool Exists(string slotId);
@@ -247,19 +332,47 @@ namespace Rezonance.VN.Core
     [Serializable]
     public sealed class VNSettings
     {
+        /// <summary>
+        /// Slowest speed that still types out a line. Anything under it - the whole bottom end of the settings
+        /// slider included - means the text appears at once, so the player has one control for both.
+        /// </summary>
+        public const float InstantBelowCps = 4f;
+
+        /// <summary>Highest speed the slider offers; the reader clamps to the same number.</summary>
+        public const float MaxTextSpeedCps = 120f;
+
         public VNLanguage language = VNLanguage.Ru;
         [Range(0f, 1f)] public float masterVolume = 1f;
         [Range(0f, 1f)] public float musicVolume = 0.7f;
         [Range(0f, 1f)] public float ambienceVolume = 0.6f;
         [Range(0f, 1f)] public float sfxVolume = 0.8f;
         [Range(0f, 1f)] public float voiceVolume = 1f;
-        /// <summary>Characters per second; 0 = instant text.</summary>
+        /// <summary>
+        /// Which bank the voice bus asks for: 0 = the synthesised strings, 1 = the recordings baked from the
+        /// sample pack. Same notes, same characters, same emotion tables - only the colour of the string
+        /// changes, so a reader can compare the two without the cast table moving anywhere. Anything but 1 reads
+        /// as 0; the real bank is the one that has to be baked on purpose.
+        /// </summary>
+        public int voiceTimbre;
+        /// <summary>Characters per second; below <see cref="InstantBelowCps"/> the line is shown all at once.</summary>
         public float textSpeedCps = 42f;
+        /// <summary>
+        /// Show every line whole the moment it appears. The speed slider can reach this by falling under
+        /// InstantBelowCps, but a player who wants it has to hunt for the bottom of a bar; this is the switch
+        /// with a word on it. On, it outranks the slider and a scene's own typing cue.
+        /// </summary>
+        public bool instantText;
         public float autoNodeDelaySeconds = 1.2f;
         public float autoReadDelaySeconds = 0.35f;
         public int backlogMaxEntries = 400;
         public float portraitDimming = 0.65f;
         public bool fullscreen = true;
+        /// <summary>Permanent bottom strip that lists the live keyboard bindings.</summary>
+        public bool showKeyHints = true;
+        /// <summary>Hold-skip also walks through lines the player has never read; off means read-only skip.</summary>
+        public bool skipAlsoUnread = true;
+        /// <summary>Body text multiplier around the reference dialogue size.</summary>
+        public float textScale = 1f;
         /// <summary>Show localization keys instead of text - QA tool.</summary>
         public bool devShowKeys;
         public bool devVerboseLog;

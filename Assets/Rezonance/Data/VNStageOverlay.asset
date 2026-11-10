@@ -1,0 +1,1065 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f30fea6cf394ec439e33463f1e982b8, type: 3}
+  m_Name: VNStageOverlay
+  m_EditorClassIdentifier: Assembly-CSharp::Rezonance.VN.Core.VNStageOverlay
+  rows:
+  - match: 2
+    matchId: act1.belaya-komnata
+    backdropKey: bg_belaya-komnata
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0411\u0435\u043B\u0430\u044F \u043A\u043E\u043C\u043D\u0430\u0442\u0430"
+  - match: 2
+    matchId: act1.oshibka-pokhozhaya-na-shans
+    backdropKey: bg_oshibka-pokhozhaya-na-shans
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041E\u0448\u0438\u0431\u043A\u0430, \u043F\u043E\u0445\u043E\u0436\u0430\u044F \u043D\u0430 \u0448\u0430\u043D\u0441"
+  - match: 2
+    matchId: act1.imya-kotorogo-net
+    backdropKey: bg_imya-kotorogo-net
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0418\u043C\u044F, \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u043D\u0435\u0442"
+  - match: 2
+    matchId: act1.koridor-ne-zhdet
+    backdropKey: bg_koridor-ne-zhdet
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u043E\u0440\u0438\u0434\u043E\u0440 \u043D\u0435 \u0436\u0434\u0451\u0442"
+  - match: 2
+    matchId: act1.signal
+    backdropKey: bg_signal
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0438\u0433\u043D\u0430\u043B"
+  - match: 2
+    matchId: act1.kamera-s-narisovannoy-dveryu
+    backdropKey: bg_kamera-s-narisovannoy-dveryu
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u0430\u043C\u0435\u0440\u0430 \u0441 \u043D\u0430\u0440\u0438\u0441\u043E\u0432\u0430\u043D\u043D\u043E\u0439 \u0434\u0432\u0435\u0440\u044C\u044E"
+  - match: 2
+    matchId: act1.chto-brosit-a-komu
+    backdropKey: bg_chto-brosit-a-komu
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0427\u0442\u043E \u0431\u0440\u043E\u0441\u0438\u0442\u044C, \u0430 \u043A\u043E\u043C\u0443"
+  - match: 2
+    matchId: act1.dva-okhrannika
+    backdropKey: bg_dva-okhrannika
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0414\u0432\u0430 \u043E\u0445\u0440\u0430\u043D\u043D\u0438\u043A\u0430"
+  - match: 2
+    matchId: act1.razgovor-kotoryy-nikto-ne-planiroval
+    backdropKey: bg_razgovor-kotoryy-nikto-ne-planiroval
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043B"
+  - match: 2
+    matchId: act1.snaruzhi
+    backdropKey: bg_snaruzhi
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u043D\u0430\u0440\u0443\u0436\u0438"
+  - match: 2
+    matchId: act1.kanifol
+    backdropKey: bg_kanifol
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u0430\u043D\u0438\u0444\u043E\u043B\u044C"
+  - match: 2
+    matchId: act1.dve-tochki-nablyudeniya
+    backdropKey: bg_dve-tochki-nablyudeniya
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0414\u0432\u0435 \u0442\u043E\u0447\u043A\u0438 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u044F"
+  - match: 2
+    matchId: act1.terminal-kotoryy-khochet-pomoch
+    backdropKey: bg_terminal-kotoryy-khochet-pomoch
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0422\u0435\u0440\u043C\u0438\u043D\u0430\u043B, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u0445\u043E\u0447\u0435\u0442 \u043F\u043E\u043C\u043E\u0447\u044C"
+  - match: 2
+    matchId: act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom
+    backdropKey: bg_chelovek-kotoryy-ne-razgovarivaet-s-ekranom
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0427\u0435\u043B\u043E\u0432\u0435\u043A, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0435 \u0440\u0430\u0437\u0433\u043E\u0432\u0430\u0440\u0438\u0432\u0430\u0435\u0442 \u0441 \u044D\u043A\u0440\u0430\u043D\u043E\u043C"
+  - match: 2
+    matchId: act1.beloe
+    backdropKey: bg_beloe
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \xAB\u0411\u0435\u043B\u043E\u0435\xBB"
+  - match: 2
+    matchId: act1.klub-yakor
+    backdropKey: bg_klub-yakor
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u043B\u0443\u0431 \xAB\u042F\u043A\u043E\u0440\u044C\xBB"
+  - match: 2
+    matchId: act1.postavka
+    backdropKey: bg_postavka
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u043E\u0441\u0442\u0430\u0432\u043A\u0430"
+  - match: 2
+    matchId: act1.kladovaya-bez-okna
+    backdropKey: bg_kladovaya-bez-okna
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u043B\u0430\u0434\u043E\u0432\u0430\u044F \u0431\u0435\u0437 \u043E\u043A\u043D\u0430"
+  - match: 2
+    matchId: act1.komu-nadoelo-pervym
+    backdropKey: bg_komu-nadoelo-pervym
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u043E\u043C\u0443 \u043D\u0430\u0434\u043E\u0435\u043B\u043E \u043F\u0435\u0440\u0432\u044B\u043C"
+  - match: 2
+    matchId: act1.spor-o-noske
+    backdropKey: bg_spor-o-noske
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u043F\u043E\u0440 \u043E \u043D\u043E\u0441\u043A\u0435"
+  - match: 2
+    matchId: act1.paltsy-ne-razzhimayutsya
+    backdropKey: bg_paltsy-ne-razzhimayutsya
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u0430\u043B\u044C\u0446\u044B \u043D\u0435 \u0440\u0430\u0437\u0436\u0438\u043C\u0430\u044E\u0442\u0441\u044F"
+  - match: 2
+    matchId: act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya
+    backdropKey: bg_utro-kotoroe-ne-dolzhno-bylo-nachatsya
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0423\u0442\u0440\u043E, \u043A\u043E\u0442\u043E\u0440\u043E\u0435 \u043D\u0435 \u0434\u043E\u043B\u0436\u043D\u043E \u0431\u044B\u043B\u043E \u043D\u0430\u0447\u0430\u0442\u044C\u0441\u044F"
+  - match: 2
+    matchId: act1.nalet-na-yakor
+    backdropKey: bg_nalet-na-yakor
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041D\u0430\u043B\u0451\u0442 \u043D\u0430 \xAB\u042F\u043A\u043E\u0440\u044C\xBB"
+  - match: 2
+    matchId: act1.pod-gorodom
+    backdropKey: bg_pod-gorodom
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u043E\u0434 \u0433\u043E\u0440\u043E\u0434\u043E\u043C"
+  - match: 2
+    matchId: act1.kvitantsiya-za-vozdukh
+    backdropKey: bg_kvitantsiya-za-vozdukh
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u0432\u0438\u0442\u0430\u043D\u0446\u0438\u044F \u0437\u0430 \u0432\u043E\u0437\u0434\u0443\u0445"
+  - match: 2
+    matchId: act1.vopros-kotoryy-nika-ne-khochet-slyshat
+    backdropKey: bg_vopros-kotoryy-nika-ne-khochet-slyshat
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0412\u043E\u043F\u0440\u043E\u0441, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u041D\u0438\u043A\u0430 \u043D\u0435 \u0445\u043E\u0447\u0435\u0442 \u0441\u043B\u044B\u0448\u0430\u0442\u044C"
+  - match: 2
+    matchId: act1.rebenok-s-dvumya-profilyami
+    backdropKey: bg_rebenok-s-dvumya-profilyami
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0420\u0435\u0431\u0451\u043D\u043E\u043A \u0441 \u0434\u0432\u0443\u043C\u044F \u043F\u0440\u043E\u0444\u0438\u043B\u044F\u043C\u0438"
+  - match: 2
+    matchId: act1.marshrut-kotoryy-nikto-ne-podtverzhdal
+    backdropKey: bg_marshrut-kotoryy-nikto-ne-podtverzhdal
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041C\u0430\u0440\u0448\u0440\u0443\u0442, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u043B"
+  - match: 2
+    matchId: act1.dver-za-kotoroy-zhdut
+    backdropKey: bg_dver-za-kotoroy-zhdut
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0414\u0432\u0435\u0440\u044C, \u0437\u0430 \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u0436\u0434\u0443\u0442"
+  - match: 2
+    matchId: act1.istoriya-agaty-ne-ispoved-a-dopros
+    backdropKey: bg_istoriya-agaty-ne-ispoved-a-dopros
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0418\u0441\u0442\u043E\u0440\u0438\u044F \u0410\u0433\u0430\u0442\u044B: \u043D\u0435 \u0438\u0441\u043F\u043E\u0432\u0435\u0434\u044C, \u0430 \u0434\u043E\u043F\u0440\u043E\u0441"
+  - match: 2
+    matchId: act1.pochemu-za-agatoy-prishli
+    backdropKey: bg_pochemu-za-agatoy-prishli
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u043E\u0447\u0435\u043C\u0443 \u0437\u0430 \u0410\u0433\u0430\u0442\u043E\u0439 \u043F\u0440\u0438\u0448\u043B\u0438"
+  - match: 2
+    matchId: act1.napadenie-cherez-okno
+    backdropKey: bg_napadenie-cherez-okno
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041D\u0430\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u0447\u0435\u0440\u0435\u0437 \u043E\u043A\u043D\u043E"
+  - match: 2
+    matchId: act1.signal-bez-otveta
+    backdropKey: bg_signal-bez-otveta
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0438\u0433\u043D\u0430\u043B \u0431\u0435\u0437 \u043E\u0442\u0432\u0435\u0442\u0430"
+  - match: 2
+    matchId: act1.chelovek-kotoryy-ne-boets
+    backdropKey: bg_chelovek-kotoryy-ne-boets
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0427\u0435\u043B\u043E\u0432\u0435\u043A, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0435 \u0431\u043E\u0435\u0446"
+  - match: 2
+    matchId: act1.patsient-kotoryy-ne-khochet-byt-blagodarnym
+    backdropKey: bg_patsient-kotoryy-ne-khochet-byt-blagodarnym
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u0430\u0446\u0438\u0435\u043D\u0442, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0435 \u0445\u043E\u0447\u0435\u0442 \u0431\u044B\u0442\u044C \u0431\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u043D\u044B\u043C"
+  - match: 2
+    matchId: act1.chto-znachit-pomoch
+    backdropKey: bg_chto-znachit-pomoch
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0427\u0442\u043E \u0437\u043D\u0430\u0447\u0438\u0442 \xAB\u043F\u043E\u043C\u043E\u0447\u044C\xBB"
+  - match: 2
+    matchId: act1.ne-baza-a-zadacha
+    backdropKey: bg_ne-baza-a-zadacha
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041D\u0435 \u0431\u0430\u0437\u0430, \u0430 \u0437\u0430\u0434\u0430\u0447\u0430"
+  - match: 2
+    matchId: act1.vkhod-ne-dlya-nikh
+    backdropKey: bg_vkhod-ne-dlya-nikh
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0412\u0445\u043E\u0434 \u043D\u0435 \u0434\u043B\u044F \u043D\u0438\u0445"
+  - match: 2
+    matchId: act1.zhenschina-za-terminalom
+    backdropKey: bg_zhenschina-za-terminalom
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0416\u0435\u043D\u0449\u0438\u043D\u0430 \u0437\u0430 \u0442\u0435\u0440\u043C\u0438\u043D\u0430\u043B\u043E\u043C"
+  - match: 2
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem
+    backdropKey: bg_sdelka-kotoraya-mozhet-zakonchitsya-nichem
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0434\u0435\u043B\u043A\u0430, \u043A\u043E\u0442\u043E\u0440\u0430\u044F \u043C\u043E\u0436\u0435\u0442 \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u044C\u0441\u044F \u043D\u0438\u0447\u0435\u043C"
+  - match: 2
+    matchId: act1.okhrana-uzla
+    backdropKey: bg_okhrana-uzla
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041E\u0445\u0440\u0430\u043D\u0430 \u0443\u0437\u043B\u0430"
+  - match: 2
+    matchId: act1.tsena-ispravlennoy-zapisi
+    backdropKey: bg_tsena-ispravlennoy-zapisi
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0426\u0435\u043D\u0430 \u0438\u0441\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u043D\u043E\u0439 \u0437\u0430\u043F\u0438\u0441\u0438"
+  - match: 2
+    matchId: act1.razgovor-na-lestnitse
+    backdropKey: bg_razgovor-na-lestnitse
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u043D\u0430 \u043B\u0435\u0441\u0442\u043D\u0438\u0446\u0435"
+  - match: 2
+    matchId: act1.funktsioniruet
+    backdropKey: bg_funktsioniruet
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \xAB\u0424\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0438\u0440\u0443\u0435\u0442\xBB"
+  - match: 2
+    matchId: act1.stroki-posle-tishiny
+    backdropKey: bg_stroki-posle-tishiny
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0442\u0440\u043E\u043A\u0438 \u043F\u043E\u0441\u043B\u0435 \u0442\u0438\u0448\u0438\u043D\u044B"
+  - match: 2
+    matchId: act1.schet-posle-reyda
+    backdropKey: bg_schet-posle-reyda
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0447\u0451\u0442 \u043F\u043E\u0441\u043B\u0435 \u0440\u0435\u0439\u0434\u0430"
+  - match: 2
+    matchId: act1.komnata-nad-masterskoy
+    backdropKey: bg_komnata-nad-masterskoy
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041A\u043E\u043C\u043D\u0430\u0442\u0430 \u043D\u0430\u0434 \u043C\u0430\u0441\u0442\u0435\u0440\u0441\u043A\u043E\u0439"
+  - match: 2
+    matchId: act1.fotografii-kotorye-ne-opravdyvayut
+    backdropKey: bg_fotografii-kotorye-ne-opravdyvayut
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0435 \u043E\u043F\u0440\u0430\u0432\u0434\u044B\u0432\u0430\u044E\u0442"
+  - match: 2
+    matchId: act1.oshibka-v-zhurnale
+    backdropKey: bg_oshibka-v-zhurnale
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041E\u0448\u0438\u0431\u043A\u0430 \u0432 \u0436\u0443\u0440\u043D\u0430\u043B\u0435"
+  - match: 2
+    matchId: act1.proverka-vremeni
+    backdropKey: bg_proverka-vremeni
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0432\u0440\u0435\u043C\u0435\u043D\u0438"
+  - match: 2
+    matchId: act1.razgovor-bez-salvatora
+    backdropKey: bg_razgovor-bez-salvatora
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u0431\u0435\u0437 \u0421\u0430\u043B\u044C\u0432\u0430\u0442\u043E\u0440\u0430"
+  - match: 2
+    matchId: act1.tri-korotkikh-stuka
+    backdropKey: bg_tri-korotkikh-stuka
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0422\u0440\u0438 \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0441\u0442\u0443\u043A\u0430"
+  - match: 2
+    matchId: act1.papka-na-stole
+    backdropKey: bg_papka-na-stole
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u0430\u043F\u043A\u0430 \u043D\u0430 \u0441\u0442\u043E\u043B\u0435"
+  - match: 2
+    matchId: act1.tri-versii-odnogo-shlyuza
+    backdropKey: bg_tri-versii-odnogo-shlyuza
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0422\u0440\u0438 \u0432\u0435\u0440\u0441\u0438\u0438 \u043E\u0434\u043D\u043E\u0433\u043E \u0448\u043B\u044E\u0437\u0430"
+  - match: 2
+    matchId: act1.nesovpadenie
+    backdropKey: bg_nesovpadenie
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041D\u0435\u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0435"
+  - match: 2
+    matchId: act1.lestnitsa
+    backdropKey: bg_lestnitsa
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041B\u0435\u0441\u0442\u043D\u0438\u0446\u0430"
+  - match: 2
+    matchId: act1.imya-v-zhurnale
+    backdropKey: bg_imya-v-zhurnale
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0418\u043C\u044F \u0432 \u0436\u0443\u0440\u043D\u0430\u043B\u0435"
+  - match: 2
+    matchId: act1.ruki
+    backdropKey: bg_ruki
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0420\u0443\u043A\u0438"
+  - match: 2
+    matchId: act1.vykhod-kotoryy-nichego-ne-stiraet
+    backdropKey: bg_vykhod-kotoryy-nichego-ne-stiraet
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0412\u044B\u0445\u043E\u0434, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u0442\u0438\u0440\u0430\u0435\u0442"
+  - match: 2
+    matchId: act1.posle-vykhoda
+    backdropKey: bg_posle-vykhoda
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u043E\u0441\u043B\u0435 \u0432\u044B\u0445\u043E\u0434\u0430"
+  - match: 2
+    matchId: act1.salvator-ne-rad
+    backdropKey: bg_salvator-ne-rad
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u0421\u0430\u043B\u044C\u0432\u0430\u0442\u043E\u0440 \u043D\u0435 \u0440\u0430\u0434"
+  - match: 2
+    matchId: act1.pravo-na-sleduyuschiy-shag
+    backdropKey: bg_pravo-na-sleduyuschiy-shag
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041F\u0440\u0430\u0432\u043E \u043D\u0430 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0448\u0430\u0433"
+  - match: 2
+    matchId: act1.litso-v-tranzitnom-zale
+    backdropKey: bg_litso-v-tranzitnom-zale
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: 
+    note: "seeded: \u041B\u0438\u0446\u043E \u0432 \u0442\u0440\u0430\u043D\u0437\u0438\u0442\u043D\u043E\u043C \u0437\u0430\u043B\u0435"
+  - match: 0
+    matchId: act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_kamera-s-narisovannoy-dveryu_za-tyazheloy-dveryu_1
+    note: "mini game marker, branch: \u0417\u0430 \u0442\u044F\u0436\u0451\u043B\u043E\u0439 \u0434\u0432\u0435\u0440\u044C\u044E"
+  - match: 0
+    matchId: act1.dva-okhrannika.intro.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_dva-okhrannika_intro_1
+    note: "mini game marker, branch: (scene intro) \u0414\u0432\u0430 \u043E\u0445\u0440\u0430\u043D\u043D\u0438\u043A\u0430"
+  - match: 0
+    matchId: act1.nalet-na-yakor.intro.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_nalet-na-yakor_intro_1
+    note: "mini game marker, branch: (scene intro) \u041D\u0430\u043B\u0451\u0442 \u043D\u0430 \xAB\u042F\u043A\u043E\u0440\u044C\xBB"
+  - match: 0
+    matchId: act1.napadenie-cherez-okno.intro.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_napadenie-cherez-okno_intro_1
+    note: "mini game marker, branch: (scene intro) \u041D\u0430\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u0447\u0435\u0440\u0435\u0437 \u043E\u043A\u043D\u043E"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_svidetel-v-zone-boya_1
+    note: "mini game marker, branch: \u0421\u0432\u0438\u0434\u0435\u0442\u0435\u043B\u044C \u0432 \u0437\u043E\u043D\u0435 \u0431\u043E\u044F"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_sovrat-chto-vy-znaete-gde-ee-sestra_1
+    note: "mini game marker, branch: \u0421\u043E\u0432\u0440\u0430\u0442\u044C, \u0447\u0442\u043E \u0412\u044B \u0437\u043D\u0430\u0435\u0442\u0435, \u0433\u0434\u0435 \u0435\u0451 \u0441\u0435\u0441\u0442\u0440\u0430"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_ugrozhat-fizicheski_1
+    note: "mini game marker, branch: \u0423\u0433\u0440\u043E\u0436\u0430\u0442\u044C \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043A\u0438"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-lozh-pri-zalozhnitse.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-lozh-pri-zalozhnitse_1
+    note: "mini game marker, branch: \u0422\u0440\u0430\u0433\u0435\u0434\u0438\u044F: \u043B\u043E\u0436\u044C \u043F\u0440\u0438 \u0437\u0430\u043B\u043E\u0436\u043D\u0438\u0446\u0435"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.tragediya-ugroza-pri-zalozhnitse.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-ugroza-pri-zalozhnitse_1
+    note: "mini game marker, branch: \u0422\u0440\u0430\u0433\u0435\u0434\u0438\u044F: \u0443\u0433\u0440\u043E\u0437\u0430 \u043F\u0440\u0438 \u0437\u0430\u043B\u043E\u0436\u043D\u0438\u0446\u0435"
+  - match: 0
+    matchId: act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_otoydi-ya-sama_1
+    note: "mini game marker, branch: \u041E\u0442\u043E\u0439\u0434\u0438. \u042F \u0441\u0430\u043C\u0430"
+  - match: 0
+    matchId: act1.okhrana-uzla.ne-razreshat.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_okhrana-uzla_ne-razreshat_1
+    note: "mini game marker, branch: \u041D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0442\u044C"
+  - match: 0
+    matchId: act1.vykhod-kotoryy-nichego-ne-stiraet.intro.mg001
+    backdropKey: 
+    fade: 2
+    fadeSeconds: 0.6
+    fadeSpecified: 0
+    portraits: []
+    hideAllPortraits: 0
+    audio: []
+    screenText: 
+    holdSeconds: 0
+    typingSpeed: 0
+    miniGameId: mg_vykhod-kotoryy-nichego-ne-stiraet_intro_1
+    note: "mini game marker, branch: (scene intro) \u0412\u044B\u0445\u043E\u0434, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u0442\u0438\u0440\u0430\u0435\u0442"

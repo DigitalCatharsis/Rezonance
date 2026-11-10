@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - modal screen stack (UI module).
+﻿// REZONANCE VN ENGINE - modal screen stack (UI module).
 // Rules from the task brief: exactly one modal screen on top, Esc closes the top one, when the stack
 // is empty Esc belongs to the orchestrator (it opens the pause menu). IVNInput.CaptureUiOnly follows
 // the stack so dialogue commands are suppressed while a menu owns input.
@@ -67,8 +67,12 @@ namespace Rezonance.VN.UI
             }
         }
 
-        /// <summary>Esc handling is polled by the router itself; set false to drive it externally.</summary>
-        public bool PollEscapeKey = true;
+        /// <summary>
+        /// Esc handling is polled by the router itself. Off by default: the orchestrator already owns one Esc
+        /// command (VNInput), and polling in the same frame makes a press both open the pause menu and close it
+        /// again. Set true only where no command source exists, for example a bare UI test scene.
+        /// </summary>
+        public bool PollEscapeKey;
 
         private void Awake()
         {
@@ -161,6 +165,11 @@ namespace Rezonance.VN.UI
                 NotifyShown(screen, payload);
                 return;
             }
+            // A screen that is still sitting under the top is lifted, not stacked a second time. With a
+            // duplicate in the stack, closing the visible copy only revealed the hidden one underneath and
+            // every button on it looked broken - the panel never went away.
+            var buried = stack.IndexOf(screen);
+            if (buried >= 0) stack.RemoveAt(buried);
             HideTop();
             stack.Add(screen);
             Register(screen);
@@ -174,9 +183,13 @@ namespace Rezonance.VN.UI
             var screen = stack[stack.Count - 1];
             stack.RemoveAt(stack.Count - 1);
             NotifyHidden(screen);
-            if (stack.Count > 0) NotifyShown(stack[stack.Count - 1], null);
+            var revealed = stack.Count > 0;
+            if (revealed) NotifyShown(stack[stack.Count - 1], null);
             if (ReferenceEquals(top, screen)) top = null;
             SyncCapture();
+            // Returning to a screen that was already there is that screen opening; only an empty stack is a step
+            // back. The repeat guard collapses a CloseAll into one blip.
+            if (!revealed) UiSounds.Back();
             return true;
         }
 
@@ -226,7 +239,7 @@ namespace Rezonance.VN.UI
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
             if (!keyboard.escapeKey.wasPressedThisFrame) return;
-            UIBuilder.Safe("router.escape", HandleEscape);
+            UIBuilder.Safe("router.escape", () => HandleEscape());
         }
 
         /// <summary>
@@ -257,6 +270,7 @@ namespace Rezonance.VN.UI
         {
             top = screen;
             SyncCapture();
+            UiSounds.Open();
             try { screen.OnScreenShown(payload); }
             catch (Exception e) { VNLog.Error(Area, "OnScreenShown(" + screen.ScreenId + ") failed: " + e.Message); }
             try { ScreenOpened?.Invoke(screen); }

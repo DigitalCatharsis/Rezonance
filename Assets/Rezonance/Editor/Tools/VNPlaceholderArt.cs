@@ -74,7 +74,7 @@ namespace Rezonance.VN.Import
             catch (Exception e)
             {
                 notes.Add("placeholder generation failed: " + e.Message);
-                VNLog.Warning(LogArea, "Placeholder art generation failed: " + e.Message);
+                VNLog.Warn(LogArea, "Placeholder art generation failed: " + e.Message);
             }
         }
 
@@ -194,8 +194,8 @@ namespace Rezonance.VN.Import
             importer.sRGBTexture = true;
             importer.mipmapEnabled = false;
             importer.filterMode = FilterMode.Bilinear;
-            importer.textureWrapMode = TextureWrapMode.Clamp;
-            importer.ignoreMasterTextureLimit = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.ignoreMipmapLimit = true;
 
             try
             {

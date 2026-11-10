@@ -1,0 +1,1737 @@
+{
+ "id": "act1.zhenschina-za-terminalom",
+ "title": "Женщина за терминалом",
+ "location": "loc.uzel-servernyy-zal",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.zhenschina-za-terminalom.intro",
+   "title": "(scene intro) Женщина за терминалом",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.r001",
+     "kind": "Remark",
+     "text": "В серверном помещении сидит Либерти. На экранах — таблицы синхронизации, очереди запросов и статусы доступа. Она подключила к терминалу собственный модуль и пытается удалить запись, но система восстанавливает копию. Одежда на ней свободная, на полразмера больше нужного, — и всё равно под тканью угадывается жёсткая линия вдоль спины.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_server-fans",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_liberty",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если вы пришли меня арестовать, возьмите талон. Система пока впереди вас.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы не знаем, кто ты.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Прекрасно. Тогда мы уже на равных.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы пришли изменить записи о наших имплантах.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Разумеется, записи. Все, кто лезет в серверный зал, именно за этим и приходят. Чьи записи, зачем и что я получу за испорченную смену?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты меняешь временные метки и скрываешь маршруты. Мы видели след на двери.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты бывший стабилизатор.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда знаешь, что я могу вызвать охрану и сказать, что вы меня заставили. И мне поверят: у них форма, у вас — лица, которых нет в списках.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Можешь.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И всё равно пришла?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Твоя тактическая слепота эпична, доктор. Абсолютный триумф оптимизма над логикой.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я посчитала. Риск остался.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ты? Как тебя зовут?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Victis.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.r002",
+     "kind": "Remark",
+     "text": "Либерти не поднимает глаз. Она вбивает имя в поле поиска, жмёт ввод и смотрит не на результат, а на Вас.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Такого идентификатора нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я начинаю замечать закономерность.",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не обольщайся. Отсутствие в списке не делает тебя свободным. Иногда запись закрыта даже от самого человека. В твоём случае я бы пока поставила на бардак.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.intro.d019"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti",
+   "title": "Вопросы к Либерти",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.intro"
+     },
+     "options": [
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o1",
+       "label": "Кто ты такая?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.kto-ty-takaya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o1",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o2",
+       "label": "Почему ты удаляешь записи?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o2",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o3",
+       "label": "Ты работаешь на сопротивление?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o3",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o4",
+       "label": "Почему система восстанавливает копию?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o4",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o5",
+       "label": "Что ты пытаешься стереть?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o5",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o6",
+       "label": "Ты знаешь Сальватора?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o6",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o7",
+       "label": "Поищи по лицу. Имени я не знаю.",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.poischi-po-litsu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o7",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o8",
+       "label": "Что за графа \"доноры\" в транспортных журналах?",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.chto-za-grafa-donory",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o8",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o9",
+       "label": "Предложить сделку.",
+       "goto": {
+        "branch": "act1.zhenschina-za-terminalom.predlozhit-sdelku",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o9",
+        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
+        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.kto-ty-takaya",
+   "title": "Кто ты такая",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.kto-ty-takaya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дежурный инженер. Была им, пока не начала путать свой карман с государственным архивом. Хватит дышать мне в затылок, у меня пакетный запрос сейчас сорвётся.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.kto-ty-takaya.d001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi",
+   "title": "Почему ты удаляешь записи",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Зачем ты стираешь чужие маршруты?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что база держит старые заявки как действующие. Человек отказался от импланта, потом передумал, а система всё ещё считает его эмоциональным риском и блокирует счета. Я пытаюсь сдвинуть такие записи.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это конкретный случай или пример?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Конкретный. Человек попросил помощи, потом отозвал согласие. В журнале осталась первая запись. Через год система всё ещё считает, что он согласен на процедуру.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d004"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты такие правила не сама придумала.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d005"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сама. Но не с нуля.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie",
+   "title": "Ты работаешь на сопротивление",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если ты имеешь в виду людей с флагами и лозунгами — нет. Я не люблю группы, которым нужно, чтобы ты сначала назвал себя, а потом доказал, что достоин помощи. Флагами они обычно заворачивают входную плату.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А нам ты помогаешь.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.r001",
+     "kind": "Remark",
+     "text": "Глория вскидывает брови, и на её лице проступает абсолютно нецензурный вопрос.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я вам ещё не помогаю. Я с вами разговариваю, потому что вы стоите в моём зале.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu",
+   "title": "Почему система восстанавливает копию",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Есть резервные журналы. Стереть запись — она вернётся из другого узла. Поэтому я меняю связку между событием и идентификатором, а не строку.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Связку менять дороже.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Связку менять дольше. Дороже — это когда поймают.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret",
+   "title": "Что ты пытаешься стереть",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.r001",
+     "kind": "Remark",
+     "text": "Либерти замирает. Пальцы повисают над клавиатурой; она смотрит в экран не мигая и выдыхает, не поворачивая головы.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запись о моей сестре.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она умерла?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не сказала этого.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.r002",
+     "kind": "Remark",
+     "text": "Вы переспрашиваете — не потому, что хотите услышать «да», а потому, что другого вопроса у Вас нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.r002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты задаёшь вопрос так, будто вариантов два: жива или мертва. В системе есть ещё один статус — \"функционирует\". Я пытаюсь понять, что это значит применительно к человеку.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora",
+   "title": "Ты знаешь Сальватора",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Слышала имя. Человека не видела. В сети полно таких, кто меняет имена чаще, чем пароли.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А ты его меняла?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Моё мне выдали в роддоме, и оно мне не нравится. Но менять его я не буду — иначе сестра меня не найдёт, если всё-таки решит спросить.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.ty-znaesh-salvatora.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.poischi-po-litsu",
+   "title": "Поищи по лицу",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.r001",
+     "kind": "Remark",
+     "text": "Вы называете не имя — имени у Вас нет, — а остановку, час и то, как человек держал сумку на коленях. Голос при этом ровный, и это самое плохое: ровным голосом такие вещи не рассказывают, их повторяют.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "По описанию ищут в транзитном архиве, не в моём. У меня таблицы синхронизации, а не лица.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.r002",
+     "kind": "Remark",
+     "text": "Она всё равно открывает соседнее окно — ровно настолько, чтобы показать, как выглядит такой запрос: поле «объект», поле «событие» и красный флажок справа. Флажок она объясняет без Вашего вопроса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.r002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это маркер интереса. Ставится не тому, кто ищет, а тому, кого ищут. Через сутки по нему приходит не человек — письмо.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.r003",
+     "kind": "Remark",
+     "text": "Она закрывает окно, не отправив запроса. Агата за это время не смотрела в экран — она смотрела на Вас и сейчас говорит ровно, без сочувствия и без упрёка.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.r003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы назвали остановку и час. Не лицо, не приметы — расписание. Так помнят не встречу. Так помнят ожидание.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.d003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.poischi-po-litsu.r004",
+     "kind": "Remark",
+     "text": "Ирена слышит это и переводит взгляд с Агаты на Вас — один раз, коротко, после чего возвращается к двери. Никакого вопроса она не задаёт, и в этом молчании ответа всё равно нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.poischi-po-litsu.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory",
+   "title": "Что за графа «доноры»",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.r001",
+     "kind": "Remark",
+     "text": "Либерти разворачивает к Вам один из экранов — не тот, с которым работает, а соседний, с транспортной таблицей.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты про это?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.st001",
+     "kind": "ScreenText",
+     "text": "СОСТАВ ПЕРЕВОЗКИ: ДОНОРЫ / ТРАНЗИТ / ТОЧКА ВЫГРУЗКИ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "СОСТАВ ПЕРЕВОЗКИ: ДОНОРЫ / ТРАНЗИТ / ТОЧКА ВЫГРУЗКИ",
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.st001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Графа в транспортных журналах. Стоит рядом с \"транзитом\". Я с ней работаю два года и ни разу не видела, чтобы кто-нибудь объяснил, что это.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А что думаешь ты?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d003"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если бы это было что-то хорошее, рядом, наверное, стояло бы имя врача. А тут — точка выгрузки.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d004"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Точка выгрузки есть у любого груза.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d005"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот именно.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.d006"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.chto-za-grafa-donory.r002",
+     "kind": "Remark",
+     "text": "Она сворачивает таблицу и возвращается к своему модулю. Больше к этому вопросу не возвращается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.chto-za-grafa-donory.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom.predlozhit-sdelku",
+   "title": "Предложить сделку",
+   "nodes": [
+    {
+     "id": "act1.zhenschina-za-terminalom.predlozhit-sdelku.r001",
+     "kind": "Remark",
+     "text": "Вы говорите прямо: пусть заглушит сигналы группы — в городе за это будет долг. Не обещание на слово, а работа, которую можно проверить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.predlozhit-sdelku.r001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.predlozhit-sdelku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Долг. Запишу его в журнал рядом с вашими именами, которых нет.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.predlozhit-sdelku.d001"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.predlozhit-sdelku.r002",
+     "kind": "Remark",
+     "text": "Её пальцы всё-таки останавливаются — она обдумывает, и это видно по плечам. Но поворачивается она не к Вам, а к своему экрану.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.predlozhit-sdelku.r002"
+     ]
+    },
+    {
+     "id": "act1.zhenschina-za-terminalom.predlozhit-sdelku.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Гарантию давайте. Обещаниями терминал не накормишь.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_server-fans",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_liberty",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.zhenschina-za-terminalom.predlozhit-sdelku.d002"
+     ]
+    }
+   ]
+  }
+ ]
+}

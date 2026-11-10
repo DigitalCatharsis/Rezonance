@@ -1,0 +1,2838 @@
+{
+ "id": "act1.kanifol",
+ "title": "Канифоль",
+ "location": "loc.remontnyy-ryad",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.kanifol.intro",
+   "title": "(scene intro) Канифоль",
+   "nodes": [
+    {
+     "id": "act1.kanifol.intro.r001",
+     "kind": "Remark",
+     "text": "Дальше по улице, между аптечным автоматом и закрытой столовой, стоит ремонтная будка: три метра на два, в витрине микроволновки, платы и утюги. На вывеске: РЕМОНТ БЫТОВОЙ ТЕХНИКИ. СРОК ОТ ЧАСА. БЕЗ ИМПЛАНТА ОБСЛУЖИВАЕМ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_street-traffic",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_workshop_motif",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r002",
+     "kind": "Remark",
+     "text": "Из двери тянет канифолью и горячим металлом. Этот резкий, въедливый запах бьёт по воспалённым рецепторам, и туман от химии в голове расступается. Внутри что-то болезненно щёлкает. Пальцы сводит судорога — они сами собой складываются так, будто нажимают физические клавиши. Вы не помните своего имени, но мозг чётко, на грани паранойи выдаёт одну-единственную команду: здесь есть рабочий узел связи. Нужно набрать код. Вы просто обязаны сделать этот звонок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r003",
+     "kind": "Remark",
+     "text": "Вы резко останавливаетесь перед дверью.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мне нужно внутрь. Там есть связь. Мне нужно позвонить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кому?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Понятия не имею. Но если я сейчас не наберу этот чёртов номер, я его забуду. Окончательно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r004",
+     "kind": "Remark",
+     "text": "Ирена смотрит на Вас, пытаясь понять, насколько глубоко Вы поплыли от препаратов.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не задерживайся. Глория, стой на углу, смотри по сторонам. Не выйдет — я зайду сама. Без обсуждений.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если придут не за ним?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда выводишь ты.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r005",
+     "kind": "Remark",
+     "text": "Глория уже на углу. Она не спрашивает, как именно выводить, — встаёт так, чтобы ей были видны будка, улица и второй конец фасада. Пальцы у неё весь путь лежат на полке куртки, там, где за пояс заткнуты гранаты.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r006",
+     "kind": "Remark",
+     "text": "Внутри тесно и жарко. За прилавком мужчина лет шестидесяти держит плату двумя пальцами и ругается сквозь зубы. На столе — мультиметр, катушка припоя, баночка с флюсом и разобранный ручной терминал связи: такие держат у себя снабженцы и ремонтники, чтобы заказывать детали, не прикладывая запястье к сканеру. Терминал мёртв: экран не горит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Не работаю сегодня. Приём после шести.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У вас линия лежит. Мне нужен этот терминал. Позвонить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "И что с того? Он мёртвый. Да и вообще — ты кто такой?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не знаю. Но мне нужно набрать номер.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r007",
+     "kind": "Remark",
+     "text": "Мастер переводит взгляд с Вас на терминал. У него заняты руки, а устройство всё равно не работает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Давай без фокусов. Смотри. Трогаешь что-нибудь ещё — выгоню.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r008",
+     "kind": "Remark",
+     "text": "Вы берёте терминал. Пальцы переворачивают его к нижней крышке раньше, чем Вы успеваете понять, зачем. Три винта, защёлка, шлейф. Вы находите шлейф и дожимаете его до щелчка — он просто отошёл из разъёма наполовину. Экран мгновенно загорается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r009",
+     "kind": "Remark",
+     "text": "Мастер замирает. Внимательно смотрит на светящийся дисплей, затем на шлейф, и его лицо начинает стремительно наливаться краской.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r009"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Сучий потрох... Три часа. Я три часа прозванивал эту чёртову плату! Выпаял контроллер, проверил все цепи, обматерил поставщиков... А он просто не был воткнут?!",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r010",
+     "kind": "Remark",
+     "text": "Он со злостью швыряет пинцет на стол и с силой протирает глаза ладонями, глухо ругаясь сквозь зубы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r010"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Старый осёл. Глаза уже ни к чёрту... Ладно, парень. Ты сэкономил мне кучу нервов, хоть поломка и копеечная. Звони, куда тебе там надо было. Но быстро.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r011",
+     "kind": "Remark",
+     "text": "Вы кладёте ладонь на кнопки. Пальцы повторяют ритм: три коротких и один длинный, пауза, короткий и длинный, пауза, один короткий. Вы не знаете номер, но набираете его без ошибки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r011"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r012",
+     "kind": "Remark",
+     "text": "Гудок. Второй. На третьем — щелчок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r012"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ало.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r013",
+     "kind": "Remark",
+     "text": "Голос чуть хриплый. Вы узнаёте его сразу: он звучал в белой комнате.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r013"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Привет. Это я.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r014",
+     "kind": "Remark",
+     "text": "На том конце долго молчат.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r014"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "…Что?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это я.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Кто?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r015",
+     "kind": "Remark",
+     "text": "В трубке слышно, как на пол с глухим стуком падает что-то лёгкое, металлическое. Она не поднимает. Дыхание девушки становится рваным.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r015"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Так не делают. Так не бывает... Мне сказали, что тебя... Скажи что-нибудь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что сказать?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Что угодно! Только не клади трубку, слышишь? Не смей.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да. Я здесь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r016",
+     "kind": "Remark",
+     "text": "На заднем фоне линии слышны далёкий кухонный звонок, шум улицы и механическое объявление маршрута транспорта.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r016"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Господи...",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r017",
+     "kind": "Remark",
+     "text": "Она начинает говорить быстро, сбиваясь, почти задыхаясь от слов:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r017"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ты где? Ты один? Тебя видели? Ты не должен был звонить, дурак, ты хоть понимаешь, что ты наделал?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d025"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я не знал, куда звоню.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d026"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r018",
+     "kind": "Remark",
+     "text": "Пауза. Шум транспорта на том конце будто становится тише.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r018"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d027",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "…Что?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d027"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d028",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Номер набрала рука. Я не помню его. И тебя... тебя я тоже не помню.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d028"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r019",
+     "kind": "Remark",
+     "text": "Снова пауза, тянучая, ледяная.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r019"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d029",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ты не помнишь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d029"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d030",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не всё.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d030"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d031",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "А меня помнишь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d031"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d032",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d032"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r020",
+     "kind": "Remark",
+     "text": "Она долго молчит. За её спиной звенит звонок, кто-то входит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r020"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d033",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ну и хрен с тобой.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d033"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r021",
+     "kind": "Remark",
+     "text": "Она коротко, нервно смеётся и тут же обрывает смех.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r021"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d034",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Извини. Извини. Я просто… Я ждала, что ты позвонишь. Понимаешь? Ждала. Каждый день. А теперь ты звонишь и говоришь, что не помнишь меня, и я не знаю, что мне с этим делать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d034"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d035",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я знаю только, что должен тебе. Это снится.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d035"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d036",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Что снится?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d036"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d037",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Голос. Ты говоришь: \"Ты опять уходишь\".",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d037"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r022",
+     "kind": "Remark",
+     "text": "Трубка замирает. Всхлип на том конце прекращается. Затем, очень тихо, почти бездыханно:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r022"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d038",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Это был не сон.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d038"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d039",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я знаю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d039"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r023",
+     "kind": "Remark",
+     "text": "За прилавком Мастер кладёт плату на стол и не отводит глаз от Вашей руки, лежащей на клавишах. Он слышит только Ваш конец: одну фразу из пяти слов. Он не переспрашивает. Он берёт пинцет и откладывает его в сторону.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r023"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r024",
+     "kind": "Remark",
+     "text": "Мастер из-за прилавка касается ладонью столешницы — один короткий стук — и показывает на окно. Он не торопит вслух; он просто следит за Вашими пальцами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r024"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d040",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Тебя кто-нибудь видел? Ты из того места?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d040"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d041",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d041"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d042",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Один?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d042"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d043",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d043"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d044",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Хорошо. Это хорошо. Один бы ты не вышел.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d044"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r025",
+     "kind": "Remark",
+     "text": "Она сама слышит, что сказала, и не поправляется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r025"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d045",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Где ты?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d045"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d046",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Не скажу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d046"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d047",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d047"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d048",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Потому что после прошлого раза приходили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d048"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d049",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Кто?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d049"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d050",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Не знаю. В белом. Вежливые. Это хуже всего.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d050"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r026",
+     "kind": "Remark",
+     "text": "Голос у неё становится ровным, почти мёртвым.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r026"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d051",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Они спрашивали, буду ли я сообщать. Я сказала, что не буду. Они сказали: \"Мы вам верим\". И записали. Вот это — \"и записали\" — я до сих пор слышу в темноте.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d051"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d052",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты сообщила?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d052"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d053",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Нет. Пока нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d053"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r027",
+     "kind": "Remark",
+     "text": "Пауза.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r027"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d054",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Пока нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d054"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r028",
+     "kind": "Remark",
+     "text": "Мастер за прилавком поднимает палец и держит. Вы не отвечаете на жест. Тогда он отгибает пальцы по одному, следя за Вашей рукой с трубкой, и последний кладёт ладонью плашмя на прилавок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r028"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r029",
+     "kind": "Remark",
+     "text": "Дверь будки резко распахивается, впуская холодный воздух улицы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r029"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d055",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Всё. Время вышло. Бросай трубу.",
+     "delivery": "angry",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d055"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d056",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Подожди...",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d056"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d057",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Кто там с тобой? Значит... значит, это правда. Ты на воле.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d057"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r030",
+     "kind": "Remark",
+     "text": "Она тихо, судорожно плачет, стараясь не издавать ни звука в микрофон.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r030"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d058",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Слушай. Слушай меня. Не звони больше. Сюда нельзя звонить, этот узел пишется, у них есть протоколы перехвата...",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d058"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d059",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я приду.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d059"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d060",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Не надо! Не смей!",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d060"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d061",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я всё равно тебя найду.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d061"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d062",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ты даже не знаешь, куда идти!",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d062"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d063",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я слышу вокзальный речевой информатор в твоей трубке. Объявление маршрутов.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d063"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r031",
+     "kind": "Remark",
+     "text": "Она резко умолкает. Это другое молчание — тяжёлое, ошарашенное.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r031"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d064",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "...Ты вспомнил.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d064"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d065",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет. Просто догадался. У тебя смена?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d065"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d066",
+     "kind": "Line",
+     "speaker": {
+      "voice": "devushka",
+      "labelKey": "name.devushka",
+      "labelRaw": "ДЕВУШКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "До шести. Больше ничего не скажу, клянусь. Не звони сюда. Пожалуйста...",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d066"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r032",
+     "kind": "Remark",
+     "text": "Ирена нажимает на рычаг сброса прямо поверх Ваших пальцев. Линия умирает. Терминал коротко и монотонно гудит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r032"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r033",
+     "kind": "Remark",
+     "text": "Вы всё ещё стоите с трубкой у уха. Мастер забирает её из Вашей руки и кладёт на место — аккуратно, как берут чужую вещь у человека, который не заметил, что её держит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r033"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d067",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Линия служебная. Выписка придёт мне. Если кто спросит — я не вспомню твоё лицо.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d067"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d068",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Спасибо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d068"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d069",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Не за что. Ты мне терминал поднял. Мы в расчёте.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d069"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r034",
+     "kind": "Remark",
+     "text": "Он садится обратно к своей плате и больше не поднимает глаз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r034"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r035",
+     "kind": "Remark",
+     "text": "Глория наклоняется в дверях и показывает два пальца: на углу никто не останавливался. Потом смотрит на терминал, который Мастер уже прячет под прилавок, и на Вашу руку.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r035"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d070",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты починил ему технику, чтобы поговорить с незнакомкой. Мне нравится эта часть плана больше, чем остальной план.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d070"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d071",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.master",
+      "labelRaw": "МАСТЕР",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Незнакомкой. Запомнил слово. Теперь убирайтесь, пока я добрый.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d071"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r036",
+     "kind": "Remark",
+     "text": "На улице Ирена поправляет Вам воротник — движение лишнее, и она делает его так, будто оно необходимо, — и идёт впереди. Вопросы задаёт только за углом.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r036"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d072",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кому звонил?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d072"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d073",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не знаю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d073"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d074",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Имя сказал?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d074"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d075",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d075"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d076",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d076"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d077",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему хорошо?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d077"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d078",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что имя в журнале — это человек, к которому придут.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d078"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r037",
+     "kind": "Remark",
+     "text": "Глория смотрит на Вас и ничего не спрашивает. Только потом, на ходу:",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r037"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d079",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты набирал номер, которого не знаешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d079"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d080",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d080"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d081",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Руками.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d081"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d082",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d082"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d083",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ладно. Я рисую то, чего нет на стенах. Ты набираешь номера, которых нет в голове.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d083"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d084",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это не смешно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d084"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d085",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не шутила.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d085"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r038",
+     "kind": "Remark",
+     "text": "Вы идёте дальше, тяжело переставляя чужие на вид ноги. В голове держится не её лицо — лица Вы так и не вспомнили, — а три отчётливые улики: двухтональный звонок, объявление маршрута и фраза про смену.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r038"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Линия пишется. Значит, я только что оставил след в системе перехвата. Второй раз звонить нельзя. Искать придётся ногами.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.iv001"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.iv002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "До шести. Приёмники, утюги, звонок над дверью. Магазин ремонта. Таких здесь много. Но теперь я знаю, что искать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.iv002"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.iv003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я обещал прийти, не зная куда. Теперь хотя бы есть срок: до шести.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.iv003"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.r039",
+     "kind": "Remark",
+     "text": "Ирена на полшага замедляется под Ваши шаги и начинает идти так, чтобы обе Ваши руки были у неё в поле зрения. Про голос она не спрашивает.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.r039"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d086",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если ты снова начнёшь набирать то, чего не помнишь, — скажи мне до того, как потянешься к чужому аппарату.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d086"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d087",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это приказ?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d087"
+     ]
+    },
+    {
+     "id": "act1.kanifol.intro.d088",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это условие. Скажешь \"нет\" — я всё равно потащу тебя дальше, только молча.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_street-traffic",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_workshop_motif",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.kanifol.intro.d088"
+     ]
+    }
+   ]
+  }
+ ]
+}

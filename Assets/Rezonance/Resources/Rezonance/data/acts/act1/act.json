@@ -1,0 +1,1634 @@
+{
+ "format": 2,
+ "id": "act1",
+ "title": "Акт I",
+ "titleKey": "act1.title",
+ "engine": {
+  "minFormat": 2,
+  "optional": [
+   "reveal",
+   "textMarkup",
+   "lineSfx"
+  ]
+ },
+ "source": {
+  "name": "Resonance_ACT_1_Readable_V9.md",
+  "versionLabel": "V9",
+  "sha256": "1beb3c3b40145404268160f8e5d75ddfdcf6f50e24d873e7009103ba76fa9dbd"
+ },
+ "glossary": [
+  {
+   "id": "gl.rezonans",
+   "term": "Резонанс",
+   "definition": "система управления городом. Она прогнозирует кризисы по эмоциональным данным, распределяет ресурсы и выдаёт рекомендации. Полный состав собираемых данных персонажам неизвестен.",
+   "termKey": "gl.rezonans"
+  },
+  {
+   "id": "gl.implant",
+   "term": "Имплант",
+   "definition": "устройство, связанное с удостоверением, доступом к услугам, медицинскими записями и некоторыми событиями доступа. Он передаёт данные, но не читает мысли и не обеспечивает непрерывное видеонаблюдение. Рабочая функция импланта — срез пиков: вспышка ярости, подъём, слишком резкое воспоминание до человека просто не доходят, система снимает их заранее. Что именно у человека срезано, он узнаёт только из чужих описаний самого себя — и не всегда верит.",
+   "termKey": "gl.implant"
+  },
+  {
+   "id": "gl.ferma",
+   "term": "Ферма",
+   "definition": "слово из закрытых сообщений. В первом акте известно, что это место: закрытый объект, связанный с медицинским контуром и людьми, которые не всегда возвращаются. Что там делают, знает узкий круг; Ирена знает больше, чем говорит.",
+   "termKey": "gl.ferma"
+  },
+  {
+   "id": "gl.kontur",
+   "term": "Контур",
+   "definition": "нумерованная зона учреждения и города. Номер контура стоит на браслетах, накладных и журналах.",
+   "termKey": "gl.kontur"
+  },
+  {
+   "id": "gl.servisnyy-port",
+   "term": "Сервисный порт",
+   "definition": "открытая контактная коробка на стене служебных помещений: через неё питание подают на оборудование при отказе основного контура. Агата умеет выжать из порта один импульс — короткий, грубый, способный на секунду заглушить чужое устройство или подвесить подъёмный ранец. Импульс расходуется: второй раз в этом же месте будет не вторым импульсом, а сожжённым портом и обожжёнными руками. Цена называется до траты, а не после.",
+   "termKey": "gl.servisnyy-port"
+  },
+  {
+   "id": "gl.kontur-vosstanovleniya",
+   "term": "Контур восстановления",
+   "definition": "графа перевода, в которую попадают те, чей статус система не может закрыть ни как выписку, ни как смерть. Что происходит внутри, в Акте I не показал никто.",
+   "termKey": "gl.kontur-vosstanovleniya"
+  },
+  {
+   "id": "gl.f-kontur",
+   "term": "F-контур",
+   "definition": "обозначение из одного служебного сообщения, которое слышит группа. Кто так маркирует зоны и что значит буква, в Акте I не объясняется: бармен отвечает, что не знает, и никто не знает лучше. Глория повторяет термин вслух в пустом коридоре ровно для того, чтобы не забыть, что они не знают.",
+   "termKey": "gl.f-kontur"
+  },
+  {
+   "id": "gl.shashka",
+   "term": "Шашка",
+   "definition": "«зарядная шашка», казённый аккумуляторный блок: вставил в прибор — и он живёт день. Воздух в городе тяжёлый только в часы выбросов из промышленного пояса, но никаких масок и режимов для улицы не требуется. Шашки в городе не производят, их выдают по статусу, поэтому в нижних кварталах они стали твёрдой валютой: одна шашка — это день света, тепла и доступа и деньги одновременно.",
+   "termKey": "gl.shashka"
+  },
+  {
+   "id": "gl.zheton",
+   "term": "Жетон",
+   "definition": "клубная платёжная фишка. Курс: жетон стоит три единицы, запечатанная шашка — пять; в клубе жетон берут по четыре.",
+   "termKey": "gl.zheton"
+  },
+  {
+   "id": "gl.samodelnaya-granata",
+   "term": "Самодельная граната",
+   "definition": "устройство, собранное в кладовой учреждения: корпуса сервисных датчиков и банка, начинка из гвоздей, обрезков проволоки и стекла, запал — пиропатрон. Носит их Глория за поясом куртки; сколько их и сколько осталось, в тексте не считается. Гвозди не выбирают, куда лететь, поэтому метят в угол, а не в людей, и бросают только тогда, когда за углом стоят свои.",
+   "termKey": "gl.samodelnaya-granata"
+  },
+  {
+   "id": "gl.garmoniya",
+   "term": "Гармония",
+   "definition": "исполнение того, что посчитал Резонанс. Резонанс даёт прогноз («вероятно, будет хуже»), Гармония превращает его в приказ («поэтому не пустим»). Узел «Гармонии» — один из таких узлов; изменив в нём запись о сигналах, группа выигрывает время, но не отменяет решение.",
+   "termKey": "gl.garmoniya"
+  },
+  {
+   "id": "gl.zaglushka",
+   "term": "Заглушка",
+   "definition": "самодельное устройство Ники, которое прячет чипы группы от официальных терминалов. Даёт шесть часов автономности с момента включения; историю переходов она не смывает, поэтому из чужого узла группу всё равно видно.",
+   "termKey": "gl.zaglushka"
+  },
+  {
+   "id": "gl.serye",
+   "term": "Серые",
+   "definition": "два разных слова, которые в городе звучат одинаково. Уличное: люди с выцветшим статусом, которых не видно считывателям, — живые, но отсутствующие в базе. Глориино: те, кто смотрит на работу и видит стену; так она с четырнадцати лет называла свою мать, чтобы отвержение стало болезнью, а не приговором. Мать Вера здорова и преподаёт рисование в четырнадцатой школе. Как уличное слово связано с К-9 и графой «состав перевозки», группа пока не установила.",
+   "termKey": "gl.serye"
+  },
+  {
+   "id": "gl.k-9",
+   "term": "К-9",
+   "definition": "сектор с аварийными шлюзами и несколькими связанными архивами. Одиннадцать дней назад там закрыли внутренний шлюз; по журналу, по другую сторону остались сорок два человека. Старые архивные расхождения Минервы пока не доказано связаны с этим случаем.",
+   "termKey": "gl.k-9"
+  },
+  {
+   "id": "gl.shlyuz",
+   "term": "Шлюз",
+   "definition": "гермодверь между секторами. Закрывается, чтобы изолировать участок при пожаре или разгерметизации. Из закрытого сектора не выходят, пока дверь не откроют снаружи.",
+   "termKey": "gl.shlyuz"
+  },
+  {
+   "id": "gl.obkhodnoy-koridor",
+   "term": "Обходной коридор",
+   "definition": "узкий ручной проход в обход основной гермодвери. Через него выводят людей, когда основную дверь открывать нельзя. Команда на отключение снимает его с питания и запирает створку.",
+   "termKey": "gl.obkhodnoy-koridor"
+  },
+  {
+   "id": "gl.ruchnoe-podtverzhdenie",
+   "term": "Ручное подтверждение",
+   "definition": "графа в аварийном протоколе, которую заполняют до запуска протокола. В неё вписывают обозначение ответственного, а не обязательно имя человека: форму нельзя открыть пустой.",
+   "termKey": "gl.ruchnoe-podtverzhdenie"
+  },
+  {
+   "id": "gl.victis-vae",
+   "term": "Victis Vae",
+   "definition": "латинское обозначение, вписанное в графу ручного подтверждения журнала закрытия шлюза К-9. В первом акте не установлено, человек это, должность или служебный код. На браслете группы этих слов нет. Вслух обозначение произносилось как догадка и как прочитанная с экрана находка — не как имя и не как должность; подтвердить, что за ним стоит человек, некому.",
+   "termKey": "gl.victis-vae"
+  },
+  {
+   "id": "gl.tochka-vygruzki",
+   "term": "Точка выгрузки",
+   "definition": "адрес в транспортных журналах, куда везут людей из графы «состав перевозки». Что с ними происходит после выгрузки, записи не объясняют.",
+   "termKey": "gl.tochka-vygruzki"
+  },
+  {
+   "id": "gl.donor",
+   "term": "Донор",
+   "definition": "графа в транспортных журналах: люди, которых везут в точку выгрузки. Что значит этот статус, записи не объясняют.",
+   "termKey": "gl.donor"
+  },
+  {
+   "id": "gl.funktsioniruet",
+   "term": "Функционирует",
+   "definition": "статус в системе. Тело поддерживается, процедуры выполняются, показатели в норме. Про то, узнаёт ли человек своё имя, статус не говорит.",
+   "termKey": "gl.funktsioniruet"
+  },
+  {
+   "id": "gl.vozvrat-ne-trebuetsya-do-podtverzhdeniya-kontakt",
+   "term": "Возврат не требуется до подтверждения контактов",
+   "definition": "статус перемещения. Означает, что немедленный перехват не назначен, пока не зафиксировано, с кем человек заговорил.",
+   "termKey": "gl.vozvrat-ne-trebuetsya-do-podtverzhdeniya-kontakt"
+  },
+  {
+   "id": "gl.talon-meditsinskogo-perevoda",
+   "term": "Талон медицинского перевода",
+   "definition": "бумажный носитель, который выдают, когда сканеры запястий не работают. Надевается поверх браслета. По нему сверяют очередь в транзитном зале.",
+   "termKey": "gl.talon-meditsinskogo-perevoda"
+  },
+  {
+   "id": "gl.vneshniy-kontur",
+   "term": "Внешний контур",
+   "definition": "внешняя зона за учреждением. В документах связана с К-9 и программой «стабилизации».",
+   "termKey": "gl.vneshniy-kontur"
+  },
+  {
+   "id": "gl.kontrolnaya-summa",
+   "term": "Контрольная сумма",
+   "definition": "числа, по которым можно проверить, меняли ли документ, не имея самого документа.",
+   "termKey": "gl.kontrolnaya-summa"
+  }
+ ],
+ "locations": [
+  {
+   "id": "loc.anneks-14-dvor",
+   "backdropKey": "bg_anneks-14",
+   "ambience": [
+    "amb_yard-distant"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.anneks-14-dvor-aftermath",
+   "backdropKey": "bg_anneks-14_aftermath",
+   "ambience": [
+    "amb_yard-distant"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.anneks-14-koridor",
+   "backdropKey": "bg_anneks-corridor",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.anneks-14-koridor-alarm",
+   "backdropKey": "bg_anneks-corridor_alarm",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.arhiv-s-zhurnalami",
+   "backdropKey": "bg_arhiv",
+   "ambience": [
+    "amb_paper-room"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.avtoklinika",
+   "backdropKey": "bg_avtoklinika",
+   "ambience": [
+    "amb_clinic_queue"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.belaya-komnata",
+   "backdropKey": "bg_belaya-komnata",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.belaya-komnata-alarm",
+   "backdropKey": "bg_belaya-komnata_alarm",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.dvory",
+   "backdropKey": "bg_dvory",
+   "ambience": [
+    "amb_yard-distant"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.gruzovoy-koridor",
+   "backdropKey": "bg_gruzovoy-koridor",
+   "ambience": [
+    "amb_trains-distant"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kabinet-salvatora",
+   "backdropKey": "bg_kabinet-salvatora",
+   "ambience": [
+    "amb_roomtone-large"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kanal",
+   "backdropKey": "bg_kanal",
+   "ambience": [
+    "amb_water-flow"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kladovaya-klub",
+   "backdropKey": "bg_kladovaya",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kladovaya-klub-morning",
+   "backdropKey": "bg_kladovaya_morning",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kladovaya-klub-night",
+   "backdropKey": "bg_kladovaya_night",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kladovaya-uchrezhdeniya",
+   "backdropKey": "bg_kladovaya-shelf",
+   "ambience": [
+    "amb_drip-metal"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.klinicheskaya-podsobka",
+   "backdropKey": "bg_klinika-podsobka",
+   "ambience": [
+    "amb_monitor-hum"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.klub-yakor-sluzhebnyj-vkhod",
+   "backdropKey": "bg_klub-service",
+   "ambience": [
+    "amb_loading"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.klub-yakor-zal",
+   "backdropKey": "bg_klub-yakor",
+   "ambience": [
+    "amb_club_roomtone"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.klub-yakor-zal-alarm",
+   "backdropKey": "bg_klub-yakor_alarm",
+   "ambience": [
+    "amb_club_roomtone"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.kollektor",
+   "backdropKey": "bg_kollektor",
+   "ambience": [
+    "amb_water-drip"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.komnata-nad-masterskoy",
+   "backdropKey": "bg_komnata-nad-masterskoy",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.komnata-nad-masterskoy-morning",
+   "backdropKey": "bg_komnata-nad-masterskoy_morning",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.lestnica-masterskoy",
+   "backdropKey": "bg_lestnica-masterskoy",
+   "ambience": [
+    "amb_stair-echo"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.lestnichnaya-kletka",
+   "backdropKey": "bg_lestnica",
+   "ambience": [
+    "amb_stair-echo"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.masterskaya-ruty",
+   "backdropKey": "bg_masterskaya-ruty",
+   "ambience": [
+    "amb_tools-idle"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.masterskaya-ruty-day",
+   "backdropKey": "bg_masterskaya-ruty_day",
+   "ambience": [
+    "amb_tools-idle"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.narisovannaya-dver",
+   "backdropKey": "bg_narisovannaya-dver",
+   "ambience": [
+    "amb_cell-roomtone"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.obshchestvennyy-terminal",
+   "backdropKey": "bg_terminal-street",
+   "ambience": [
+    "amb_street-traffic"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.podtoplennyy-dvor",
+   "backdropKey": "bg_podtoplennyy-dvor",
+   "ambience": [
+    "amb_water-still"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.postavka-pristan",
+   "backdropKey": "bg_postavka",
+   "ambience": [
+    "amb_loading"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.prachechnaya",
+   "backdropKey": "bg_prachechnaya",
+   "ambience": [
+    "amb_washers"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.priemnaya-agaty",
+   "backdropKey": "bg_priemnaya-agaty",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.priemnaya-agaty-ruined",
+   "backdropKey": "bg_priemnaya-agaty_ruined",
+   "ambience": [
+    "amb_roomtone-small"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.proceduralnaya",
+   "backdropKey": "bg_proceduralnaya",
+   "ambience": [
+    "amb_monitor-hum"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.prospekt",
+   "backdropKey": "bg_prospekt",
+   "ambience": [
+    "amb_street-traffic"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.remontnyy-ryad",
+   "backdropKey": "bg_remontnyy-ryad",
+   "ambience": [
+    "amb_street-traffic"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.rynok",
+   "backdropKey": "bg_rynok",
+   "ambience": [
+    "amb_market-crowd"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.shakhta",
+   "backdropKey": "bg_shakhta",
+   "ambience": [
+    "amb_machinery-deep"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.shlyuz",
+   "backdropKey": "bg_shlyuz",
+   "ambience": [
+    "amb_hydraulics"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.staryy-transporternyy-koridor",
+   "backdropKey": "bg_transport-koridor",
+   "ambience": [
+    "amb_water-drip"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.staryy-transporternyy-koridor-dark",
+   "backdropKey": "bg_transport-koridor_dark",
+   "ambience": [
+    "amb_water-drip"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.stoika-provery",
+   "backdropKey": "bg_stoika-provery",
+   "ambience": [
+    "amb_checkpoint_queue"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.tambur-pod-kameroj",
+   "backdropKey": "bg_tambur",
+   "ambience": [
+    "amb_server-fans"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.tehkoridor-uchrezhdeniya",
+   "backdropKey": "bg_tehkoridor",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.tehkoridor-uchrezhdeniya-dark",
+   "backdropKey": "bg_tehkoridor_dark",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.tranzitnaya-podgrotovka",
+   "backdropKey": "bg_tranzit-hold",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.tranzitnyy-zal",
+   "backdropKey": "bg_tranzitnyy-zal",
+   "ambience": [
+    "amb_transit_pa"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.uzel-servernyy-zal",
+   "backdropKey": "bg_uzel-server",
+   "ambience": [
+    "amb_server-fans"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.uzel-servernyy-zal-alarm",
+   "backdropKey": "bg_uzel-server_alarm",
+   "ambience": [
+    "amb_server-fans"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.uzel-servernyy-zal-ruined",
+   "backdropKey": "bg_uzel-server_ruined",
+   "ambience": [
+    "amb_server-fans"
+   ],
+   "defaultFx": []
+  },
+  {
+   "id": "loc.uzel-teh-koridor",
+   "backdropKey": "bg_uzel-corridor",
+   "ambience": [
+    "amb_hum-ventilation"
+   ],
+   "defaultFx": []
+  }
+ ],
+ "effects": [],
+ "audioCues": [
+  {
+   "id": "amb_cell-roomtone",
+   "bus": "Ambience",
+   "resource": "ambience/cell-roomtone",
+   "loop": true,
+   "note": "эмбиент локации «Камера с нарисованной дверью»"
+  },
+  {
+   "id": "amb_checkpoint_queue",
+   "bus": "Ambience",
+   "resource": "ambience/checkpoint-queue",
+   "loop": true,
+   "note": "эмбиент локации «Переход со стойкой проверки»"
+  },
+  {
+   "id": "amb_clinic_queue",
+   "bus": "Ambience",
+   "resource": "ambience/clinic-queue",
+   "loop": true,
+   "note": "эмбиент локации «Автоматическая клиника (стойка, экраны статусов)»"
+  },
+  {
+   "id": "amb_club_roomtone",
+   "bus": "Ambience",
+   "resource": "ambience/club-roomtone",
+   "loop": true,
+   "note": "эмбиент локации «Клуб «Якорь»: зал, стойка, эстрада»"
+  },
+  {
+   "id": "amb_drip-metal",
+   "bus": "Ambience",
+   "resource": "ambience/drip-metal",
+   "loop": true,
+   "note": "эмбиент локации «Кладовая/подсобка учреждения (полки с расходкой)»"
+  },
+  {
+   "id": "amb_hum-ventilation",
+   "bus": "Ambience",
+   "resource": "ambience/hum-ventilation",
+   "loop": true,
+   "note": "эмбиент локации «Белая комната (палата-процедурная учреждения)»"
+  },
+  {
+   "id": "amb_hydraulics",
+   "bus": "Ambience",
+   "resource": "ambience/hydraulics",
+   "loop": true,
+   "note": "эмбиент локации «Шлюз (три версии)»"
+  },
+  {
+   "id": "amb_loading",
+   "bus": "Ambience",
+   "resource": "ambience/loading",
+   "loop": true,
+   "note": "эмбиент локации «Клуб «Якорь»: служебный вход / приёмка»"
+  },
+  {
+   "id": "amb_machinery-deep",
+   "bus": "Ambience",
+   "resource": "ambience/machinery-deep",
+   "loop": true,
+   "note": "эмбиент локации «Шахта»"
+  },
+  {
+   "id": "amb_market-crowd",
+   "bus": "Ambience",
+   "resource": "ambience/market-crowd",
+   "loop": true,
+   "note": "эмбиент локации «Рынок: ряды, прилавки, весы»"
+  },
+  {
+   "id": "amb_monitor-hum",
+   "bus": "Ambience",
+   "resource": "ambience/monitor-hum",
+   "loop": true,
+   "note": "эмбиент локации «Процедурная (кушетка, лоток, Терен)»"
+  },
+  {
+   "id": "amb_paper-room",
+   "bus": "Ambience",
+   "resource": "ambience/paper-room",
+   "loop": true,
+   "note": "эмбиент локации «Архив с журналами»"
+  },
+  {
+   "id": "amb_roomtone-large",
+   "bus": "Ambience",
+   "resource": "ambience/roomtone-large",
+   "loop": true,
+   "note": "эмбиент локации «Кабинет Сальватора»"
+  },
+  {
+   "id": "amb_roomtone-small",
+   "bus": "Ambience",
+   "resource": "ambience/roomtone-small",
+   "loop": true,
+   "note": "эмбиент локации «Кладовая без окна (клуб «Якорь»)»"
+  },
+  {
+   "id": "amb_server-fans",
+   "bus": "Ambience",
+   "resource": "ambience/server-fans",
+   "loop": true,
+   "note": "эмбиент локации «Тамбур под камерой»"
+  },
+  {
+   "id": "amb_stair-echo",
+   "bus": "Ambience",
+   "resource": "ambience/stair-echo",
+   "loop": true,
+   "note": "эмбиент локации «Лестничная клетка / пожарная ниша»"
+  },
+  {
+   "id": "amb_street-traffic",
+   "bus": "Ambience",
+   "resource": "ambience/street-traffic",
+   "loop": true,
+   "note": "эмбиент локации «Ремонтный ряд (будки и автоматы)»"
+  },
+  {
+   "id": "amb_tools-idle",
+   "bus": "Ambience",
+   "resource": "ambience/tools-idle",
+   "loop": true,
+   "note": "эмбиент локации «Мастерская Руты»"
+  },
+  {
+   "id": "amb_trains-distant",
+   "bus": "Ambience",
+   "resource": "ambience/trains-distant",
+   "loop": true,
+   "note": "эмбиент локации «Грузовой коридор под платформой»"
+  },
+  {
+   "id": "amb_transit_pa",
+   "bus": "Ambience",
+   "resource": "ambience/transit-pa",
+   "loop": true,
+   "note": "эмбиент локации «Транзитный зал»"
+  },
+  {
+   "id": "amb_washers",
+   "bus": "Ambience",
+   "resource": "ambience/washers",
+   "loop": true,
+   "note": "эмбиент локации «Прачечная»"
+  },
+  {
+   "id": "amb_water-drip",
+   "bus": "Ambience",
+   "resource": "ambience/water-drip",
+   "loop": true,
+   "note": "эмбиент локации «Коллектор / под городом»"
+  },
+  {
+   "id": "amb_water-flow",
+   "bus": "Ambience",
+   "resource": "ambience/water-flow",
+   "loop": true,
+   "note": "эмбиент локации «Канал / служебный двор у воды»"
+  },
+  {
+   "id": "amb_water-still",
+   "bus": "Ambience",
+   "resource": "ambience/water-still",
+   "loop": true,
+   "note": "эмбиент локации «Подтопленный двор»"
+  },
+  {
+   "id": "amb_yard-distant",
+   "bus": "Ambience",
+   "resource": "ambience/yard-distant",
+   "loop": true,
+   "note": "эмбиент локации «Дворы»"
+  },
+  {
+   "id": "mus_ada",
+   "bus": "Music",
+   "resource": "music/ada",
+   "loop": true,
+   "note": "Ада: детское искажённое повторы"
+  },
+  {
+   "id": "mus_agata",
+   "bus": "Music",
+   "resource": "music/agata",
+   "loop": true,
+   "note": "Агата: ровный профессиональный пульс"
+  },
+  {
+   "id": "mus_annex_approach",
+   "bus": "Music",
+   "resource": "music/annex-approach",
+   "loop": true,
+   "note": "подход к Аннаксу: пустота двора"
+  },
+  {
+   "id": "mus_chip_theme",
+   "bus": "Music",
+   "resource": "music/chip-theme",
+   "loop": true,
+   "note": "чип/Сальватор: тонкий импульсный слой"
+  },
+  {
+   "id": "mus_city_bed",
+   "bus": "Music",
+   "resource": "music/city-bed",
+   "loop": true,
+   "note": "город: фоновый гул с мелодией на втором плане"
+  },
+  {
+   "id": "mus_extraction",
+   "bus": "Music",
+   "resource": "music/extraction",
+   "loop": true,
+   "note": "извлечение: приближение"
+  },
+  {
+   "id": "mus_failover",
+   "bus": "Music",
+   "resource": "music/failover",
+   "loop": true,
+   "note": "отказ питания: низкий дроун, без ритма"
+  },
+  {
+   "id": "mus_finale_transit",
+   "bus": "Music",
+   "resource": "music/finale-transit",
+   "loop": true,
+   "note": "транзитный зал: последняя тема акта"
+  },
+  {
+   "id": "mus_first_air",
+   "bus": "Music",
+   "resource": "music/first-air",
+   "loop": true,
+   "note": "первый выход на улицу: широкий, но грязный"
+  },
+  {
+   "id": "mus_gloria_mother",
+   "bus": "Music",
+   "resource": "music/gloria-mother",
+   "loop": true,
+   "note": "Глория и мать: бытовая фотография, зерно плёнки"
+  },
+  {
+   "id": "mus_hands",
+   "bus": "Music",
+   "resource": "music/hands",
+   "loop": true,
+   "note": "кисть Ирены: напряжение на одной струне"
+  },
+  {
+   "id": "mus_irena_thread",
+   "bus": "Music",
+   "resource": "music/irena-thread",
+   "loop": true,
+   "note": "Ирена — тема доверия (2 ноты, струна)"
+  },
+  {
+   "id": "mus_liberty",
+   "bus": "Music",
+   "resource": "music/liberty",
+   "loop": true,
+   "note": "Либерти: синтезатор, который звучит как усталость"
+  },
+  {
+   "id": "mus_market_bed",
+   "bus": "Music",
+   "resource": "music/market-bed",
+   "loop": true,
+   "note": "рынок: толпа как текстура, не как веселье"
+  },
+  {
+   "id": "mus_minerva",
+   "bus": "Music",
+   "resource": "music/minerva",
+   "loop": true,
+   "note": "Минерва: бумага и часы"
+  },
+  {
+   "id": "mus_pressure_hold",
+   "bus": "Music",
+   "resource": "music/pressure-hold",
+   "loop": true,
+   "note": "удержание двери, перкуссия по металлу"
+  },
+  {
+   "id": "mus_raid",
+   "bus": "Music",
+   "resource": "music/raid",
+   "loop": true,
+   "note": "налёт: ритм, обрываемый на полутакт"
+  },
+  {
+   "id": "mus_registry",
+   "bus": "Music",
+   "resource": "music/registry",
+   "loop": true,
+   "note": "проверка документов: канцелярский минимализм"
+  },
+  {
+   "id": "mus_salvator",
+   "bus": "Music",
+   "resource": "music/salvator",
+   "loop": true,
+   "note": "Сальватор: ровные строки, слишком спокойные"
+  },
+  {
+   "id": "mus_storeroom_night",
+   "bus": "Music",
+   "resource": "music/storeroom-night",
+   "loop": true,
+   "note": "ночная кладовая: почти тишина с капающей водой"
+  },
+  {
+   "id": "mus_teren",
+   "bus": "Music",
+   "resource": "music/teren",
+   "loop": true,
+   "note": "Терен: одна нота виолончели"
+  },
+  {
+   "id": "mus_undercity",
+   "bus": "Music",
+   "resource": "music/undercity",
+   "loop": true,
+   "note": "под городом: вода и металл"
+  },
+  {
+   "id": "mus_workshop_motif",
+   "bus": "Music",
+   "resource": "music/workshop-motif",
+   "loop": true,
+   "note": "мастерская/канифоль: тёплый шум"
+  },
+  {
+   "id": "mus_yakor_room",
+   "bus": "Music",
+   "resource": "music/yakor-room",
+   "loop": true,
+   "note": "«Якорь»: живой зал из-за стены"
+  },
+  {
+   "id": "none",
+   "bus": "Music",
+   "resource": "music/none",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "id": "sfx_alarm_burst",
+   "bus": "Sfx",
+   "resource": "sfx/alarm-burst",
+   "loop": false,
+   "note": "по слову в тексте узла: сирена/тревога"
+  },
+  {
+   "id": "sfx_breath",
+   "bus": "Sfx",
+   "resource": "sfx/breath",
+   "loop": false,
+   "note": "по слову в тексте узла: дыхание/стон"
+  },
+  {
+   "id": "sfx_door_heavy",
+   "bus": "Sfx",
+   "resource": "sfx/door-heavy",
+   "loop": false,
+   "note": "по слову в тексте узла: тяжёлая дверь"
+  },
+  {
+   "id": "sfx_footsteps",
+   "bus": "Sfx",
+   "resource": "sfx/footsteps",
+   "loop": false,
+   "note": "по слову в тексте узла: шаги"
+  },
+  {
+   "id": "sfx_glass_break",
+   "bus": "Sfx",
+   "resource": "sfx/glass-break",
+   "loop": false,
+   "note": "по слову в тексте узла: стекло"
+  },
+  {
+   "id": "sfx_hum_shift",
+   "bus": "Sfx",
+   "resource": "sfx/hum-shift",
+   "loop": false,
+   "note": "по слову в тексте узла: сдвиг гула вентиляции"
+  },
+  {
+   "id": "sfx_impact_metal",
+   "bus": "Sfx",
+   "resource": "sfx/impact-metal",
+   "loop": false,
+   "note": "по слову в тексте узла: удар по металлу/бетону"
+  },
+  {
+   "id": "sfx_interface_beep",
+   "bus": "Sfx",
+   "resource": "sfx/interface-beep",
+   "loop": false,
+   "note": "по слову в тексте узла: интерфейс"
+  },
+  {
+   "id": "sfx_knife_metal",
+   "bus": "Sfx",
+   "resource": "sfx/knife-metal",
+   "loop": false,
+   "note": "по слову в тексте узла: нож / инструмент"
+  },
+  {
+   "id": "sfx_lock_click",
+   "bus": "Sfx",
+   "resource": "sfx/lock-click",
+   "loop": false,
+   "note": "по слову в тексте узла: защёлка, замок"
+  },
+  {
+   "id": "sfx_paper",
+   "bus": "Sfx",
+   "resource": "sfx/paper",
+   "loop": false,
+   "note": "по слову в тексте узла: бумага"
+  },
+  {
+   "id": "sfx_power_arc",
+   "bus": "Sfx",
+   "resource": "sfx/power-arc",
+   "loop": false,
+   "note": "по слову в тексте узла: электричество"
+  },
+  {
+   "id": "sfx_scanner",
+   "bus": "Sfx",
+   "resource": "sfx/scanner",
+   "loop": false,
+   "note": "по слову в тексте узла: сканер"
+  },
+  {
+   "id": "sfx_shot",
+   "bus": "Sfx",
+   "resource": "sfx/shot",
+   "loop": false,
+   "note": "по слову в тексте узла: выстрел"
+  },
+  {
+   "id": "sfx_thruster_pass",
+   "bus": "Sfx",
+   "resource": "sfx/thruster-pass",
+   "loop": false,
+   "note": "по слову в тексте узла: подъёмный ранец"
+  },
+  {
+   "id": "sfx_water",
+   "bus": "Sfx",
+   "resource": "sfx/water",
+   "loop": false,
+   "note": "по слову в тексте узла: вода"
+  }
+ ],
+ "miniGames": [
+  {
+   "id": "mg_dva-okhrannika_intro_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_dva-okhrannika_intro_1.title"
+  },
+  {
+   "id": "mg_kamera-s-narisovannoy-dveryu_za-tyazheloy-dveryu_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_kamera-s-narisovannoy-dveryu_za-tyazheloy-dveryu_1.title"
+  },
+  {
+   "id": "mg_nalet-na-yakor_intro_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_nalet-na-yakor_intro_1.title"
+  },
+  {
+   "id": "mg_napadenie-cherez-okno_intro_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_napadenie-cherez-okno_intro_1.title"
+  },
+  {
+   "id": "mg_okhrana-uzla_ne-razreshat_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_okhrana-uzla_ne-razreshat_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_otoydi-ya-sama_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_otoydi-ya-sama_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_sovrat-chto-vy-znaete-gde-ee-sestra_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_sovrat-chto-vy-znaete-gde-ee-sestra_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_svidetel-v-zone-boya_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_svidetel-v-zone-boya_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-lozh-pri-zalozhnitse_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-lozh-pri-zalozhnitse_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-ugroza-pri-zalozhnitse_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_tragediya-ugroza-pri-zalozhnitse_1.title"
+  },
+  {
+   "id": "mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_ugrozhat-fizicheski_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_sdelka-kotoraya-mozhet-zakonchitsya-nichem_ugrozhat-fizicheski_1.title"
+  },
+  {
+   "id": "mg_vykhod-kotoryy-nichego-ne-stiraet_intro_1",
+   "kind": "placeholder",
+   "titleKey": "mg.mg_vykhod-kotoryy-nichego-ne-stiraet_intro_1.title"
+  }
+ ],
+ "characters": [
+  {
+   "id": "irena",
+   "nameKey": "name.irena",
+   "voiceKey": "irena",
+   "labels": [
+    "ИРЕНА"
+   ],
+   "slot": "Left",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "gloria",
+   "nameKey": "name.gloriya",
+   "voiceKey": "gloria",
+   "labels": [
+    "ГЛОРИЯ"
+   ],
+   "slot": "Center",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "agata",
+   "nameKey": "name.agata",
+   "voiceKey": "agata",
+   "labels": [
+    "АГАТА"
+   ],
+   "slot": "Right",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "liberty",
+   "nameKey": "name.liberti",
+   "voiceKey": "liberty",
+   "labels": [
+    "ЛИБЕРТИ"
+   ],
+   "slot": "FarLeft",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "minerva",
+   "nameKey": "name.minerva",
+   "voiceKey": "minerva",
+   "labels": [
+    "МИНЕРВА"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "teren",
+   "nameKey": "name.teren",
+   "voiceKey": "teren",
+   "labels": [
+    "ТЕРЕН"
+   ],
+   "slot": "FarRight",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "nika",
+   "nameKey": "name.nika",
+   "voiceKey": "nika",
+   "labels": [
+    "НИКА"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "ruta",
+   "nameKey": "name.ruta",
+   "voiceKey": "ruta",
+   "labels": [
+    "РУТА"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "salvator",
+   "nameKey": "name.salvator",
+   "voiceKey": "salvator",
+   "labels": [
+    "САЛЬВАТОР"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "bartender",
+   "nameKey": "name.barmen",
+   "voiceKey": "bartender",
+   "labels": [
+    "БАРМЕН"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "semen",
+   "nameKey": "name.semen",
+   "voiceKey": "semen",
+   "labels": [
+    "СЕМЁН"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "rem",
+   "nameKey": "name.rem",
+   "voiceKey": "rem",
+   "labels": [
+    "РЕМ"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "operator",
+   "nameKey": "name.golos-za-steklom",
+   "voiceKey": "operator",
+   "labels": [
+    "ГОЛОС ЗА СТЕКЛОМ",
+    "ЭКРАН",
+    "ТЕРМИНАЛ",
+    "ГОЛОС ЗА ДВЕРЬЮ",
+    "ГОЛОС ИЗ ТЕРМИНАЛА",
+    "ЭКРАН ПЕРЕДАТЧИКА",
+    "ГОЛОС СИСТЕМЫ"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}",
+   "reveal": {
+    "before": {
+     "label": "ГОЛОС ЗА СТЕКЛОМ",
+     "face": "silhouette",
+     "voiceHint": true
+    },
+    "after": {
+     "match": "nodeReached",
+     "id": "act1.belaya-komnata.intro.d001"
+    }
+   }
+  },
+  {
+   "id": "player",
+   "nameKey": "name.vy",
+   "voiceKey": "player",
+   "labels": [
+    "Вы"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}"
+  },
+  {
+   "id": "devushka",
+   "nameKey": "name.devushka",
+   "voiceKey": "",
+   "labels": [
+    "ДЕВУШКА"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}",
+   "reveal": {
+    "before": {
+     "label": "ДЕВУШКА",
+     "face": "silhouette",
+     "voiceHint": true
+    },
+    "after": {
+     "match": "nodeReached",
+     "id": "act1.kanifol.intro.r013"
+    }
+   }
+  },
+  {
+   "id": "vtoroy-golos",
+   "nameKey": "name.vtoroy-golos",
+   "voiceKey": "",
+   "labels": [
+    "ВТОРОЙ ГОЛОС"
+   ],
+   "slot": "None",
+   "faceRule": "por_{id}_{emotion}",
+   "reveal": {
+    "before": {
+     "label": "ВТОРОЙ ГОЛОС",
+     "face": "silhouette",
+     "voiceHint": true
+    },
+    "after": {
+     "match": "nodeReached",
+     "id": "act1.belaya-komnata.intro.d002"
+    }
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "act1.belaya-komnata",
+   "title": "Белая комната",
+   "file": "scene-01-belaya-komnata.json"
+  },
+  {
+   "id": "act1.oshibka-pokhozhaya-na-shans",
+   "title": "Ошибка, похожая на шанс",
+   "file": "scene-02-oshibka-pokhozhaya-na-shans.json"
+  },
+  {
+   "id": "act1.imya-kotorogo-net",
+   "title": "Имя, которого нет",
+   "file": "scene-03-imya-kotorogo-net.json"
+  },
+  {
+   "id": "act1.koridor-ne-zhdet",
+   "title": "Коридор не ждёт",
+   "file": "scene-04-koridor-ne-zhdet.json"
+  },
+  {
+   "id": "act1.signal",
+   "title": "Сигнал",
+   "file": "scene-05-signal.json"
+  },
+  {
+   "id": "act1.kamera-s-narisovannoy-dveryu",
+   "title": "Камера с нарисованной дверью",
+   "file": "scene-06-kamera-s-narisovannoy-dveryu.json"
+  },
+  {
+   "id": "act1.chto-brosit-a-komu",
+   "title": "Что бросить, а кому",
+   "file": "scene-07-chto-brosit-a-komu.json"
+  },
+  {
+   "id": "act1.dva-okhrannika",
+   "title": "Два охранника",
+   "file": "scene-08-dva-okhrannika.json"
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval",
+   "title": "Разговор, который никто не планировал",
+   "file": "scene-09-razgovor-kotoryy-nikto-ne-planiroval.json"
+  },
+  {
+   "id": "act1.snaruzhi",
+   "title": "Снаружи",
+   "file": "scene-10-snaruzhi.json"
+  },
+  {
+   "id": "act1.kanifol",
+   "title": "Канифоль",
+   "file": "scene-11-kanifol.json"
+  },
+  {
+   "id": "act1.dve-tochki-nablyudeniya",
+   "title": "Две точки наблюдения",
+   "file": "scene-12-dve-tochki-nablyudeniya.json"
+  },
+  {
+   "id": "act1.terminal-kotoryy-khochet-pomoch",
+   "title": "Терминал, который хочет помочь",
+   "file": "scene-13-terminal-kotoryy-khochet-pomoch.json"
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom",
+   "title": "Человек, который не разговаривает с экраном",
+   "file": "scene-14-chelovek-kotoryy-ne-razgovarivaet-s-ekranom.json"
+  },
+  {
+   "id": "act1.beloe",
+   "title": "«Белое»",
+   "file": "scene-15-beloe.json"
+  },
+  {
+   "id": "act1.klub-yakor",
+   "title": "Клуб «Якорь»",
+   "file": "scene-16-klub-yakor.json"
+  },
+  {
+   "id": "act1.postavka",
+   "title": "Поставка",
+   "file": "scene-17-postavka.json"
+  },
+  {
+   "id": "act1.kladovaya-bez-okna",
+   "title": "Кладовая без окна",
+   "file": "scene-18-kladovaya-bez-okna.json"
+  },
+  {
+   "id": "act1.komu-nadoelo-pervym",
+   "title": "Кому надоело первым",
+   "file": "scene-19-komu-nadoelo-pervym.json"
+  },
+  {
+   "id": "act1.spor-o-noske",
+   "title": "Спор о носке",
+   "file": "scene-20-spor-o-noske.json"
+  },
+  {
+   "id": "act1.paltsy-ne-razzhimayutsya",
+   "title": "Пальцы не разжимаются",
+   "file": "scene-21-paltsy-ne-razzhimayutsya.json"
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya",
+   "title": "Утро, которое не должно было начаться",
+   "file": "scene-22-utro-kotoroe-ne-dolzhno-bylo-nachatsya.json"
+  },
+  {
+   "id": "act1.nalet-na-yakor",
+   "title": "Налёт на «Якорь»",
+   "file": "scene-23-nalet-na-yakor.json"
+  },
+  {
+   "id": "act1.pod-gorodom",
+   "title": "Под городом",
+   "file": "scene-24-pod-gorodom.json"
+  },
+  {
+   "id": "act1.kvitantsiya-za-vozdukh",
+   "title": "Квитанция за воздух",
+   "file": "scene-25-kvitantsiya-za-vozdukh.json"
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat",
+   "title": "Вопрос, который Ника не хочет слышать",
+   "file": "scene-26-vopros-kotoryy-nika-ne-khochet-slyshat.json"
+  },
+  {
+   "id": "act1.rebenok-s-dvumya-profilyami",
+   "title": "Ребёнок с двумя профилями",
+   "file": "scene-27-rebenok-s-dvumya-profilyami.json"
+  },
+  {
+   "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal",
+   "title": "Маршрут, который никто не подтверждал",
+   "file": "scene-28-marshrut-kotoryy-nikto-ne-podtverzhdal.json"
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut",
+   "title": "Дверь, за которой ждут",
+   "file": "scene-29-dver-za-kotoroy-zhdut.json"
+  },
+  {
+   "id": "act1.istoriya-agaty-ne-ispoved-a-dopros",
+   "title": "История Агаты: не исповедь, а допрос",
+   "file": "scene-30-istoriya-agaty-ne-ispoved-a-dopros.json"
+  },
+  {
+   "id": "act1.pochemu-za-agatoy-prishli",
+   "title": "Почему за Агатой пришли",
+   "file": "scene-31-pochemu-za-agatoy-prishli.json"
+  },
+  {
+   "id": "act1.napadenie-cherez-okno",
+   "title": "Нападение через окно",
+   "file": "scene-32-napadenie-cherez-okno.json"
+  },
+  {
+   "id": "act1.signal-bez-otveta",
+   "title": "Сигнал без ответа",
+   "file": "scene-33-signal-bez-otveta.json"
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets",
+   "title": "Человек, который не боец",
+   "file": "scene-34-chelovek-kotoryy-ne-boets.json"
+  },
+  {
+   "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym",
+   "title": "Пациент, который не хочет быть благодарным",
+   "file": "scene-35-patsient-kotoryy-ne-khochet-byt-blagodarnym.json"
+  },
+  {
+   "id": "act1.chto-znachit-pomoch",
+   "title": "Что значит «помочь»",
+   "file": "scene-36-chto-znachit-pomoch.json"
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha",
+   "title": "Не база, а задача",
+   "file": "scene-37-ne-baza-a-zadacha.json"
+  },
+  {
+   "id": "act1.vkhod-ne-dlya-nikh",
+   "title": "Вход не для них",
+   "file": "scene-38-vkhod-ne-dlya-nikh.json"
+  },
+  {
+   "id": "act1.zhenschina-za-terminalom",
+   "title": "Женщина за терминалом",
+   "file": "scene-39-zhenschina-za-terminalom.json"
+  },
+  {
+   "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem",
+   "title": "Сделка, которая может закончиться ничем",
+   "file": "scene-40-sdelka-kotoraya-mozhet-zakonchitsya-nichem.json"
+  },
+  {
+   "id": "act1.okhrana-uzla",
+   "title": "Охрана узла",
+   "file": "scene-41-okhrana-uzla.json"
+  },
+  {
+   "id": "act1.tsena-ispravlennoy-zapisi",
+   "title": "Цена исправленной записи",
+   "file": "scene-42-tsena-ispravlennoy-zapisi.json"
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse",
+   "title": "Разговор на лестнице",
+   "file": "scene-43-razgovor-na-lestnitse.json"
+  },
+  {
+   "id": "act1.funktsioniruet",
+   "title": "«Функционирует»",
+   "file": "scene-44-funktsioniruet.json"
+  },
+  {
+   "id": "act1.stroki-posle-tishiny",
+   "title": "Строки после тишины",
+   "file": "scene-45-stroki-posle-tishiny.json"
+  },
+  {
+   "id": "act1.schet-posle-reyda",
+   "title": "Счёт после рейда",
+   "file": "scene-46-schet-posle-reyda.json"
+  },
+  {
+   "id": "act1.komnata-nad-masterskoy",
+   "title": "Комната над мастерской",
+   "file": "scene-47-komnata-nad-masterskoy.json"
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut",
+   "title": "Фотографии, которые не оправдывают",
+   "file": "scene-48-fotografii-kotorye-ne-opravdyvayut.json"
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale",
+   "title": "Ошибка в журнале",
+   "file": "scene-49-oshibka-v-zhurnale.json"
+  },
+  {
+   "id": "act1.proverka-vremeni",
+   "title": "Проверка времени",
+   "file": "scene-50-proverka-vremeni.json"
+  },
+  {
+   "id": "act1.razgovor-bez-salvatora",
+   "title": "Разговор без Сальватора",
+   "file": "scene-51-razgovor-bez-salvatora.json"
+  },
+  {
+   "id": "act1.tri-korotkikh-stuka",
+   "title": "Три коротких стука",
+   "file": "scene-52-tri-korotkikh-stuka.json"
+  },
+  {
+   "id": "act1.papka-na-stole",
+   "title": "Папка на столе",
+   "file": "scene-53-papka-na-stole.json"
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza",
+   "title": "Три версии одного шлюза",
+   "file": "scene-54-tri-versii-odnogo-shlyuza.json"
+  },
+  {
+   "id": "act1.nesovpadenie",
+   "title": "Несовпадение",
+   "file": "scene-55-nesovpadenie.json"
+  },
+  {
+   "id": "act1.lestnitsa",
+   "title": "Лестница",
+   "file": "scene-56-lestnitsa.json"
+  },
+  {
+   "id": "act1.imya-v-zhurnale",
+   "title": "Имя в журнале",
+   "file": "scene-57-imya-v-zhurnale.json"
+  },
+  {
+   "id": "act1.ruki",
+   "title": "Руки",
+   "file": "scene-58-ruki.json"
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet",
+   "title": "Выход, который ничего не стирает",
+   "file": "scene-59-vykhod-kotoryy-nichego-ne-stiraet.json"
+  },
+  {
+   "id": "act1.posle-vykhoda",
+   "title": "После выхода",
+   "file": "scene-60-posle-vykhoda.json"
+  },
+  {
+   "id": "act1.salvator-ne-rad",
+   "title": "Сальватор не рад",
+   "file": "scene-61-salvator-ne-rad.json"
+  },
+  {
+   "id": "act1.pravo-na-sleduyuschiy-shag",
+   "title": "Право на следующий шаг",
+   "file": "scene-62-pravo-na-sleduyuschiy-shag.json"
+  },
+  {
+   "id": "act1.litso-v-tranzitnom-zale",
+   "title": "Лицо в транзитном зале",
+   "file": "scene-63-litso-v-tranzitnom-zale.json"
+  }
+ ]
+}

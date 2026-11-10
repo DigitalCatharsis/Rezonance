@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - choice menu (UI module).
+﻿// REZONANCE VN ENGINE - choice menu (UI module).
 // Modal option list on ChoiceLayer. It polls the keyboard itself (arrows + Enter + 1..9) because the
 // engine input map is owned by another module; uGUI navigation events are switched off while open so
 // the focus cannot move twice per frame.
@@ -22,6 +22,14 @@ namespace Rezonance.VN.UI
 
         /// <summary>Router/screen id.</summary>
         public const string Id = "choices";
+
+        /// <summary>
+        /// Distance from the screen bottom to the lowest choice tile. It has to clear the reading panel
+        /// (<see cref="DialogueScreen.PanelBottom"/> + <see cref="DialogueScreen.PanelHeight"/>) and the
+        /// choices hint that lives in the gap above it.
+        /// </summary>
+        public const float ListBottom = DialogueScreen.PanelBottom + DialogueScreen.PanelHeight +
+                                      DialogueScreen.HintGap + 56f;
 
         private readonly List<Button> cells = new List<Button>();
         private readonly List<Image> cellImages = new List<Image>();
@@ -68,17 +76,25 @@ namespace Rezonance.VN.UI
             UIBuilder.Stretch(root);
 
             promptLabel = UIBuilder.CreateText(root, "MenuPrompt", UiStyle.HeadingFontSize, UiStyle.Text, true);
-            UIBuilder.SetRect(promptLabel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                              new Vector2(0.5f, 1f), new Vector2(0f, 60f), new Vector2(1400f, 120f));
+            // Stretched across the canvas instead of a fixed 1400: on a portrait screen the reference width is
+            // wider than the screen itself and the prompt hangs off both edges.
+            UIBuilder.SetRect(promptLabel.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f),
+                              new Vector2(0.5f, 1f), new Vector2(0f, 60f), new Vector2(-80f, 120f));
             promptLabel.alignment = TextAlignmentOptions.Bottom;
             promptLabel.raycastTarget = false;
 
             list = UIBuilder.CreateRect("Options", root);
-            UIBuilder.SetRect(list, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                              new Vector2(0f, -120f), new Vector2(1300f, 0f));
+            // Bottom anchored and growing upward: the box below belongs to the dialogue text, so a centred list
+            // landed on top of the reading panel and the HUD strip. ListBottom keeps the lowest tile clear of
+            // the taller reading panel and of the hint that sits in the gap above it.
+            UIBuilder.SetRect(list, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                              new Vector2(0f, ListBottom), new Vector2(-48f, 0f));
             var vlg = UIBuilder.SetLayoutVertical(list, 12f, 0f, true);
             vlg.childAlignment = TextAnchor.UpperCenter;
-            vlg.childControlWidth = false;
+            // A layout group re-anchors every child to the centre, which throws away the stretch a created
+            // rect relies on: an axis the group does not control is then left at sizeDelta 0, and the option
+            // caption - although correctly filled - is painted inside a zero width cell.
+            vlg.childControlWidth = true;
 
             root.gameObject.SetActive(false);
         }
@@ -90,8 +106,10 @@ namespace Rezonance.VN.UI
             var buttonRt = UIBuilder.CreateNineSlicePanel("Option_" + (index + 1), list, UiStyle.PanelRaised);
             var le = buttonRt.gameObject.AddComponent<LayoutElement>();
             le.minHeight = Mathf.Max(UIBuilder.MinTouchSize, UiStyle.ButtonHeight);
-            le.preferredWidth = 1240f;
-            le.flexibleWidth = 0f;
+            // Flexible instead of a fixed 1240: the row fills whatever the options list is, so a narrow canvas
+            // keeps its choices inside the screen instead of cutting the caption off.
+            le.minWidth = 240f;
+            le.flexibleWidth = 1f;
 
             var number = UIBuilder.CreateText(buttonRt.transform, "Number", UiStyle.LabelFontSize, UiStyle.AccentWarm, false);
             UIBuilder.SetRect(number.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f),
@@ -103,7 +121,7 @@ namespace Rezonance.VN.UI
             UIBuilder.SetRect(label.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
                               new Vector2(32f, 0f), new Vector2(-72f, 0f));
             label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.overflowMode = TextOverflowModes.Shrink;
+            UIBuilder.ShrinkToFit(label);
             label.margin = new Vector4(8f, 6f, 16f, 6f);
             label.raycastTarget = false;
 
@@ -112,6 +130,9 @@ namespace Rezonance.VN.UI
             button.colors = UiStyle.ButtonColors(UiStyle.PanelRaised);
             var captured = index;
             button.onClick.AddListener(() => UIBuilder.Safe("choice." + captured, () => Choose(captured)));
+            // The click cue lives in Choose so all three input paths share it; pointing at a row is enough of a
+            // reason to blip.
+            UiSounds.EnsureHover(buttonRt.gameObject);
 
             cells.Add(button);
             cellImages.Add(buttonRt);
@@ -156,9 +177,11 @@ namespace Rezonance.VN.UI
             }
             for (var i = count; i < cells.Count; i++) cells[i].gameObject.SetActive(false);
 
+            // The engine already paints the menu node into the dialogue box, so the list must not print the
+            // same prompt a second time above the options.
             var prompt = menuNode != null && !string.IsNullOrEmpty(menuNode.menuPrompt) ? menuNode.menuPrompt : string.Empty;
             promptLabel.text = prompt;
-            promptLabel.gameObject.SetActive(!string.IsNullOrEmpty(prompt));
+            promptLabel.gameObject.SetActive(false);
 
             SetFocus(FirstEnabled());
             root.gameObject.SetActive(true);
@@ -191,9 +214,13 @@ namespace Rezonance.VN.UI
             }
             if (!enabledFlags[index])
             {
+                // A row that cannot be answered stays silent: a sound here would promise an outcome.
                 VNLog.Info(Area, "Option " + index + " is disabled");
                 return;
             }
+            // One funnel for mouse, keyboard and the orchestrator's own number keys, so a choice always sounds
+            // the same whichever way the player reached it.
+            UiSounds.Choose();
             Hide();
             var handler = chooser;
             if (handler == null)
@@ -253,6 +280,11 @@ namespace Rezonance.VN.UI
         private void Update()
         {
             if (!IsOpen || !gameObject.activeInHierarchy) return;
+            // A modal owns the screen and the escape key: without this gate the arrow keys and the digits keep
+            // answering the question underneath the pause or settings panel, and the story moves while the
+            // player is busy somewhere else.
+            var router = UiRouter.Instance;
+            if (router != null && router.IsModalOpen) return;
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
 
@@ -270,7 +302,9 @@ namespace Rezonance.VN.UI
                 return;
             }
 
-            for (var d = 0; d < 9; d++)
+            // Ten rows, ten keys: the tenth option answers to 0, the same convention the orchestrator's number
+            // keys and the hint captions use.
+            for (var d = 0; d < 10; d++)
             {
                 var control = DigitalKeyFor(d);
                 if (control == null || !control.wasPressedThisFrame) continue;
@@ -295,6 +329,7 @@ namespace Rezonance.VN.UI
                 case 6: return keyboard.digit7Key;
                 case 7: return keyboard.digit8Key;
                 case 8: return keyboard.digit9Key;
+                case 9: return keyboard.digit0Key;
                 default: return null;
             }
         }

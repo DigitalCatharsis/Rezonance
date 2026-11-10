@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - settings screen (UI module).
+﻿// REZONANCE VN ENGINE - settings screen (UI module).
 // Every control writes through ISettingsStore (Apply + Save), so the engine and the persistence layer
 // always agree. Keys are the ui.settings.* canon of ARCHITECTURE.md 9.8.
 using System;
@@ -19,6 +19,12 @@ namespace Rezonance.VN.UI
 
         private const string Area = "settings";
 
+        /// <summary>Shown in the speed row instead of a number when the slider reaches its instant end.</summary>
+        public const string InstantKey = "ui.settings.instant";
+
+        /// <summary>Caption of the named switch that turns the typewriter off; the self test looks for this row.</summary>
+        public const string InstantTextKey = "ui.settings.instant_text";
+
         private readonly List<Button> buttons = new List<Button>();
         private readonly List<Slider> sliders = new List<Slider>();
 
@@ -33,8 +39,22 @@ namespace Rezonance.VN.UI
         private SettingsRow autoDelayRow;
         private SettingsRow readDelayRow;
         private TMP_Dropdown languageDropdown;
+
+        /// <summary>
+        /// Which of the two voice banks the engine reads. The screens never load a clip themselves; they write
+        /// the int, <c>GameBootstrap.ApplySettings</c> flips the cue prefix, and the next blip is another bank.
+        /// </summary>
+        private TMP_Dropdown timbreDropdown;
+
+        /// <summary>Language the timbre captions were built in; -1 forces the first rebuild.</summary>
+        private VNLanguage timbreCaptionsIn = (VNLanguage)(-1);
+
+        private Toggle instantTextToggle;
         private Toggle fullscreenToggle;
         private Toggle devKeysToggle;
+        private Toggle keyHintsToggle;
+        private Toggle skipUnreadToggle;
+        private SettingsRow textScaleRow;
         private bool suppressEvents;
 
         /// <summary>Settings source; the concrete store is preferred but any implementation works.</summary>
@@ -57,6 +77,12 @@ namespace Rezonance.VN.UI
             public float min;
             public float max;
             public bool percent;
+
+            /// <summary>
+            /// Above max means this row has no special word for its low end. When it carries a number and the
+            /// value drops below it, the label shows "instant" instead - the engine reads the same threshold.
+            /// </summary>
+            public float instantBelow = float.MaxValue;
         }
 
         // ---------------------------------------------------------------- construction
@@ -92,59 +118,143 @@ namespace Rezonance.VN.UI
             titleLabel.raycastTarget = false;
 
             var area = UIBuilder.CreateRect("Area", panel.transform);
+            // Stops above the footer band (60..156 px over the panel bottom): the list is longer than the
+            // viewport, and a scroll area that runs under the buttons hides the only way out of the screen.
             UIBuilder.SetRect(area, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
-                              Vector2.zero, new Vector2(-48f, -220f));
+                              new Vector2(0f, 48f), new Vector2(-48f, -288f));
             RectTransform content;
             var scroll = UIBuilder.CreateScrollList("Scroll", area, out content);
             scroll.scrollSensitivity = 60f;
 
-            masterRow = AddSlider(content, "ui.settings.master", 0f, 1f, true, v => s => s.masterVolume = v);
-            musicRow = AddSlider(content, "ui.settings.music", 0f, 1f, true, v => s => s.musicVolume = v);
-            ambienceRow = AddSlider(content, "ui.settings.ambience", 0f, 1f, true, v => s => s.ambienceVolume = v);
-            sfxRow = AddSlider(content, "ui.settings.sfx", 0f, 1f, true, v => s => s.sfxVolume = v);
-            voiceRow = AddSlider(content, "ui.settings.voice", 0f, 1f, true, v => s => s.voiceVolume = v);
-            textSpeedRow = AddSlider(content, "ui.settings.text_speed", 0f, 200f, false, v => s => s.textSpeedCps = v);
-            autoDelayRow = AddSlider(content, "ui.settings.auto_delay", 0.2f, 8f, false, v => s => s.autoNodeDelaySeconds = v);
-            readDelayRow = AddSlider(content, "ui.settings.read_delay", 0f, 8f, false, v => s => s.autoReadDelaySeconds = v);
+            var footer = UIBuilder.CreateRect("Footer", panel.transform);
+            UIBuilder.SetRect(footer, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                              new Vector2(0f, 60f), new Vector2(-48f, 96f));
+            var hlg = footer.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 16f;
+            hlg.childAlignment = TextAnchor.MiddleRight;
+            // The buttons are created stretched, so the group has to read their LayoutElement sizes or every
+            // caption collapses to zero height and the footer looks empty.
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
 
-            languageDropdown = UIBuilder.CreateDropdown("ui.settings.language", content,
-                new List<string> { "RU", "EN" }, index =>
+            // A freshly created Slider fires onValueChanged the moment minValue clamps its default value, and a
+            // Toggle does the same on its first assignment - all of it happens before the store is bound, so the
+            // callbacks would log "No settings store bound" on every boot. They stay deaf until the widgets exist.
+            suppressEvents = true;
+            try
+            {
+                masterRow = AddSlider(content, "ui.settings.master", 0f, 1f, true, v => s => s.masterVolume = v);
+                musicRow = AddSlider(content, "ui.settings.music", 0f, 1f, true, v => s => s.musicVolume = v);
+                ambienceRow = AddSlider(content, "ui.settings.ambience", 0f, 1f, true, v => s => s.ambienceVolume = v);
+                sfxRow = AddSlider(content, "ui.settings.sfx", 0f, 1f, true, v => s => s.sfxVolume = v);
+                voiceRow = AddSlider(content, "ui.settings.voice", 0f, 1f, true, v => s => s.voiceVolume = v);
+
+                // Both banks ship complete (a recording-less cue carries the synthesised take under the real
+                // prefix), so switching is a listen-only choice and can never fall back to silence.
+                timbreDropdown = UIBuilder.CreateDropdown("ui.settings.timbre", content, TimbreCaptions(),
+                    index =>
+                    {
+                        if (suppressEvents) return;
+                        Mutate(s => s.voiceTimbre = index == 1 ? 1 : 0);
+                    });
+
+                // Spelled out as a switch with a caption, because the same behaviour lives at the very bottom of
+                // the speed bar below: a player looking for "show the line at once" has no reason to guess that
+                // dragging a slider to zero is the control, and none of the row names say it.
+                instantTextToggle = UIBuilder.CreateToggle("ui.settings.instant_text", content, on =>
                 {
                     if (suppressEvents) return;
-                    ApplyLanguage(index == 1 ? VNLanguage.En : VNLanguage.Ru);
+                    Mutate(s => s.instantText = on);
                 });
 
-            fullscreenToggle = UIBuilder.CreateToggle("ui.settings.fullscreen", content, on =>
-            {
-                if (suppressEvents) return;
-                Mutate(s => s.fullscreen = on);
-            });
+                textSpeedRow = AddSlider(content, "ui.settings.text_speed", 0f, VNSettings.MaxTextSpeedCps, false, v => s => s.textSpeedCps = v);
+                // The speed row owns the one word the engine agrees with: under the floor there is no typewriter,
+                // and a number there would describe the opposite of what the player is about to see.
+                textSpeedRow.instantBelow = VNSettings.InstantBelowCps;
+                autoDelayRow = AddSlider(content, "ui.settings.auto_delay", 0.2f, 8f, false, v => s => s.autoNodeDelaySeconds = v);
+                readDelayRow = AddSlider(content, "ui.settings.read_delay", 0f, 8f, false, v => s => s.autoReadDelaySeconds = v);
+                textScaleRow = AddSlider(content, "ui.settings.text_scale", 0.8f, 1.15f, false, v => s => s.textScale = v);
 
-            devKeysToggle = UIBuilder.CreateToggle("ui.settings.show_keys", content, on =>
-            {
-                if (suppressEvents) return;
-                Mutate(s => s.devShowKeys = on);
-                UIBuilder.Relocalize();
-            });
+                languageDropdown = UIBuilder.CreateDropdown("ui.settings.language", content,
+                    new List<string> { "RU", "EN" }, index =>
+                    {
+                        if (suppressEvents) return;
+                        ApplyLanguage(index == 1 ? VNLanguage.En : VNLanguage.Ru);
+                    });
 
-            var reset = UIBuilder.CreateButton("ui.settings.reset", content, ResetDefaults);
-            var close = UIBuilder.CreateButton("ui.settings.close", content, CloseRequested);
-            buttons.Add(reset);
-            buttons.Add(close);
-            foreach (var b in buttons)
-            {
-                var le = b.GetComponent<LayoutElement>();
-                if (le != null) le.preferredHeight = UiStyle.ButtonHeight;
+                fullscreenToggle = UIBuilder.CreateToggle("ui.settings.fullscreen", content, on =>
+                {
+                    if (suppressEvents) return;
+                    Mutate(s => s.fullscreen = on);
+                });
+
+                devKeysToggle = UIBuilder.CreateToggle("ui.settings.show_keys", content, on =>
+                {
+                    if (suppressEvents) return;
+                    Mutate(s => s.devShowKeys = on);
+                    UIBuilder.Relocalize();
+                });
+
+                keyHintsToggle = UIBuilder.CreateToggle("ui.settings.key_hints", content, on =>
+                {
+                    if (suppressEvents) return;
+                    Mutate(s => s.showKeyHints = on);
+                });
+
+                skipUnreadToggle = UIBuilder.CreateToggle("ui.settings.skip_unread", content, on =>
+                {
+                    if (suppressEvents) return;
+                    Mutate(s => s.skipAlsoUnread = on);
+                });
+
+                var reset = UIBuilder.CreateButton("ui.settings.reset", footer, ResetDefaults);
+                var close = UIBuilder.CreateButton("ui.settings.close", footer, CloseRequested);
+                buttons.Add(reset);
+                buttons.Add(close);
+                foreach (var b in buttons)
+                {
+                    var le = b.GetComponent<LayoutElement>();
+                    if (le == null) continue;
+                    le.preferredHeight = UiStyle.ButtonHeight;
+                    le.preferredWidth = 320f;
+                }
+                UIBuilder.ChainNavigation(buttons);
             }
-            UIBuilder.ChainNavigation(buttons);
+            finally
+            {
+                suppressEvents = false;
+            }
 
             root.gameObject.SetActive(false);
+        }
+
+        private static List<string> TimbreCaptions()
+        {
+            return new List<string>
+            {
+                UIBuilder.T("ui.settings.timbre.synth"),
+                UIBuilder.T("ui.settings.timbre.real"),
+            };
+        }
+
+        /// <summary>
+        /// TMP keeps the option strings it was handed, so a language switch leaves the closed dropdown showing
+        /// last language's words. Rebuild only on the change itself: ClearOptions destroys the cloned items.
+        /// </summary>
+        private void SyncTimbreCaptions(VNLanguage language)
+        {
+            if (timbreDropdown == null || timbreCaptionsIn == language) return;
+            timbreCaptionsIn = language;
+            timbreDropdown.ClearOptions();
+            timbreDropdown.AddOptions(TimbreCaptions());
+            timbreDropdown.RefreshShownValue();
         }
 
         private SettingsRow AddSlider(Transform parent, string key, float min, float max, bool percent,
                                       Func<float, Action<VNSettings>> bind)
         {
-            var row = UIBuilder.CreateSlider(key, parent, value =>
+            TextMeshProUGUI valueLabel;
+            var row = UIBuilder.CreateSlider(key, parent, out valueLabel, value =>
             {
                 if (suppressEvents) return;
                 Mutate(bind(value));
@@ -152,12 +262,6 @@ namespace Rezonance.VN.UI
             row.minValue = min;
             row.maxValue = max;
             row.wholeNumbers = false;
-
-            var rowRt = row.transform as RectTransform;
-            // The first text child of a row is the caption, the second one is the read-out.
-            var valueLabel = rowRt != null ? rowRt.GetComponentInChildren<TMP_Text>(true) : null;
-            var texts = row.GetComponentsInChildren<TMP_Text>(true);
-            if (texts != null && texts.Length > 1) valueLabel = texts[1];
 
             var settingsRow = new SettingsRow
             {
@@ -187,13 +291,19 @@ namespace Rezonance.VN.UI
                 Set(ambienceRow, s.ambienceVolume);
                 Set(sfxRow, s.sfxVolume);
                 Set(voiceRow, s.voiceVolume);
-                Set(textSpeedRow, s.textSpeedCps);
+                Set(textSpeedRow, s.textSpeedCps, s.instantText);
                 Set(autoDelayRow, s.autoNodeDelaySeconds);
                 Set(readDelayRow, s.autoReadDelaySeconds);
+                Set(textScaleRow, s.textScale);
 
                 if (languageDropdown != null) languageDropdown.SetValueWithoutNotify(s.language == VNLanguage.En ? 1 : 0);
-                if (fullscreenToggle != null) fullscreenToggle.isOn = s.fullscreen;
-                if (devKeysToggle != null) devKeysToggle.isOn = s.devShowKeys;
+                SyncTimbreCaptions(s.language);
+                if (timbreDropdown != null) timbreDropdown.SetValueWithoutNotify(s.voiceTimbre == 1 ? 1 : 0);
+                if (instantTextToggle != null) instantTextToggle.SetIsOnWithoutNotify(s.instantText);
+                if (fullscreenToggle != null) fullscreenToggle.SetIsOnWithoutNotify(s.fullscreen);
+                if (devKeysToggle != null) devKeysToggle.SetIsOnWithoutNotify(s.devShowKeys);
+                if (keyHintsToggle != null) keyHintsToggle.SetIsOnWithoutNotify(s.showKeyHints);
+                if (skipUnreadToggle != null) skipUnreadToggle.SetIsOnWithoutNotify(s.skipAlsoUnread);
             }
             finally
             {
@@ -203,12 +313,26 @@ namespace Rezonance.VN.UI
 
         private static void Set(SettingsRow row, float value)
         {
+            Set(row, value, false);
+        }
+
+        private static void Set(SettingsRow row, float value, bool overriddenToInstant)
+        {
             if (row == null || row.slider == null) return;
-            row.slider.SetValueWithoutNotify(Mathf.Clamp(value, row.min, row.max));
+            var shown = Mathf.Clamp(value, row.min, row.max);
+            row.slider.SetValueWithoutNotify(shown);
             if (row.value == null) return;
+            if (overriddenToInstant || (row.instantBelow < float.MaxValue && value < row.instantBelow))
+            {
+                row.value.text = UIBuilder.T(InstantKey);
+                return;
+            }
+            // The number has to be the number the slider is standing on: a hand-edited settings file with an
+            // out-of-range value used to print "200" next to a handle parked at the top, which read as a control
+            // that ignored the player.
             row.value.text = row.percent
-                ? Mathf.RoundToInt(Mathf.Clamp01(value) * 100f).ToString() + "%"
-                : value.ToString("0.##");
+                ? Mathf.RoundToInt(Mathf.Clamp01(shown) * 100f).ToString() + "%"
+                : shown.ToString("0.##");
         }
 
         private void Mutate(Action<VNSettings> change)

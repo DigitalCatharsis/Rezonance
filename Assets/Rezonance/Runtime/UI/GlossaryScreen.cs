@@ -1,4 +1,4 @@
-// REZONANCE VN ENGINE - in-game dictionary (UI module).
+﻿// REZONANCE VN ENGINE - in-game dictionary (UI module).
 // Terms come from the importer tail of the act (VNScriptData.glossary). Rows are pooled, the search
 // box filters term and definition without rebuilding the list.
 using System;
@@ -101,6 +101,9 @@ namespace Rezonance.VN.UI
             scroll = UIBuilder.CreateScrollList("Scroll", area, out content);
             scroll.scrollSensitivity = 60f;
 
+            // Last sibling, so neither the search row nor the viewport can be raycast above the close button.
+            closeButton.transform.SetAsLastSibling();
+
             emptyLabel = UIBuilder.CreateLabel("ui.glossary.empty", content, UiStyle.LabelFontSize, UiStyle.TextDim, true);
             emptyLabel.alignment = TextAlignmentOptions.Center;
             var le = emptyLabel.gameObject.AddComponent<LayoutElement>();
@@ -116,15 +119,11 @@ namespace Rezonance.VN.UI
             UIBuilder.SetRect(rt.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
                               new Vector2(0f, -88f), new Vector2(-32f, UiStyle.MinTouchSize + 8f));
 
-            var label = UIBuilder.CreateLabel("ui.glossary.search", rt.transform, UiStyle.CaptionFontSize, UiStyle.TextDim, false);
-            UIBuilder.SetRect(label.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
-                              new Vector2(0f, -4f), new Vector2(-24f, 26f));
-            label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.raycastTarget = false;
-
+            // No caption above the box: the placeholder inside already says "Поиск", and printing the same
+            // string twice turned a single field into what looks like two controls.
             var textArea = UIBuilder.CreateRect("Text Area", rt.transform);
-            UIBuilder.SetRect(textArea, new Vector2(0f, 0f), new Vector2(1f, 0.62f), new Vector2(0.5f, 0.5f),
-                              Vector2.zero, new Vector2(-24f, 0f));
+            UIBuilder.SetRect(textArea, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
+                              Vector2.zero, new Vector2(-24f, -12f));
             textArea.gameObject.AddComponent<RectMask2D>();
 
             var text = UIBuilder.CreateText(textArea.transform, "Text", UiStyle.LabelFontSize, UiStyle.Text, false);
@@ -139,6 +138,9 @@ namespace Rezonance.VN.UI
 
             var field = rt.gameObject.AddComponent<TMP_InputField>();
             field.targetGraphic = rt;
+            // Same reason as in the backlog: TMP reads textViewport unguarded while dragging, and a null
+            // viewport turns a drag past the edge of the box into a NullReferenceException in a coroutine.
+            field.textViewport = textArea;
             field.textComponent = text;
             field.placeholder = placeholder;
             field.caretColor = UiStyle.Accent;
@@ -163,7 +165,7 @@ namespace Rezonance.VN.UI
 
             row.term = UIBuilder.CreateText(rt, "Term", UiStyle.LabelFontSize, UiStyle.AccentWarm, false);
             row.term.fontStyle = FontStyles.Bold;
-            row.term.overflowMode = TextOverflowModes.Shrink;
+            UIBuilder.ShrinkToFit(row.term);
             var termLe = row.term.gameObject.AddComponent<LayoutElement>();
             termLe.minHeight = 34f;
             termLe.preferredHeight = 38f;
@@ -177,6 +179,8 @@ namespace Rezonance.VN.UI
             row.button = rt.gameObject.AddComponent<Button>();
             row.button.targetGraphic = surface;
             row.button.colors = UiStyle.ButtonColors(UiStyle.PanelRaised);
+            // Rows are assembled here rather than by UIBuilder.BuildButton, so the press sound is attached by hand.
+            UiSounds.EnsureClick(surface.gameObject);
             var captured = index;
             row.button.onClick.AddListener(() => UIBuilder.Safe("glossary." + captured, () => Activate(captured)));
 
@@ -219,6 +223,9 @@ namespace Rezonance.VN.UI
             }
 
             emptyLabel.gameObject.SetActive(filtered.Count == 0);
+            // A row that looks pressable has to do something when pressed. Without an orchestrator listening,
+            // the term stays plain text instead of a button that answers with nothing.
+            var clickable = OnTermClicked != null;
             for (var i = 0; i < filtered.Count; i++)
             {
                 var row = EnsureRow(i);
@@ -226,6 +233,7 @@ namespace Rezonance.VN.UI
                 row.entry = filtered[i];
                 row.term.text = filtered[i].term ?? string.Empty;
                 row.definition.text = filtered[i].definition ?? string.Empty;
+                if (row.button != null) row.button.enabled = clickable;
             }
             for (var i = filtered.Count; i < rows.Count; i++) rows[i].gameObject.SetActive(false);
 
@@ -271,7 +279,7 @@ namespace Rezonance.VN.UI
 
         void IVNScreen.OnScreenShown(object payload)
         {
-            UIBuilder.Safe("glossary.show", Show);
+            UIBuilder.Safe("glossary.show", () => Show());
         }
 
         void IVNScreen.OnScreenHidden()

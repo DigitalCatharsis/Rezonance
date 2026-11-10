@@ -1,0 +1,1029 @@
+{
+ "id": "act1.fotografii-kotorye-ne-opravdyvayut",
+ "title": "Фотографии, которые не оправдывают",
+ "location": "loc.komnata-nad-masterskoy-morning",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro",
+   "title": "(scene intro) Фотографии, которые не оправдывают",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r001",
+     "kind": "Remark",
+     "text": "Утром Глория раскладывает на столе фотографии из своего конверта — того самого, размокшего по углу. Конверт вернули вместе с её вещами из учреждения; в клубной кладовой она вытащила его из мешка — и до этого утра не открывала. То, что она перебирала там же, между полотенцами, было чужими снимками. Эти — её.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_gloria_mother",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r002",
+     "kind": "Remark",
+     "text": "Она долго выравнивает края, будто от точности расположения зависит, что именно на них видно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты проверяешь, все ли на месте?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проверяю, не перепутала ли я порядок.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Порядок важен?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Для меня — да. Для фотографий, наверное, нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r003",
+     "kind": "Remark",
+     "text": "На одном снимке Глория моложе. На другом — её мать Вера стоит у стены, где висит одна из картин. Края изображения слегка выцвели. Вера смотрит прямо на работу дочери, затем отворачивается. Никакой болезни, медицинской отметки или посторонней фигуры на снимке нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это твоя мать?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она видела твою картину.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Видела.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И отвернулась.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не надо описывать мне мою фотографию.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r004",
+     "kind": "Remark",
+     "text": "Она забирает снимок, но не прячет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты говорила, что она стала серой. Что перестала понимать искусство.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я говорила много чего.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты верила в это?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она была здорова. Она понимала, что смотрит на картину. Ей не нравилось, что я рисую. Говорила, что это некрасиво, что я хочу внимания, что из этого ничего не выйдет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r005",
+     "kind": "Remark",
+     "text": "Глория улыбается краем рта, будто собирается превратить это в шутку. Не получается.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если человек болен, можно злиться на болезнь. Если человек просто не любит то, что ты сделал, остаётся злиться на него. Или на себя. Я выбрала болезнь. Она хотя бы не могла ответить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты верила в эту историю?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Иногда я знала, что это неправда. Иногда повторяла так часто, что сама переставала спорить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.intro.r006",
+     "kind": "Remark",
+     "text": "Вы не предлагаете оценку её картине и не оправдываете мать. Глория сказала всё, что собиралась, и теперь сидит и ждёт, что Вы сделаете: спросите ещё или отойдёте.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.intro.r006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh",
+   "title": "Вопросы о фотографиях",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.oshibka-v-zhurnale.intro"
+     },
+     "options": [
+      {
+       "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
+       "label": "Почему ты сохранила этот снимок?",
+       "goto": {
+        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o2",
+       "label": "Ты хочешь снова показать ей свои работы?",
+       "goto": {
+        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o2",
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o3",
+       "label": "Ты злишься на неё или на себя?",
+       "goto": {
+        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o3",
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o4",
+       "label": "Не просить объяснять дальше.",
+       "goto": {
+        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o4",
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
+       "label": "Помочь Глории убрать фотографии в сухой конверт.",
+       "goto": {
+        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
+        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
+        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila",
+   "title": "Почему сохранила",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что это всё равно моя мать. Спроси что-нибудь попроще.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.d001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.r001",
+     "kind": "Remark",
+     "text": "Она не убирает снимок в конверт. Перекладывает его в верхний карман куртки — туда, где он будет мешать и греть и где его не достанешь на людях, не показав, что носишь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.r001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Всё. На сегодня вопросов нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.d002"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.r002",
+     "kind": "Remark",
+     "text": "Глория тут же, не глядя, переключается на маршрут. Вы ловите себя на том, что переводите её молчание про Веру вслух заранее, ещё до того, как она успела что-нибудь ответить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat",
+   "title": "Хочешь снова показать",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. Может, покажу. Может, пройду мимо её двери и даже не замедлюсь. Я голодная, и до завтрака оба варианта выглядят одинаково вероятными.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.d001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.r001",
+     "kind": "Remark",
+     "text": "Она смотрит на конверт, потом на Вас — и оставляет снимки лежать на коленях, не убирая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.r001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Только не спрашивай меня об этом у её двери. У двери я отвечу неправду, и ты её купишь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya",
+   "title": "Злишься на неё или на себя",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На неё — за то, что отвернулась. На себя — за то, что придумала ей болезнь, чтобы не слышать ответ.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А сейчас?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d002"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сейчас я знаю ответ. Он мне не нравится, но он настоящий.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe",
+   "title": "Не просить объяснять дальше",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe.r001",
+     "kind": "Remark",
+     "text": "Вы молчите. Глория ждёт, понимает, что продолжения не будет, и сама закрывает конверт.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe.r001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe.r002",
+     "kind": "Remark",
+     "text": "Она убирает конверт под куртку — туда же, куда прятала его закрытым в кладовой, — и говорит, что пора идти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii",
+   "title": "Помочь убрать фотографии",
+   "nodes": [
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r001",
+     "kind": "Remark",
+     "text": "Вы берёте со стола сухой конверт, который Рута сняла с полки, и держите его открытым. Глория складывает снимки и на третьем останавливается.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r002",
+     "kind": "Remark",
+     "text": "Она отдаёт Вам тот, где она моложе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r002"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Положи первым.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.d001"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r003",
+     "kind": "Remark",
+     "text": "Вы кладёте. Она закрывает конверт сама.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.r003"
+     ]
+    },
+    {
+     "id": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Порядок. Я же говорила.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_roomtone-small",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_gloria_mother",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.d002"
+     ]
+    }
+   ]
+  }
+ ]
+}

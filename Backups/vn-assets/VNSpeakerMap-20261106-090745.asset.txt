@@ -1,0 +1,400 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: VNSpeakerMap
+  m_EditorClassIdentifier: Assembly-CSharp:Rezonance.VN.Core:VNSpeakerMap
+  rows:
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0417\u0410 \u0421\u0422\u0415\u041A\u041B\u041E\u041C"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-za-steklom
+    lineCount: 17
+  - label: "\u0412\u0422\u041E\u0420\u041E\u0419 \u0413\u041E\u041B\u041E\u0421"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.vtoroy-golos
+    lineCount: 11
+  - label: "\u0412\u044B"
+    characterId: 
+    role: 2
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.vy
+    lineCount: 683
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0418\u0417 \u041F\u0410\u041C\u042F\u0422\u0418"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-iz-pamyati
+    lineCount: 1
+  - label: "\u041D\u0415\u0418\u0417\u0412\u0415\u0421\u0422\u041D\u0410\u042F"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.neizvestnaya
+    lineCount: 1
+  - label: "\u0418\u0420\u0415\u041D\u0410"
+    characterId: irena
+    role: 1
+    defaultSlot: 2
+    defaultEmotion: neutral
+    nameKey: name.irena
+    lineCount: 760
+  - label: "\u0421\u041E\u0422\u0420\u0423\u0414\u041D\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.sotrudnik
+    lineCount: 15
+  - label: "\u0416\u0415\u041D\u0429\u0418\u041D\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.zhenschina
+    lineCount: 23
+  - label: "\u0416\u0415\u041D\u0421\u041A\u0418\u0419 \u0413\u041E\u041B\u041E\u0421 \u0418\u0417 \u0414\u0418\u041D\u0410\u041C\u0418\u041A\u0410"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.zhenskiy-golos-iz-dinamika
+    lineCount: 1
+  - label: "\u0416\u0415\u041D\u0421\u041A\u0418\u0419 \u0413\u041E\u041B\u041E\u0421"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.zhenskiy-golos
+    lineCount: 1
+  - label: "\u0421\u0410\u041B\u042C\u0412\u0410\u0422\u041E\u0420"
+    characterId: salvator
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.salvator
+    lineCount: 61
+  - label: "\u0413\u041B\u041E\u0420\u0418\u042F"
+    characterId: gloria
+    role: 1
+    defaultSlot: 3
+    defaultEmotion: neutral
+    nameKey: name.gloriya
+    lineCount: 494
+  - label: "\u041E\u0425\u0420\u0410\u041D\u041D\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.okhrannik
+    lineCount: 9
+  - label: "\u042D\u041A\u0420\u0410\u041D"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.ekran
+    lineCount: 4
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0412\u0415\u0414\u0423\u0429\u0415\u0419"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-veduschey
+    lineCount: 1
+  - label: "\u0420\u0415\u0411\u0401\u041D\u041E\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.rebenok
+    lineCount: 3
+  - label: "\u041C\u0410\u0421\u0422\u0415\u0420"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.master
+    lineCount: 21
+  - label: "\u0414\u0415\u0412\u0423\u0428\u041A\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.devushka
+    lineCount: 29
+  - label: "\u0422\u0415\u0420\u041C\u0418\u041D\u0410\u041B"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.terminal
+    lineCount: 4
+  - label: "\u0427\u0415\u041B\u041E\u0412\u0415\u041A \u0412 \u041A\u0423\u0420\u0422\u041A\u0415"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.chelovek-v-kurtke
+    lineCount: 5
+  - label: "\u0421\u041B\u0423\u0416\u0410\u0429\u0418\u0419"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.sluzhaschiy
+    lineCount: 2
+  - label: "\u0422\u041E\u0420\u0413\u041E\u0412\u0415\u0426"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.torgovets
+    lineCount: 2
+  - label: "\u0411\u0410\u0411\u0423\u0428\u041A\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.babushka
+    lineCount: 2
+  - label: "\u041F\u041E\u0414\u0420\u041E\u0421\u0422\u041E\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.podrostok
+    lineCount: 13
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0417\u0410 \u0414\u0412\u0415\u0420\u042C\u042E"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-za-dveryu
+    lineCount: 6
+  - label: "\u0411\u0410\u0420\u041C\u0415\u041D"
+    characterId: bartender
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.barmen
+    lineCount: 111
+  - label: "\u041A\u0423\u0420\u042C\u0415\u0420"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.kurer
+    lineCount: 4
+  - label: "\u0421\u0422\u0410\u0420\u0428\u0418\u0419 \u0413\u0420\u0423\u0417\u0427\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.starshiy-gruzchik
+    lineCount: 9
+  - label: "\u0421\u0415\u041C\u0401\u041D"
+    characterId: semen
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.semen
+    lineCount: 16
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0421\u041B\u0423\u0416\u0411\u042B"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-sluzhby
+    lineCount: 1
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0418\u0417 \u0422\u0415\u0420\u041C\u0418\u041D\u0410\u041B\u0410"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-iz-terminala
+    lineCount: 1
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0421\u041E\u0422\u0420\u0423\u0414\u041D\u0418\u041A\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-sotrudnika
+    lineCount: 4
+  - label: "\u041A\u0422\u041E-\u0422\u041E \u0418\u0417 \u041F\u041E\u0421\u0415\u0422\u0418\u0422\u0415\u041B\u0415\u0419"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.kto-to-iz-posetiteley
+    lineCount: 1
+  - label: "\u041A\u041B\u0418\u0415\u041D\u0422"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.klient
+    lineCount: 2
+  - label: "\u0427\u0415\u041B\u041E\u0412\u0415\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.chelovek
+    lineCount: 5
+  - label: "\u0413\u0420\u0423\u0417\u0427\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.gruzchik
+    lineCount: 6
+  - label: "\u041F\u0420\u041E\u0414\u0410\u0412\u0415\u0426"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.prodavets
+    lineCount: 4
+  - label: "\u0416\u0415\u041D\u0429\u0418\u041D\u0410-\u041C\u0410\u0421\u0422\u0415\u0420"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.zhenschina-master
+    lineCount: 5
+  - label: "\u041F\u0420\u041E\u0414\u0410\u0412\u0429\u0418\u0426\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.prodavschitsa
+    lineCount: 10
+  - label: "\u041C\u0423\u0416\u0427\u0418\u041D\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.muzhchina
+    lineCount: 2
+  - label: "\u041D\u0418\u041A\u0410"
+    characterId: nika
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.nika
+    lineCount: 53
+  - label: "\u041C\u0410\u041B\u042C\u0427\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.malchik
+    lineCount: 5
+  - label: "\u042D\u041A\u0420\u0410\u041D \u041F\u0415\u0420\u0415\u0414\u0410\u0422\u0427\u0418\u041A\u0410"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.ekran-peredatchika
+    lineCount: 1
+  - label: "\u0410\u0413\u0410\u0422\u0410"
+    characterId: agata
+    role: 1
+    defaultSlot: 4
+    defaultEmotion: neutral
+    nameKey: name.agata
+    lineCount: 279
+  - label: "\u0410\u0420\u0425\u0418\u0412\u041D\u0410\u042F \u0421\u0422\u0420\u041E\u041A\u0410"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.arkhivnaya-stroka
+    lineCount: 1
+  - label: "\u0422\u0415\u0420\u0415\u041D"
+    characterId: teren
+    role: 1
+    defaultSlot: 5
+    defaultEmotion: neutral
+    nameKey: name.teren
+    lineCount: 28
+  - label: "\u041F\u0410\u0426\u0418\u0415\u041D\u0422"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.patsient
+    lineCount: 5
+  - label: "\u041D\u0410\u041F\u0410\u0414\u0410\u042E\u0429\u0418\u0419"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.napadayuschiy
+    lineCount: 15
+  - label: "\u041B\u0418\u0411\u0415\u0420\u0422\u0418"
+    characterId: liberty
+    role: 1
+    defaultSlot: 1
+    defaultEmotion: neutral
+    nameKey: name.liberti
+    lineCount: 138
+  - label: "\u0413\u041E\u041B\u041E\u0421 \u0421\u0418\u0421\u0422\u0415\u041C\u042B"
+    characterId: 
+    role: 5
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.golos-sistemy
+    lineCount: 1
+  - label: "\u0422\u0415\u0425\u041D\u0418\u041A"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.tekhnik
+    lineCount: 19
+  - label: "\u0420\u0423\u0422\u0410"
+    characterId: ruta
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.ruta
+    lineCount: 34
+  - label: "\u041C\u0418\u041D\u0415\u0420\u0412\u0410"
+    characterId: minerva
+    role: 1
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.minerva
+    lineCount: 63
+  - label: "\u0412\u0422\u041E\u0420\u041E\u0419"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.vtoroy
+    lineCount: 1
+  - label: "\u0427\u0415\u041B\u041E\u0412\u0415\u041A \u0423 \u0421\u0427\u0418\u0422\u042B\u0412\u0410\u0422\u0415\u041B\u042F"
+    characterId: 
+    role: 4
+    defaultSlot: 0
+    defaultEmotion: neutral
+    nameKey: name.chelovek-u-schityvatelya
+    lineCount: 1

@@ -1,0 +1,1193 @@
+{
+ "id": "act1.funktsioniruet",
+ "title": "«Функционирует»",
+ "location": "loc.uzel-servernyy-zal",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.funktsioniruet.intro",
+   "title": "(scene intro) «Функционирует»",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.intro.r001",
+     "kind": "Remark",
+     "text": "На экране — имя женщины, дата рождения, идентификатор и статус: ФУНКЦИОНИРУЕТ / КОНТУР ВОССТАНОВЛЕНИЯ / ДОСТУП ВНЕШНИХ ЛИЦ ЗАПРЕЩЁН. В строке имени: АДА. Фото старое: женщина смеётся, запрокинув голову. Либерти не смотрит на фото.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_server-fans",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "mus_ada",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.st001",
+     "kind": "ScreenText",
+     "text": "ФУНКЦИОНИРУЕТ / КОНТУР ВОССТАНОВЛЕНИЯ / ДОСТУП ВНЕШНИХ ЛИЦ ЗАПРЕЩЁН",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ФУНКЦИОНИРУЕТ / КОНТУР ВОССТАНОВЛЕНИЯ / ДОСТУП ВНЕШНИХ ЛИЦ ЗАПРЕЩЁН",
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.st001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.st002",
+     "kind": "ScreenText",
+     "text": "АДА",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "АДА",
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.st002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Моя сестра. Ада. По записи, она сама согласилась на программу.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что значит статус \"функционирует\"?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это медицинский статус: тело поддерживается, процедуры отмечены как завершённые, показатели в пределах нормы. В нём нет ни слова о памяти, личности или согласии.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты говорила, что хочешь её вернуть.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если она не хочет возвращаться?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда услышу это от неё самой. Строки в базе я читала — они умеют врать красиво и стандартным шрифтом.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если она не может ответить?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.r002",
+     "kind": "Remark",
+     "text": "Либерти долго молчит. Потом смотрит на фотографию — впервые за весь разговор.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда я не знаю, что делать. Два года готовилась вытащить её и ни разу не подумала, что она может попросить меня уйти.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.intro.r003",
+     "kind": "Remark",
+     "text": "Либерти прокручивает запись слишком быстро, чтобы прочитать всё самой. Строка с местом содержания мелькает и уходит за край экрана. Агата замечает, но не спрашивает.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.intro.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre",
+   "title": "Вопросы к Либерти о сестре",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.stroki-posle-tishiny.intro"
+     },
+     "options": [
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o1",
+       "label": "Когда ты видела её в последний раз?",
+       "goto": {
+        "branch": "act1.funktsioniruet.kogda-videla-v-posledniy-raz",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o1",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o2",
+       "label": "Почему ты думаешь, что она не может сама выйти?",
+       "goto": {
+        "branch": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o2",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o3",
+       "label": "Что значит \"функционирует\" — своими словами?",
+       "goto": {
+        "branch": "act1.funktsioniruet.svoimi-slovami",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o3",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o4",
+       "label": "Ты знаешь, чего она хотела до программы?",
+       "goto": {
+        "branch": "act1.funktsioniruet.chego-ona-khotela-do-programmy",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o4",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o5",
+       "label": "Ты хочешь спасти её или вернуть прежнюю?",
+       "goto": {
+        "branch": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o5",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o6",
+       "label": "Где она была? Я видел, как ты пролистнула.",
+       "goto": {
+        "branch": "act1.funktsioniruet.gde-ona-byla",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o6",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      },
+      {
+       "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o7",
+       "label": "Закрыть запись и уходить.",
+       "goto": {
+        "branch": "act1.funktsioniruet.zakryt-zapis-i-ukhodit",
+        "menu": "",
+        "resume": ""
+       },
+       "stateWrites": [
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o7",
+        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
+        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.kogda-videla-v-posledniy-raz",
+   "title": "Когда видела в последний раз",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.kogda-videla-v-posledniy-raz.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Два года назад. Она сказала, что устала всё чувствовать слишком сильно. Я ответила, что система не отличит боль от любви. Она сказала, что я не имею права говорить за неё. Потом подписала согласие.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.kogda-videla-v-posledniy-raz.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.kogda-videla-v-posledniy-raz.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты пыталась её остановить?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.kogda-videla-v-posledniy-raz.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.kogda-videla-v-posledniy-raz.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я пыталась её переспорить. Через неделю её перевели в другой корпус, а из всего, что я ей наговорила, она не запомнила ни слова. Я спрашивала.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.kogda-videla-v-posledniy-raz.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti",
+   "title": "Почему не может сама выйти",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Её доступ к внешним каналам закрыт. Это может быть медицинской защитой, а может быть блокировкой. Я не знаю, где граница. Знаю только, что изнутри она не подавала ни одного запроса два года. Ни одного.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запрос можно не подавать, если не знаешь, что он существует.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот и я про то же.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.svoimi-slovami",
+   "title": "Своими словами",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.svoimi-slovami.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Своими словами? Не умерла и не вернулась. В строке нет ничего о том, узнаёт ли она своё имя, кого любит и хочет ли просыпаться.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.svoimi-slovami.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.svoimi-slovami.r001",
+     "kind": "Remark",
+     "text": "Она разворачивает экран к Вам и тут же возвращает его к себе — ровно настолько, чтобы Вы прочли строку, а не скопировали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.svoimi-slovami.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.svoimi-slovami.r002",
+     "kind": "Remark",
+     "text": "Просмотр уже числится за её допуском: при первой же сверке рядом с этой строкой встанет и Ваше обозначение, и убрать это обратно нельзя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.svoimi-slovami.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.chego-ona-khotela-do-programmy",
+   "title": "Чего она хотела до программы",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.chego-ona-khotela-do-programmy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тишины. Только какой именно — она не уточнила. Может, хотела, чтобы перестало болеть. А вышло, что перестало всё остальное.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.chego-ona-khotela-do-programmy.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.chego-ona-khotela-do-programmy.r001",
+     "kind": "Remark",
+     "text": "Она сворачивает окно раньше, чем Вы успеваете спросить, что значит «перестало всё остальное».",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.chego-ona-khotela-do-programmy.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.chego-ona-khotela-do-programmy.r002",
+     "kind": "Remark",
+     "text": "Дальше она отвечает тем же ровным голосом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.chego-ona-khotela-do-programmy.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu",
+   "title": "Спасти или вернуть прежнюю",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оба. Я хочу её услышать. Если скажет, что не хочет возвращаться, — не знаю, что сделаю. Но я не хочу, чтобы за меня это сказала строка в базе.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.r001",
+     "kind": "Remark",
+     "text": "Вы пытаетесь сформулировать тот же вопрос иначе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты хочешь спасти её или вернуть пре—",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вопрос уже задан. Я ответила.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.gde-ona-byla",
+   "title": "Где она была",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Где она была? Я видел, как ты пролистнула.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты умеешь читать чужие экраны через плечо. Навык полезный, манера плохая.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Где?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d003"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В учреждении. Их много, и названия у них скучные.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d004"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.r001",
+     "kind": "Remark",
+     "text": "Она закрывает запись. Пальцы на модуле она убирает не сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Названия Аде не помогут. Помогают маршруты и допуски. Этим я и занимаюсь.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d005"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Скажи название.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d006"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d007"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d008"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.gde-ona-byla.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что стоит сказать его вслух при четырёх людях — и оно перестанет быть моим. И потому, что ты пойдёшь туда сегодня же, вместо того чтобы дождаться, когда будет надо.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.gde-ona-byla.d009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.funktsioniruet.zakryt-zapis-i-ukhodit",
+   "title": "Закрыть запись и уходить",
+   "nodes": [
+    {
+     "id": "act1.funktsioniruet.zakryt-zapis-i-ukhodit.r001",
+     "kind": "Remark",
+     "text": "Либерти закрывает окно и смотрит на пустой экран, где оно только что было.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.zakryt-zapis-i-ukhodit.r001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.zakryt-zapis-i-ukhodit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идите. Мне надо вернуть модуль в порт, пока запрос не сорвался.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.zakryt-zapis-i-ukhodit.d001"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.zakryt-zapis-i-ukhodit.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы могли помочь.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.zakryt-zapis-i-ukhodit.d002"
+     ]
+    },
+    {
+     "id": "act1.funktsioniruet.zakryt-zapis-i-ukhodit.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы уже помогли. Дальше это моя работа и моя сестра.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_server-fans",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "mus_ada",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.funktsioniruet.zakryt-zapis-i-ukhodit.d003"
+     ]
+    }
+   ]
+  }
+ ]
+}

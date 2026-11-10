@@ -1,0 +1,1007 @@
+{
+ "id": "act1.koridor-ne-zhdet",
+ "title": "Коридор не ждёт",
+ "location": "loc.tehkoridor-uchrezhdeniya-dark",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.koridor-ne-zhdet.intro",
+   "title": "(scene intro) Коридор не ждёт",
+   "nodes": [
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r001",
+     "kind": "Remark",
+     "text": "Темнота. Ирена стоит в двух шагах от Вас: Вы видите только силуэт и слышите два дыхания — своё и её. Вентиляция в темноте стала громче.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_hum-ventilation",
+       "stop": false
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r002",
+     "kind": "Remark",
+     "text": "Она ведёт ладонь по кожуху трубы, пока металл не кончается и пальцы не упираются в край створки. Дверь заклинило: привод на резерве не дожало её до конца, и створка встала в раме. Ирена дёргает ручку, упирается в край плечом, тяжело дышит после и ничего не добивается.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Помоги. Плечом — туда, где верхний угол. Скажу «дави» — и дави, не отпуская.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r003",
+     "kind": "Remark",
+     "text": "Вы упираетесь. Створка подаётся на палец и возвращается обратно; край холодный и мокрый, и на рукаве остаётся тёмная полоса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ещё раз. Держи, пока я переставляю прут.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r004",
+     "kind": "Remark",
+     "text": "Прут входит в щель и не входит: замок держит. Она пробует ещё раз, сменив угол. На третьем ходе Ваши пальцы находят на кожухе боковой паз — Вы суете туда руку, прежде чем успеваете подумать, зачем. Кулачок поворачивается на два хода, и створка идёт вверх сама.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты откуда это знал?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не я. Рука.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Рука.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r005",
+     "kind": "Remark",
+     "text": "Она смотрит на Вашу кисть. Потом на дверь. В темноте видно только, как она переводит голову, но Вы слышите её дыхание — оно сбилось и не восстанавливается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вперёд. Про фиксатор — на выходе, если дойдём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r006",
+     "kind": "Remark",
+     "text": "Ирена не останавливается на развилке. Хватает Вас за рукав и тянет в узкий проход. За спиной хлопает противопожарная дверь — не до конца: резина уплотнителя ловит её на последнем сантиметре и отпускает с ударом.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r007",
+     "kind": "Remark",
+     "text": "Вы спотыкаетесь; свободная рука скользит по стене, оставляя мокрую полосу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ногу выше. Там кабель.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты могла предупредить до того, как я на него наступил.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я предупредила. Но ты был слишком занят свиданием со стеной.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r008",
+     "kind": "Remark",
+     "text": "Сзади — шаги, много, и они знают маршрут. Ирена резко тормозит у двери с красной маркировкой. Пальцы не попадают в углубление ручки с первого раза.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты дрожишь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r009",
+     "kind": "Remark",
+     "text": "Она оборачивается. В темноте видно только, как дёрнулась голова.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r009"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ты мешаешь. Ещё раз назовёшь это дрожью — оставлю тебя здесь и пойду встречать их сама. Двигай.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r010",
+     "kind": "Remark",
+     "text": "Она прикладывает к красной маркировке ладонь, ждёт и начинает отжимать створку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r010"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты сама сказала: не проверяй.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сказала не трогать замок под напряжением. Этот без питания — у ручки нет гула. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r011",
+     "kind": "Remark",
+     "text": "Она открывает дверь плечом, не сбавляя шага, — табличка об этой лестнице ничего не говорила. Внутри — лестница и узкое окно на палаты. Женщина за стеклом прижимает ладонь к окну. Слов не слышно. Ладонь остаётся на стекле, пока Вы проходите мимо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r011"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Стоит ли оставлять тех, кто в палатах?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы уже оставили.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r012",
+     "kind": "Remark",
+     "text": "Ответ вылетает слишком быстро. Ирена задерживает руку на ручке — потом отпускает и спускается первой. Голос из темноты лестницы, тише:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r012"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идём. Дверь закрывается на счёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r013",
+     "kind": "Remark",
+     "text": "Внизу лестницы открывается грузовой уровень: бетон, тяги вентиляции, свет через пролёт. Рамповый проём в восточный сектор открыт наполовину — решётка подъёмника стоит между ярусами на нижнем упоре, тормоз держит её без питания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r013"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r014",
+     "kind": "Remark",
+     "text": "Будка дежурного распахнута. Стул отодвинут от пульта, в стакане наполовину недопитое, вызов на линии идёт и обрывается на гудке. Ирена держит палец на клавише и слушает дольше, чем ей хотелось бы.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r014"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На линии никого. Смену не сняли по журналу — она ушла сама.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r015",
+     "kind": "Remark",
+     "text": "На пульте над стаканом мигает незакрытый обход: список постов переходит к следующей строке сам, без руки. Ирена смотрит, сколько строк осталось до конца.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r015"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не сняли — значит, её поднимут. Не сейчас: когда список дойдёт до конца и кто-то увидит пустой пост. Тогда закроют направления и пересчитают, кто с кем уходил.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это плохо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому и уходим через решётку, а не через проём. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r016",
+     "kind": "Remark",
+     "text": "Она лезет по перекладинам к решётке, находит под кожухом ручной сброс тормоза и показывает Вам, куда встать и чем держать. Рычаг не идёт дважды, на третий раз всё-таки поддаётся, и решётка трогается вверх с лязгом по всему уровню.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r016"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знала, где тут ручной сброс.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Знала, где тормоз. Остальное догадка, и она могла быть хуже.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r017",
+     "kind": "Remark",
+     "text": "В будке на металлической подставке лежит журнал: последняя строка обрывается на середине слова, страница не перелистнута. Ирена смотрит на неё и загибает лист обратно — так, чтобы из вентиляции его не листало.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r017"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Второй ярус. Дальше ногами и без голоса.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.r018",
+     "kind": "Remark",
+     "text": "У выхода она оглядывается на загнутый лист.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.r018"
+     ]
+    },
+    {
+     "id": "act1.koridor-ne-zhdet.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пока сверяют своих, чужих не ищут. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_hum-ventilation",
+       "stop": true
+      },
+      {
+       "at": "start",
+       "cue": "none",
+       "stop": true
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.koridor-ne-zhdet.intro.d024"
+     ]
+    }
+   ]
+  }
+ ]
+}
