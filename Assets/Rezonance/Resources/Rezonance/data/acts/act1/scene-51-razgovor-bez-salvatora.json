@@ -30,8 +30,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
@@ -693,18 +692,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.razgovor-bez-salvatora.intro.d026"
      ]

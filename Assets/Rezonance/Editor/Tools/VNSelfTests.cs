@@ -1184,15 +1184,20 @@ namespace Rezonance.VN.Tools
             var diskHeard = new Dictionary<string, string>(StringComparer.Ordinal);
             var diskCollisions = 0;
             var diskFirst = string.Empty;
-            var roster = VNCharacterRoster.Current;
+            // "On disk" means the asset, not whatever the boot happened to pin: in an edit-mode run there is no
+            // live instance at all, and a check that quietly reads zero rows would pass for the wrong reason.
+            var roster = VNCharacterRoster.Current != null
+                            ? VNCharacterRoster.Current
+                            : AssetDatabase.LoadAssetAtPath<VNCharacterRoster>(
+                                "Assets/Rezonance/Data/VNCharacterRoster.asset");
             if (roster != null)
             {
+                // The row's own cells, not VNCharacterRoster.TryVoice: that helper resolves through the static
+                // Current, which an edit-mode run has none of, and the check would then read zero rows and call
+                // it agreement.
                 foreach (var c in roster.VoiceRows())
                 {
-                    string instrument;
-                    int root;
-                    if (!VNCharacterRoster.TryVoice(c.id, out instrument, out root)) continue;
-                    var cue = VNVoiceScore.FirstCueOf(instrument, root, "neutral");
+                    var cue = VNVoiceScore.FirstCueOf(c.InstrumentKey(), c.rootMidi, "neutral");
                     if (cue == null) continue;
                     string other;
                     if (!diskHeard.TryGetValue(cue, out other)) { diskHeard[cue] = c.id; continue; }
@@ -1916,7 +1921,8 @@ namespace Rezonance.VN.Tools
                 {
                     var instrument = VNVoiceScore.Instruments[i];
                     var hasReal = !string.IsNullOrEmpty(VNVoiceScore.FamilyFor(instrument));
-                    if (hasReal == VNVoiceScore.IsSynthesised(instrument)) continue;
+                    // Exactly one of the two tables: recorded and not synthesised, or synthesised and not recorded.
+                    if (hasReal != VNVoiceScore.IsSynthesised(instrument)) continue;
                     unmapped++;
                     if (firstUnmapped.Length == 0)
                         firstUnmapped = instrument + (hasReal ? " recorded and declared synthesised"

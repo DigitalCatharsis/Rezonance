@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": false
+       "cue": "amb_stair-echo"
       },
       {
        "at": "start",
@@ -341,18 +340,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.lestnitsa.intro.r007"
      ],

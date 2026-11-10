@@ -164,33 +164,154 @@ namespace Rezonance.VN.Core
                 if (scene == null || string.IsNullOrEmpty(scene.id)) continue;
                 reg.sceneList.Add(scene);
                 reg.scenesById[scene.id] = scene;
-                if (scene.branches == null) continue;
+                // A format-2 act registers its scenes as stubs: id and title only, no branches yet. Format-1
+                // data always carries branches, so nothing below ever fires for it.
+                if (scene.branches == null)
+                {
+                    reg.stubSceneIds.Add(scene.id);
+                    continue;
+                }
 
                 for (var b = 0; b < scene.branches.Count; b++)
                 {
                     var branch = scene.branches[b];
                     if (branch == null || string.IsNullOrEmpty(branch.id)) continue;
-                    reg.branchesById[branch.id] = branch;
-                    reg.branchOrder[branch.id] = b;
-                    if (branch.nodes == null) continue;
-
-                    foreach (var node in branch.nodes)
-                    {
-                        if (node == null || string.IsNullOrEmpty(node.id)) continue;
-                        reg.nodesById[node.id] = node;
-                        if (!string.IsNullOrEmpty(node.speaker)) reg.speakerLabels.Add(node.speaker);
-                    }
+                    reg.IndexBranch(branch, scene.id, b);
                 }
             }
             return reg;
         }
 
-        public bool TryGetNode(string id, out VNNode node) => nodesById.TryGetValue(id ?? string.Empty, out node);
-        public VNNode GetNode(string id) => nodesById.TryGetValue(id ?? string.Empty, out var n) ? n : null;
-        public bool TryGetBranch(string id, out VNBranchDef branch) => branchesById.TryGetValue(id ?? string.Empty, out branch);
-        public VNBranchDef GetBranch(string id) => branchesById.TryGetValue(id ?? string.Empty, out var b) ? b : null;
-        public bool TryGetScene(string id, out VNSceneDef scene) => scenesById.TryGetValue(id ?? string.Empty, out scene);
-        public VNSceneDef GetScene(string id) => scenesById.TryGetValue(id ?? string.Empty, out var s) ? s : null;
+        private void IndexBranch(VNBranchDef branch, string sceneId, int order)
+        {
+            branchesById[branch.id] = branch;
+            branchOrder[branch.id] = order;
+            if (branch.nodes == null) return;
+
+            foreach (var node in branch.nodes)
+            {
+                if (node == null || string.IsNullOrEmpty(node.id)) continue;
+                nodesById[node.id] = node;
+                if (!string.IsNullOrEmpty(node.speaker)) speakerLabels.Add(node.speaker);
+            }
+        }
+
+        /// <summary>True when the scene is registered but its file has not been read yet.</summary>
+        public bool IsStub(string sceneId)
+        {
+            return !string.IsNullOrEmpty(sceneId) && stubSceneIds.Contains(sceneId);
+        }
+
+        /// <summary>
+        /// Reads and projects one scene file, then merges the result into the scene object that was registered
+        /// as a stub. Identity is kept on purpose: the machine holds scene references, and a scene that changed
+        /// object behind its back would leave the current-scene pointer and the save screens pointing elsewhere.
+        /// Returns false when nothing is registered as a loader (format 1) or the file did not read.
+        /// </summary>
+        public bool EnsureScene(string sceneId)
+        {
+            if (string.IsNullOrEmpty(sceneId) || SceneMaterializer == null) return false;
+            if (!stubSceneIds.Contains(sceneId)) return TryGetScene(sceneId, out _);
+            if (!scenesById.TryGetValue(sceneId, out var scene) || scene == null) return false;
+
+            VNSceneDef loaded = null;
+            try
+            {
+                loaded = SceneMaterializer(sceneId);
+            }
+            catch (Exception e)
+            {
+                VNLog.Error("content", "scene '" + sceneId + "' failed to load: " + e.Message);
+                return false;
+            }
+            if (loaded == null) return false;
+
+            stubSceneIds.Remove(sceneId);
+            if (!string.IsNullOrEmpty(loaded.title)) scene.title = loaded.title;
+            scene.sourceLine = loaded.sourceLine;
+            scene.branches = loaded.branches;
+            if (scene.branches != null)
+                for (var b = 0; b < scene.branches.Count; b++)
+                {
+                    var branch = scene.branches[b];
+                    if (branch == null || string.IsNullOrEmpty(branch.id)) continue;
+                    IndexBranch(branch, sceneId, b);
+                }
+            VNLog.Info("content", "scene '" + sceneId + "' loaded: " + (scene.branches != null ? scene.branches.Count : 0) +
+                                  " branches");
+            return true;
+        }
+
+        /// <summary>
+        /// Preloads the scene that follows this one in document order. Lazy loading has a lookahead of exactly
+        /// one scene: enough that walking over a scene boundary never waits on a file read, small enough that a
+        /// five megabyte act never sits in memory whole.
+        /// </summary>
+        public bool PreloadNextScene(string sceneId)
+        {
+            if (string.IsNullOrEmpty(sceneId) || SceneMaterializer == null) return false;
+            var idx = sceneList.FindIndex(s => s != null && string.Equals(s.id, sceneId, StringComparison.Ordinal));
+            if (idx < 0 || idx + 1 >= sceneList.Count) return false;
+            var next = sceneList[idx + 1];
+            return next != null && EnsureScene(next.id);
+        }
+
+        /// <summary>Scene id of a dotted node or branch id; empty when the id does not parse.</summary>
+        public static string SceneOf(string id)
+        {
+            return string.IsNullOrEmpty(id) ? string.Empty : new VNNodeId(id).SceneId;
+        }
+
+        private bool ResolveMiss(string id)
+        {
+            // One miss on a stub scene is not a missing branch, it is a scene nobody has read yet: materialize
+            // and let the caller look again. Format-1 ids always resolve on the first try, so this never runs.
+            if (SceneMaterializer == null) return false;
+            var sceneId = SceneOf(id);
+            return IsStub(sceneId) && EnsureScene(sceneId);
+        }
+
+        public bool TryGetNode(string id, out VNNode node)
+        {
+            if (nodesById.TryGetValue(id ?? string.Empty, out node)) return true;
+            if (!ResolveMiss(id)) return false;
+            return nodesById.TryGetValue(id ?? string.Empty, out node);
+        }
+
+        public VNNode GetNode(string id)
+        {
+            VNNode node;
+            return TryGetNode(id, out node) ? node : null;
+        }
+
+        public bool TryGetBranch(string id, out VNBranchDef branch)
+        {
+            if (branchesById.TryGetValue(id ?? string.Empty, out branch)) return true;
+            if (!ResolveMiss(id)) return false;
+            return branchesById.TryGetValue(id ?? string.Empty, out branch);
+        }
+
+        public VNBranchDef GetBranch(string id)
+        {
+            VNBranchDef branch;
+            return TryGetBranch(id, out branch) ? branch : null;
+        }
+
+        public bool TryGetScene(string id, out VNSceneDef scene)
+        {
+            if (scenesById.TryGetValue(id ?? string.Empty, out scene))
+            {
+                if (IsStub(id) && SceneMaterializer != null) EnsureScene(id);
+                return true;
+            }
+            return false;
+        }
+
+        public VNSceneDef GetScene(string id)
+        {
+            VNSceneDef scene;
+            return TryGetScene(id, out scene) ? scene : null;
+        }
 
         /// <summary>Index of the branch inside its scene, document order.</summary>
         public int BranchIndex(string branchId) => branchOrder.TryGetValue(branchId ?? string.Empty, out var i) ? i : -1;
@@ -211,6 +332,9 @@ namespace Rezonance.VN.Core
             var idx = sceneList.IndexOf(scene);
             if (idx < 0 || idx + 1 >= sceneList.Count) return null;
             var next = sceneList[idx + 1];
+            if (next == null) return null;
+            // Crossing into a lazy scene means reading its file here, one scene ahead of the player.
+            if (IsStub(next.id)) EnsureScene(next.id);
             return next.branches != null && next.branches.Count > 0 ? next.branches[0] : null;
         }
 

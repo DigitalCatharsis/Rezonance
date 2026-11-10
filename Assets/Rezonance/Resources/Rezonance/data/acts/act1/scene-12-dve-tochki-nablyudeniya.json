@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_clinic_queue",
-       "stop": false
+       "cue": "amb_clinic_queue"
       },
       {
        "at": "start",
-       "cue": "mus_city_bed",
-       "stop": false
+       "cue": "mus_city_bed"
       },
       {
        "at": "start",
@@ -485,58 +483,22 @@
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o1",
        "label": "Что система может узнать через импланты?",
-       "goto": {
-        "branch": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001-o1",
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001",
-        "menu.act1.dve-tochki-nablyudeniya.intro.m001.resume"
-       ]
+       "branch": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty"
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o2",
        "label": "Как люди попадают в такие места?",
-       "goto": {
-        "branch": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001-o2",
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001",
-        "menu.act1.dve-tochki-nablyudeniya.intro.m001.resume"
-       ]
+       "branch": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta"
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o3",
        "label": "Почему никто на нас не смотрит?",
-       "goto": {
-        "branch": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001-o3",
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001",
-        "menu.act1.dve-tochki-nablyudeniya.intro.m001.resume"
-       ]
+       "branch": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit"
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o4",
        "label": "Дойти до прачечной.",
-       "goto": {
-        "branch": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001-o4",
-        "chosen.act1.dve-tochki-nablyudeniya.intro.m001",
-        "menu.act1.dve-tochki-nablyudeniya.intro.m001.resume"
-       ]
+       "branch": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy"
       }
      ]
     }
@@ -1371,16 +1333,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_clinic_queue",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_city_bed",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_glass_break"

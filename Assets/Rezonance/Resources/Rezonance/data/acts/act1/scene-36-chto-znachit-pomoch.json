@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_yard-distant",
-       "stop": false
+       "cue": "amb_yard-distant"
       }
      ],
      "stateWrites": [
@@ -478,16 +477,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_yard-distant",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_paper"

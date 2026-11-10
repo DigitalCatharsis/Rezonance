@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_washers",
-       "stop": false
+       "cue": "amb_washers"
       }
      ],
      "stateWrites": [
@@ -575,44 +574,17 @@
       {
        "id": "act1.beloe.intro.m001-o1",
        "label": "Осмотреть стойку.",
-       "goto": {
-        "branch": "act1.beloe.osmotret-stoyku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.intro.m001-o1",
-        "chosen.act1.beloe.intro.m001",
-        "menu.act1.beloe.intro.m001.resume"
-       ]
+       "branch": "act1.beloe.osmotret-stoyku"
       },
       {
        "id": "act1.beloe.intro.m001-o2",
        "label": "Поговорить с подростком.",
-       "goto": {
-        "branch": "act1.beloe.pogovorit-s-podrostkom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.intro.m001-o2",
-        "chosen.act1.beloe.intro.m001",
-        "menu.act1.beloe.intro.m001.resume"
-       ]
+       "branch": "act1.beloe.pogovorit-s-podrostkom"
       },
       {
        "id": "act1.beloe.intro.m001-o3",
        "label": "Активировать чип.",
-       "goto": {
-        "branch": "act1.beloe.aktivirovat-chip",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.intro.m001-o3",
-        "chosen.act1.beloe.intro.m001",
-        "menu.act1.beloe.intro.m001.resume"
-       ]
+       "branch": "act1.beloe.aktivirovat-chip"
       }
      ]
     }
@@ -1600,30 +1572,12 @@
       {
        "id": "act1.beloe.aktivirovat-chip.m001-o1",
        "label": "Открытый канал. Это был ты?",
-       "goto": {
-        "branch": "act1.beloe.otkrytyy-kanal-eto-byl-ty",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.aktivirovat-chip.m001-o1",
-        "chosen.act1.beloe.aktivirovat-chip.m001",
-        "menu.act1.beloe.aktivirovat-chip.m001.resume"
-       ]
+       "branch": "act1.beloe.otkrytyy-kanal-eto-byl-ty"
       },
       {
        "id": "act1.beloe.aktivirovat-chip.m001-o2",
        "label": "Кто такой посредник?",
-       "goto": {
-        "branch": "act1.beloe.kto-takoy-posrednik",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.aktivirovat-chip.m001-o2",
-        "chosen.act1.beloe.aktivirovat-chip.m001",
-        "menu.act1.beloe.aktivirovat-chip.m001.resume"
-       ]
+       "branch": "act1.beloe.kto-takoy-posrednik"
       }
      ]
     }
@@ -1993,86 +1947,32 @@
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o1",
        "label": "Ты доверяешь Сальватору?",
-       "goto": {
-        "branch": "act1.beloe.ty-doveryaesh-salvatoru",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o1",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.ty-doveryaesh-salvatoru"
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o2",
        "label": "Что может услышать кто-то ещё?",
-       "goto": {
-        "branch": "act1.beloe.chto-mozhet-uslyshat-kto-to-esche",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o2",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.chto-mozhet-uslyshat-kto-to-esche"
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o3",
        "label": "Почему он не сказал, кто нас ждёт?",
-       "goto": {
-        "branch": "act1.beloe.pochemu-on-ne-skazal-kto-nas-zhdet",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o3",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.pochemu-on-ne-skazal-kto-nas-zhdet"
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o4",
        "label": "Ферма. Что это за слово?",
-       "goto": {
-        "branch": "act1.beloe.ferma-chto-eto-za-slovo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o4",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.ferma-chto-eto-za-slovo"
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o5",
        "label": "Может, уйти?",
-       "goto": {
-        "branch": "act1.beloe.mozhet-uyti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o5",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.mozhet-uyti"
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o6",
        "label": "Сказать пароль.",
-       "goto": {
-        "branch": "act1.beloe.skazat-parol",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.beloe.kto-takoy-posrednik.m001-o6",
-        "chosen.act1.beloe.kto-takoy-posrednik.m001",
-        "menu.act1.beloe.kto-takoy-posrednik.m001.resume"
-       ]
+       "branch": "act1.beloe.skazat-parol"
       }
      ]
     }
@@ -3414,16 +3314,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_washers",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_impact_metal"

@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
-       "cue": "mus_failover",
-       "stop": false
+       "cue": "mus_failover"
       },
       {
        "at": "start",
@@ -256,72 +254,27 @@
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o1",
        "label": "Что происходит?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001-o1",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.intro.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o2",
        "label": "Кто-нибудь меня слышит?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.kto-nibud-menya-slyshit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001-o2",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.intro.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.kto-nibud-menya-slyshit"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o3",
        "label": "Рвануть левую руку.",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001-o3",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.intro.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o4",
        "label": "Ждать, пока фиксатор отпустит сам.",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001-o4",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.intro.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o5",
        "label": "Отвлечь наблюдателей.",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.otvlech-nablyudateley",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001-o5",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.intro.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.intro.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.otvlech-nablyudateley"
       }
      ]
     }
@@ -526,7 +479,7 @@
      "id": "act1.oshibka-pokhozhaya-na-shans.kto-nibud-menya-slyshit.d001",
      "kind": "Line",
      "speaker": {
-      "voice": "",
+      "voice": "devushka",
       "labelKey": "name.neizvestnaya",
       "labelRaw": "НЕИЗВЕСТНАЯ",
       "reveal": "auto",
@@ -1125,72 +1078,27 @@
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o1",
        "label": "Как тебя зовут?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.kak-tebya-zovut",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o1",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.kak-tebya-zovut"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o2",
        "label": "Что со мной делали?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o2",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o3",
        "label": "Ты одна?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.ty-odna",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o3",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.ty-odna"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o4",
        "label": "Почему у тебя кровь?",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.pochemu-u-tebya-krov",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o4",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.pochemu-u-tebya-krov"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o5",
        "label": "Могу. Идём.",
-       "goto": {
-        "branch": "act1.oshibka-pokhozhaya-na-shans.mogu-idem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o5",
-        "chosen.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001",
-        "menu.act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001.resume"
-       ]
+       "branch": "act1.oshibka-pokhozhaya-na-shans.mogu-idem"
       }
      ]
     }
@@ -2372,16 +2280,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_failover",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_door_heavy"

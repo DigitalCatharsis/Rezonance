@@ -12,15 +12,43 @@ namespace Rezonance.VN.Core
         /// <summary>Set true in development builds to get verbose traces.</summary>
         public static bool Dev = true;
 
+        /// <summary>
+        /// Test seam: receives (area, message) for every line that is written, whatever the Unity console does
+        /// with it. Null by default and never touched by the engine itself - the self-tests of the act format
+        /// read the resolution log through it, because "each layer verifiable in log" has to be verifiable
+        /// outside a running player too.
+        /// </summary>
+        public static Action<string, string> Observer;
+
         /// <summary>Verbose trace; dropped unless <see cref="Dev"/> is on.</summary>
         public static void Info(string area, string message)
         {
+            Observe("info", area, message);
             if (Dev) Debug.Log("[VN:" + area + "] " + message);
         }
 
-        public static void Warn(string area, string message) => Debug.LogWarning("[VN:" + area + "] " + message);
+        public static void Warn(string area, string message)
+        {
+            Observe("warn", area, message);
+            Debug.LogWarning("[VN:" + area + "] " + message);
+        }
 
-        public static void Error(string area, string message) => Debug.LogError("[VN:" + area + "] " + message);
+        public static void Error(string area, string message)
+        {
+            Observe("error", area, message);
+            Debug.LogError("[VN:" + area + "] " + message);
+        }
+
+        private static void Observe(string level, string area, string message)
+        {
+            var sink = Observer;
+            if (sink == null) return;
+            try { sink(area, level + " " + message); }
+            catch (Exception)
+            {
+                // A logging hook must never break the game it is watching.
+            }
+        }
     }
 
     /// <summary>Everything a scene node asks the presentation layer to do.</summary>
@@ -226,8 +254,64 @@ namespace Rezonance.VN.Core
         void Hide();
     }
 
+    /// <summary>
+    /// Line sound effects of the act file format 2 (Docs/ACT_FORMAT_V2.md sections 5 and 10). Optional: the
+    /// engine skips the whole feature when nothing is bound. Everything speaks in audioCues keys - a path never
+    /// reaches this interface, and a key with no clip on disk is silence plus one log line, not an exception.
+    /// </summary>
+    public interface IVNLineSfx
+    {
+        /// <summary>Plays one authored line cue. volume multiplies the cue's own defaultVolume; 0 stays silent.</summary>
+        void Play(string cueKey, float volume);
+
+        /// <summary>Stops a cue the same node started (the ambience beds a line turns off).</summary>
+        void Stop(string cueKey);
+
+        /// <summary>True when the key is in the act's audioCues table, whatever the disk holds.</summary>
+        bool HasCue(string cueKey);
+
+        /// <summary>Cue keys asked for and not found on disk, first-seen order - the sound budget slice of section 12.</summary>
+        IReadOnlyList<string> MissingCues { get; }
+    }
+
+    /// <summary>
+    /// Scene effects named by the act's effects table (format 2, section 8). The director applies what the
+    /// project can really draw and reports the rest; it never throws and never warns twice for one id.
+    /// </summary>
+    public interface IVNFxDirector
+    {
+        /// <summary>Turns the named effect ids on. Unknown ids are recorded and ignored.</summary>
+        void Apply(IReadOnlyList<string> effectIds);
+
+        /// <summary>Clears every effect the director put up.</summary>
+        void Clear();
+
+        /// <summary>True when this effects[].kind actually draws something on this build.</summary>
+        bool Supports(string kind);
+
+        /// <summary>Effect ids seen and not implemented as a real layer, first-seen order (budget slice).</summary>
+        IReadOnlyList<string> StubbedEffects { get; }
+    }
+
+    /// <summary>
+    /// The reveal state of format 2 needs one answer the portrait layer cannot give through IPortraitDirector:
+    /// a silhouette. It is a procedural mask - the slot holds a flat dark shape, no new art (section 6, rule 3) -
+    /// so it lives behind its own optional interface and the director that has no idea of it is simply not asked.
+    /// </summary>
+    public interface IVNFaceDirector
+    {
+        void ShowSilhouette(PortraitRef portrait, float seconds);
+
+        /// <summary>
+        /// Shows one art key named by the file (face.portrait or an explicit reveal.before.face). The director
+        /// draws it as it would any portrait; a key with no art on disk yields the usual placeholder, not a guess.
+        /// </summary>
+        void ShowKey(string assetKey, PortraitSlot slot, float seconds);
+    }
+
     /// <summary>Host for the "[Mini-igra]" markers. Prototype ships a stub; real games register later.</summary>
     public interface IVNMiniGameHost
+
     {
         bool Has(string miniGameId);
         void Launch(string miniGameId, Action<bool> onComplete);

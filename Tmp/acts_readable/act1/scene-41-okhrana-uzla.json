@@ -1,0 +1,1505 @@
+{
+ "id": "act1.okhrana-uzla",
+ "title": "Охрана узла",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla",
+   "title": "(scene intro) Охрана узла",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.r001",
+     "kind": "Remark",
+     "text": "Тревога не включает сирену сразу. Двери переходят в режим «проверки безопасности». Посетители и техники не понимают, что происходит, а охрана занимает позиции.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_alarm_burst"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "operator",
+      "labelKey": "name.golos-sistemy",
+      "labelRaw": "ГОЛОС СИСТЕМЫ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Пожалуйста, оставайтесь на местах. Возникла необходимость в дополнительной проверке доступа.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они всегда говорят \"пожалуйста\", когда собираются закрыть двери.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сколько времени?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.d003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пять минут, если мне не мешать. Две, если мешать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.d004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.scene-intro-okhrana-uzla.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ставлю на две минуты. Реальность всегда выбирает то, что смешнее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.scene-intro-okhrana-uzla.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.ekzokostyum",
+   "title": "Экзокостюм",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.r001",
+     "kind": "Remark",
+     "text": "Охрана продавливает боковой проход; подавитель разворачивают в сторону терминала. Либерти не успевает отойти — и не отходит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.r002",
+     "kind": "Remark",
+     "text": "Она выпрямляется. Под свободной курткой проступает жёсткий контур: вдоль спины и плеч раскрываются сегменты старого экзокостюма, латанного поверх заводских швов. Один сервопривод щёлкает с задержкой — она знает эту задержку и компенсирует её движением.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.r002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У тебя под курткой—",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ремонт, а не покупка. Держи свой зал, я держу свой терминал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.r003",
+     "kind": "Remark",
+     "text": "Вход в зал остаётся один — боковой проход, и его продавливают трое. Четвёртый ушёл в кабельный тоннель: он выйдет справа, за стойками, раньше, чем кто-нибудь успеет до него добежать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.r003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.r004",
+     "kind": "Remark",
+     "text": "Подавитель развёрнут в сторону терминала. Пока он смотрит туда, Либерти не может встать, а запрос не может завершиться. Экзокостюм даёт ей силу удержания, а не скорость: она принимает удар на щит из перевёрнутой стойки, держит заклинившую дверь, оттаскивает раненого техника. Каждый рывок костюм отрабатывает со слышимым щелчком; после третьего сервопривод перегреется, и времени у неё останется в лучшем случае немного.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.r004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.r005",
+     "kind": "Remark",
+     "text": "У Агаты нет оружия, но есть аварийный экран и знание, где в этом здании узкие места. У Ирены снова не работает правая рука. У Глории — железка, драка без удовольствия и банка с гвоздями, которую она приберегла на этот проход: узкий, перевёрнутая стойка срежет часть осколков, но в зале остаются трое техников узла, так что бросок накроет и своих — решать Вам. У Вас — плечо, если Вас задело в прошлой драке, и то, что лежит в контейнере. Задача не в том, чтобы победить: задача в том, чтобы продержать зал, пока Либерти не завершит запрос.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.r005"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ekzokostyum.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ekzokostyum.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.okhrana-uzla.ekzokostyum.m001-o1",
+       "label": "Разрешить Глории бросить банку в проход.",
+       "branch": ""
+      },
+      {
+       "id": "act1.okhrana-uzla.ekzokostyum.m001-o2",
+       "label": "Не разрешать: в зале свои.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.razreshit-brosit",
+   "title": "Разрешить бросить",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.razreshit-brosit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Бей в проход. Только стойку сначала завали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.razreshit-brosit.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.razreshit-brosit.r001",
+     "kind": "Remark",
+     "text": "Глория всё-таки отправляет банку в боковой проход. Хлопает так, что со стоек сыплется пыль; проход замолкает — охрана залегла и не высовывается. Осколки всё-таки проходят поверх стойки: одного техника цепляет, и Агата всю драку провозится с ним у своей бытовки. Свою железку Глория прячет в сумку так тщательно, как прячут то, чего больше не сделать: собрать такую же здесь и сейчас не из чего.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.razreshit-brosit.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.ne-razreshat",
+   "title": "Не разрешать",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не бросай. В зале свои.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.r001",
+     "kind": "Remark",
+     "text": "Глория держит банку в руке и не бросает: в зале свои, и она это знает. Охрана давит в проход и не отступает. Второго заряда у неё нет, и собрать его здесь не из чего.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.mg001",
+     "kind": "MiniGame",
+     "text": "Мини-игра",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.mg001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.c001",
+     "kind": "Conditional",
+     "text": "Если Вы разрешили Глории бросить банку в проход:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы разрешили Глории бросить банку в проход:",
+      "binding": "act1.okhrana-uzla.ne-razreshat.c001"
+     }
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.r002",
+     "kind": "Remark",
+     "text": "Банка сделала своё дело в проходе и своё дело сделала в зале: техника со стойки держится двумя руками за бок и уже не стоит. До строки, которую дописывает Либерти, остаётся столько, сколько считается щелчками костюма, а не секундами. Агата смотрит на него, потом на Вас и ждёт: сама она не решает, кому в этом зале достанется её рука.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.r002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы разрешили Глории бросить банку в проход:",
+      "binding": "act1.okhrana-uzla.ne-razreshat.r002"
+     }
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-razreshat.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-razreshat.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.okhrana-uzla.ne-razreshat.m001-o1",
+       "label": "Отдать Агате эти щелчки.",
+       "branch": ""
+      },
+      {
+       "id": "act1.okhrana-uzla.ne-razreshat.m001-o2",
+       "label": "Вытащить техника из прохода самому.",
+       "branch": ""
+      },
+      {
+       "id": "act1.okhrana-uzla.ne-razreshat.m001-o3",
+       "label": "Не тратить ни щелчка: зал важнее.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.otdat-agate-eti-schelchki",
+   "title": "Отдать Агате эти щелчки",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.otdat-agate-eti-schelchki.r001",
+     "kind": "Remark",
+     "text": "Агата встаёт на колено у стойки и работает молча — как с человеком, которого не успели выучить по имени. Техника она держит до конца боя, и всё это время щит в проходе держите Вы: никто больше не держит. К концу смены Вы держите его так, что потом не поднимете правую руку, и Либерти успеет дописать строку ровно на одном щелчке раньше, чем костюм сядет совсем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.otdat-agate-eti-schelchki.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu",
+   "title": "Вытащить технику из прохода самому",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu.r001",
+     "kind": "Remark",
+     "text": "Вы не тратите ни Агату, ни Либерти. Вы идёте в проход, подхватываете техника под мышки и вытаскиваете его в бытовку — на своих руках, потому что у Ирены правая рука сегодня не работает, а у него занята собственным боком. Он жив, и он это помнит: в отчёте узла против его фамилии появится строка, что его вынесли, а не забрали. У Вас к концу смены не работает плечо, и силуэт человека, который тащил чужое тело, теперь лежит в том же журнале, что и Ваши имена.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka",
+   "title": "Не тратить ни щелчка",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.r001",
+     "kind": "Remark",
+     "text": "Вы говорите Агате, чтобы не вставала от терминала, и остаётесь держать проход. Техника забирает охрана — он ещё дышит, когда его выносят. В отчёте узла потом появится строка о пострадавшем работнике, и в ней будет имя, а не номер. Спрашивать Вас об этом имени будет не Либерти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.r002",
+     "kind": "Remark",
+     "text": "Экзокостюм у Либерти снова щёлкает — коротко, через равные промежутки. Она не смотрит на него: ей не нужно, она знает, сколько осталось. Морщится она уже от самого звука.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.r002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Две минуты. Потом у меня тут всё отвалится, и я буду злая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.r003",
+     "kind": "Remark",
+     "text": "Один охранник узнаёт Агату.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.r003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.okhrannik",
+      "labelRaw": "ОХРАННИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Доктор? Вы же подписали перевод.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Какой перевод?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.okhrannik",
+      "labelRaw": "ОХРАННИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Ваше имя стоит в форме.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не подписывала эту форму.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d005"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.okhrannik",
+      "labelRaw": "ОХРАННИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Подпись совпадает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d006"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда кто-то научился писать моим именем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.d007"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.r004",
+     "kind": "Remark",
+     "text": "Она говорит это ровно, но Вы замечаете: она не смотрит на охранника. Она смотрит на свои руки — на ту, которой держала ручку последние двенадцать лет. Помнит она эту форму или нет, по её лицу не прочитать; и по тому, как она держит руку, Вам не хочется, чтобы она помнила.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.r004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o1",
+       "label": "Держать серверный зал.",
+       "branch": ""
+      },
+      {
+       "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o2",
+       "label": "Заблокировать проходы стойками.",
+       "branch": ""
+      },
+      {
+       "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o3",
+       "label": "Вывести техников до эскалации.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.derzhat-servernyy-zal",
+   "title": "Держать серверный зал",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.r001",
+     "kind": "Remark",
+     "text": "Вы встаёте между проходом и терминалом вместе с Иреной и принимаете на себя то, что летит. Это не красиво: один раз Вас роняют, один раз Вы роняете кого-то, и один раз Либерти кричит, чтобы Вы не загораживали ей экран.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Левее! Ты мне закрываешь строку!",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я ему закрываю голову!",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда пусть пригнётся!",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.d003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.r002",
+     "kind": "Remark",
+     "text": "Запрос проходит впритык — Либерти потом скажет, что успела до того, как костюм окончательно сел. Охрана отходит, потому что подавитель перегрелся, а не потому, что проиграла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.r002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.derzhat-servernyy-zal.r003",
+     "kind": "Remark",
+     "text": "У Вас разбита губа и сорвано плечо; Агата потратила аварийный экран, и второго у неё нет. Зато запись изменена полностью, начисто, а не наполовину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.derzhat-servernyy-zal.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami",
+   "title": "Заблокировать проходы стойками",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r001",
+     "kind": "Remark",
+     "text": "Глория показывает, какую стойку опрокинуть первой: не ту, что ближе, а ту, что тяжелее и стоит на колёсах со стопором. Вы вдвоём валите её в боковой проход. Вторая стойка идёт в кабельный тоннель.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r002",
+     "kind": "Remark",
+     "text": "Проход сужается до щели, в которую можно пройти по одному. Охрана перестаёт давить и начинает обходить — а обходить некуда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Меня в своё время учили баррикадироваться партами. Вы делаете это госимуществом, на колёсах и со стопором. Я даже немного уважаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.zablokirovat-prokhody-stoykami.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я рисую двери, которых нет. Иногда полезно знать, где настоящая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.zablokirovat-prokhody-stoykami.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r003",
+     "kind": "Remark",
+     "text": "Зал разгромлен, и в журнале останется след борьбы, а не только след доступа. Зато никто из группы не ранен, и Либерти получила свои пять минут, а не две.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.zablokirovat-prokhody-stoykami.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii",
+   "title": "Вывести техников до эскалации",
+   "nodes": [
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r001",
+     "kind": "Remark",
+     "text": "Вы не держите зал. Вы идёте к бытовке, где кипел чайник, и открываете её изнутри.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Выходите через лоток. Там никого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d001"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.tekhnik",
+      "labelRaw": "ТЕХНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "А вы?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А мы останемся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r002",
+     "kind": "Remark",
+     "text": "Трое техников уходят через кабельный тоннель. Четвёртый — тот, что был в зале, — не идёт: он говорит, что у него смена до восьми и что если он уйдёт, его спросят.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r002"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Спросят и так.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.tekhnik",
+      "labelRaw": "ТЕХНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Тогда спросят за дело.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d005"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r003",
+     "kind": "Remark",
+     "text": "Он остаётся и садится за свою стойку, спиной к бою.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r003"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r004",
+     "kind": "Remark",
+     "text": "Вы потратили время, которого у Вас не было, на людей, которые Вам ничего не должны, и охрана за это время прошла в зал. Зато трое ушли, и в отчёте не появится строка о пострадавших работниках.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r004"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r005",
+     "kind": "Remark",
+     "text": "Когда всё заканчивается, Либерти удерживает узел и получает доступ к части журнала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r005"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ваши сигналы отложены. Не исчезли. Подключитесь к крупному узлу — система соберёт их заново.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d006"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сколько у нас времени?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d007"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. От нескольких часов до пары дней. Зависит от того, кто заметит несоответствие и насколько ему важно его исправить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d008"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это не звучит как спасение.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d009"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я и не обещала спасение. Я обещала отсрочку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d010"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r006",
+     "kind": "Remark",
+     "text": "Либерти отключает экзокостюм. Сегменты складываются с тем же щелчком; она поправляет куртку так, чтобы контур снова не читался.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.r006"
+     ]
+    },
+    {
+     "id": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не спрашивайте. История длинная, а гарантия на него кончилась раньше.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d011"
+     ]
+    }
+   ]
+  }
+ ]
+}

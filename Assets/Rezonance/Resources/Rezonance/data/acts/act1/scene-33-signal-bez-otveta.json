@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
-       "cue": "mus_chip_theme",
-       "stop": false
+       "cue": "mus_chip_theme"
       },
       {
        "at": "start",
@@ -450,44 +448,17 @@
       {
        "id": "act1.signal-bez-otveta.intro.m001-o1",
        "label": "Продолжить без связи.",
-       "goto": {
-        "branch": "act1.signal-bez-otveta.prodolzhit-bez-svyazi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal-bez-otveta.intro.m001-o1",
-        "chosen.act1.signal-bez-otveta.intro.m001",
-        "menu.act1.signal-bez-otveta.intro.m001.resume"
-       ]
+       "branch": "act1.signal-bez-otveta.prodolzhit-bez-svyazi"
       },
       {
        "id": "act1.signal-bez-otveta.intro.m001-o2",
        "label": "Дать Агате осмотреть чип.",
-       "goto": {
-        "branch": "act1.signal-bez-otveta.dat-agate-osmotret-chip",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal-bez-otveta.intro.m001-o2",
-        "chosen.act1.signal-bez-otveta.intro.m001",
-        "menu.act1.signal-bez-otveta.intro.m001.resume"
-       ]
+       "branch": "act1.signal-bez-otveta.dat-agate-osmotret-chip"
       },
       {
        "id": "act1.signal-bez-otveta.intro.m001-o3",
        "label": "Заставить Агату немедленно восстановить канал.",
-       "goto": {
-        "branch": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal-bez-otveta.intro.m001-o3",
-        "chosen.act1.signal-bez-otveta.intro.m001",
-        "menu.act1.signal-bez-otveta.intro.m001.resume"
-       ]
+       "branch": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal"
       }
      ]
     }
@@ -1418,30 +1389,12 @@
       {
        "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o1",
        "label": "Забрать пластину.",
-       "goto": {
-        "branch": "act1.signal-bez-otveta.zabrat-plastinu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o1",
-        "chosen.act1.signal-bez-otveta.u-vnutrenney-dveri.m001",
-        "menu.act1.signal-bez-otveta.u-vnutrenney-dveri.m001.resume"
-       ]
+       "branch": "act1.signal-bez-otveta.zabrat-plastinu"
       },
       {
        "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o2",
        "label": "Оставить пластину в зазоре.",
-       "goto": {
-        "branch": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o2",
-        "chosen.act1.signal-bez-otveta.u-vnutrenney-dveri.m001",
-        "menu.act1.signal-bez-otveta.u-vnutrenney-dveri.m001.resume"
-       ]
+       "branch": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore"
       }
      ]
     }
@@ -1575,18 +1528,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_chip_theme",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.signal-bez-otveta.ostavit-plastinu-v-zazore.r002"
      ]

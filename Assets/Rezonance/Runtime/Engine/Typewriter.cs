@@ -124,6 +124,148 @@ namespace Rezonance.VN.Engine
             ShowAll(target, content);
         }
 
+        /// <summary>
+        /// Format-2 reveal of one marked-up line. The pace is counted in plain characters - a tag costs the
+        /// reader nothing - while the window moves over the rendered string, so the colors and the glitch arrive
+        /// with the syllable they belong to. Authored &lt;pause&gt; beats are paid at their plain index and share
+        /// the fast-mode multiplier; a click cancels the token and the line stops where it stands.
+        /// cps zero or negative paints the whole line first and then runs only the waits, which is what the
+        /// "text at once" switch asks for: the words arrive together, the pauses still separate them.
+        /// </summary>
+        public static async Cysharp.Threading.Tasks.UniTask PlayPrepared(
+            VNPreparedLine line,
+            TMP_Text target,
+            float cps,
+            float readDelay,
+            float speedMultiplier,
+            System.Threading.CancellationToken ct,
+            Action<int> onChar = null)
+        {
+            if (line == null) return;
+            var plain = line.Plain ?? string.Empty;
+            var rendered = line.Rendered ?? string.Empty;
+            var length = plain.Length;
+
+            if (target != null)
+            {
+                // Same order as Play: the new text first, then the window, or the previous line flashes.
+                if (target.text != rendered) target.text = rendered;
+                target.maxVisibleCharacters = VisibleOf(line, 0);
+            }
+
+            if (length == 0)
+            {
+                await FlushPauses(line, 0, speedMultiplier, ct);
+                return;
+            }
+
+            if (cps <= 0f || speedMultiplier <= 0f || ct.IsCancellationRequested)
+            {
+                ShowAll(target, rendered);
+                await FlushPauses(line, length, speedMultiplier, ct);
+                return;
+            }
+
+            var revealed = 0;
+            var lastApplied = VisibleOf(line, 0);
+            var pausesRun = 0;
+
+            var baseStep = 1f / cps;
+            var punctuation = 0;
+            var punctuationSeconds = 0f;
+            var nextStep = baseStep;
+            var elapsed = 0f;
+            var lastTime = Time.unscaledTime;
+
+            while (!ct.IsCancellationRequested && revealed < length)
+            {
+                var now = Time.unscaledTime;
+                var frame = now - lastTime;
+                if (frame > 0.25f) frame = baseStep;
+                lastTime = now;
+                elapsed += frame * speedMultiplier;
+
+                while (elapsed >= nextStep && revealed < length && !ct.IsCancellationRequested)
+                {
+                    elapsed -= nextStep;
+                    var c = plain[revealed];
+                    revealed++;
+                    onChar?.Invoke(revealed);
+
+                    nextStep = baseStep;
+                    if (IsPauseChar(c) && punctuation < PunctuationBudget)
+                    {
+                        punctuation++;
+                        var scaled = readDelay * VNDefaults.PunctuationHoldScale;
+                        if (scaled > 0f) punctuationSeconds += scaled;
+                        nextStep += scaled;
+                    }
+                }
+
+                if (target != null && revealed != lastApplied)
+                {
+                    target.maxVisibleCharacters = VisibleOf(line, revealed);
+                    lastApplied = revealed;
+                }
+
+                if (revealed >= length) break;
+
+                // An authored beat sits between characters, so it is paid in the middle of the line, unlike the
+                // reader's punctuation hold, which stays a tail and is spent once at the end exactly as Play does.
+                pausesRun = await FlushPauses(line, revealed, speedMultiplier, ct, pausesRun);
+                if (ct.IsCancellationRequested) break;
+
+                await UniTask.Yield(PlayerLoopTiming.Update, ct);
+            }
+
+            if (ct.IsCancellationRequested) return;
+
+            // The reading hold is cancelled together with the node, so it only matters on the natural path.
+            var tail = punctuationSeconds - elapsed;
+            if (tail > 0f)
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(tail / speedMultiplier),
+                                    DelayType.UnscaledDeltaTime, PlayerLoopTiming.Update, ct);
+            }
+
+            // A beat written after the last character is paid while the finished line stands on screen, so the
+            // auto-advance waits for it the way the reader does.
+            ShowAll(target, rendered);
+            await FlushPauses(line, length, speedMultiplier, ct, pausesRun);
+        }
+
+        /// <summary>
+        /// Waits out every pause whose plain index the reveal has reached. Returns how many of the line's pauses
+        /// are spent, so the caller can call it again without paying a beat twice.
+        /// </summary>
+        private static async Cysharp.Threading.Tasks.UniTask<int> FlushPauses(
+            VNPreparedLine line, int revealed, float speedMultiplier, System.Threading.CancellationToken ct,
+            int alreadyRun = 0)
+        {
+            if (line == null || line.Pauses == null || ct.IsCancellationRequested) return alreadyRun;
+            var multiplier = speedMultiplier > 0f ? speedMultiplier : 1f;
+            var run = alreadyRun;
+            while (run < line.Pauses.Count && line.Pauses[run].AfterPlainIndex <= revealed)
+            {
+                var seconds = line.Pauses[run].Seconds / multiplier;
+                run++;
+                if (seconds <= 0f) continue;
+                await UniTask.Delay(TimeSpan.FromSeconds(seconds),
+                                    DelayType.UnscaledDeltaTime, PlayerLoopTiming.Update, ct);
+                if (ct.IsCancellationRequested) return run;
+            }
+            return run;
+        }
+
+        /// <summary>How much of the rendered string is visible once this many plain characters are shown.</summary>
+        private static int VisibleOf(VNPreparedLine line, int plainIndex)
+        {
+            var map = line.PlainToRenderedVisible;
+            if (map == null || map.Length == 0) return 0;
+            var i = Clamp(plainIndex, 0, map.Length - 1);
+            return Clamp(map[i], 0, (line.Rendered ?? string.Empty).Length);
+        }
+
         /// <summary>Instantly finishes a line already being revealed.</summary>
         public static void Finish(TMP_Text target, string content)
         {

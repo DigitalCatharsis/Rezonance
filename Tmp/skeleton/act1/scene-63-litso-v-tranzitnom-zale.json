@@ -1,0 +1,1072 @@
+{
+ "id": "act1.litso-v-tranzitnom-zale",
+ "title": "Лицо в транзитном зале",
+ "location": "loc.tranzitnyy-zal",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.litso-v-tranzitnom-zale.intro",
+   "title": "(scene intro) Лицо в транзитном зале",
+   "nodes": [
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r001",
+     "kind": "Remark",
+     "text": "Рем остаётся у стены, пока Вы смотрите в зал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_transit_pa"
+      },
+      {
+       "at": "start",
+       "cue": "mus_finale_transit"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "rem",
+      "labelKey": "name.rem",
+      "labelRaw": "РЕМ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запомни лицо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r002",
+     "kind": "Remark",
+     "text": "Больше он не говорит ничего, и от этого в зале громче, чем от объявлений.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r003",
+     "kind": "Remark",
+     "text": "Вы смотрите на человека в транзитном зале. Лицо кажется знакомым.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r004",
+     "kind": "Remark",
+     "text": "Зал низкий и длинный. Сверху — фермы, на которых когда-то висели табло; табло осталось одно, и оно показывает не маршруты, а номера очередей. У стены стоит временная очередь медицинского перевода: людей сверяют по бумажным талонам, потому что узел восстанавливает доступ и сканеры запястий берут через раз. Очередь движется к считывателю по три человека.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r005",
+     "kind": "Remark",
+     "text": "Сверху объявляют маршрут. Женский голос ровный; перед словом «конечная» он делает короткую паузу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r006",
+     "kind": "Remark",
+     "text": "Вы делаете три шага внутрь зала и останавливаетесь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Этот голос звучал на заднем плане в её трубке. Тогда я решил, что это вокзальный информатор.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv001"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Она не поправила меня. Она только сказала: \"До шести. Больше ничего не скажу, клянусь\".",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv002"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Разворот. Третий павильон. Я дошёл до зала, который туда ведёт. Только не тем путём, каким собирался.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv003"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Транзит перед процедурой. Отсюда не уходят своим ходом.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "soft",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_soft"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r007",
+     "kind": "Remark",
+     "text": "В голове очереди стоят двое в белом. Они никого не держат за руки. Они сверяют талоны и говорят «пройдите, пожалуйста» — тем голосом, которым говорят, когда всё уже согласовано.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Восемнадцать человек. Пересчитала, чтобы не сбиться.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r008",
+     "kind": "Remark",
+     "text": "Шестая от двери — молодая женщина. Тёмные волосы собраны, куртка застёгнута до горла. На запястье — бумажный талон медицинского перевода, надетый поверх старого браслета. Под курткой с левой стороны проступает короткий жёсткий контур; левую руку она держит чуть прижатой к боку — так держат то, чего носить не положено.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r009",
+     "kind": "Remark",
+     "text": "Вы узнаёте лицо. На остановке она смотрела на Вас в упор, потом прикрыла рот рукой и отвернулась к расписанию — не дождавшись, пока Вы подойдёте. Теперь она стоит к Вам лицом и смотрит на талон впереди стоящего.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r009"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r010",
+     "kind": "Remark",
+     "text": "Воспоминания нет. Есть узнавание — так узнают место, в котором никогда не был.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r010"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r011",
+     "kind": "Remark",
+     "text": "Человек у считывателя зачитывает талоны вслух, потому что сканер не берёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r011"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.chelovek-u-schityvatelya",
+      "labelRaw": "ЧЕЛОВЕК У СЧИТЫВАТЕЛЯ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Шестнадцать. Семнадцать. Лиора. Восемнадцать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r012",
+     "kind": "Remark",
+     "text": "Она делает шаг вперёд.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r012"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Стоп.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "soft",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_soft"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это имя было в листе. В столбце, который считался. Я его переписала, потому что оно короткое.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r013",
+     "kind": "Remark",
+     "text": "Ирена тянет Вас за рукав и не успевает увести в сторону.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r013"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не сейчас. Двое в белом и восемнадцать свидетелей.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r014",
+     "kind": "Remark",
+     "text": "Позади закрывается турникет. Впереди очередь медленно сдвигается к считывателю. Другого пути через зал нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r014"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Она идёт к считывателю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv004"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я собирался стоять у павильона и ждать, пока она закроет. Я придумал, как это сделать, чтобы её не подставить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv005"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.iv006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Придумывать больше нечего.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.iv006"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r015",
+     "kind": "Remark",
+     "text": "Вы обходите очередь справа, вдоль стены с автоматами. Автомат воды щёлкает. Колонна закрывает Вас от неё до тех пор, пока Вы не сделаете ещё два шага. Она стоит в трёх метрах, в пол-оборота, и держит талон двумя пальцами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r015"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r016",
+     "kind": "Remark",
+     "text": "Вы не выходите из-за колонны.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r016"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Лиора.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r017",
+     "kind": "Remark",
+     "text": "Она не вздрагивает. Поворачивается медленно — так оборачиваются, когда окликнули в месте, где Вас никто не знает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r017"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r018",
+     "kind": "Remark",
+     "text": "Первое, что появляется на её лице, — радость: та, от которой опускаются плечи. Она делает полшага из очереди, в сторону голоса, и губы уже складываются в слово, которого Вы не слышите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r018"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r019",
+     "kind": "Remark",
+     "text": "Вы не можете знать, ждала ли она. Но человек, который делает полшага из очереди на голос, который ещё не назвал его, — выглядит как тот, кто ждал. Обещал ли Вы ей что-то, Вам нечем проверить: на этом месте в памяти лежит ровно та же пустота, что и везде.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r019"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r020",
+     "kind": "Remark",
+     "text": "Потом она Вас видит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r020"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r021",
+     "kind": "Remark",
+     "text": "Радость исчезает сразу. Лицо почти не меняется, но плечи поднимаются, будто она приготовилась к удару. Пальцы левой руки разжимаются; талон падает на бетон. Она даже не смотрит вниз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r021"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r022",
+     "kind": "Remark",
+     "text": "Она смотрит на Ваше запястье — на браслет, где вместо цифры стёрт полукруг. Взгляд она держит на браслете и на Вас не поднимает, пока не досмотрит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r022"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r023",
+     "kind": "Remark",
+     "text": "Куртка по-прежнему застёгнута до горла. Под левой полой тот же короткий жёсткий контур, что Вы заметили ещё из очереди; правая пола лежит гладко, и правая рука у неё чуть впереди — так держат руку, когда под ней есть что-то плоское. Она держит руки так, что между ними и Вами не встанешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r023"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Лиора. Это я. Victis.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r024",
+     "kind": "Remark",
+     "text": "Слово, которое Вам не принадлежит, остаётся в воздухе между Вами и ней. Продержится оно недолго.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r024"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r025",
+     "kind": "Remark",
+     "text": "Она вытаскивает из-под левой полы короткий пистолет — тот, чей контур Вы видели с самого начала. Движение не быстрое — оно отрепетированное. Во второй руке у неё уже второй, и этого Вы не видели: правая пола была гладкая, а Вы смотрели ей в лицо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r025"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r026",
+     "kind": "Remark",
+     "text": "Выстрел.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r026"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.intro.r027",
+     "kind": "Remark",
+     "text": "Обрыв.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.intro.r027"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr",
+   "title": "Последний кадр",
+   "nodes": [
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r001",
+     "kind": "Remark",
+     "text": "Кадр не собирается в картину: в нём есть только зал, очередь, которая перестала двигаться, человек у считывателя с талонами в поднятой руке и автомат воды, который всё ещё щёлкает — единственная вещь в зале, у которой дело не кончилось.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r001"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r002",
+     "kind": "Remark",
+     "text": "Лиора стоит с оружием в двух руках. Ствол уже ни в кого не направлен: целиться больше не нужно. Она не опускает руки и не подходит ближе. Её губы двигаются; звука нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r002"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r003",
+     "kind": "Remark",
+     "text": "Двое в белом идут к ней — не быстро, тем же шагом, каким они сверяли талоны. Та, что ближе к колонне, на ходу бьёт ладонью по стационарному вызову; панель отвечает не сразу, и она бьёт ещё раз, не меняя шага. Щелчок панели остаётся без последствий: с места не трогается ни очередь, ни человек у считывателя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r003"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r004",
+     "kind": "Remark",
+     "text": "Сверху объявляют маршрут. Тот же женский голос. Та же пауза перед словом «конечная».",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r004"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.c001",
+     "kind": "Conditional",
+     "text": "Если копию оставили у группы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если копию оставили у группы:",
+      "binding": "act1.litso-v-tranzitnom-zale.posledniy-kadr.c001"
+     }
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r005",
+     "kind": "Remark",
+     "text": "Сухой конверт лежит на бетоне страницами вверх. Никто его не поднимает и никто не знает, что на нём.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r005"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если копию оставили у группы:",
+      "binding": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r005"
+     }
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r006",
+     "kind": "Remark",
+     "text": "Никто в зале не знает, что произошло. Никто не произносит ни слова. Кадр никого не считает и никого не выбирает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r006"
+     ]
+    },
+    {
+     "id": "act1.litso-v-tranzitnom-zale.posledniy-kadr.r007",
+     "kind": "Remark",
+     "text": "ЗАТЕМНЕНИЕ. КОНЕЦ ПЕРВОГО АКТА.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r007"
+     ]
+    }
+   ]
+  }
+ ]
+}

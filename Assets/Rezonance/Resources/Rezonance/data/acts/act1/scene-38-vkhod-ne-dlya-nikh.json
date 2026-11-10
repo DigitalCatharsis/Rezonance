@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": false
+       "cue": "amb_monitor-hum"
       },
       {
        "at": "start",
@@ -291,72 +290,27 @@
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o1",
        "label": "Что мы будем менять?",
-       "goto": {
-        "branch": "act1.vkhod-ne-dlya-nikh.chto-my-budem-menyat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001-o1",
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001",
-        "menu.act1.vkhod-ne-dlya-nikh.razvedka.m001.resume"
-       ]
+       "branch": "act1.vkhod-ne-dlya-nikh.chto-my-budem-menyat"
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o2",
        "label": "Кто ещё может быть внутри?",
-       "goto": {
-        "branch": "act1.vkhod-ne-dlya-nikh.kto-esche-mozhet-byt-vnutri",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001-o2",
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001",
-        "menu.act1.vkhod-ne-dlya-nikh.razvedka.m001.resume"
-       ]
+       "branch": "act1.vkhod-ne-dlya-nikh.kto-esche-mozhet-byt-vnutri"
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o3",
        "label": "Что случится с районом, если узел отключится?",
-       "goto": {
-        "branch": "act1.vkhod-ne-dlya-nikh.chto-sluchitsya-s-rayonom-esli-uzel-otklyuchitsy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001-o3",
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001",
-        "menu.act1.vkhod-ne-dlya-nikh.razvedka.m001.resume"
-       ]
+       "branch": "act1.vkhod-ne-dlya-nikh.chto-sluchitsya-s-rayonom-esli-uzel-otklyuchitsy"
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o4",
        "label": "Пройти через служебный вход.",
-       "goto": {
-        "branch": "act1.vkhod-ne-dlya-nikh.proyti-cherez-sluzhebnyy-vkhod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001-o4",
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001",
-        "menu.act1.vkhod-ne-dlya-nikh.razvedka.m001.resume"
-       ]
+       "branch": "act1.vkhod-ne-dlya-nikh.proyti-cherez-sluzhebnyy-vkhod"
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o5",
        "label": "Найти другой путь.",
-       "goto": {
-        "branch": "act1.vkhod-ne-dlya-nikh.nayti-drugoy-put",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001-o5",
-        "chosen.act1.vkhod-ne-dlya-nikh.razvedka.m001",
-        "menu.act1.vkhod-ne-dlya-nikh.razvedka.m001.resume"
-       ]
+       "branch": "act1.vkhod-ne-dlya-nikh.nayti-drugoy-put"
       }
      ]
     }
@@ -850,18 +804,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.vkhod-ne-dlya-nikh.nayti-drugoy-put.r005"
      ]

@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_transit_pa",
-       "stop": false
+       "cue": "amb_transit_pa"
       },
       {
        "at": "start",
-       "cue": "mus_finale_transit",
-       "stop": false
+       "cue": "mus_finale_transit"
       }
      ],
      "stateWrites": [
@@ -1064,18 +1062,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_transit_pa",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_finale_transit",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.litso-v-tranzitnom-zale.posledniy-kadr.r007"
      ]

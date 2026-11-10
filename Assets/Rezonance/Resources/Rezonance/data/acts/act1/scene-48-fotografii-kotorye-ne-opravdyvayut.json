@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
-       "cue": "mus_gloria_mother",
-       "stop": false
+       "cue": "mus_gloria_mother"
       },
       {
        "at": "start",
@@ -541,72 +539,27 @@
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
        "label": "Почему ты сохранила этот снимок?",
-       "goto": {
-        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
-        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
-       ]
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila"
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o2",
        "label": "Ты хочешь снова показать ей свои работы?",
-       "goto": {
-        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o2",
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
-        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
-       ]
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat"
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o3",
        "label": "Ты злишься на неё или на себя?",
-       "goto": {
-        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o3",
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
-        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
-       ]
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya"
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o4",
        "label": "Не просить объяснять дальше.",
-       "goto": {
-        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o4",
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
-        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
-       ]
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe"
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
        "label": "Помочь Глории убрать фотографии в сухой конверт.",
-       "goto": {
-        "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
-        "chosen.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001",
-        "menu.act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001.resume"
-       ]
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii"
       }
      ]
     }
@@ -1007,18 +960,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_gloria_mother",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii.d002"
      ]

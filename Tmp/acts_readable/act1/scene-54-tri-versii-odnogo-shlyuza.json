@@ -1,0 +1,1016 @@
+{
+ "id": "act1.tri-versii-odnogo-shlyuza",
+ "title": "Три версии одного шлюза",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza",
+   "title": "(scene intro) Три версии одного шлюза",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r001",
+     "kind": "Remark",
+     "text": "Минерва раскладывает три распечатки, сверяет временные метки и указывает карандашом на две строки. В первой список людей ожидает перевода через К-9. Во второй те же идентификаторы уже отмечены выбывшими. Время второй записи — раньше времени закрытия шлюза.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это может быть ошибка часов. Или запись внесли задним числом. Без исходного сервера мы не отличим одно от другого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я проверила часы. Разница не объясняет всё.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r002",
+     "kind": "Remark",
+     "text": "Она останавливает карандаш на одной строке. На полях есть короткая пометка от руки. Минерва закрывает её большим пальцем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знаешь кого-то из списка?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Знаю, что одна из этих записей касается человека, за которого я когда-то отвечала. Этого пока достаточно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты пришла из-за него?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d005"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я пришла из-за сорока двух человек. Не делайте из одного имени объяснение для остальных.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d006"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r003",
+     "kind": "Remark",
+     "text": "Она переворачивает лист и возвращается к столбцам. Пометка на полях остаётся закрытой бумагой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты сохранила эти листы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d007"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d008"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему молчала?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d009"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r004",
+     "kind": "Remark",
+     "text": "Минерва отмечает на бумаге ещё одну несовпадающую дату. Карандаш ломается. Она дописывает огрызком.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.r004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Боялась потерять доступ к архиву. И боялась, что следующая подпись в таком документе будет моей. Это не оправдание.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.scene-intro-tri-versii-odnogo-shlyuza.d010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva",
+   "title": "Проверка архива",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o1",
+       "label": "Что именно ты подписала?",
+       "branch": ""
+      },
+      {
+       "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o2",
+       "label": "Почему список погибших появился раньше?",
+       "branch": ""
+      },
+      {
+       "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o3",
+       "label": "Проверить журнал доступа.",
+       "branch": ""
+      },
+      {
+       "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o4",
+       "label": "Ты могла сообщить раньше.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala",
+   "title": "Что именно ты подписала",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Согласие на стабилизацию. Я поставила подпись в графе представителя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты имела право?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Форма приняла подпись. Это не одно и то же.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я подписывала такие формы. Не все из них стоило подписывать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.d004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.r001",
+     "kind": "Remark",
+     "text": "Минерва впервые смотрит на Агату. Та не отводит взгляда, но и не продолжает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe",
+   "title": "Почему список погибших появился раньше",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что его вели во время перевозки, а не после события. Список — это документ перевозки: статус \"выбывший\" в нём ставят, когда человека снимают с учёта в этой точке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть их списали, чтобы перевезти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я говорю, что так устроена форма. Что произошло с людьми — форма не говорит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А время?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А время такое, какое есть. Семь минут до закрытия — отключение обхода. Список выбывших — раньше закрытия. Если бы часы сходились хотя бы на одном узле, я бы сюда не пришла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa",
+   "title": "Проверить журнал доступа",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r001",
+     "kind": "Remark",
+     "text": "Агата разворачивает копию к странице доступа. В отдельной строке:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.st001",
+     "kind": "ScreenText",
+     "text": "ОБХОДНОЙ КОРИДОР / РУЧНОЕ ОТКЛЮЧЕНИЕ / 00:07:00 ДО ЗАКРЫТИЯ ШЛЮЗА",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 0,
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.st001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r002",
+     "kind": "Remark",
+     "text": "Ниже, в колонке перевозки, заголовок:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.st002",
+     "kind": "ScreenText",
+     "text": "СОСТАВ ПЕРЕВОЗКИ: ДОНОРЫ / ТРАНЗИТ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 0,
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.st002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r003",
+     "kind": "Remark",
+     "text": "Идентификаторы не считываются. Указана только точка выгрузки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Доноры. Их куда-то везли. Точка выгрузки есть — значит, не в морг. В морг точка выгрузки не нужна, там есть адрес.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Графа \"доноры\". Я её видела.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Где?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не здесь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r004",
+     "kind": "Remark",
+     "text": "Она больше не говорит. Агата не переспрашивает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не знаю, кто отдал команду на отключение. Я знаю, что обход отключили заранее, и знаю, что в журнале это записано как ручное подтверждение, а не как автоматика.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.d005"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r005",
+     "kind": "Remark",
+     "text": "Она откладывает лист, потом возвращает его и ставит рядом знак вопроса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe",
+   "title": "Ты могла сообщить раньше",
+   "nodes": [
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d002"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И не сообщила. Я убеждала себя, что если сохраню документы, то ещё смогу что-то исправить. Это удобная мысль. Особенно когда ничего не исправляешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d003"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.r001",
+     "kind": "Remark",
+     "text": "Глория садится. Ирена нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.r001"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, ты пришла не за прощением.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d004"
+     ]
+    },
+    {
+     "id": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я пришла за копией. И за тем, чтобы вы не сожгли её в первом же углу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d005"
+     ]
+    }
+   ]
+  }
+ ]
+}

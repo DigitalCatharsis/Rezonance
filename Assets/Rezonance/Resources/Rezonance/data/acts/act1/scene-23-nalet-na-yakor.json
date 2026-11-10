@@ -30,13 +30,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_club_roomtone",
-       "stop": false
+       "cue": "amb_club_roomtone"
       },
       {
        "at": "start",
-       "cue": "mus_raid",
-       "stop": false
+       "cue": "mus_raid"
       }
      ],
      "stateWrites": [
@@ -754,58 +752,22 @@
       {
        "id": "act1.nalet-na-yakor.intro.m001-o1",
        "label": "Увести преследователей от посетителей.",
-       "goto": {
-        "branch": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nalet-na-yakor.intro.m001-o1",
-        "chosen.act1.nalet-na-yakor.intro.m001",
-        "menu.act1.nalet-na-yakor.intro.m001.resume"
-       ]
+       "branch": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o2",
        "label": "Пробиться через зал, мебель как укрытие.",
-       "goto": {
-        "branch": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nalet-na-yakor.intro.m001-o2",
-        "chosen.act1.nalet-na-yakor.intro.m001",
-        "menu.act1.nalet-na-yakor.intro.m001.resume"
-       ]
+       "branch": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o3",
        "label": "Отключить питание в служебном щитке.",
-       "goto": {
-        "branch": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nalet-na-yakor.intro.m001-o3",
-        "chosen.act1.nalet-na-yakor.intro.m001",
-        "menu.act1.nalet-na-yakor.intro.m001.resume"
-       ]
+       "branch": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o4",
        "label": "Предупредить посетителей, что это не обычная проверка.",
-       "goto": {
-        "branch": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nalet-na-yakor.intro.m001-o4",
-        "chosen.act1.nalet-na-yakor.intro.m001",
-        "menu.act1.nalet-na-yakor.intro.m001.resume"
-       ]
+       "branch": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr"
       }
      ]
     }
@@ -3166,18 +3128,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_club_roomtone",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_raid",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.nalet-na-yakor.prokhod-za-barom.r017"
      ]

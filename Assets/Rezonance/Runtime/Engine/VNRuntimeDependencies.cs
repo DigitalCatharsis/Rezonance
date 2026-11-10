@@ -35,6 +35,15 @@ namespace Rezonance.VN.Engine
         /// <summary>Diegetic on-screen text layer.</summary>
         public IScreenTextPresenter ScreenText;
 
+        /// <summary>
+        /// Line sound effects of an act file (format 2). Optional: without it a node's sfx[] list is read,
+        /// counted and never played, which is the documented behaviour of an unwired feature, not an error.
+        /// </summary>
+        public IVNLineSfx LineSfx;
+
+        /// <summary>Scene effects named by the act's effects table. Optional, same rule as LineSfx.</summary>
+        public IVNFxDirector Fx;
+
         /// <summary>Host for "[Mini-igra]" markers; unknown ids are skipped with a warning.</summary>
         public IVNMiniGameHost MiniGames;
 

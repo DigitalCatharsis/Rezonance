@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_cell-roomtone",
-       "stop": false
+       "cue": "amb_cell-roomtone"
       },
       {
        "at": "start",
-       "cue": "mus_pressure_hold",
-       "stop": false
+       "cue": "mus_pressure_hold"
       },
       {
        "at": "start",
@@ -1247,58 +1245,22 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o1",
        "label": "Почему ты не подошла к выходу?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-ne-podoshla-k-vykhodu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-ne-podoshla-k-vykhodu"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o2",
        "label": "Что с тобой сделали?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.chto-s-toboy-sdelali",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-s-toboy-sdelali"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o3",
        "label": "Рисунок. Он помогает?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.risunok-on-pomogaet",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o3",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.risunok-on-pomogaet"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o4",
        "label": "Сейчас не время. Идём.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o4",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem"
       }
      ]
     }
@@ -2151,30 +2113,12 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o1",
        "label": "Обернуться на неё в первом же пролёте.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.obernutsya-na-nee-v-pervom-zhe-prolete",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.obernutsya-na-nee-v-pervom-zhe-prolete"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o2",
        "label": "Идти, не оборачиваясь.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas"
       }
      ]
     }
@@ -2776,44 +2720,17 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o1",
        "label": "Идём вместе. Если передумаешь — скажи до того, как выйдем.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.idem-vmeste",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.idem-vmeste"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o2",
        "label": "Уговаривать не буду. Идёшь или нет?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ugovarivat-ne-budu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ugovarivat-ne-budu"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o3",
        "label": "От тебя будет только шум. Но Ирена упёрлась, так что тащи свой зад следом и не отсвечивай.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.taschi-svoy-zad-sledom-i-ne-otsvechivay",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o3",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.taschi-svoy-zad-sledom-i-ne-otsvechivay"
       }
      ]
     }
@@ -3648,44 +3565,17 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o1",
        "label": "Забрать передатчик под решёткой.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.zabrat-peredatchik-pod-reshetkoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.zabrat-peredatchik-pod-reshetkoy"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o2",
        "label": "Спросить у раненого охранника, куда ведёт дверь.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o3",
        "label": "Оставить его и идти.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ostavit-ego-i-idti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o3",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ostavit-ego-i-idti"
       }
      ]
     }
@@ -4047,30 +3937,12 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o1",
        "label": "Добить его.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.dobit-ego",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.dobit-ego"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o2",
        "label": "Не стоит.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ne-stoit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ne-stoit"
       }
      ]
     },
@@ -5020,72 +4892,27 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o1",
        "label": "Что будет, если рывок повторится?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o2",
        "label": "Ты можешь контролировать силу?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ty-mozhesh-kontrolirovat-silu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ty-mozhesh-kontrolirovat-silu"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o3",
        "label": "Почему ты скрываешь дрожь?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o3",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o4",
        "label": "Это сделало тебя лучше?",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.eto-sdelalo-tebya-luchshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o4",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.eto-sdelalo-tebya-luchshe"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o5",
        "label": "Продолжить побег.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.prodolzhit-pobeg",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o5",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.prodolzhit-pobeg"
       }
      ]
     }
@@ -5209,30 +5036,12 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o1",
        "label": "Сказать, что колено держит.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-koleno-derzhit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-koleno-derzhit"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o2",
        "label": "Промолчать.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat"
       }
      ]
     }
@@ -5378,30 +5187,12 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o1",
        "label": "Рывок — когда сама решишь.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-sama-reshish",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.promolchat.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.promolchat.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-sama-reshish"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o2",
        "label": "Рывок — когда скажу я.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-skazhu-ya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.promolchat.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.promolchat.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-skazhu-ya"
       }
      ]
     }
@@ -5693,30 +5484,12 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o1",
        "label": "Сказать, что руки видно по тому, как она держит прут.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-ruki-vidno-po-tomu-kak-ona-derzhit-p",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o1",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-ruki-vidno-po-tomu-kak-ona-derzhit-p"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o2",
        "label": "Промолчать и смотреть вперёд.",
-       "goto": {
-        "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat-i-smotret-vpered",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o2",
-        "chosen.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001",
-        "menu.act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001.resume"
-       ]
+       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat-i-smotret-vpered"
       }
      ]
     }
@@ -6703,18 +6476,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_cell-roomtone",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_pressure_hold",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.kamera-s-narisovannoy-dveryu.prodolzhit-pobeg.d010"
      ]

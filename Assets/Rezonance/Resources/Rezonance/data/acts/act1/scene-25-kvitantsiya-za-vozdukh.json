@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_market-crowd",
-       "stop": false
+       "cue": "amb_market-crowd"
       },
       {
        "at": "start",
-       "cue": "mus_market_bed",
-       "stop": false
+       "cue": "mus_market_bed"
       }
      ],
      "stateWrites": [
@@ -2242,30 +2240,12 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o1",
        "label": "Предложить помощь.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o1",
-        "chosen.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o2",
        "label": "Отказаться.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.otkazatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o2",
-        "chosen.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.otkazatsya"
       }
      ]
     }
@@ -3110,44 +3090,17 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o1",
        "label": "Дать жетон.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.dat-zheton",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o1",
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.dat-zheton"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o2",
        "label": "Соврать, что не можешь помочь.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.sovrat-chto-ne-mozhesh-pomoch",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o2",
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.sovrat-chto-ne-mozhesh-pomoch"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o3",
        "label": "Пройти, не останавливаясь.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.proyti-ne-ostanavlivayas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o3",
-        "chosen.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.proyti-ne-ostanavlivayas"
       }
      ]
     }
@@ -4426,142 +4379,52 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o1",
        "label": "Кто ты?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.kto-ty",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o1",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.kto-ty"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o2",
        "label": "Почему ты приняла нас за отказников?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.pochemu-prinyala-za-otkaznikov",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o2",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-prinyala-za-otkaznikov"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o3",
        "label": "Что здесь называют нестабильными?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.nestabilnye",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o3",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.nestabilnye"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o4",
        "label": "Кто такие серые?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.serye",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o4",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.serye"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o5",
        "label": "Ты знаешь, что такое ферма?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.ferma",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o5",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.ferma"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o6",
        "label": "Ты можешь скрыть наши сигналы?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.mozhet-li-skryt-signaly",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o6",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.mozhet-li-skryt-signaly"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o7",
        "label": "Ты знаешь мастерские, где чинят приёмники и утюги?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.masterskie-gde-chinyat-priemniki-i-utyugi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o7",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.masterskie-gde-chinyat-priemniki-i-utyugi"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o8",
        "label": "Кто здесь работает со старыми форматами записей?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.kto-rabotaet-so-starymi-formatami",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o8",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.kto-rabotaet-so-starymi-formatami"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o9",
        "label": "Почему ты нам помогаешь?",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.pochemu-ty-nam-pomogaesh",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o9",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-ty-nam-pomogaesh"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o10",
        "label": "Закончить разговор и идти к Аннексу 14.",
-       "goto": {
-        "branch": "act1.kvitantsiya-za-vozdukh.zakonchit-razgovor-i-idti-k-anneksu-14",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o10",
-        "chosen.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001",
-        "menu.act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001.resume"
-       ]
+       "branch": "act1.kvitantsiya-za-vozdukh.zakonchit-razgovor-i-idti-k-anneksu-14"
       }
      ]
     }
@@ -6215,16 +6078,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_market-crowd",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_market_bed",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_scanner"

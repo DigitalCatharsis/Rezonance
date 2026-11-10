@@ -1,0 +1,1348 @@
+{
+ "id": "act1.dve-tochki-nablyudeniya",
+ "title": "Две точки наблюдения",
+ "location": "loc.avtoklinika",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.dve-tochki-nablyudeniya.intro",
+   "title": "(scene intro) Две точки наблюдения",
+   "nodes": [
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r001",
+     "kind": "Remark",
+     "text": "Автоматическая клиника. Люди прикладывают запястья к стойке. Статусы на экране: «перегрузка», «нужен сон», «рекомендуется разговор». Низкому рейтингу — бесплатная стабилизация.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_clinic_queue"
+      },
+      {
+       "at": "start",
+       "cue": "mus_city_bed"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r002",
+     "kind": "Remark",
+     "text": "Из клиники выходит мужчина в рабочей робе с портфелем. Он останавливается на ступеньку раньше, чем собирался, оглядывается на дверь и прикладывает ладонь к запястью — проверить, на месте ли точка доступа. Ладонь он убирает не сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Они добровольно приходят сюда?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Некоторые — да. После трёх суток без сна согласишься на что угодно, лишь бы перестало колотиться в висках.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Только никто не объясняет, что ещё заберут вместе со страхом.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r003",
+     "kind": "Remark",
+     "text": "Вы смотрите на стойку, к которой люди прикладывают запястья. «Рекомендуется разговор» — три слова на экране, за которыми стоит чей-то голос в кабинете. Вы вспоминаете трубку в будке ремонта и то, как быстро девушка сказала «не звони больше».",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r004",
+     "kind": "Remark",
+     "text": "Вы считаете: пока очередь внутрь сдвигается на четыре шага, из дверей выходят девять человек. Все девять идут быстрее, чем шли туда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r005",
+     "kind": "Remark",
+     "text": "Очередь за пайками. На экране: «Питание — по графику. Повышенная порция при соблюдении трудового режима». Человек просит соседа поменяться местами; отказ: у того через десять минут закрывается окно получения.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Они считают минуты ради еды?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Когда лишнего времени нет, за минуту дают хлеб. Вот и считают.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пропустил окно — в системе просто стоит: \"не пришёл\". Никто не запишет, что ты был болен или не смог дойти.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r006",
+     "kind": "Remark",
+     "text": "Глория становится в хвост очереди и стоит там, пока Вы не отходите на два шага. Ни один человек в ряду не подвигается и не смотрит в её сторону. Она возвращается с тем же лицом, с которым уходила.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не отсвечивай. Тут стоят три десятка людей и делают вид, что рядом никого нет.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r007",
+     "kind": "Remark",
+     "text": "У перехода стоит автомат с едой: стекло изнутри мутное, в лотке батончики, и у половины дата просрочена на три недели. Экран требует приложить запястье и сообщает, что по низкому рейтингу полагается одна порция в сутки. Мужчина перед Вами прикладывает руку; автомат берёт оплату и выдаёт упаковку с надорванным уголком. Мужчина смотрит на надрыв и всё равно забирает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы тоже хотим. У нас только руки, а на них — ни одной точки доступа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Приложишь запястье — получишь батончик и строку в журнале. Сегодня мы голодные, зато не записанные.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.r008",
+     "kind": "Remark",
+     "text": "Она ведёт Вас мимо автомата той же стороной тротуара, что и раньше, и считает вслух только шаги.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я не помню, ел ли сегодня. Теперь помню, что нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.iv001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.terminal-kotoryy-khochet-pomoch.intro"
+     },
+     "options": [
+      {
+       "id": "act1.dve-tochki-nablyudeniya.intro.m001-o1",
+       "label": "Что система может узнать через импланты?",
+       "branch": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty"
+      },
+      {
+       "id": "act1.dve-tochki-nablyudeniya.intro.m001-o2",
+       "label": "Как люди попадают в такие места?",
+       "branch": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta"
+      },
+      {
+       "id": "act1.dve-tochki-nablyudeniya.intro.m001-o3",
+       "label": "Почему никто на нас не смотрит?",
+       "branch": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit"
+      },
+      {
+       "id": "act1.dve-tochki-nablyudeniya.intro.m001-o4",
+       "label": "Дойти до прачечной.",
+       "branch": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty",
+   "title": "«Что система может узнать через импланты?»",
+   "nodes": [
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У большинства взрослых имплант стоит. Без него не получить зарплату, не сесть в транспорт, не купить лекарства, не подтвердить, что ты — это ты. Формально отказаться можно. Формально можно жить без документов. Формально можно жить без еды.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Видит система платежи, проходы через узлы, медпоказатели, часть контактов. Уличным экранам плевать, как тебя зовут, пока ты просто идёшь мимо. Приложил руку к турникету — оставил запись. Аварийный сигнал импланта заметят сразу. В старом районе или при перегрузке запись может дойти позже.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Им не нужно смотреть на тебя весь день. Им нужны те две секунды, когда ты что-то делаешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r001",
+     "kind": "Remark",
+     "text": "Вы считаете узлы на этом перекрёстке: турникет у клиники, считыватель у лотка с пайком, панель над переходом, экран с индексом. Четыре записи на один проход по квадрату — и ни одна не требует, чтобы Вы остановились.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Значит, надо идти, не останавливаясь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Надо идти так, чтобы ни за что не браться. Руки — это уже остановка.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.d005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r002",
+     "kind": "Remark",
+     "text": "Она показывает на женщину у лотка: та держит оба локтя прижатыми к корпусу, пока берёт стакан.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r003",
+     "kind": "Remark",
+     "text": "Ирена отводит Вас к стене одним пальцем за рукав: над перекрёстком разворачивается объектив. Вы стоите так, пока он не доходит до крайнего экрана и не возвращается в исходную точку.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta",
+   "title": "«Как люди попадают в такие места?»",
+   "nodes": [
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "По-разному. Суд. Медицинская рекомендация. Семья подписывает согласие. Иногда человек сам просит помощи. Не знаю, что было у каждого.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А иногда человек подписывает бумагу, потому что ему сказали: без неё из кабинета не выпустят.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r001",
+     "kind": "Remark",
+     "text": "Ирена смотрит на Глорию. Глория — на очередь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это про тебя?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это про бумагу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r002",
+     "kind": "Remark",
+     "text": "Глория переминается с ноги на ногу в своих сорок вторых ботинках и ничего не добавляет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда рассказывай про бумагу, когда будет чем ответить. Сейчас у нас нет ни одного аргумента, кроме того, что мы не там.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.d005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r003",
+     "kind": "Remark",
+     "text": "Она первой отходит от очереди и ведёт вдоль фасада, где не стоят экраны. Глория идёт в середине и больше не говорит про бумагу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit",
+   "title": "«Почему никто на нас не смотрит?»",
+   "nodes": [
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы пока выглядим как трое, которые не выспались и опаздывают. На таких не смотрят.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А когда перестанем так выглядеть?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда побежим быстрее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.r001",
+     "kind": "Remark",
+     "text": "Прохожий с бахилами на ботинках обгоняет Вас и сбрасывает скорость только тогда, когда Ирена делает полшага ему навстречу. Он смотрит на Ваш браслет, на Ваши руки, на ботинки Глории и отводит глаза первым.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.r001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.r002",
+     "kind": "Remark",
+     "text": "Глория идёт с руками в карманах и не прикрывает лицо даже тогда, когда ветер несёт из промзоны. Она поворачивает голову весь квартал и ни на чём не останавливает взгляд.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.r002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На нас не смотрят, потому что мы не стоим. Стоящих здесь разглядывают.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy",
+   "title": "Дойти до прачечной",
+   "nodes": [
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r001",
+     "kind": "Remark",
+     "text": "Вы идёте впереди. Ирена не спорит — ей удобнее замыкать группу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r002",
+     "kind": "Remark",
+     "text": "На перекрёстке Вы ловите себя на том, что смотрите не на указатели, а на вывески: «РЕМОНТ ОБУВИ», «РЕМОНТ КЛЮЧЕЙ», «ТЕХСЕРВИС». Три вывески за один квартал. Вы считаете их и не понимаете, зачем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты ищешь что-то?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d002"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Врёшь плохо. Но ладно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r003",
+     "kind": "Remark",
+     "text": "Вы останавливаетесь у «РЕМОНТ КЛЮЧЕЙ» и смотрите внутрь: прилавок, три стула, витрина с выключенными терминалами, расписание приёмов, написанное от руки. Ирена забирает Вас за локоть раньше, чем Вы успеваете придумать, что спросить у этого мастера.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r003"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Два звонка на одной улице — это уже не случайность. Идём.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r004",
+     "kind": "Remark",
+     "text": "Идёте молча целый квартал. Потом Вы слышите собственный голос:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r004"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что вы планируете делать, когда мы выберемся? Если выберемся.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Уйду на нижние ярусы. Найду жилье без камер и электронных замков, где никто не будет решать за меня, когда спать и что есть.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d006"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А я куплю ведро нормальной краски. Найду самую длинную глухую стену в городе и наконец-то дорисую то, что начала. Без надзирателей за спиной.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.d007"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "А я хочу найти того, кто подписал бумагу, по которой меня там оставили. И спросить, за сколько меня продали.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.iv001"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r005",
+     "kind": "Remark",
+     "text": "Ирена не отвечает, но следующие несколько кварталов идёт рядом с Вами. Глорию пропускает вперёд.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r005"
+     ]
+    },
+    {
+     "id": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r006",
+     "kind": "Remark",
+     "text": "Глория идёт впереди и делает вид, что разглядывает витрины, но каждые несколько шагов останавливается так, чтобы у неё в поле зрения оставались оба конца улицы. На Вас с Иреной она не оглядывается ни разу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy.r006"
+     ]
+    }
+   ]
+  }
+ ]
+}

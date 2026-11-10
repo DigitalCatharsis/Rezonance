@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": false
+       "cue": "amb_monitor-hum"
       },
       {
        "at": "start",
-       "cue": "mus_agata",
-       "stop": false
+       "cue": "mus_agata"
       },
       {
        "at": "start",
@@ -955,86 +953,32 @@
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o1",
        "label": "Что такое \"Гармония\"?",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o1",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o2",
        "label": "Почему узел не отключён?",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o2",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o3",
        "label": "Кто-то уже скрывает людей?",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o3",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o4",
        "label": "Можно просто уехать из города?",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o4",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o5",
        "label": "Где именно узел? Мне надо знать, что за ним.",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o5",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o6",
        "label": "Идти к узлу.",
-       "goto": {
-        "branch": "act1.ne-baza-a-zadacha.idti-k-uzlu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o6",
-        "chosen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
-        "menu.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001.resume"
-       ]
+       "branch": "act1.ne-baza-a-zadacha.idti-k-uzlu"
       }
      ]
     }
@@ -1860,16 +1804,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_agata",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_interface_beep"

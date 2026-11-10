@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_water-drip",
-       "stop": false
+       "cue": "amb_water-drip"
       },
       {
        "at": "start",
-       "cue": "mus_undercity",
-       "stop": false
+       "cue": "mus_undercity"
       }
      ],
      "stateWrites": [
@@ -245,58 +243,22 @@
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o1",
        "label": "Идти по жёлобу, в воде и в темноте.",
-       "goto": {
-        "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o1",
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001",
-        "menu.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001.resume"
-       ]
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o2",
        "label": "Подняться на технологическую лестницу и пройти над ними.",
-       "goto": {
-        "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o2",
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001",
-        "menu.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001.resume"
-       ]
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o3",
        "label": "Принять бой в нише у стоек.",
-       "goto": {
-        "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o3",
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001",
-        "menu.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001.resume"
-       ]
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o4",
        "label": "Отправить Ирену вперёд, чтобы она прорвала проход одна.",
-       "goto": {
-        "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o4",
-        "chosen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001",
-        "menu.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001.resume"
-       ]
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu"
       }
      ]
     }
@@ -999,18 +961,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_water-drip",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_undercity",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r003"
      ],

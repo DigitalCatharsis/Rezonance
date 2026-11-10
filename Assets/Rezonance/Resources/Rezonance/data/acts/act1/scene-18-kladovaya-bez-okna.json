@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       }
      ],
      "stateWrites": [
@@ -1275,100 +1274,37 @@
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o1",
        "label": "Как мы сюда попали?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.kak-my-syuda-popali",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.kak-my-syuda-popali"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o2",
        "label": "Что с нами делали?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o3",
        "label": "Что мы будем делать дальше?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o3",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o4",
        "label": "Можно посмотреть на чип?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.mozhno-posmotret-na-chip",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o4",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.mozhno-posmotret-na-chip"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o5",
        "label": "Зачем ты с нами?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.zachem-ty-s-nami",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o5",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.zachem-ty-s-nami"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o6",
        "label": "Который час?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.kotoryy-chas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o6",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.kotoryy-chas"
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o7",
        "label": "Попробовать уснуть.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.poprobovat-usnut",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.intro.m001-o7",
-        "chosen.act1.kladovaya-bez-okna.intro.m001",
-        "menu.act1.kladovaya-bez-okna.intro.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.poprobovat-usnut"
       }
      ]
     }
@@ -1808,30 +1744,12 @@
       {
        "id": "act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o1",
        "label": "Что такое стабилизация?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-takoe-stabilizatsiya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001",
-        "menu.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-takoe-stabilizatsiya"
       },
       {
        "id": "act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o2",
        "label": "Вы знали друг друга до учреждения?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001",
-        "menu.act1.kladovaya-bez-okna.kak-my-syuda-popali.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya"
       }
      ]
     }
@@ -2415,30 +2333,12 @@
       {
        "id": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o1",
        "label": "Спросить о них по отдельности.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001",
-        "menu.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti"
       },
       {
        "id": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o2",
        "label": "Что на самом деле делает Сальватор?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001",
-        "menu.act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator"
       }
      ]
     }
@@ -2700,30 +2600,12 @@
       {
        "id": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o1",
        "label": "Почему память потерял только я?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.pochemu-pamyat-poteryal-tolko-ya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001",
-        "menu.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.pochemu-pamyat-poteryal-tolko-ya"
       },
       {
        "id": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o2",
        "label": "Что случилось с тобой во время того рывка?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-sluchilos-s-toboy-vo-vremya-togo-ryvka",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001",
-        "menu.act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-sluchilos-s-toboy-vo-vremya-togo-ryvka"
       }
      ]
     }
@@ -3812,30 +3694,12 @@
       {
        "id": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o1",
        "label": "Что на самом деле делает Сальватор?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001",
-        "menu.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator"
       },
       {
        "id": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o2",
        "label": "Спросить о них по отдельности.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001",
-        "menu.act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti"
       }
      ]
     }
@@ -4163,44 +4027,17 @@
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o1",
        "label": "Ирена, что ты не помнишь?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.irena-chto-ty-ne-pomnish",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001",
-        "menu.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.irena-chto-ty-ne-pomnish"
       },
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o2",
        "label": "Глория, что ты рисовала до всего этого?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.gloriya-chto-ty-risovala-do-vsego-etogo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001",
-        "menu.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.gloriya-chto-ty-risovala-do-vsego-etogo"
       },
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o3",
        "label": "А что помню я?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.a-chto-pomnyu-ya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o3",
-        "chosen.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001",
-        "menu.act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.a-chto-pomnyu-ya"
       }
      ]
     }
@@ -4795,58 +4632,22 @@
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o1",
        "label": "Соврать: Вы — мой единственный шанс.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.sovrat-vy-moy-edinstvennyy-shans",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o1",
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001",
-        "menu.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.sovrat-vy-moy-edinstvennyy-shans"
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o2",
        "label": "Ответить прямо: Не знаю. Одному хуже.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.otvetit-pryamo-ne-znayu-odnomu-khuzhe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o2",
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001",
-        "menu.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.otvetit-pryamo-ne-znayu-odnomu-khuzhe"
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o3",
        "label": "Уйти от ответа: А ты зачем вернулась?",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.uyti-ot-otveta-a-ty-zachem-vernulas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o3",
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001",
-        "menu.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.uyti-ot-otveta-a-ty-zachem-vernulas"
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o4",
        "label": "Выйти из кладовой.",
-       "goto": {
-        "branch": "act1.kladovaya-bez-okna.vyyti-iz-kladovoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o4",
-        "chosen.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001",
-        "menu.act1.kladovaya-bez-okna.zachem-ty-s-nami.m001.resume"
-       ]
+       "branch": "act1.kladovaya-bez-okna.vyyti-iz-kladovoy"
       }
      ]
     }
@@ -5812,16 +5613,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_door_heavy"

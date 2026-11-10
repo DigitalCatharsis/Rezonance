@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": false
+       "cue": "amb_monitor-hum"
       },
       {
        "at": "start",
-       "cue": "mus_agata",
-       "stop": false
+       "cue": "mus_agata"
       },
       {
        "at": "start",
@@ -959,44 +957,17 @@
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o1",
        "label": "Ты могла отказаться?",
-       "goto": {
-        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o1",
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
-        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
-       ]
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya"
       },
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o2",
        "label": "Ищешь искупления?",
-       "goto": {
-        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o2",
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
-        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
-       ]
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya"
       },
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o3",
        "label": "Показать Агате данные передатчика.",
-       "goto": {
-        "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o3",
-        "chosen.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001",
-        "menu.act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001.resume"
-       ]
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika"
       }
      ]
     }
@@ -1826,16 +1797,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_monitor-hum",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_agata",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_door_heavy"

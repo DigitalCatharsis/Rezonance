@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_server-fans",
-       "stop": false
+       "cue": "amb_server-fans"
       },
       {
        "at": "start",
-       "cue": "mus_liberty",
-       "stop": false
+       "cue": "mus_liberty"
       },
       {
        "at": "start",
@@ -545,128 +543,47 @@
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o1",
        "label": "Кто ты такая?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.kto-ty-takaya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o1",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.kto-ty-takaya"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o2",
        "label": "Почему ты удаляешь записи?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o2",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o3",
        "label": "Ты работаешь на сопротивление?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o3",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o4",
        "label": "Почему система восстанавливает копию?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o4",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o5",
        "label": "Что ты пытаешься стереть?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o5",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o6",
        "label": "Ты знаешь Сальватора?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o6",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o7",
        "label": "Поищи по лицу. Имени я не знаю.",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.poischi-po-litsu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o7",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.poischi-po-litsu"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o8",
        "label": "Что за графа \"доноры\" в транспортных журналах?",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.chto-za-grafa-donory",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o8",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.chto-za-grafa-donory"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o9",
        "label": "Предложить сделку.",
-       "goto": {
-        "branch": "act1.zhenschina-za-terminalom.predlozhit-sdelku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o9",
-        "chosen.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001",
-        "menu.act1.zhenschina-za-terminalom.voprosy-k-liberti.m001.resume"
-       ]
+       "branch": "act1.zhenschina-za-terminalom.predlozhit-sdelku"
       }
      ]
     }
@@ -1712,16 +1629,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_server-fans",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_liberty",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_interface_beep"

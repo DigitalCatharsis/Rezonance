@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
@@ -951,72 +950,27 @@
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o1",
        "label": "Он злится, потому что мы ошиблись или потому что план сорвался?",
-       "goto": {
-        "branch": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o1",
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001",
-        "menu.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001.resume"
-       ]
+       "branch": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan"
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o2",
        "label": "Почему мы должны продолжать с ним?",
-       "goto": {
-        "branch": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o2",
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001",
-        "menu.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001.resume"
-       ]
+       "branch": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim"
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o3",
        "label": "Что значит \"кто подписал форму\"?",
-       "goto": {
-        "branch": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o3",
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001",
-        "menu.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001.resume"
-       ]
+       "branch": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu"
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o4",
        "label": "Почему он не отвечает, когда он нам нужен?",
-       "goto": {
-        "branch": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o4",
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001",
-        "menu.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001.resume"
-       ]
+       "branch": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen"
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o5",
        "label": "Идти к укрытию Агаты.",
-       "goto": {
-        "branch": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o5",
-        "chosen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001",
-        "menu.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001.resume"
-       ]
+       "branch": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty"
       }
      ]
     }
@@ -1524,18 +1478,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r004"
      ]

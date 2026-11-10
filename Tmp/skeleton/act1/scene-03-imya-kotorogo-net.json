@@ -1,0 +1,1948 @@
+{
+ "id": "act1.imya-kotorogo-net",
+ "title": "Имя, которого нет",
+ "location": "loc.tehkoridor-uchrezhdeniya",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.imya-kotorogo-net.intro",
+   "title": "(scene intro) Имя, которого нет",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.intro.r001",
+     "kind": "Remark",
+     "text": "Ирена ведёт Вас через технические двери. Вы замечаете, что она сворачивает до указателя. Один раз. Второй. На развилке выбирает проход без маркировки; её рука находит ручку в темноте раньше, чем включается свет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_hum-ventilation"
+      },
+      {
+       "at": "start",
+       "cue": "mus_irena_thread"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r002",
+     "kind": "Remark",
+     "text": "У второй двери она снимает с внутреннего крючка браслет — чужой, с надрезом на застёжке — и сует его в карман, не сбавляя шага.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты идёшь без указателей.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Поздравляю с открытием. Иди давай.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r003",
+     "kind": "Remark",
+     "text": "За стеклом — палаты. В некоторых люди сидят с закрытыми глазами; над дверями горят зелёные индикаторы. В одной палате женщина смеётся беззвучно. Медсотрудник смотрит на неё в планшет — как на график.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Они больные?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты всё время говоришь, что не знаешь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что ты всё время спрашиваешь то, на что у меня нет хорошего ответа.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А плохой есть?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скажу, когда придумаю. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r004",
+     "kind": "Remark",
+     "text": "За одной из дверей сотрудник успокаивает пациентку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Никто вас не наказывает. Вы же сами подписали согласие на процедуру.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.zhenschina",
+      "labelRaw": "ЖЕНЩИНА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Я согласилась перестать бояться. Я не соглашалась перестать узнавать дочь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r005",
+     "kind": "Remark",
+     "text": "Ирена ускоряет шаг. Не оглядывается.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты слышала.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И ничего?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А что ты хочешь? Вломлюсь и потребую вернуть ей дочь? Я даже не знаю, где выход.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r006",
+     "kind": "Remark",
+     "text": "Технические замки она находит рукой, не глядя. Перед главными дверями всякий раз медлит и поднимает глаза к указателям — ищет, куда свернуть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.r007",
+     "kind": "Remark",
+     "text": "Впереди секционная дверь идёт вниз, в пол. На резерве привод идёт рывками и встаёт на последний сантиметр без предупреждения.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku"
+     },
+     "options": [
+      {
+       "id": "act1.imya-kotorogo-net.intro.m001-o1",
+       "label": "Почему ты всё-таки вернулась за мной?",
+       "branch": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy"
+      },
+      {
+       "id": "act1.imya-kotorogo-net.intro.m001-o2",
+       "label": "Что означают индикаторы?",
+       "branch": "act1.imya-kotorogo-net.chto-oznachayut-indikatory"
+      },
+      {
+       "id": "act1.imya-kotorogo-net.intro.m001-o3",
+       "label": "Идти дальше.",
+       "branch": "act1.imya-kotorogo-net.idti-dalshe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy",
+   "title": "«Почему ты всё-таки вернулась за мной?»",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я шла к выходу. Ты оказался на пути.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Очень удобное объяснение.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Угу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r001",
+     "kind": "Remark",
+     "text": "Дверь доходит до последнего пальца и встаёт. Ирена упирается ладонью в край и держит, пока Вы проходите. За Вашей спиной привод снова трогается, и она ловит его на таком же расстоянии — уже одной рукой, потому что во второй прут. Отпускает и идёт дальше, не оглядываясь.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идём. Не стой под дверью.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r002",
+     "kind": "Remark",
+     "text": "Вы переспрашиваете, не трогаясь с места.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я слышала, как ты с ними спорил. Не просил. Это было непривычно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И этого хватило?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d006"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Хватило, чтобы открыть дверь. Не больше.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d007"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r003",
+     "kind": "Remark",
+     "text": "Дверь встаёт на пол. Ирена ещё держит край, потом отпускает и разворачивается к смежному проходу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смежная. Быстрее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d008"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r004",
+     "kind": "Remark",
+     "text": "Прут она держит теперь двумя пальцами: кулак сжиматься отказывается. Она замечает, что Вы смотрите, и разворачивается к Вам всем корпусом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что смотришь?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d009"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Рука.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d010"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Рука в порядке.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d011"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r005",
+     "kind": "Remark",
+     "text": "Рука не в порядке. Она разгибает пальцы по одному, они не слушаются, и она снова сжимает их в кулак — и злится уже не на Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.r005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ещё раз спросишь про меня посреди коридора — и я закончу разговор здесь. Идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy.d012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory",
+   "title": "«Что означают индикаторы?»",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Состояние. Или разрешение. В таких местах одно часто выдают за другое.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А красные?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не проверяй.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.d003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.r001",
+     "kind": "Remark",
+     "text": "Вторую дверь с красным квадратом над косяком Вы замечаете уже с протянутой рукой. Ирена перехватывает Ваше запястье — раньше, чем Вы успеваете обидеться.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.imya-kotorogo-net.idti-dalshe"
+     },
+     "options": [
+      {
+       "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o1",
+       "label": "Оставить руку и не спрашивать.",
+       "branch": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat"
+      },
+      {
+       "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o2",
+       "label": "Спросить, что значит красное.",
+       "branch": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat",
+   "title": "Оставить руку и не спрашивать",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat.r001",
+     "kind": "Remark",
+     "text": "Она держит Вашу руку, смотрит на красное и отпускает первой. Щель впереди ещё держится над полом: в этот раз Вы выходите в коридор без обхода. Ирена идёт к ней первая, не оглядываясь и не объясняя, почему сегодня можно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe",
+   "title": "Спросить, что значит красное",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это значит, что по ту сторону стоят люди с пушками. Они сначала стреляют, а потом спрашивают, что ты там забыл.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.r001",
+     "kind": "Remark",
+     "text": "Она договаривает, всё ещё держа Вас за запястье. Потом отпускает и смотрит на Вашу руку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты сам не пойдёшь к этой двери. Запомни этот цвет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.r002",
+     "kind": "Remark",
+     "text": "Пока Вы стояли у красной, щель в конце коридора закрылась до конца. Ирена разворачивает Вас в смежный проход и не объясняет, что там будет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.idti-dalshe",
+   "title": "Идти дальше",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.r001",
+     "kind": "Remark",
+     "text": "Вы не спрашиваете. Ирена бросает на Вас короткий взгляд и тут же возвращается к своим дверям.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Правильно. Меньше слов — быстрее ноги.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.r002",
+     "kind": "Remark",
+     "text": "Через две двери она всё равно говорит, не оборачиваясь:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.r002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я шла к выходу. Ты был по дороге. Не ищи здесь скрытых смыслов.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.r003",
+     "kind": "Remark",
+     "text": "Секционная дверь впереди идёт вниз и ещё не коснулась пола: между створкой и бетоном держится ладонь, привод на резерве дожимает рывками. За ней — коридор, который ведёт к главным дверям. Слева — короткий проход без маркировки, и в нём горит красный аварийный; Ирена показывает Вам на щель и идёт к ней, не выбирая вместо Вас.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.r003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-dalshe.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-dalshe.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.imya-kotorogo-net.tupik"
+     },
+     "options": [
+      {
+       "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o1",
+       "label": "Идти прямо, под опускающуюся створку.",
+       "branch": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku"
+      },
+      {
+       "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o2",
+       "label": "Свернуть в смежный проход.",
+       "branch": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku",
+   "title": "Идти прямо, под опускающуюся створку",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r001",
+     "kind": "Remark",
+     "text": "Ирена проходит под створкой первой и не придерживает её: дверь бьёт Вас по пяткам, и Вы догоняете её на бегу. Створка встаёт на пол за Вашей спиной, и обратного пути уже нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r002",
+     "kind": "Remark",
+     "text": "В конце коридора панель требует идентификатор. Ирена прикладывает браслет с надрезом на застёжке. ДОПУСК ПРЕКРАЩЁН.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.st001",
+     "kind": "ScreenText",
+     "text": "ДОПУСК ПРЕКРАЩЁН",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ДОПУСК ПРЕКРАЩЁН",
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.st001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чёрт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.c001",
+     "kind": "Conditional",
+     "text": "Если Вы рвали руку:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы рвали руку:",
+      "binding": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.c001"
+     }
+    },
+    {
+     "id": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r003",
+     "kind": "Remark",
+     "text": "Она отступает от панели и только тогда смотрит на Вашу повязку: тряпка, затянутая на бегу, уже темнеет. Пальцы Вы разгибаете хуже, чем ей кажется. Она ничего не говорит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r003"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы рвали руку:",
+      "binding": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku.r003"
+     }
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod",
+   "title": "Свернуть в смежный проход",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r001",
+     "kind": "Remark",
+     "text": "Смежная комната — обеззараживание: два тамбура, скамья, шкаф с открытой дверцей. Свет здесь горит аварийный, красный, и по стене висит аптечка. Ирена срывает с неё крышку и достаёт бинт — руку она берёт, не спрашивая.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c001",
+     "kind": "Conditional",
+     "text": "Если Вы рвали руку:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы рвали руку:",
+      "binding": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c001"
+     }
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r002",
+     "kind": "Remark",
+     "text": "Она развязывает трепку, которую затянула на бегу, прижимает к ране влажный компресс из аптечки, обводит бинт дважды и проверяет узел один раз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы рвали руку:",
+      "binding": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r002"
+     }
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я в порядке.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В порядке ты будешь на рынке. Держи руку ниже пояса: кровь на белой повязке видно за весь коридор.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c002",
+     "kind": "Conditional",
+     "text": "Если Вы не рвали руку:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не рвали руку:",
+      "binding": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.c002"
+     }
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r003",
+     "kind": "Remark",
+     "text": "Она прижимает к запястью холодную салфетку — ровно по следу от фиксатора, — держит, считает про себя и убирает руку. Лишних слов нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r003"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не рвали руку:",
+      "binding": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r003"
+     }
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r004",
+     "kind": "Remark",
+     "text": "Пока она возится, за стеной с ударом опускается секционная дверь в конце коридора. Ирена выпрямляется и смотрит на неё.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот и всё. Обход закрыт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.d003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r005",
+     "kind": "Remark",
+     "text": "Панель на опущенной створке всё равно требует идентификатор. Ирена прикладывает браслет с надрезом на застёжке. ДОПУСК ПРЕКРАЩЁН. Она прикладывает его ещё раз — уже без надежды, просто чтобы убедиться, что прочитала верно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.r005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.st001",
+     "kind": "ScreenText",
+     "text": "ДОПУСК ПРЕКРАЩЁН",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "ДОПУСК ПРЕКРАЩЁН",
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod.st001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.imya-kotorogo-net.tupik",
+   "title": "Тупик",
+   "nodes": [
+    {
+     "id": "act1.imya-kotorogo-net.tupik.r001",
+     "kind": "Remark",
+     "text": "Панель не реагирует ни на что, кроме допуска. Ирена бьёт ребром ладони по крышке, потом прижимает её обратно и смотрит на строку ещё раз, хотя меняться ей не с чего.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.r001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "План?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d001"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Был. Зато теперь у нас есть запертая дверь и паршивое настроение в придачу.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.r002",
+     "kind": "Remark",
+     "text": "Сзади — шаги, уже близко.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.r002"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.zhenskii-golos-iz-dinamika",
+      "labelRaw": "ЖЕНСКИЙ ГОЛОС ИЗ ДИНАМИКА",
+      "reveal": "auto",
+      "role": "System"
+     },
+     "text": "Ирена. Вернитесь в сектор. Мы не хотим причинять вам боль.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.r003",
+     "kind": "Remark",
+     "text": "Её называют по имени. Значит, её здесь знают. Значит, она была здесь раньше. Вы смотрите на неё. Она — на дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.r003"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда не стойте между мной и выходом.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.zhenskii-golos",
+      "labelRaw": "ЖЕНСКИЙ ГОЛОС",
+      "reveal": "auto",
+      "role": "System"
+     },
+     "text": "Вы знаете, что это не выход.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d005"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.r004",
+     "kind": "Remark",
+     "text": "Ирена замирает. Вы замечаете.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.r004"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему она сказала \"не выход\"?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d006"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что так дешевле, чем чинить замок. Или потому что любят говорить, будто снаружи хуже.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.d007"
+     ]
+    },
+    {
+     "id": "act1.imya-kotorogo-net.tupik.r005",
+     "kind": "Remark",
+     "text": "Она ударяет прутом по аварийному кожуху — не глядя, рука сама находит нужный. Свет гаснет на участке коридора.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.imya-kotorogo-net.tupik.r005"
+     ]
+    }
+   ]
+  }
+ ]
+}

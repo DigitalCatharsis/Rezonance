@@ -1,0 +1,2997 @@
+{
+ "id": "act1.dver-za-kotoroy-zhdut",
+ "title": "Дверь, за которой ждут",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut",
+   "title": "(scene intro) Дверь, за которой ждут",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r001",
+     "kind": "Remark",
+     "text": "Аннекс 14 стоит в глубине собственного двора, ниже рынка на два уровня, и сверху он выглядит как склад, потому что вывеска выгорела с одной стороны и читается с другой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c001",
+     "kind": "Conditional",
+     "text": "Если Вы шли напролом по журналу маршрута:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы шли напролом по журналу маршрута:",
+      "binding": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c001"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r002",
+     "kind": "Remark",
+     "text": "Во дворе перед входом никого. Ни контейнеров, ни окурка, ни человека с ведром, и от этого двора Вы ждёте чего угодно, кроме тишины. Ирена останавливает Вас у колонны и смотрит на окна.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы шли напролом по журналу маршрута:",
+      "binding": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r002"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c002",
+     "kind": "Conditional",
+     "text": "Если Вы сначала осмотрели техдвор:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы сначала осмотрели техдвор:",
+      "binding": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.c002"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r003",
+     "kind": "Remark",
+     "text": "Вы приходите в тот разрыв между обходами, который Глория угадала у служебной двери: двор пуст, и Вы знаете, что это надолго. Ирена идёт к входной двери не по центру, а вдоль стены, и Вы идёте за ней.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r003"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы сначала осмотрели техдвор:",
+      "binding": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r003"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r004",
+     "kind": "Remark",
+     "text": "Входная дверь приоткрыта. Из-за неё слышен голос — спокойный, поставленный, задающий один и тот же вопрос дважды.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "operator",
+      "labelKey": "name.golos-za-dveryu",
+      "labelRaw": "ГОЛОС ЗА ДВЕРЬЮ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Вам удобно? Скажите, если нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r005",
+     "kind": "Remark",
+     "text": "Ирена поднимает руку — стоп. Глория смотрит на датчик над косяком: маленький, старый, мигает раз в четыре секунды.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Камера не пишет. Она считает. Каждые четыре секунды — отметка присутствия.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И зачем такие сложности?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Экономят трафик. Видеоархивы хранить дорого, а так на пульт уходит всего один бит: чисто в комнате или нет. Если датчик зачастил — значит, пришли гости.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, внутри ловушка. Стоит зайти, и на пульт уйдёт сигнал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r006",
+     "kind": "Remark",
+     "text": "Глория говорит это вполголоса и держит пакет с банками так, чтобы его можно было поставить на землю одним движением. Ирена кивает на датчик и считает до четырёх три раза, чтобы Вы сами увидели ровность мигания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r006"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r007",
+     "kind": "Remark",
+     "text": "Вы толкаете дверь. В приёмной — женщина лет сорока в мятом медицинском кителе без нашивок. Она не вздрагивает. Она дописывает что-то в журнал, кладёт ручку и только потом поднимает глаза. Взгляд у неё тяжелый, сканирующий — так смотрят на безнадежных больных. За её спиной — дверь в процедурную, оттуда дыхание пациента.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r007"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r008",
+     "kind": "Remark",
+     "text": "Рем остаётся на полшага позади Вас. Вы ловите его взгляд раньше, чем Агата успевает заговорить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r008"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "rem",
+      "labelKey": "name.rem",
+      "labelRaw": "РЕМ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не обещай Агате ничего до того, как услышишь, что она просит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d006"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r009",
+     "kind": "Remark",
+     "text": "Вы киваете и повторяете последнюю его фразу — тише, чем хотели, и всё равно слышите себя вслух.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r009"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы что-то сказали?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d007"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет. Просто подумал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d008"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r010",
+     "kind": "Remark",
+     "text": "Агата смотрит на Вас, потом закрывает журнал и переходит к делу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r010"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Приём закрыт три месяца назад. Если вы из проверки — журналы верификации на столе. Если по острой патологии — я не принимаю первичных пациентов.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d009"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r011",
+     "kind": "Remark",
+     "text": "Вы делаете шаг вперед и замечаете у стены сервисный порт: коробка с двумя контактами, рядом бумажная полоска с надписью от руки. Агата перехватывает Ваш взгляд и молча встаёт между Вами и портом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r011"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы ищем того, кто поставил датчик над дверью. И этот порт нам тоже пригодится.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d010"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Внешнее вмешательство прервёт мониторинг. Аппаратура в процедурной выдаст отказ. Чем вы компенсируете риски?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d011"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы пришли, потому что нам сказали, что здесь помогают.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d012"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Здесь купируют патологии и проводят терапию. А за \"помощью\" обращайтесь в министерство милосердия, если найдёте его координаты.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.d013"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r012",
+     "kind": "Remark",
+     "text": "Она произносит название ведомства — как адрес давно закрытой кассы: ни насмешки, ни надежды. Дверь в процедурную за её спиной приоткрывается на ширину ладони и снова закрывается: тот, кто дышит внутри, перевернулся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.scene-intro-dver-za-kotoroy-zhdut.r012"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate",
+   "title": "Первые вопросы к Агате",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o1",
+       "label": "Кто ты?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o2",
+       "label": "Помоги — и мы расскажем, что знаем.",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o3",
+       "label": "Чем ты занималась здесь?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o4",
+       "label": "Что ты можешь сделать с нашими имплантами?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o5",
+       "label": "Нам прислал тебя Сальватор.",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o6",
+       "label": "Ты знаешь слово \"ферма\"?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o7",
+       "label": "Молча показать запястье.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.kto-ty",
+   "title": "«Кто ты?»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.kto-ty.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Агата. Стабилизатор, лицензия приостановлена три месяца назад. Приёма нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.kto-ty.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.kto-ty.r001",
+     "kind": "Remark",
+     "text": "Она аккуратно закрывает журнал, кладёт ручку ровно параллельно краю стола и изучает лица вошедших — всех троих сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.kto-ty.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.kto-ty.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идентификаторов в базе нет, одежда из диагностического блока. Понятно. Вы в бегах.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.kto-ty.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.kto-ty.r002",
+     "kind": "Remark",
+     "text": "Слово «в бегах» она произносит без сочувствия и без страха: как статус в графе, которую она заполняет каждый вторник. Журнал при этом она не открывает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.kto-ty.r002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.kto-ty.r003",
+     "kind": "Remark",
+     "text": "Глория ставит пакет на пол между собой и столом — ровно на то расстояние, с которого обычно начинают разговор с человеком, который может вызвать охрану.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.kto-ty.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem",
+   "title": "«Помоги — и мы расскажем, что знаем.»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Исключено.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты даже не выслушала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я выслушала условие. Вы предлагаете обмен, где вашу сторону нельзя проверить, а мою — можно, причем сразу. Я не заключаю сделки с людьми, которые стоят в моем проходе в чужой больничной робе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А как ты работаешь?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сначала я смотрю на запястье. Потом говорю, какие риски могу купировать, а какие нет. И только если мы договоримся — спрашиваю, откуда вы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.r001",
+     "kind": "Remark",
+     "text": "Ирена разводит руками и садится на ближайший стул, не спрашивая разрешения. Агата это замечает и добавляет одно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У меня есть один пациент. Он не уйдёт, пока я не закончу. Если Вам нужно говорить — говорите, пока я слушаю одну его дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes",
+   "title": "«Чем ты занималась здесь?»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Настраивала импланты, подбирала протоколы, писала отчёты. Обычно в них было сказано, что пациент стал спокойнее и безопаснее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И это было неправдой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Иногда так и было. Формуляры были безупречны. Пациенты действительно становились тише.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.r001",
+     "kind": "Remark",
+     "text": "Она снимает очки, кладёт их дужками вверх и снова надевает — жест человека, который читал эти отчёты больше, чем один раз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И Вы их подписывали?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Подписывала. У меня не было выбора в графе \"согласен\", она предзаполнена.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.r002",
+     "kind": "Remark",
+     "text": "Глория открывает рот, чтобы сказать что-то едкое, и закрывает его. Она смотрит на китель без нашивок дольше, чем нужно, чтобы просто разглядеть ткань.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami",
+   "title": "«Что ты можешь сделать с нашими имплантами?»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нам сказали, что ты можешь отключить отслеживание.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне три месяца как закрыли доступ к контуру. И я не режу нервные связи на верстаке по первой просьбе. Поверните запястье к свету. Покажите браслет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.r001",
+     "kind": "Remark",
+     "text": "Вы показываете. Она не трогает Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Полностью отключить не обещаю. Передачу части данных можно сбить на время. Идентификатор убрать сложнее. Если выдернуть всё сразу, можно повредить нервную связь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, нужна полноценная операция.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А у меня хирургическая практика прекращена.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.r002",
+     "kind": "Remark",
+     "text": "Она говорит это ровно и отступает на шаг, чтобы не стоять над Вами, пока Вы убираете руку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator",
+   "title": "«Нам прислал тебя Сальватор.»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я слышала это имя. Не знаю, кто сейчас им пользуется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r001",
+     "kind": "Remark",
+     "text": "Она не поднимает глаз от журнала, когда произносит имя, и журнал при этом остаётся закрытым.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r002",
+     "kind": "Remark",
+     "text": "Вы называете имя ещё раз, чтобы посмотреть, изменится ли что-то в её лице.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не собираюсь подтверждать незнакомцу свои контакты. Тем более человеку, который пришел с чипом, какого в этой серии вообще быть не должно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r003",
+     "kind": "Remark",
+     "text": "После этого она переводит взгляд на Вашу куртку — ровно на то место, где двойной подкладкой закрыт шов.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma",
+   "title": "«Ты знаешь слово \"ферма\"?»",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r001",
+     "kind": "Remark",
+     "text": "Агата снимает очки. Держит их за дужку, не кладёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знаю, что так называют закрытый объект. Полного назначения не знаю и не стану делать вид, что знаю больше.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты слышала это от пациентов или от коллег?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Источник не назову. Запишете мои слова — и это уже не слух, а показания. Мне это не нужно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r002",
+     "kind": "Remark",
+     "text": "Она возвращает очки на стол дужками к себе. Разговор закрыт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r003",
+     "kind": "Remark",
+     "text": "Дверь в процедурную за её спиной подаёт звук: аппарат внутри меняет ритм. Агата оборачивается, не сказав ни слова, и возвращается к столу быстрее, чем ходят люди, которым некуда спешить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste",
+   "title": "Молча показать запястье",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r001",
+     "kind": "Remark",
+     "text": "Вы не говорите ничего. Поворачиваете запястье к свету — точно как она попросила бы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r002",
+     "kind": "Remark",
+     "text": "Агата смотрит — как на документ, не как на человека. Потом подходит ближе и трогает край браслета — не кожу, только браслет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Контур диагностический. Не городская модификация.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я знаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Откуда?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не помню.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r003",
+     "kind": "Remark",
+     "text": "Она не тратит время на расспросы. Шагает вплотную, почти нарушая границу приличия, и её пальцы — сухие, пахнущие медицинским спиртом — жёстко прощупывают Ваш затылок и бугры за ушами, ища свежие рубцы или гематомы. Вы инстинктивно дёргаетесь назад, но Агата уже перехватывает Вас за подбородок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Цыц!",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r004",
+     "kind": "Remark",
+     "text": "Другой рукой она выхватывает из кармана тяжёлый металлический фонарик. Тонкий луч бьёт прямо в зрачок. Вы жмуритесь, но она держит крепко, ведя огонёк из стороны в сторону. Зрачки сужаются ровно, без задержки. Но в самих глазах нет ни паники, ни попытки судорожно придумать ложь — взгляд кажется абсолютно пустым, лишённым памяти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ретроградная амнезия?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d006"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r005",
+     "kind": "Remark",
+     "text": "Она отступает на шаг. Смотрит на Вас уже не как на беглого — как на случай, который сам пришёл в её приёмную.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Садитесь вон там. Все трое. И ничего руками не трогайте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d007"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Какое трогательное прощупывание. Вам двоим отдельная процедурная случайно не нужна?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.d008"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r006",
+     "kind": "Remark",
+     "text": "Ирена медленно поворачивает голову и смотрит на Глорию в упор — тяжело, хмуро, давая понять, что шутка вообще не к месту. Никто ничего не отвечает. Вы молча садитесь на край кушетки, а Агата уже разворачивается спиной к группе, полностью пропустив чужие слова мимо ушей.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste.r006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika",
+   "title": "Данные передатчика",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r001",
+     "kind": "Remark",
+     "text": "Агата закрывает процедурную, надевает очки для чтения носителей и вставляет чип группы в считыватель терминала. Старый экран долго моргает, открывая системный лог.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.c001",
+     "kind": "Conditional",
+     "text": "Если Вы не показывали ей запястье:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не показывали ей запястье:",
+      "binding": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.c001"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r002",
+     "kind": "Remark",
+     "text": "Прежде чем вставить чип, она сама берёт Вашу руку и поворачивает запястье к свету — один раз, без объяснений и без извинений. Смотрит она ровно столько, сколько нужно, чтобы решить, сажать Вас или выталкивать в дверь. Сажает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы не показывали ей запястье:",
+      "binding": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r002"
+     }
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r003",
+     "kind": "Remark",
+     "text": "Глория садится на корточки у кушетки и держит пакет на коленях, не ставя его на пол. Агата на пакет не смотрит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И что этот хлам пытается прожевать?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ваш чип работает как электронный ключ. Он вытащил из заблокированной базы клиники архивный хвост. Всего одну строку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.arkhivnaya-stroka",
+      "labelRaw": "АРХИВНАЯ СТРОКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "V.V. / ручная сверка / К-9",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И что нам с ней делать?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я перенесу этот код на чистую карту памяти. Вставите её в любой терминал городской сети, вкинете строчку в поисковый индекс — и лог выдаст вам полный скрытый массив данных по этому сектору. Забирайте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r004",
+     "kind": "Remark",
+     "text": "Она выщелкивает дубликат из слота и кладет его на стол экраном вниз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тебе за эту копию ничего не будет?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d006"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Будет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d007"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r005",
+     "kind": "Remark",
+     "text": "Строка в журнале доступа напротив архивной записи пуста: ни отметки о просмотре, ни подписи. Агата закрывает журнал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r006",
+     "kind": "Remark",
+     "text": "Оплату она не берёт и не называет цены: лоток для жетонов на её столе пуст и закрыт сверху листом фанеры. Дубликат она кладёт в чистый конверт и подписывает на нём одну букву.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r006"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что такое V.V? Инициалы?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d008"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не инициалы точно. Смотрите, куда её вбили.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d009"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r007",
+     "kind": "Remark",
+     "text": "Она разворачивает экран к Вам и тычет пальцем в отступ слева, мимо букв.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r007"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значение стоит в графе без заголовка. Системное требование — заполнить ячейку до верификации основного файла. В госпитальных картах так маркируют предварительный статус.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d010"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть бланк заготовили заранее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d011"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я говорю, как устроена форма. Кто её заполнял — не ко мне вопрос.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d012"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Но на бланке даже временной метки нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d013"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Именно. Таймштамп пустой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d014"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что такое К-9?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d015"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Производственный сектор. Одиннадцать дней назад там была крупная авария. Все медицинские карты закрыли и засекретили быстрее, чем семьи успели задать вопросы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.d016"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r008",
+     "kind": "Remark",
+     "text": "Ирена и Вы не смотрите друг на друга. Глория смотрит на обоих.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r008"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r009",
+     "kind": "Remark",
+     "text": "За дверью процедурной меняет ритм аппарат. Агата кладёт ладонь на косяк и держит её там, пока ритм не выровняется. Всё это время она молчит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.r009"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o1",
+       "label": "Идём дальше. Что в этом здании?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o2",
+       "label": "Почему ты осталась здесь, если приём окончен?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o3",
+       "label": "Что значит \"ручная сверка\"?",
+       "branch": ""
+      },
+      {
+       "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o4",
+       "label": "Можно забрать носитель?",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii",
+   "title": "Идём дальше. Что в этом здании?",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Приёмная, процедурная, материальная и архивный шкаф, к которому у меня нет допуска. Плюс один пациент, который пришёл без направления и которого я не могу выставить на улицу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Наши чипы фонят. Каков радиус обнаружения?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Здесь старый ретранслятор. Сигнал сильно рассеивается. Но при экспозиции более часа система зафиксирует аномалию.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.r001",
+     "kind": "Remark",
+     "text": "Ирена поднимает руку и показывает ей пустой ладонью: час. Больше она ничего не объясняет и разворачивает карту на колене.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.r002",
+     "kind": "Remark",
+     "text": "Глория за это время успевает пройти до материальной двери и вернуться. Дверь заперта изнутри на тот же тип замка, что был на складской, и она молча показывает Ирене два пальца.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas",
+   "title": "Почему ты осталась",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что он приходит по вторникам. Приём окончен, а он приходит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И что ты делаешь?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В рамках доступного без медикаментозной базы. Обработка швов, симптоматическая помощь, направления к профильным специалистам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Бесплатно?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У меня нет лицензии брать деньги. И нет желания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.d005"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.r001",
+     "kind": "Remark",
+     "text": "Тот, кто дышит за дверью, кашляет один раз — коротко, в сторону, так кашляют люди, которых учили не мешать приёмной.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.n001",
+     "kind": "Narration",
+     "text": "Агата кладёт два пальца на край стола и не убирает их, пока за дверью не становится ровно. Тогда она поворачивается к группе обратно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas.n001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka",
+   "title": "Что значит «ручная сверка»?",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Исключение машинного алгоритма. Автоматика сопоставляет миллионы кодов и упускает единичные девиации. Человек проверяет двадцать строк и находит патологию. Ручной контроль назначают, когда системе не верят.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.r001",
+     "kind": "Remark",
+     "text": "Она произносит это тем же голосом, которым читала формуляры, и оставляет фразу висеть в приёмной: ручной контроль значит, что кто-то сидел перед этой строкой и подтверждал её своей рукой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.r002",
+     "kind": "Remark",
+     "text": "Ирена смотрит на конверт с дубликатом. Она не спрашивает, чья рука стоит за словом «сверка», но пальцем проводит по краю стола ровно до того места, где лежал чип.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel",
+   "title": "Можно забрать носитель?",
+   "nodes": [
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он уже ваш. Это дубликат, архив не нарушен.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Зачем переворачивать чип?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что у меня в приёмной сидят трое незнакомых людей, и один из них уже дважды посмотрел на мой архивный шкаф.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d003"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.r001",
+     "kind": "Remark",
+     "text": "Глория отходит от шкафа на полшага. Она не смотрела дважды. Но спорить не стала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.r001"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.r002",
+     "kind": "Remark",
+     "text": "Конверт Агата отдаёт Вам, а не Ирене, и делает это так, чтобы Вы взяли его двумя руками. Внутри карта памяти лежит в бумажной обёртке от другого терминала: она переиспользует конверты, и у неё их почти не осталось.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.r002"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Порядок такой: мы выходим и не оглядываемся. Ни один из нас не знает, как ведёт себя ретранслятор через час.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d004"
+     ]
+    },
+    {
+     "id": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Час. И выйдите так, чтобы двор был пуст: у меня по вторникам бывает один посетитель, и его уже приняли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel.d005"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": false
+       "cue": "amb_street-traffic"
       },
       {
        "at": "start",
@@ -619,44 +618,17 @@
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o1",
        "label": "Идём по журналу маршрута. Запреты — чужие секреты, а нам нужна клиника.",
-       "goto": {
-        "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.idem-po-zhurnalu-marshruta",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o1",
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001",
-        "menu.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001.resume"
-       ]
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.idem-po-zhurnalu-marshruta"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o2",
        "label": "Сначала техдвор. Проверим, кто следит за входом.",
-       "goto": {
-        "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-tekhdvor",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o2",
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001",
-        "menu.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001.resume"
-       ]
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-tekhdvor"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o3",
        "label": "Кто писал этот журнал?",
-       "goto": {
-        "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o3",
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001",
-        "menu.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001.resume"
-       ]
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal"
       }
      ]
     }
@@ -1386,30 +1358,12 @@
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o1",
        "label": "Всё-таки идти по журналу маршрута.",
-       "goto": {
-        "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.vse-taki-idti-po-zhurnalu-marshruta",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o1",
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001",
-        "menu.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001.resume"
-       ]
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.vse-taki-idti-po-zhurnalu-marshruta"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o2",
        "label": "Сначала посмотреть техдвор.",
-       "goto": {
-        "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-posmotret-tekhdvor",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o2",
-        "chosen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001",
-        "menu.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001.resume"
-       ]
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-posmotret-tekhdvor"
       }
      ]
     }
@@ -1495,18 +1449,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-posmotret-tekhdvor.r002"
      ]

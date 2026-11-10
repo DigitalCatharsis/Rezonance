@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
-       "cue": "mus_irena_thread",
-       "stop": false
+       "cue": "mus_irena_thread"
       }
      ],
      "stateWrites": [
@@ -496,44 +494,17 @@
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o1",
        "label": "Почему ты всё-таки вернулась за мной?",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.intro.m001-o1",
-        "chosen.act1.imya-kotorogo-net.intro.m001",
-        "menu.act1.imya-kotorogo-net.intro.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy"
       },
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o2",
        "label": "Что означают индикаторы?",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.chto-oznachayut-indikatory",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.intro.m001-o2",
-        "chosen.act1.imya-kotorogo-net.intro.m001",
-        "menu.act1.imya-kotorogo-net.intro.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.chto-oznachayut-indikatory"
       },
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o3",
        "label": "Идти дальше.",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.idti-dalshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.intro.m001-o3",
-        "chosen.act1.imya-kotorogo-net.intro.m001",
-        "menu.act1.imya-kotorogo-net.intro.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.idti-dalshe"
       }
      ]
     }
@@ -1032,30 +1003,12 @@
       {
        "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o1",
        "label": "Оставить руку и не спрашивать.",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o1",
-        "chosen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001",
-        "menu.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat"
       },
       {
        "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o2",
        "label": "Спросить, что значит красное.",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o2",
-        "chosen.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001",
-        "menu.act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe"
       }
      ]
     }
@@ -1295,30 +1248,12 @@
       {
        "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o1",
        "label": "Идти прямо, под опускающуюся створку.",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.idti-dalshe.m001-o1",
-        "chosen.act1.imya-kotorogo-net.idti-dalshe.m001",
-        "menu.act1.imya-kotorogo-net.idti-dalshe.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku"
       },
       {
        "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o2",
        "label": "Свернуть в смежный проход.",
-       "goto": {
-        "branch": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-kotorogo-net.idti-dalshe.m001-o2",
-        "chosen.act1.imya-kotorogo-net.idti-dalshe.m001",
-        "menu.act1.imya-kotorogo-net.idti-dalshe.m001.resume"
-       ]
+       "branch": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod"
       }
      ]
     }
@@ -1998,16 +1933,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_irena_thread",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_impact_metal"

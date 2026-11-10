@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": false
+       "cue": "amb_drip-metal"
       }
      ],
      "stateWrites": [
@@ -554,72 +553,27 @@
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o1",
        "label": "Что ты почувствовала, когда вцепилась в банку?",
-       "goto": {
-        "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o1",
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001",
-        "menu.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001.resume"
-       ]
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku"
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o2",
        "label": "Ты хотела ударить её?",
-       "goto": {
-        "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o2",
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001",
-        "menu.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001.resume"
-       ]
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee"
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o3",
        "label": "Почему вы не доверяете друг другу?",
-       "goto": {
-        "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o3",
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001",
-        "menu.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001.resume"
-       ]
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu"
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o4",
        "label": "Сколько у нас времени?",
-       "goto": {
-        "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o4",
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001",
-        "menu.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001.resume"
-       ]
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni"
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o5",
        "label": "Найти внешний выход.",
-       "goto": {
-        "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o5",
-        "chosen.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001",
-        "menu.act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001.resume"
-       ]
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod"
       }
      ]
     }
@@ -1340,18 +1294,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d007"
      ]

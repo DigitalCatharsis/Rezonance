@@ -30,8 +30,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       }
      ],
      "stateWrites": [
@@ -912,72 +911,27 @@
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o1",
        "label": "Ты знал, кто мы?",
-       "goto": {
-        "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o1",
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001",
-        "menu.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001.resume"
-       ]
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my"
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o2",
        "label": "Почему сказал, что брони не было?",
-       "goto": {
-        "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o2",
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001",
-        "menu.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001.resume"
-       ]
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo"
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o3",
        "label": "Кто тебе платит?",
-       "goto": {
-        "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o3",
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001",
-        "menu.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001.resume"
-       ]
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit"
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o4",
        "label": "Ты можешь дать нам выход?",
-       "goto": {
-        "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o4",
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001",
-        "menu.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001.resume"
-       ]
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod"
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o5",
        "label": "Уйти через грузовой коридор, не спрашивая.",
-       "goto": {
-        "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o5",
-        "chosen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001",
-        "menu.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001.resume"
-       ]
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya"
       }
      ]
     }
@@ -2661,16 +2615,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_door_heavy"

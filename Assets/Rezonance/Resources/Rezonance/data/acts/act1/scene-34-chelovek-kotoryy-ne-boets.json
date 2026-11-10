@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_yard-distant",
-       "stop": false
+       "cue": "amb_yard-distant"
       },
       {
        "at": "start",
@@ -326,72 +325,27 @@
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o1",
        "label": "Ты не боишься, что снова начнёшь делать то же самое?",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o1",
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
-        "menu.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o2",
        "label": "Почему ты не пошла к властям и не рассказала всё?",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o2",
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
-        "menu.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o3",
        "label": "Что будет, если ты отключишь имплант человека и он пострадает?",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o3",
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
-        "menu.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o4",
        "label": "Ты можешь научить меня отключать импланты?",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o4",
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
-        "menu.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o5",
        "label": "Уйти из клиники.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o5",
-        "chosen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
-        "menu.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki"
       }
      ]
     }
@@ -1006,18 +960,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_yard-distant",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.d001"
      ]

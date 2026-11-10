@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": false
+       "cue": "amb_street-traffic"
       },
       {
        "at": "start",
-       "cue": "mus_workshop_motif",
-       "stop": false
+       "cue": "mus_workshop_motif"
       },
       {
        "at": "start",
@@ -2816,18 +2814,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_workshop_motif",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.kanifol.intro.d088"
      ]

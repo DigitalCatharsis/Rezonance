@@ -39,11 +39,15 @@ const opt = (name, dflt) => {
 if (flag('help')) {
   console.log([
     'node Tools/vn_act_build.cjs [--act act1] [--from-v1|--from-readable] [--source <md>] [--out <dir>]',
-    '                            [--no-index] [--no-report] [--quiet]',
+    '                            [--stage <файл>] [--no-stage] [--no-index] [--no-report] [--quiet]',
     '',
     'Собирает акт в формат v2. Походный режим: --from-v1, если есть v1-json, иначе --from-readable.',
     '--source перебивает читаемый markdown (для --from-readable), --out — куда писать (по умолчанию',
     'Assets/Rezonance/Resources/Rezonance/data/acts).',
+    '',
+    'Сайдкар режиссуры (§17) по умолчанию читается из Assets/Rezonance/Data/<act>.stage.json: всё, что в',
+    'нём написано, сборка применяет поверх правила движка и приносит в отчёт отдельным разделом.',
+    '--no-stage собирает без него (так делают скелет: id без человеческих решений).',
   ].join('\n'));
   process.exit(0);
 }
@@ -124,6 +128,7 @@ function unityList(file, key) {
 
 // JSON с фиксированным порядком ключей и LF: детерминизм важнее красоты.
 function dump(obj) { return JSON.stringify(obj, null, 1) + '\n'; }
+function rel(file) { return String(file).replace(P.ROOT + '/', '').replace(/\\/g, '/'); }
 function writeFile(file, text) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text, { encoding: 'utf8' });
@@ -190,12 +195,14 @@ function sfxFromText(text) {
 // REVEAL-NO-MEETING). Молча такие вещи не переносятся.
 const REVEAL_EVIDENCE = [
   {
-    id: 'devushka', label: 'ДЕВУШКА',
+    id: 'devushka', label: 'ДЕВУШКА', labelsExtra: ['НЕИЗВЕСТНАЯ'],
     quotes: [
       'V9:2511 «Голос чуть хриплый. Вы узнаёте его сразу: он звучал в белой комнате.»',
       'V9:216 «Связь обрывается. Голос женский, незнакомый, без возраста. Вы не успеваете ничего спросить.»',
     ],
-    note: '29 реплик в сцене «Канифоль»; за глаза её называют «девушка» и «незнакомка» (V9:318, V9:2671), имени акт не даёт.',
+    note: '29 реплик в сцене «Канифоль»; за глаза её называют «девушка» и «незнакомка» (V9:318, V9:2671), имени акт не даёт. ' +
+      'Плашка «НЕИЗВЕСТНАЯ» (V9:214) ведёт к тому же голосу — это тот же голос, что в белой комнате (V9:216 ↔ V9:2511), ' +
+      'поэтому она внесена в алиасы и ведёт канонический голос, а не нового персонажа.',
   },
   {
     id: 'vtoroy-golos', label: 'ВТОРОЙ ГОЛОС',
@@ -222,8 +229,8 @@ const versionLabel = (sourceName.match(/_(V\d+)\./i) || [, ''])[1];
 
 let model;
 let staging = null;   // постановочный документ (только --from-v1)
-if (MODE === 'v1') model = buildFromV1();
-else model = buildFromReadable(mdText, ACT_ID);
+// диспетч режимов стоит ниже, после обеих функций разбора: const-таблицы sections 7 должны быть
+// инициализированы до вызова.
 
 function buildFromV1() {
   if (!fs.existsSync(P.ACT_JSON)) die('--from-v1: нет ' + P.ACT_JSON);
@@ -338,9 +345,18 @@ function buildFromReadable(text, actId) {
     sc.branches.push(b);
     return b;
   };
+  // ветка для контента до первого заголовка ветки: ровно то же имя, что даёт импортёр
+  // (VNMarkdownParser.cs: IntroSlug = "intro", при коллизии intro-2, intro-3 …)
+  const newIntroBranch = (sc, srcLine) => {
+    let slug = 'intro', suffix = 2;
+    while (sc.branches.some((b) => b.id === sc.id + '.' + slug)) { slug = 'intro-' + suffix; suffix++; }
+    const b = { id: sc.id + '.' + slug, title: '(scene intro) ' + sc.title, srcLine, nodes: [], __index: sc.branches.length };
+    sc.branches.push(b);
+    return b;
+  };
   const pushNode = (kindWord, srcLine, extra) => {
     if (!scene) return;
-    if (!branch) branch = newBranch(scene, '(scene intro) ' + scene.title, srcLine);
+    if (!branch) branch = newIntroBranch(scene, srcLine);
     const n = Object.assign({
       id: nodeId(kindWord, branch.id), kind: kindWord, v1Kind: 0, speakerLabel: '', speakerRole: '',
       text: '', deliverySrc: '', srcLine, conditionRaw: '', conditionExpr: '', options: [],
@@ -410,7 +426,7 @@ function buildFromReadable(text, actId) {
     }
     if (/^\*\*(.+):\*\*$/.test(s)) {
       closeMenu(); closeConditional();
-      if (!branch) branch = newBranch(scene, '(scene intro) ' + scene.title, ln);
+      if (!branch) branch = newIntroBranch(scene, ln);
       const prompt = s.slice(2, -3).trim();
       const kindName = 'Menu';
       const key = branch.id + '|' + kindName;
@@ -469,10 +485,25 @@ function buildFromReadable(text, actId) {
     pushNode('Narration', ln, { text: buf });
   }
   closeMenu();
-  // глоссарий читаемой версии: "- Термин: определение" в хвосте после заголовка с «Глоссарий»
+  // глоссарий читаемой версии: блок «# Глоссарий», строки вида **Термин** — определение
   const glossary = [];
+  let inGloss = false;
+  for (const line of lines) {
+    const t = line.trim();
+    if (/^# /.test(t)) { inGloss = /[Гг]лоссар/.test(t); continue; }
+    if (!inGloss) continue;
+    const m = t.match(/^\*\*([^*]+)\*\*\s*[-—]\s*(.+)$/);
+    if (!m) continue;
+    const term = m[1].trim();
+    glossary.push({ id: 'gl.' + slugOf(term), term, definition: m[2].trim().replace(/`/g, '') });
+  }
   return { actId, scenes, glossary, fromV1: false };
 }
+
+// ─────────────────────────────────────────────────────────────
+// 7b. Диспетч: тот же промежуточный модельный каркас на обоих входах
+// ─────────────────────────────────────────────────────────────
+model = MODE === 'v1' ? buildFromV1() : buildFromReadable(mdText, ACT_ID);
 
 // ─────────────────────────────────────────────────────────────
 // 8. Реестры и обогащение
@@ -510,7 +541,10 @@ function decodeYaml(s) {
 
 // анонимные канонические id, которые вводит этот сборщик (см. REVEAL_EVIDENCE)
 const ANONYMOUS = new Map();
-for (const r of REVEAL_EVIDENCE) ANONYMOUS.set(r.label, r.id);
+for (const r of REVEAL_EVIDENCE) {
+  ANONYMOUS.set(r.label, r.id);
+  for (const extra of r.labelsExtra || []) ANONYMOUS.set(extra, r.id);
+}
 
 function resolveVoice(label) {
   if (!label) return '';
@@ -533,6 +567,11 @@ function findByDocLabel(label) {
 // ── локации и фоны ──
 const locations = new Map();      // locId -> registry entry
 const backdropToLoc = new Map();  // backdropKey -> locId
+// Реестр эффектов акта. Источник текста и постановочный документ не дают ни одного fx (проверено
+// счётчиками слов «помех/глитч/виньет/зерно/дрож/ряб/строб» по всему DOC: 0), поэтому сюда fx
+// приносит только сайдкар — и то лишь как ссылку на уже объявленный ключ, а не как выдумку (§10).
+const effects = new Map();        // fxId -> registry entry
+const PROV = new Map();           // nodeId -> откуда взялось значение (§17 п.2: кто победил, должно быть видно)
 function registerLocation(id, backdropKey, ambience) {
   if (!id || !backdropKey) return id;
   if (!locations.has(id)) locations.set(id, { id, backdropKey, ambience: ambience ? [ambience] : [], defaultFx: [] });
@@ -553,17 +592,16 @@ function registerCue(id, bus, note, loop) {
   if (!id) return;
   if (!audioCues.has(id)) {
     audioCues.set(id, {
-      id, bus, resource: resourceKeyOf(id, bus),
+      id, bus, resource: resourceKeyOf(id),
+      defaultVolume: 1,
       loop: loop === undefined ? (bus === 'Music' || bus === 'Ambience') : !!loop,
       note: note || '',
     });
   } else if (note && !audioCues.get(id).note) audioCues.get(id).note = note;
 }
-function resourceKeyOf(id, bus) {
-  const dir = bus === 'Sfx' ? 'sfx' : bus === 'Music' ? 'music' : bus === 'Ambience' ? 'ambience' : 'voice';
-  const bare = id.replace(/^(sfx|amb|mus|vo|vr)_/, '');
-  return dir + '/' + bare.replace(/_/g, '-');
-}
+// Ключ ресурса = имя клипа внутри папки шины: Rezonance/audio/<bus>/<resource> (AssetLibrary.PathFor).
+// Это имя, а не путь: ни слэшей, ни расширения, ни «Assets/» (§10).
+function resourceKeyOf(id) { return id; }
 if (staging) {
   for (const [cue, note] of Object.entries(staging.music.cues || {})) registerCue(cue, 'Music', note, true);
   for (const l of Object.values(staging.locations)) registerCue(l.amb, 'Ambience', 'эмбиент локации «' + l.ru + '»', true);
@@ -585,13 +623,14 @@ const usedChars = new Map();
 const stats = {
   nodes: 0, lines: 0, withFace: 0, inheritFace: 0, hideAllFace: 0, backdropExplicit: 0, backdropInherit: 0,
   sfxCues: 0, silentNodes: 0, silentSpoken: 0, fx: 0, conditions: 0, unboundConditions: 0,
-  voiceEmpty: 0, stateWrites: 0,
+  voiceEmpty: 0, stateWrites: 0, menuOptions: 0,
 };
 
 function buildNode(n, scene) {
   const dn = n.doc;
   const st = (dn && dn.stage) || {};
   const out = { id: n.id, kind: n.kind };
+  const prov = {};
 
   // — speaker (голос/метка/reveal) —
   if (n.kind === 'Line') {
@@ -618,6 +657,7 @@ function buildNode(n, scene) {
     const e = (st.portraits[0].emotionId || '').trim();
     if (e && EMOTION_SET.has(e)) out.delivery = e;
   }
+  prov.emotionFromText = !!authored;
 
   // — face —
   const visible = (st.portraits || []).filter((p) => p.visible !== false);
@@ -634,6 +674,9 @@ function buildNode(n, scene) {
       mode: FACE_MODES.includes(mode) ? mode : 'set',
       portrait: p.assetKey || p.fallbackKey || '',
     };
+    // лицо, выбранное по авторской пометке в тексте, — решение автора; «бриф говорящего» и «базовое
+    // лицо персонажа» — решение правила, и сайдкар вправе его поправить (§17 п.2).
+    prov.faceEmotionFromText = /авторская пометка/.test(p.emotionBasis || '');
     stats.withFace++;
   } else {
     out.face = { emotion: '', slot: 'auto', mode: 'inherit', portrait: '' };
@@ -643,26 +686,31 @@ function buildNode(n, scene) {
   // — backdrop —
   const sceneBack = sceneDocBackdrop(n);
   const back = st.backdropKey || '';
+  // Вариант состояния места, помеченный в читаемом тексте, — решение автора (§17 п.2: источник сильнее
+  // сайдкара). Всё остальное выведено правилом из локации сцены и поправимо режиссурой.
+  prov.backdrop = !!(n.docScene && n.docScene.location && n.docScene.location.variantSource === 'authorial');
   if (!back || back === sceneBack) { out.backdrop = 'inherit'; stats.backdropInherit++; }
   else {
-    out.backdrop = back;
-    stats.backdropExplicit++;
-    // вариант состояния локации — тоже локация реестра (§10: только ключи)
+    // вариант состояния локации — тоже локация реестра (§10: только ключи реестра, фон по loc.id)
     const base = staging ? findLocationByBackdrop(back) : null;
     if (base) {
       const variant = st.variant || '';
-      registerLocation(variant ? 'loc.' + base.locId + '-' + variant : 'loc.' + back.replace(/^bg_/, ''),
-        back, (staging.locations[base.locId] || {}).amb || '');
+      const locId = variant ? 'loc.' + base.locId + '-' + slugOf(variant) : 'loc.' + back.replace(/^bg_/, '');
+      registerLocation(locId, back, (staging.locations[base.locId] || {}).amb || '');
+      out.backdrop = locId;
     } else {
+      out.backdrop = back;
       problems.push('фон ' + back + ' узла ' + n.id + ' не выведен ни из одной локации — ключ в реестр не внесён');
     }
+    stats.backdropExplicit++;
   }
 
   // — fx: только из замечаний постановочного документа. В Акте I таких замечаний нет ни одного —
   //    проверено счётчиками слов «помех/глитч/виньет/зерно/дрож/ряб/строб» по всему DOC: 0.
   out.fx = [];
 
-  // — sfx[] с at —
+  // — sfx[] с at. Формат v2 знает только старт кью на строке (§4: at|index|cue|volume), поэтому
+  //    ambience/music с action=stop в файл не переносятся — они считаются в отчёте. —
   const cues = [];
   if (dn) {
     const proven = new Set(sfxFromText(out.text).map((r) => r.cue));
@@ -674,8 +722,9 @@ function buildNode(n, scene) {
         cues.push({ at: 'start', cue: a.cue });
         registerCue(a.cue, 'Sfx', CUE_NOTES[a.cue] || '', false);
       } else if (a.bus === 'Ambience' || a.bus === 'Music') {
-        cues.push({ at: 'start', cue: a.cue, stop: a.action === 'stop' });
-        registerCue(a.cue, a.bus, '', a.action !== 'stop');
+        if (a.action === 'stop') { stats.audioStopsDropped = (stats.audioStopsDropped || 0) + 1; continue; }
+        cues.push({ at: 'start', cue: a.cue });
+        registerCue(a.cue, a.bus, '', true);
       }
     }
   } else {
@@ -713,20 +762,22 @@ function buildNode(n, scene) {
   }
 
   // — goto / options —
+  // §4 не описывает, как выглядит пункт меню, поэтому форма взята ровно та, которую читает рантайм
+  // (VNOptionV2: id | label | branch | returnsToMenu). chosen.<option> и menu.<id>.resume движок пишет
+  // сам (§9), поэтому перечислять их в файле не нужно.
   if (n.kind === 'Menu') {
     out.goto = { branch: '', menu: '', resume: n.resumeBranchId || ((dn && dn.menu && dn.menu.resumeBranchId) || '') };
     const docOpts = (dn && dn.menu && dn.menu.options) || [];
     out.options = (n.options || []).map((o) => {
       const d = docOpts.find((x) => x.id === o.id) || docOpts.find((x) => (x.label || '').trim() === (o.label || '').trim());
-      const target = (d && d.targetBranchId) || o.targetBranchId || '';
-      const oo = { id: o.id, label: o.label, goto: { branch: target, menu: '', resume: '' } };
-      const engineWrites = d ? (d.stateWrites || []).filter((w) => w.engine).map((w) => w.key) : ['chosen.' + o.id];
-      if (engineWrites.length) oo.stateWrites = engineWrites;
+      const oo = { id: o.id, label: o.label, branch: (d && d.targetBranchId) || o.targetBranchId || '' };
       if (d && d.returnsToMenu) oo.returnsToMenu = true;
       return oo;
     });
+    stats.menuOptions += out.options.length;
   }
 
+  PROV.set(n.id, prov);
   return out;
 }
 
@@ -752,9 +803,9 @@ function overlayMiniGameId(n) {
 function buildScene(s) {
   const file = 'scene-' + String(s.order).padStart(2, '0') + '-' + s.id.split('.').slice(1).join('.') + '.json';
   const locId = sceneLocationId(s);
-  const opening = s.doc && s.doc.location ? [] : [];
+  // открывающих эффектов у Akt I нет: постановочный документ не даёт ни одного замечания про fx (§14 E-FX-NOSUCH)
   const out = {
-    id: s.id, title: s.title, location: locId, openingFx: opening,
+    id: s.id, title: s.title, location: locId, openingFx: [],
     branches: s.branches.map((b) => ({
       id: b.id, title: b.title,
       nodes: b.nodes.map((n) => { const o = buildNode(n, s); stats.nodes++; if (o.kind === 'Line') stats.lines++; return o; }),
@@ -784,6 +835,7 @@ const builtScenes = model.scenes.map(buildScene);
 const characters = [];
 function pushCharacter(id, o) { if (!characters.some((c) => c.id === id)) characters.push(Object.assign({ id }, o)); }
 
+const SLOT_NUM = { None: 0, FarLeft: 1, Left: 2, Center: 3, Right: 4, FarRight: 5 };
 const docChars = staging ? staging.characters : {};
 for (const [id, c] of Object.entries(docChars)) {
   const r = rosterById.get(id);
@@ -792,7 +844,8 @@ for (const [id, c] of Object.entries(docChars)) {
     nameKey: (r && r.nameKey) || (mapByLabel.get(c.label) || {}).nameKey || 'name.' + slugOf(c.label),
     voiceKey: r ? id : id,
     labels,
-    slot: r ? r.slot : (c.slot || 'None'),
+    // slot — число (VNCharacterV2.slot читаёт int; §3 тоже пишет числом)
+    slot: SLOT_NUM[r ? r.slot : (c.slot || 'None')] || 0,
     faceRule: 'por_{id}_{emotion}',
   });
 }
@@ -800,15 +853,19 @@ for (const [id, r] of rosterById) {
   if (characters.some((c) => c.id === id)) continue;
   pushCharacter(id, {
     nameKey: r.nameKey || 'name.' + id, voiceKey: id, labels: r.labels,
-    slot: r.slot, faceRule: 'por_{id}_{emotion}',
+    slot: SLOT_NUM[r.slot] || 0, faceRule: 'por_{id}_{emotion}',
   });
 }
 // метки без канонического id (§11.2: «в файле есть, в ассете нет» — движок играет дефолтами из файла)
-for (const [label, id] of ANONYMOUS) {
+for (const ev of REVEAL_EVIDENCE) {
+  const id = ev.id;
   if (characters.some((c) => c.id === id)) continue;
   pushCharacter(id, {
-    nameKey: (mapByLabel.get(label) || {}).nameKey || 'name.' + slugOf(label),
-    voiceKey: '', labels: [label], slot: 'None', faceRule: 'por_{id}_{emotion}',
+    nameKey: (mapByLabel.get(ev.label) || {}).nameKey || 'name.' + slugOf(ev.label),
+    voiceKey: '', labels: unique([ev.label, ...(ev.labelsExtra || [])]),
+    // портретного правила нет: у анонимного голоса в Акте I нет тела в кадре,
+    // а «silhouette» (§6.3) рисуется процедурно и не требует арта.
+    slot: 0, faceRule: '',
   });
 }
 
@@ -840,7 +897,7 @@ function attachReveal(charId, beforeLabel, afterId, match, note) {
   if (debut && mostFrequent) {
     attachReveal('operator', mostFrequent.l, debut.id, 'nodeReached',
       'Плашка «' + mostFrequent.l + '» ( aliases ростера: ' + labels.join(', ') + '). Канонической плашки «ОПЕРАТОР» в Акте I нет: ' +
-      'слово встречается только в чужих репликах (V9:2886, V9:7118, V9:8415) — после первого узла за стеклом nothing не меняется.');
+      'после первого узла за стеклом в Акте I не меняется ничего: канонической плашки «ОПЕРАТОР» нет.');
   }
 }
 // (2)–(3) анонимные голоса из REVEAL_EVIDENCE
@@ -866,6 +923,227 @@ for (const ev of REVEAL_EVIDENCE) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 10.5. Сайдкар режиссуры (§17): руки в одном файле на акт
+// ─────────────────────────────────────────────────────────────
+// Акт-файлы — продукт сборки, поэтому всё, что решил человек, приходит отсюда. Порядок слияния (§17 п.2
+// в редакции этого круга): значение, выведенное из ТЕКСТА автора, — сильнее сайдкара; всё, что стоит в
+// акте только потому, что так сработало правило генератора или постановочный документ, — сайдкар
+// перебивает и записывает в отчёт, что именно он перебил. Молча ничего не заменяется.
+const STAGE_FILE = flag('no-stage') ? '' : (opt('stage', '') || path.join(P.DATA, ACT_ID + '.stage.json'));
+const stageLines = [];   // что применили
+const stageSkipped = []; // что не применили и почему
+const stageText = [];    // правки текста: их в сайдкаре не бывает
+let stageStates = [];
+let stageInfo = STAGE_FILE ? rel(STAGE_FILE) : 'выключен (--no-stage)';
+
+function provOf(id) { return PROV.get(id) || {}; }
+
+function stageSlotFace(node, face, where) {
+  const p = provOf(node.id);
+  const cur = node.face || {};
+  if (p.faceEmotionFromText && face.emotion && face.emotion !== cur.emotion) {
+    stageSkipped.push(where + ': эмоцию узла дал сам текст, сайдкар её не перебивает (§17 п.2)');
+    const rest = Object.assign({}, face);
+    delete rest.emotion;
+    face = rest;
+  }
+  const next = Object.assign({}, cur);
+  let touched = false;
+  for (const k of ['emotion', 'slot', 'portrait']) {
+    if (face[k] === undefined || face[k] === '') continue;
+    if (next[k] !== face[k]) touched = true;
+    next[k] = face[k];
+  }
+  if (face.mode) { if (next.mode !== face.mode) touched = true; next.mode = face.mode; }
+  if (!touched) return false;
+  if (next.emotion || next.portrait) next.mode = next.mode === 'inherit' ? 'set' : (next.mode || 'set');
+  node.face = next;
+  return true;
+}
+
+function stageSlotBackdrop(node, value, where) {
+  if (!value) return false;
+  if (node.backdrop === value) return false;
+  if (!locations.has(value)) {
+    stageSkipped.push(where + ': backdrop ' + value + ' нет в реестре локаций — фон не проставлен');
+    return false;
+  }
+  const was = node.backdrop || '';
+  if (was !== 'inherit' && provOf(node.id).backdrop) {
+    stageSkipped.push(where + ': вариант места написан в тексте, сайдкар его не перебивает (§17 п.2)');
+    return false;
+  }
+  node.backdrop = value;
+  if (was && was !== 'inherit') stageSkipped.push(where + ': фон стоял по постановочному документу (' + was + '), сайдкар поставил ' + value);
+  return true;
+}
+
+function stageSlotSfx(node, cues, where) {
+  if (!cues || !cues.length) return false;
+  const was = (node.sfx || []).map((c) => c.cue).join(',');
+  for (const c of cues) if (c && c.cue) registerCue(c.cue, c.bus || 'Sfx', 'из сайдкара режиссуры', false);
+  node.sfx = cues.map((c) => ({ at: c.at || 'start', cue: c.cue }));
+  if (was) stageSkipped.push(where + ': звук строки выводился из текста (' + was + '), сайдкар поставил свой');
+  return true;
+}
+
+function stageSlotFx(node, keys, where) {
+  if (!keys || !keys.length) return false;
+  const known = keys.filter((k) => effects.has(k));
+  for (const k of keys) if (!effects.has(k)) stageSkipped.push(where + ': fx ' + k + ' не объявлен в effects — ни узел, ни сцена его не получат');
+  if (!known.length) return false;
+  node.fx = known.slice();
+  return true;
+}
+
+function stageSlotWrites(node, writes) {
+  if (!writes || !writes.length) return false;
+  const set = new Set(node.stateWrites || []);
+  let changed = false;
+  for (const w of writes) if (!set.has(w)) { set.add(w); changed = true; }
+  if (changed) node.stateWrites = [...set];
+  return changed;
+}
+
+if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
+  let stage;
+  const raw = fs.readFileSync(STAGE_FILE, 'utf8');
+  try { stage = JSON.parse(raw); } catch (e) { die('E-STAGE-FORMAT: ' + STAGE_FILE + ' не читается как JSON: ' + e.message); }
+  if (stage.format !== 'rezonance.stage/1') die('E-STAGE-FORMAT: format = ' + stage.format + ', ожидался rezonance.stage/1');
+  if (stage.act && stage.act !== ACT_ID) die('E-STAGE-FORMAT: сайдкар объявил акт ' + stage.act + ', а собирается ' + ACT_ID);
+
+  const byNode = new Map();
+  const byBranch = new Map();
+  const byScene = new Map();
+  const byOption = new Map();
+  for (const s of builtScenes) {
+    byScene.set(s.json.id, s.json);
+    for (const br of s.json.branches) {
+      byBranch.set(br.id, br);
+      for (const nd of br.nodes) {
+        byNode.set(nd.id, nd);
+        for (const o of nd.options || []) byOption.set(o.id, o);
+      }
+    }
+  }
+
+  stageStates = (stage.states || []).slice().sort((a, b) => (a.id < b.id ? -1 : 1));
+  // Реестр эффектов акт получает только из сайдкара: в Акте I нет ни одного fx, выведенного из текста
+  // или из постановочного документа (§9), а ссылки на fx без объявления были бы выдумкой (§10).
+  for (const fx of stage.effects || []) {
+    if (!fx || !fx.id || !fx.kind) die('E-FX-NOSUCH: effects[] без id или kind — ' + JSON.stringify(fx));
+    if (!effects.has(fx.id)) effects.set(fx.id, { id: fx.id, kind: fx.kind, intensity: fx.intensity === undefined ? 1 : fx.intensity, note: fx.note || 'объявлен сайдкаром режиссуры' });
+  }
+
+  for (const e of stage.scenes || []) {
+    const json = byScene.get(e.id);
+    if (!json) { die('E-SIDECAR-NO-SUCH-ID: scene ' + e.id + ' в собранном акте нет'); }
+    if (e.location && locations.has(e.location)) { json.location = e.location; stageLines.push('scene ' + e.id + ' → location ' + e.location); }
+    else if (e.location) stageSkipped.push('scene ' + e.id + ': локация ' + e.location + ' не объявлена в реестре');
+    if (e.openingFx && e.openingFx.length) {
+      const known = e.openingFx.filter((k) => effects.has(k));
+      for (const k of e.openingFx) if (!effects.has(k)) stageSkipped.push('scene ' + e.id + ': fx ' + k + ' не объявлен в effects[] сайдкара');
+      if (known.length) { json.openingFx = known; stageLines.push('scene ' + e.id + ' → openingFx ' + known.join(',')); }
+    }
+  }
+
+  for (const e of stage.branches || []) {
+    const br = byBranch.get(e.id);
+    if (!br) { die('E-SIDECAR-NO-SUCH-ID: branch ' + e.id + ' в собранном акте нет'); }
+    let hit = 0;
+    for (const nd of br.nodes) {
+      if (e.backdrop && !provOf(nd.id).backdrop && stageSlotBackdrop(nd, e.backdrop, 'branch ' + e.id + ' · ' + nd.id)) hit++;
+      if (e.face && stageSlotFace(nd, e.face, 'branch ' + e.id + ' · ' + nd.id)) hit++;
+      if (e.fx && stageSlotFx(nd, e.fx, 'branch ' + e.id + ' · ' + nd.id)) hit++;
+    }
+    if (hit) stageLines.push('branch ' + e.id + ' → ' + hit + ' строк (лицо/фон по правилу ветки)');
+  }
+
+  // Явные id раньше диапазонов: диапазон обязан ставиться только там, где строка ничего не заявила (§17 п.3).
+  const explicit = new Set();
+  for (const e of stage.lines || []) {
+    if (!e.id) continue;
+    const nd = byNode.get(e.id);
+    if (!nd) die('E-SIDECAR-NO-SUCH-ID: line ' + e.id + ' в собранном акте нет');
+    explicit.add(e.id);
+    const where = 'line ' + e.id;
+    let hit = false;
+    if (e.face && stageSlotFace(nd, e.face, where)) hit = true;
+    if (e.backdrop && stageSlotBackdrop(nd, e.backdrop, where)) hit = true;
+    if (e.sfx && stageSlotSfx(nd, e.sfx, where)) hit = true;
+    if (e.fx && stageSlotFx(nd, e.fx, where)) hit = true;
+    if (e.stateWrites && stageSlotWrites(nd, e.stateWrites)) hit = true;
+    if (e.delivery) {
+      if (!EMOTION_SET.has(e.delivery)) die('E-EMOTION-UNKNOWN: сайдкар задал delivery ' + e.delivery);
+      if (nd.delivery !== e.delivery) { nd.delivery = e.delivery; hit = true; }
+    }
+    if (e.screenText && nd.screenText !== e.screenText) { nd.screenText = e.screenText; hit = true; }
+    if (typeof e.hold === 'number' && nd.hold !== e.hold) { nd.hold = e.hold; hit = true; }
+    if (e.markup) stageText.push(where + ': клетка markup не применена — правка текста живёт в Readable, не в режиссуре (§17 п.6)');
+    if (hit) stageLines.push(where);
+  }
+
+  for (const e of stage.lines || []) {
+    if (!e.id || !e.from || !e.to) continue;
+    const a = byNode.get(e.from);
+    const b = byNode.get(e.to);
+    if (!a || !b) die('E-SIDECAR-NO-SUCH-ID: диапазон ' + e.from + '…' + e.to + ' ссылается на несуществующую строку');
+    const brA = builtScenes.find((s) => s.json.branches.some((x) => x.nodes.includes(a)));
+    const brB = builtScenes.find((s) => s.json.branches.some((x) => x.nodes.includes(b)));
+    if (!brA || !brB || brA !== brB) { die('E-STAGE-SCOPE: диапазон ' + e.from + '…' + e.to + ' идёт через сцены — разрешён только один проход'); }
+    const branch = brA.json.branches.find((x) => x.nodes.includes(a));
+    const i = branch.nodes.indexOf(a), j = branch.nodes.indexOf(b);
+    if (i > j) { die('E-STAGE-SCOPE: диапазон ' + e.from + '…' + e.to + ' идёт назад по порядку — так нельзя (§17 п.3)'); }
+    let hit = 0;
+    for (const nd of branch.nodes.slice(i, j + 1)) {
+      if (explicit.has(nd.id)) continue;
+      const where = 'range ' + e.from + '…' + e.to + ' · ' + nd.id;
+      let did = false;
+      if (e.backdrop && stageSlotBackdrop(nd, e.backdrop, where)) did = true;
+      if (e.face && stageSlotFace(nd, e.face, where)) did = true;
+      if (e.fx && stageSlotFx(nd, e.fx, where)) did = true;
+      if (did) hit++;
+    }
+    if (hit) stageLines.push('range ' + e.from + '…' + e.to + ' → ' + hit + ' строк');
+  }
+
+  for (const e of stage.choices || []) {
+    const o = byOption.get(e.id);
+    if (!o) die('E-SIDECAR-NO-SUCH-ID: choice ' + e.id + ' в собранном акте нет');
+    if (e.outcome && o.outcome !== e.outcome) { o.outcome = e.outcome; stageLines.push('choice ' + e.id + ' → outcome'); }
+    if (e.writes && e.writes.length) {
+      const set = new Set(o.writes || []);
+      let ch = false;
+      for (const w of e.writes) if (!set.has(w)) { set.add(w); ch = true; }
+      if (ch) { o.writes = [...set]; stageLines.push('choice ' + e.id + ' → writes'); }
+    }
+  }
+
+  for (const e of stage.conditions || []) {
+    const nd = byNode.get(e.id);
+    if (!nd) die('E-SIDECAR-NO-SUCH-ID: condition ' + e.id + ' в собранном акте нет');
+    if (!String(e.expr || '').trim()) { stageSkipped.push('condition ' + e.id + ': пустой expr — ничего не записано'); continue; }
+    nd.condition = Object.assign({}, nd.condition || { raw: '', binding: e.id }, { expr: e.expr });
+    stageLines.push('condition ' + e.id + ' → expr');
+  }
+
+  for (const e of stage.reveal || []) {
+    const c = characters.find((x) => x.id === e.id);
+    if (!c) die('E-SIDECAR-NO-SUCH-ID: reveal для персонажа ' + e.id + ', которого нет в act.json.characters');
+    if (e.after && e.after.id) {
+      if (!byNode.has(e.after.id)) die('E-SIDECAR-NO-SUCH-ID: reveal ' + e.id + ' ссылается на ' + e.after.id);
+      c.reveal = Object.assign({}, c.reveal || {}, { after: { match: e.after.match || 'nodeReached', id: e.after.id } });
+      stageLines.push('reveal ' + e.id + ' → after ' + e.after.id);
+    }
+    if (e.before && e.before.label) {
+      c.reveal = Object.assign({}, c.reveal || {}, { before: Object.assign({ label: e.before.label, face: 'silhouette', voiceHint: true }, e.before) });
+      if (!c.labels.includes(e.before.label)) c.labels.push(e.before.label);
+      stageLines.push('reveal ' + e.id + ' → плашка ' + e.before.label);
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
 // 11. act.json, файлы сцен, index.json
 // ─────────────────────────────────────────────────────────────
 stats.characterCount = characters.length;
@@ -882,10 +1160,14 @@ const actJson = {
   source: { name: sourceName, versionLabel: versionLabel || 'V1', sha256: sourceSha },
   glossary: model.glossary.map((g) => ({ id: g.id, term: g.term, definition: g.definition, termKey: 'gl.' + slugOf(g.term) })),
   locations: [...locations.values()].sort((a, b) => a.id < b.id ? -1 : 1),
-  effects: [],
+  effects: [...effects.values()].sort((a, b) => a.id < b.id ? -1 : 1),
   audioCues: [...audioCues.values()].sort((a, b) => a.id < b.id ? -1 : 1),
   miniGames: [...miniGames.values()].sort((a, b) => a.id < b.id ? -1 : 1),
   characters,
+  characters,
+  // Реестр состояния акта (§14, §17 п.4) приходит только из сайдкара: из читаемого текста флаги
+  // не выводятся, а без объявления условия и записи ссылались бы в никуда.
+  states: stageStates,
   scenes: builtScenes.map((s) => ({ id: s.json.id, title: s.json.title, file: s.file })),
 };
 
@@ -912,7 +1194,7 @@ if (WRITE_INDEX) {
     catch (e) { problems.push('index.json не читается (' + e.message + ') — пересобран с нуля'); }
   }
   const entry = {
-    id: ACT_ID, dir: ACT_DIR_NAME, title: index.entries && index.entries.title ? '' : actTitle(ACT_ID),
+    id: ACT_ID, dir: ACT_DIR_NAME, title: actTitle(ACT_ID),
     order: numericOrder(ACT_ID), enabled: true, contentSha, scenes: builtScenes.length,
   };
   const keep = index.acts.find((a) => a.id === ACT_ID);
@@ -927,10 +1209,11 @@ function actTitle(id) {
   return 'Акт ' + id + (s ? ' — ' + s.title : '');
 }
 function numericOrder(id) {
-  const m = id.match(/^act(\d+(?:\.\d+)?)/);
+  const m = id.match(/^act(\d{1,3})$/);
   if (!m) return 999;
-  const n = Number(m[1]);
-  return n === 1 ? 1 : n;
+  // ведущий ноль = дробный акт: act05 играется раньше act1 (порядок 0.5)
+  if (/^0\d$/.test(m[1])) return Number('0.' + m[1][1]);
+  return Number(m[1]);
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -953,6 +1236,26 @@ if (WRITE_REPORT) {
     'sfxCues', 'sfxDropped', 'silentNodes', 'silentSpoken', 'fx', 'conditions', 'unboundConditions', 'voiceEmpty',
     'characterCount', 'revealCount', 'audioCueCount', 'locationCount'])
     push('- ' + k + ': ' + (stats[k] || 0));
+  push('');
+  push('## Сайдкар режиссуры (§17)');
+  push('');
+  push('- файл: `' + stageInfo + '` · применено клеток: ' + stageLines.length + ' · не применено: ' + stageSkipped.length +
+    ' · состояний объявлено: ' + stageStates.length);
+  if (stageLines.length) {
+    push('');
+    push('### Что решил человек');
+    for (const l of stageLines) push('- ' + l);
+  }
+  if (stageSkipped.length) {
+    push('');
+    push('### Что не применено и почему');
+    for (const l of stageSkipped) push('- ' + l);
+  }
+  if (stageText.length) {
+    push('');
+    push('### Правки текста в сайдкаре (их не бывает)');
+    for (const l of stageText) push('- ' + l);
+  }
   push('');
   push('## REVEAL-NO-MEETING — раскрытия без момента встречи в этом акте');
   push('');
@@ -979,6 +1282,7 @@ say('  backdrop: явных ' + stats.backdropExplicit + ' · inherit ' + stats.
 say('  sfx[] куэ: ' + stats.sfxCues + ' (отброшено без слова в тексте: ' + (stats.sfxDropped || 0) + ') · fx: ' + stats.fx);
 say('  условий: ' + stats.conditions + ' · без expr: ' + stats.unboundConditions);
 say('  персонажей: ' + characters.length + ' · reveal: ' + revealNoMeeting.length + ' · audioCues: ' + audioCues.size + ' · locations: ' + locations.size);
+say('  сайдкар: ' + stageInfo + ' · применено ' + stageLines.length + ' · не применено ' + stageSkipped.length + ' · состояний ' + stageStates.length);
 say('  contentSha: ' + contentSha);
 say('  каталог: ' + ACT_DIR);
 if (WRITE_REPORT) say('  отчёт: ' + path.join(P.REPORTS, 'act_build.md'));

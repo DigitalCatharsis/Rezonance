@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
-       "cue": "mus_gloria_mother",
-       "stop": false
+       "cue": "mus_gloria_mother"
       },
       {
        "at": "start",
@@ -564,86 +562,32 @@
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o1",
        "label": "Почему вы помогаете Агате, если не доверяете ей?",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.pochemu-pomogaete-agate",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o1",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.pochemu-pomogaete-agate"
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o2",
        "label": "Вы знаете, что такое ферма?",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.vy-znaete-chto-takoe-ferma",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o2",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.vy-znaete-chto-takoe-ferma"
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o3",
        "label": "Почему вы не отключите импланты всем, кто просит?",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.pochemu-ne-otklyuchite-implanty-vsem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o3",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.pochemu-ne-otklyuchite-implanty-vsem"
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o4",
        "label": "Кто ещё приходит сюда?",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.kto-esche-prikhodit-syuda",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o4",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.kto-esche-prikhodit-syuda"
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o5",
        "label": "Здесь чинят приёмники и утюги?",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.zdes-chinyat-priemniki-i-utyugi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o5",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.zdes-chinyat-priemniki-i-utyugi"
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o6",
        "label": "Уйти наверх и лечь спать.",
-       "goto": {
-        "branch": "act1.komnata-nad-masterskoy.uyti-naverkh-i-lech-spat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001-o6",
-        "chosen.act1.komnata-nad-masterskoy.voprosy-rute.m001",
-        "menu.act1.komnata-nad-masterskoy.voprosy-rute.m001.resume"
-       ]
+       "branch": "act1.komnata-nad-masterskoy.uyti-naverkh-i-lech-spat"
       }
      ]
     }
@@ -1522,18 +1466,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_gloria_mother",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.komnata-nad-masterskoy.uyti-naverkh-i-lech-spat.r005"
      ]

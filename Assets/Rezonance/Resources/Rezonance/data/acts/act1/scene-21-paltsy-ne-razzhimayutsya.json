@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
-       "cue": "mus_hands",
-       "stop": false
+       "cue": "mus_hands"
       }
      ],
      "stateWrites": [
@@ -283,58 +281,22 @@
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o1",
        "label": "Остаться и помочь разогнуть пальцы.",
-       "goto": {
-        "branch": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o1",
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
-        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
-       ]
+       "branch": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy"
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o2",
        "label": "Оставить её в покое.",
-       "goto": {
-        "branch": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o2",
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
-        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
-       ]
+       "branch": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe"
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o3",
        "label": "Использовать момент: Что с тобой сделали?",
-       "goto": {
-        "branch": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o3",
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
-        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
-       ]
+       "branch": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali"
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o4",
        "label": "Поднять нож и убрать.",
-       "goto": {
-        "branch": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001-o4",
-        "chosen.act1.paltsy-ne-razzhimayutsya.intro.m001",
-        "menu.act1.paltsy-ne-razzhimayutsya.intro.m001.resume"
-       ]
+       "branch": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat"
       }
      ]
     }
@@ -1955,18 +1917,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_hands",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat.r009"
      ]

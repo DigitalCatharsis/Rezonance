@@ -1,6 +1,6 @@
 # REZONANCE - engine self tests
 
-- run at (UTC): 2026-11-10 11:13:53
+- run at (UTC): 2026-11-10 17:37:51
 - unity: 6000.6.0f1
 
 ## Ids and slugs - PASS (7 ok, 0 bad)
@@ -271,7 +271,7 @@
 - ok   no query reads as an empty story [ui.backlog.empty]
 - ok   a failed search reads as a failed search [ui.glossary.empty]
 
-## Voice score - PASS (34 ok, 0 bad)
+## Voice score - PASS (37 ok, 0 bad)
 
 - ok   every portrait emotion has a mode [0 without a mode]
 - ok   the score invents no emotion of its own [0 extra rows]
@@ -295,32 +295,39 @@
 - ok   the readout clamps a root outside the bank like the score does [vo_ukulele_95_plain]
 - ok   an instrument with no bank has no readout either
 - ok   the reachable bank is listed once per note [0 duplicates]
-- ok   every note the score can ask for is baked as a clip [0 missing, first  of 304]
+- ok   every note the score can ask for is baked as a clip [0 missing, first  of 727]
 - ok   the voice bus has a slot for every string that can ring at once [5 strings at once, pool 6, longest vo_bass_28_mellow]
 - ok   a spoken line plucks a run of notes, not one beep [11]
 - ok   the whole line stays in the mode and the string it started on [0 cues outside angry]
 - ok   the line never leaves the operator's instrument [Voice:vo_bass_35_sharp]
 - ok   the full stop of a line is the cadence of its mode [vo_bass_47_plain / 2 notes]
 - ok   a character nobody scored stays silent [0]
-- ok   nobody in the cast is left without a note [0 voiceless of 14]
+- ok   nobody in the cast is left without a note [0 voiceless of 31]
+- ok   every family of the palette has at least one string in the code table [8 of 8, first empty ]
+- ok   every voice in the score owns its own first note [0 collisions, 31 distinct, first ]
+- ok   the roster on disk gives every character their own string [0 collisions across 14 rows, first ]
 - ok   narration has no voice to give it [0]
 - ok   the switch stops the score without rewiring the engine [8 of 8]
 - ok   a clock that never moves is not allowed to strobe [1]
 - ok   whitespace never sounds [0]
 
-## Voice timbre - PASS (14 ok, 0 bad)
+## Voice timbre - PASS (18 ok, 0 bad)
 
 - ok   a settings file that says nothing means the synthesised bank [0]
 - ok   the switch changes only the prefix of the cue [vo_ / vr_]
-- ok   both banks hold the same number of notes [304 vs 304]
+- ok   both banks hold the same number of notes [727 vs 727]
+- ok   the pack holds a part of the palette and owes the rest to the synth [3 recorded, 5 synthesised, 286 cues owed, first hole ]
+- ok   a family the pack does not hold keeps playing from the synthesised bank [0 ask a bank that does not exist, first ]
+- ok   every cue the switched engine asks for is on disk [0 absent, first ]
 - ok   a recording answers to the note the score asked for [0 off, first ]
 - ok   the switch does not move a character to another string [0 rows moved, first ]
 - ok   every note the score can ask for is baked in the synthesised bank [0 missing]
-- ok   every note the score can ask for is baked in the recorded bank [0 missing, first ]
-- ok   the recorded bank is a recording, not a copy of the synth [1 of 304 byte-identical, first vo_bass_34_sharp]
-- ok   Unity has imported the recordings it is asked to play [0 of 12 unusable, first ]
-- ok   every voice has a family the pack can be baked from [0 without a row, first ]
+- ok   the switched score never asks for a clip that is not on disk [0 missing, first ]
+- ok   the recorded bank is a recording, not a copy of the synth [1 of 286 byte-identical, first vo_bass_34_sharp]
+- ok   Unity has imported the recordings it is asked to play [0 of 11 unusable, first ]
+- ok   every family is either recorded by the pack or declared synthesised [0 misfiled, first ]
 - ok   the family table names no instrument the score does not have [0 rows of nothing]
+- ok   the synthesised declaration names no instrument the score does not have [0 rows of nothing, first ]
 - ok   a string outside the baked window is heard at its edge [200 -> vr_ukulele_95_plain, 95 -> vr_ukulele_95_plain, 10 -> vr_ukulele_52_plain]
 - ok   the code table gives every character their own string [0 pairs, first ]
 - ok   the roster on disk gives every character their own string [0 pairs, first ]
@@ -347,7 +354,7 @@
 - ok   a row edited in place is heard without a restart [vo_nylon_64_plain then vo_ukulele_71_plain]
 - ok   putting the row back puts the voice back too [vo_nylon_64_plain]
 - ok   an instrument name the bank does not have is kept, not guessed [piano]
-- ok   the popup lists exactly the instruments the bank is baked for [3 choices, 3 baked]
+- ok   the popup lists exactly the instruments the bank is baked for [8 choices, 8 baked]
 - ok   a written instrument lands on the popup or is left where it was [bass, piano]
 - ok   a name the bank has no clips for stays in the free-text cell [piano]
 - ok   an asset written before the popup is still read and can be moved onto it [nylon]
@@ -379,7 +386,7 @@
 - ok   the voice lab finds a pack inside the project [E:/Study/Unity/Rezonance/SamplePack]
 - ok   the pack holds every family the score names [0 family folder(s) missing in E:/Study/Unity/Rezonance/SamplePack]
 - ok   the pack is a pack, not a placeholder folder [1038 mp3 under SamplePack]
-- ok   the desk copy and the project copy are in step [desk 1beb3c3b4014 vs project 1beb3c3b4014]
+- ok   the desk copy and the project copy are in step [no authoring folder on this machine - nothing to compare]
 - ok   the built act was imported from the copy in the project [act1.json built from 1beb3c3b4014, Source/ holds 1beb3c3b4014]
 
 ## UI layout contracts - PASS (19 ok, 0 bad)
@@ -506,5 +513,5 @@
 
 ## Totals
 
-- passed: 417
+- passed: 424
 - failed: 0

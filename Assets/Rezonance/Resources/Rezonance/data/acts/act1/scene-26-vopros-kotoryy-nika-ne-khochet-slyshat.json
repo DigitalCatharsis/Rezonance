@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_market-crowd",
-       "stop": false
+       "cue": "amb_market-crowd"
       }
      ],
      "stateWrites": [
@@ -502,44 +501,17 @@
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o1",
        "label": "Оставить вопрос.",
-       "goto": {
-        "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o1",
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001",
-        "menu.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001.resume"
-       ]
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros"
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o2",
        "label": "Сколько стоит расследование?",
-       "goto": {
-        "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o2",
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001",
-        "menu.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001.resume"
-       ]
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie"
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o3",
        "label": "Идти к Аннексу 14.",
-       "goto": {
-        "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o3",
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001",
-        "menu.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001.resume"
-       ]
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14"
       }
      ]
     }
@@ -664,30 +636,12 @@
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o1",
        "label": "Спросить ещё раз.",
-       "goto": {
-        "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o1",
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001",
-        "menu.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001.resume"
-       ]
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz"
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o2",
        "label": "Выйти молча.",
-       "goto": {
-        "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o2",
-        "chosen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001",
-        "menu.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001.resume"
-       ]
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha"
       }
      ]
     }
@@ -1506,18 +1460,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_market-crowd",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r003"
      ]

@@ -1,0 +1,2640 @@
+{
+ "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya",
+ "title": "Утро, которое не должно было начаться",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats",
+   "title": "(scene intro) Утро, которое не должно было начаться",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты вообще спала?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Немного.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Проверяла замок?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сколько раз?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не начинай.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r001",
+     "kind": "Remark",
+     "text": "Она моет руки из бутылки, достаёт складной нож и вычищает грязь из шарнира. Нож уже чистый. Она всё равно проводит ногтем по щели и повторяет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r002",
+     "kind": "Remark",
+     "text": "Вы роетесь в ящике с бельём, ища чистую тряпку. Находите два чужих носовых платка, сложенных вчетверо, и мундир с пятном на манжете. Платки уходят в Ваш карман, мундир остаётся на полке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он уже чистый.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d008"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты его третий раз разбираешь за ночь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d009"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ты третий раз пересчитываешь чужие снимки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d010"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Девять. Всё ещё девять.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d011"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r003",
+     "kind": "Remark",
+     "text": "Глория убирает чужие снимки обратно в карман, Ирена — складной нож в карман куртки. Никто никому ничего не предъявляет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r004",
+     "kind": "Remark",
+     "text": "Вы считаете часы. До шести вечера — почти весь день, если не тратить его на дорогу через весь город пешком. Вы не знаете, где мастерская. Вы знаете, что она на другом конце, что там звенит над дверью и что там чинят приёмники и утюги.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r005",
+     "kind": "Remark",
+     "text": "Снизу ударяют в дверь клуба. Один раз. Пауза. Ещё два удара — последний глуше, будто бьют металлическим предметом. Разговоры за стеной стихают не сразу: сначала перестаёт играть музыка, потом кто-то требует вернуть ему куртку, потом замолкают и они.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r006",
+     "kind": "Remark",
+     "text": "Ирена тушит лампу одним движением, не вставая. В кладовой остаётся свет из-под двери — полоса на бетоне, и Вы успеваете сосчитать чужие тени в этой полосе: четыре там, где должно быть три. Сколько из них принадлежит тем, кто пришёл за Вами, Вы не берётесь сказать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.golos-sluzhby",
+      "labelRaw": "ГОЛОС СЛУЖБЫ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Проверка доступа. Всем посетителям оставаться на местах. Не отключайте импланты.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d012"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Они здесь из-за нас?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d013"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пока не знаем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d014"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это их любимый ответ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d015"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r007",
+     "kind": "Remark",
+     "text": "В кладовую входит бармен. Не улыбается. Держит терминал обеими руками и большим пальцем закрывает номер отказа. Смотрит на запястья, не на лица. Экран он держит к себе и на ящик не кладёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.r007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вам надо уходить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d016"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты нас сдал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d017"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я ответил на запрос. Спросили, сколько вас и здесь ли вы. Я назвал число.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d018"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Для людей за дверью разницы нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d019"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Для людей за дверью — нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d020"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему ты вообще отвечал?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d021"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если не отвечаю — теряю лицензию. Потом блокируют счёт. Потом клуба нет. Люди, которые сюда приходят спрятаться, пойдут куда-нибудь ещё.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d022"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ты выбрал нас сдать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d023"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я выбрал, что мне дешевле потерять.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d024"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты мог сказать нам, что нас ищут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d025"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И вы бы ушли. А запись осталась бы. Я не знаю, кто вы и что вы сделали. Знаю, что проверок стало больше и я не хочу быть тем, у кого потом спросят, почему он не заметил.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d026"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d027",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Кто прислал запрос?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d027"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d028",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Терминал отметил три профиля, которые не сошлись с предъявленными данными. Я подтвердил лица и количество, не имена. Потом пришёл запрос на извлечение — уже не обычная проверка. Кто его отправил, я не знаю. Не ответил бы — клуб заблокировали бы вместе со мной.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d028"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.c001",
+     "kind": "Conditional",
+     "text": "Если чип уже показывали бармену:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если чип уже показывали бармену:",
+      "binding": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.c001"
+     }
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d029",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ещё. После того как вы сунули мне под нос эту штуку, терминал запросил подтверждение второй раз. Я не знаю, что это такое. Только до неё система спрашивала, а после — стала требовать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d029"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если чип уже показывали бармену:",
+      "binding": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.d029"
+     }
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m001-o1",
+       "label": "Ты знал, кто мы?",
+       "branch": ""
+      },
+      {
+       "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m001-o2",
+       "label": "Почему сказал, что брони не было?",
+       "branch": ""
+      },
+      {
+       "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m001-o3",
+       "label": "Кто тебе платит?",
+       "branch": ""
+      },
+      {
+       "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m001-o4",
+       "label": "Ты можешь дать нам выход?",
+       "branch": ""
+      },
+      {
+       "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.scene-intro-utro-kotoroe-ne-dolzhno-bylo-nachats.m001-o5",
+       "label": "Уйти через грузовой коридор, не спрашивая.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my",
+   "title": "«Ты знал, кто мы?»",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Я видел троих, которые не хотели показывать документы. Обычно это значит либо беду, либо мошенничество. Иногда и то и другое приходит одной компанией.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А сегодня?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А сегодня я вижу троих, за которыми пришли четверо. Сегодня я вообще ничего не понял.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r001",
+     "kind": "Remark",
+     "text": "Он говорит «четверо», разглядывая по очереди Глорию, Вас, Ирену. Пересчитывает взглядом ещё раз — и решается не считать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Считайте, нас трое. Четвёртый — это вы, если за вами придут следом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не дразни его.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не дразню. Я предупреждаю, что у него теперь тоже есть число.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r002",
+     "kind": "Remark",
+     "text": "Бармен кладёт терминал на ящик экраном вниз. Он кладёт его так, что Вы впервые за весь разговор видите номер отказа под его большим пальцем. Показывать его Вам он не собирался.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r003",
+     "kind": "Remark",
+     "text": "Пока Вы выясняли, знал ли он, в зале гасят верхний свет и включают рабочий. Голоса за стеной становятся разборчивее по одному слову — так слышно только то, что говорят в полный голос.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo",
+   "title": "«Почему сказал, что брони не было?»",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что её не было. Кто-то воспользовался именем, чтобы вы пришли сюда. Я бронь не подтверждал и не видел.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "То есть нас сюда позвали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я говорю, что я не подтверждал. Делайте из этого что хотите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r001",
+     "kind": "Remark",
+     "text": "Ирена подходит вплотную и говорит ему в терминал, а не в лицо:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чьим именем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не моим. И не тем, которое вы мне показывали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть имя тебе известно и ты его не назовёшь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне известна строчка. Кто её вносил — я не проверял. Мне за это не доплачивают.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.d007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r002",
+     "kind": "Remark",
+     "text": "Он убирает терминал под стойку и больше не выносит его из-за пояса. Разговор про бронь был последним, на который он согласился добровольно: дальше он отвечает односложно и смотрит на дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r003",
+     "kind": "Remark",
+     "text": "Выхода он Вам не указывает. Ни слова про прачечную, ни слова про лифт — только «в коридор, и не в ту сторону, откуда пахнет». Ирена переспрашивает, он не переспрашивает дважды.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r004",
+     "kind": "Remark",
+     "text": "Куда именно «не в ту сторону», Вы узнаете потом — по пару под дверью и по голосам за ней, не от него. Это стоит Вам поворот назад и несколько шагов, которых у Вас больше нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit",
+   "title": "«Кто тебе платит?»",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "За подтверждённые совпадения дают скидку на лицензионный сбор. Иногда кредит. Наградой это не назвать. Это скорее плата за то, чтобы я делал вид, будто выбор был свободным.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сколько?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сто пятьдесят за подтверждение. У меня их с осени шесть. Это половина сбора за квартал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты продал нас за половину сбора.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я продал за то, чтобы не потерять весь. Это разные суммы, и обе мои.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.r001",
+     "kind": "Remark",
+     "text": "Он бормочет суммы вслух, не глядя на Вас, и два раза сбивается: свои деньги считают иначе. Глория слушает и запоминает итог.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Шесть подтверждений. Значит, у вас тут очередь из тех, кого ищут. Мы не первые и не последние.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы первые, кто спрашивает про деньги, а не про выход. Обычно это значит, что выход уже нашли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.d007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.r002",
+     "kind": "Remark",
+     "text": "Он открывает кладовую шире и показывает плечом на служебный коридор. Этим он ограничивается: дальше он не проведёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod",
+   "title": "«Ты можешь дать нам выход?»",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Через прачечную не пройдёте — там уже стоят. В служебном коридоре старый грузовой лифт, он выводит на рынок. Если вас отметили, я не могу сделать так, чтобы вас перестали искать. Считайте, что мы в расчёте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Ловушка? Или он хочет избавиться от нас раньше, чтобы его бар не перевернули вверх дном?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы в расчёте с той минуты, как ты назвал им число.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, дважды в расчёте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.c001",
+     "kind": "Conditional",
+     "text": "Если Вы угрожали бармену или показывали ему чип:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы угрожали бармену или показывали ему чип:",
+      "binding": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.c001"
+     }
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Лифт в конце коридора. Идите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d005"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы угрожали бармену или показывали ему чип:",
+      "binding": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d005"
+     }
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r001",
+     "kind": "Remark",
+     "text": "Он не смотрит Вам в глаза. Дверь придерживает исправно, а большим пальцем уже разблокирует терминал и печатает что-то короткое, в одну строку. Про то, что один из троих ему угрожал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты пишешь?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я обязан фиксировать давление.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Фиксируй, что давление было, и что мы ушли. Люди, которые ушли, обычно не возвращаются.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.d008"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r002",
+     "kind": "Remark",
+     "text": "Он досылает первую строку, но перед тем как убрать терминал, набирает вторую. Что там — Вы не видите: он накрывает экран ладонью. Глория это замечает и отворачивается первой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r003",
+     "kind": "Remark",
+     "text": "Ирена берёт Вас за рукав и тянет к двери так, что спорить уже неудобно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya",
+   "title": "Уйти через грузовой коридор, не спрашивая.",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r001",
+     "kind": "Remark",
+     "text": "Вы не спрашиваете ничего. Ирена поднимается первой, Глория собирает пакет еды, проверяет корпуса и конверт, Вы подбираете передатчик. Бармен держит дверь и смотрит в коридор, а не на Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r002",
+     "kind": "Remark",
+     "text": "Прачечную Вы не спрашиваете, и он не говорит про неё ни слова. Он смотрит на обитую войлоком дверь слева ровно один раз — и тут же переводит глаза на Вас — так, что становится непонятно, в какую сторону он хочет Вас отправить. Ирена разворачивает всех правее, к служебному ходу, и идёт туда, куда он смотреть не стал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r003",
+     "kind": "Remark",
+     "text": "Передатчик Вы держите в руке, пока не выходите за дверь, и только тогда убираете: он прогрет, и пластик звенит о металлическую пуговицу куртки. Ирена слышит этот звон и оборачивается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В карман. И не трогай его в коридоре.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r004",
+     "kind": "Remark",
+     "text": "Бармен держит дверь. Он не сказал Вам ни слова, и Вы не сказали ему ни слова, поэтому строку в журнал он писать не стал: Вы видите пустой экран, когда он проходит мимо и закрывает за собой. Только это обошлось Вам дёшево.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r005",
+     "kind": "Remark",
+     "text": "За то Вы не узнали ничего из того, что он мог сказать: ни кто пользовался чужим именем, чтобы привести Вас в клуб, ни сколько за подтверждение платят, ни где его лифт выводит. Это осталось в кладовой, вместе с разговором.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat",
+   "title": "Слово, которое не должен был знать",
+   "nodes": [
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r001",
+     "kind": "Remark",
+     "text": "Когда бармен открывает дверь в служебный коридор, его терминал выдаёт голосовое сообщение. Он успевает нажать на корпус — звук всё равно прозвучал:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "operator",
+      "labelKey": "name.golos-iz-terminala",
+      "labelRaw": "ГОЛОС ИЗ ТЕРМИНАЛА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "…три сигнала вне F-контура. Повторяю: не использовать слово \"ферма\" в открытом канале. На публичной линии — медицинский возврат. Группа извлечения подтверждена…",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d001"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r002",
+     "kind": "Remark",
+     "text": "Бармен убирает терминал в карман. Слишком быстро.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что такое F-контур?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d002"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А слово \"ферма\" знаешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Знаю слово. Не знаю, почему его нельзя произносить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Но услышал и сразу выключил звук.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d006"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не выключил. Я нажал кнопку. Разница есть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d007"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Для журнала — может быть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d008"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r003",
+     "kind": "Remark",
+     "text": "Бармен смотрит на неё, потом на терминал. Больше ничего не говорит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r003"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А нам — нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d009"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вам уже задали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d010"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Пока мы не знаем, что это значит. Но теперь я знаю, что нас искали не обычным порядком.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d011"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не говорил, что обычным.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d012"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты сказал, что не знаешь, кто мы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d013"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И сейчас не знаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d014"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда почему ты так спешишь закрыть динамик?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d015"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r004",
+     "kind": "Remark",
+     "text": "Бармен не отвечает. Он держит дверь и смотрит в коридор.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r004"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идите. Лифт в конце.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d016"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r005",
+     "kind": "Remark",
+     "text": "В коридоре Ирена идёт первой и говорит, не оборачиваясь:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r005"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Услышанное здесь остаётся здесь. Не в динамик, не у терминала, не в очереди. Ни при ком.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d017"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А при ком тогда можно?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d018"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ни при ком.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d019"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Хорошо. Значит, я скажу это один раз, сейчас, в пустой коридор, чтобы не забыть. F-контур. Слово на букву \"ф\". Всё, забыли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.d020"
+     ]
+    },
+    {
+     "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r006",
+     "kind": "Remark",
+     "text": "Бармен доходит с Вами до половины коридора и возвращается к двери. Дальше — сами. В конце коридора — служебная дверь техпрохода: сталь, панель, читаемая карта. Он прикладывает свою карту, убирает, прикладывает ещё раз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.slovo-kotoroe-ne-dolzhen-byl-znat.r006"
+     ]
+    }
+   ]
+  }
+ ]
+}

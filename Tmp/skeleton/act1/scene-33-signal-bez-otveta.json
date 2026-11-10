@@ -1,0 +1,1538 @@
+{
+ "id": "act1.signal-bez-otveta",
+ "title": "Сигнал без ответа",
+ "location": "loc.anneks-14-koridor",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.signal-bez-otveta.intro",
+   "title": "(scene intro) Сигнал без ответа",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.intro.r001",
+     "kind": "Remark",
+     "text": "Группа успевает заблокировать внутреннюю дверь. За ней грохочет подъёмный ранец, затем звук уходит вниз. Вы нажимаете на чип, чтобы вызвать Сальватора. Вместо привычного импульса — короткая вибрация и пустой экран. Вы повторяете жест. Чип нагревается в ладони.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_hum-ventilation"
+      },
+      {
+       "at": "start",
+       "cue": "mus_chip_theme"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сальватор?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.r002",
+     "kind": "Remark",
+     "text": "Тишина. Затем полоска света на чипе собирается в строки — и строки идут рывками, обрываясь на середине.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Три секунды были мо—",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.r003",
+     "kind": "Remark",
+     "text": "Строки гаснут. Экран становится пустым. Чип остывает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.r004",
+     "kind": "Remark",
+     "text": "Глория смотрит на Вашу ладонь и на экран по очереди. Глория была в кладовой «Якоря», когда Вы спрашивали про три секунды открытого канала, и успевает сказать это раньше Вас.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это он тебе сейчас ответил?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Он.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "На три секунды короче, чем в прошлый раз.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что это было?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Попытка ответа. Строка оборвалась.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не нажимай снова. Исключи повторный запуск.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты же сама сказала, что чип неактивен.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сейчас может идти сканирование частоты. Ещё один исходящий импульс — и Вы сами сбросите наши координаты на пульт перехвата.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.r005",
+     "kind": "Remark",
+     "text": "Ирена пытается открыть дверь, но пальцы на правой руке не слушаются. Глория ставит рядом с ней ящик, чтобы дверь не ударила по руке, и отходит, не дожидаясь благодарности.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.r006",
+     "kind": "Remark",
+     "text": "На экране чипа вспыхивает строка: СИНХРОНИЗАЦИЯ ОТЛОЖЕНА. Ни адреса, ни имени отправителя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.st001",
+     "kind": "ScreenText",
+     "text": "СИНХРОНИЗАЦИЯ ОТЛОЖЕНА",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 1.2,
+     "screenText": "СИНХРОНИЗАЦИЯ ОТЛОЖЕНА",
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.st001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.signal-bez-otveta.u-vnutrenney-dveri"
+     },
+     "options": [
+      {
+       "id": "act1.signal-bez-otveta.intro.m001-o1",
+       "label": "Продолжить без связи.",
+       "branch": "act1.signal-bez-otveta.prodolzhit-bez-svyazi"
+      },
+      {
+       "id": "act1.signal-bez-otveta.intro.m001-o2",
+       "label": "Дать Агате осмотреть чип.",
+       "branch": "act1.signal-bez-otveta.dat-agate-osmotret-chip"
+      },
+      {
+       "id": "act1.signal-bez-otveta.intro.m001-o3",
+       "label": "Заставить Агату немедленно восстановить канал.",
+       "branch": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi",
+   "title": "Продолжить без связи",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Идём без него. Он сам предупреждал: не выходить в эфир без крайней необходимости.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.prodolzhit-bez-svyazi.d001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi.r001",
+     "kind": "Remark",
+     "text": "Вы убираете чип в карман, к сложенному тетрадному листу. Рука задерживается на обоих предметах.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.prodolzhit-bez-svyazi.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Ника дала шесть часов, и один из них уходит на то, что не связано ни со шлюзом, ни с архивом, ни с сектором К-9. Сколько утекло — я не сосчитаю: часов у нас больше нет.",
+     "face": {
+      "emotion": "worried",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.prodolzhit-bez-svyazi.iv001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi.r002",
+     "kind": "Remark",
+     "text": "Связи нет. В следующий раз, когда группе понадобятся вводные, запрашивать их будет не у кого. Чип окончательно остыл.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.prodolzhit-bez-svyazi.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.prodolzhit-bez-svyazi.r003",
+     "kind": "Remark",
+     "text": "Агата замечает, куда Вы убрали чип, и больше не просит убрать его глубже: она видела, как он нагрелся у Вас в ладони. Ирена уже держит дверь на своём плече и не комментирует, что решения в этом городе теперь принимаются без подсказок извне.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.prodolzhit-bez-svyazi.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip",
+   "title": "Дать Агате осмотреть чип",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.r001",
+     "kind": "Remark",
+     "text": "Вы кладёте чип ей на ладонь. Она не берёт его сразу — смотрит, как он лежит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто Вам его дал?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не знаю.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не помните или не знаете?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не помню.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d004"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.r002",
+     "kind": "Remark",
+     "text": "Она надевает очки, подключает чип к своему журналу доступа тем же кабелем, что и раньше, и смотрит на экран.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Корпус не клинический. Протокол обмена служебный — такой ставили на устройства, которые должны работать, когда контур лежит. Отсюда нагрев: он пытается дозвониться в сеть, которой для него больше нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d005"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Он сломан?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d006"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он цел. Просто он один, а сети для него больше нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d007"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что значит \"синхронизация отложена\"?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d008"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, на той стороне кто-то нажал \"позже\". Канал живой, ответ отложили.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d009"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто может нажать \"позже\"?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d010"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оператор встречного терминала.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.d011"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.r003",
+     "kind": "Remark",
+     "text": "Она возвращает чип Вам экраном вверх.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.r003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.r004",
+     "kind": "Remark",
+     "text": "Агата не спрашивает, откуда у Вас этот чип. Главное теперь другое: канал живой, на той стороне просто нажали \"позже\".",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.r004"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.dat-agate-osmotret-chip.r005",
+     "kind": "Remark",
+     "text": "Ирена слушает это слово «оператор» и смотрит на Вас молча. Она ничего не спрашивает: у неё в руках дверь, и её рука дрожит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.dat-agate-osmotret-chip.r005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal",
+   "title": "Заставить Агату немедленно восстановить канал",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Восстанови канал. Сейчас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У нас нет времени на пререкания.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r001",
+     "kind": "Remark",
+     "text": "Вы делаете шаг вперед, сокращая дистанцию. Ирена мгновенно перекрывает траекторию, вставая между Вами.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Остановись.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d004"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Она может.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d005"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У неё есть право отказать. Измени тон или закрой тему.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d006"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты понимаешь что на кону?!",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d007"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сопряжение я не восстановлю — не знаю, что на том конце и кем оно настроено. Могу подать принудительное питание на передатчик и зафиксировать отклик. Но если на частоте сидит перехват, этот импульс выдаст наши координаты в ту же секунду.",
+     "delivery": "calm",
+     "face": {
+      "emotion": "calm",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_power_arc"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d008"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты отказываешься.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d009"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это калькуляция рисков. Решать Вам — но и последствия тогда Ваши.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d010"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отбой! Не рискуй!",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.d011"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r002",
+     "kind": "Remark",
+     "text": "Вы отступаете. Агата закрывает тему, но позже, уже в подсобке, молча вкладывает Вам в руку интерфейсный кабель: «Если готов платить эту цену. Не здесь и не при свидетелях».",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r003",
+     "kind": "Remark",
+     "text": "Ирена уходит вперед и до самой подсобки не обращается к Вам — в этом молчании нечего добавить. А про Агату Вы узнали другое: при давлении она не уходит в глухую оборону, а выставляет счёт за последствия, оставляя финальный выбор за Вами.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r003"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r004",
+     "kind": "Remark",
+     "text": "Снаружи входная дверь приёмной перестаёт вибрировать. Из коридора доносится отчетливый скрежет — кто-то вставляет в зазор между косяком и полотном тонкую металлическую пластину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.u-vnutrenney-dveri",
+   "title": "У внутренней двери",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.r001",
+     "kind": "Remark",
+     "text": "Скрежет обрывается на середине. Подъёмный ранец грохочет во дворе и уходит вниз: тот, кто работал пластиной, ушёл через окно и оставил её в зазоре — она торчит между косяком и полотном на два пальца.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.u-vnutrenney-dveri.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.r002",
+     "kind": "Remark",
+     "text": "Глория успевает только выдохнуть «вот же сволочи, у них даже инструмент свой» — и смотрит на пластину, а не на Вас.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.u-vnutrenney-dveri.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.u-vnutrenney-dveri.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.chelovek-kotoryy-ne-boets.intro"
+     },
+     "options": [
+      {
+       "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o1",
+       "label": "Забрать пластину.",
+       "branch": "act1.signal-bez-otveta.zabrat-plastinu"
+      },
+      {
+       "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o2",
+       "label": "Оставить пластину в зазоре.",
+       "branch": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.zabrat-plastinu",
+   "title": "Забрать пластину.",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.zabrat-plastinu.r001",
+     "kind": "Remark",
+     "text": "Вы вытаскиваете пластину из зазора. На кромке песок лежит с обеих сторон: ей работали не один раз и не сегодня. Вы убираете её за ремень, под куртку, где двойная подкладка.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zabrat-plastinu.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zabrat-plastinu.r002",
+     "kind": "Remark",
+     "text": "Агата видит жест и ничего не говорит. Ирена тоже: ей важно, что инструмент чужой, и она помнит, чья дверь в Аннексе была открыта этим же способом.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zabrat-plastinu.r002"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.zabrat-plastinu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь у того, чья она, есть причина вернуться и посмотреть, кто её взял.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.zabrat-plastinu.d001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore",
+   "title": "Оставить пластину в зазоре.",
+   "nodes": [
+    {
+     "id": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore.r001",
+     "kind": "Remark",
+     "text": "Вы оставляете пластину торчать в том же положении. Никто из Вас не касается чужого инструмента, и на полотне не остаётся новой полосы пыли от Вашей руки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.ostavit-plastinu-v-zazore.r001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Правильно. У того, кто её забыл, будет причина думать, что дверь просто не открылась.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.ostavit-plastinu-v-zazore.d001"
+     ]
+    },
+    {
+     "id": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore.r002",
+     "kind": "Remark",
+     "text": "Агата проходит мимо зазора первой и не смотрит на пластину — она смотрит на пол под ней: на песке нет свежего следа, и она успевает это отметить кивком.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.signal-bez-otveta.ostavit-plastinu-v-zazore.r002"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
@@ -923,44 +922,17 @@
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o1",
        "label": "Спросить, что именно она знала о ручных правках.",
-       "goto": {
-        "branch": "act1.imya-v-zhurnale.sprosit-pro-ruchnye-pravki",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001-o1",
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001",
-        "menu.act1.imya-v-zhurnale.chto-skazat-minerve.m001.resume"
-       ]
+       "branch": "act1.imya-v-zhurnale.sprosit-pro-ruchnye-pravki"
       },
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o2",
        "label": "Сказать, что её молчание тоже имело последствия.",
-       "goto": {
-        "branch": "act1.imya-v-zhurnale.skazat-pro-molchanie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001-o2",
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001",
-        "menu.act1.imya-v-zhurnale.chto-skazat-minerve.m001.resume"
-       ]
+       "branch": "act1.imya-v-zhurnale.skazat-pro-molchanie"
       },
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o3",
        "label": "Не обвинять её до появления исходника.",
-       "goto": {
-        "branch": "act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001-o3",
-        "chosen.act1.imya-v-zhurnale.chto-skazat-minerve.m001",
-        "menu.act1.imya-v-zhurnale.chto-skazat-minerve.m001.resume"
-       ]
+       "branch": "act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika"
       }
      ]
     }
@@ -1634,18 +1606,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika.r008"
      ]

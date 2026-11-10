@@ -133,7 +133,7 @@ namespace Rezonance.VN.Core
                 {
                     var o = raw.options[i];
                     if (o == null) continue;
-                    var target = FullBranchId(sceneId, o.branch);
+                    var target = FullBranchId(sceneId, o.BranchRef);
                     node.options.Add(new VNMenuOption
                     {
                         id = o.id ?? (branchId + ".opt" + (i + 1).ToString(CultureInfo.InvariantCulture)),
@@ -141,14 +141,17 @@ namespace Rezonance.VN.Core
                         targetBranchId = target,
                         resolved = !string.IsNullOrEmpty(target),
                         matchMode = "v2",
-                        returnsToMenu = o.returnsToMenu
+                        // A goto with a "menu" is the question form the format-1 binder marks the same way.
+                        returnsToMenu = o.BackToMenu
                     });
                 }
             }
 
             if (raw.gotoV2 != null)
             {
-                if (kind == VNNodeKind.Conditional && !string.IsNullOrEmpty(raw.gotoV2.branch))
+                // The flat model already carries a branch target field; the machine reads it for the
+                // conditional jump and for the mini-game id fallback, so a goto of any shape lands there.
+                if (!string.IsNullOrEmpty(raw.gotoV2.branch))
                     node.targetBranchId = FullBranchId(sceneId, raw.gotoV2.branch);
                 if (!string.IsNullOrEmpty(raw.gotoV2.resume))
                     node.resumeBranchId = FullBranchId(sceneId, raw.gotoV2.resume);
@@ -162,9 +165,35 @@ namespace Rezonance.VN.Core
                 isEnd = isEnd,
                 kindWord = raw.kind,
                 gotoBranch = raw.gotoV2 != null ? FullBranchId(sceneId, raw.gotoV2.branch) : null,
-                sceneId = sceneId
+                sceneId = sceneId,
+                miniGameId = MiniGameWrite(raw),
+                labelKey = speaker != null ? speaker.labelKey : null,
+                labelRaw = speaker != null ? speaker.labelRaw : null,
+                emotion = raw.face != null ? raw.face.emotion : null,
+                portraitKey = raw.face != null ? raw.face.portrait : null,
+                faceSlot = VNV2Parse.Slot(raw.face != null ? raw.face.slot : null),
+                faceMode = raw.face != null ? raw.face.ModeLower : "set"
             };
             return node;
+        }
+
+        /// <summary>
+        /// The mini-game a node runs: the generator declares it as a <c>minigame.&lt;id&gt;</c> state write,
+        /// which is the only place the id appears. Null means the node declares none and the engine falls back
+        /// to the format-1 rules (overlay id, target branch, node id).
+        /// </summary>
+        private static string MiniGameWrite(VNNodeV2 raw)
+        {
+            var writes = raw.stateWrites;
+            if (writes == null) return null;
+            for (var i = 0; i < writes.Count; i++)
+            {
+                var w = writes[i];
+                if (string.IsNullOrEmpty(w)) continue;
+                if (w.StartsWith("minigame.", StringComparison.Ordinal) && w.Length > 9)
+                    return w.Substring(9);
+            }
+            return null;
         }
 
         /// <summary>Backdrop key the file asks for; "inherit" and empty answer null so the scene keeps its own.</summary>
@@ -194,6 +223,16 @@ namespace Rezonance.VN.Core
         public string kindWord;
         public string gotoBranch;
         public string sceneId;
+        /// <summary>Mini-game id declared by a stateWrite, null when the node declares none.</summary>
+        public string miniGameId;
+        /// <summary>speaker.labelKey / speaker.labelRaw - the two authored answers to the plate question.</summary>
+        public string labelKey;
+        public string labelRaw;
+        /// <summary>face.* resolved onto the flat vocabulary; faceMode is already lower case.</summary>
+        public string emotion;
+        public string portraitKey;
+        public PortraitSlot faceSlot;
+        public string faceMode = "set";
 
         public VNSpeakerV2 Speaker => raw != null ? raw.speaker : null;
         public VNFaceV2 Face => raw != null ? raw.face : null;

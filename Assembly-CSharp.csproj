@@ -73,6 +73,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Core\VNCharacterRoster.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PortraitDirector.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Engine\VNRuntimeDependencies.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Engine\VNSpeakerResolver.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\UiRouter.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\VNFadeRig.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\UiStyle.cs" />

@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
-       "cue": "mus_raid",
-       "stop": false
+       "cue": "mus_raid"
       },
       {
        "at": "start",
@@ -908,30 +906,12 @@
       {
        "id": "act1.napadenie-cherez-okno.podemnyy-ranets.m001-o1",
        "label": "Дать ему понять, что заходить смысла нет.",
-       "goto": {
-        "branch": "act1.napadenie-cherez-okno.dat-emu-ponyat-chto-zakhodit-smysla-net",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.napadenie-cherez-okno.podemnyy-ranets.m001-o1",
-        "chosen.act1.napadenie-cherez-okno.podemnyy-ranets.m001",
-        "menu.act1.napadenie-cherez-okno.podemnyy-ranets.m001.resume"
-       ]
+       "branch": "act1.napadenie-cherez-okno.dat-emu-ponyat-chto-zakhodit-smysla-net"
       },
       {
        "id": "act1.napadenie-cherez-okno.podemnyy-ranets.m001-o2",
        "label": "Не давать ему понять ничего: граната в проём.",
-       "goto": {
-        "branch": "act1.napadenie-cherez-okno.ne-davat-emu-ponyat-nichego-granata-v-proem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.napadenie-cherez-okno.podemnyy-ranets.m001-o2",
-        "chosen.act1.napadenie-cherez-okno.podemnyy-ranets.m001",
-        "menu.act1.napadenie-cherez-okno.podemnyy-ranets.m001.resume"
-       ]
+       "branch": "act1.napadenie-cherez-okno.ne-davat-emu-ponyat-nichego-granata-v-proem"
       }
      ]
     }
@@ -1254,44 +1234,17 @@
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o1",
        "label": "Допросить выжившего.",
-       "goto": {
-        "branch": "act1.napadenie-cherez-okno.doprosit-vyzhivshego",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o1",
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001",
-        "menu.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001.resume"
-       ]
+       "branch": "act1.napadenie-cherez-okno.doprosit-vyzhivshego"
       },
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o2",
        "label": "Отпустить его.",
-       "goto": {
-        "branch": "act1.napadenie-cherez-okno.otpustit-ego",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o2",
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001",
-        "menu.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001.resume"
-       ]
+       "branch": "act1.napadenie-cherez-okno.otpustit-ego"
       },
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o3",
        "label": "Ты знал, что здесь пациент?",
-       "goto": {
-        "branch": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o3",
-        "chosen.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001",
-        "menu.act1.napadenie-cherez-okno.on-saditsya-u-steny.m001.resume"
-       ]
+       "branch": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient"
       }
      ]
     }
@@ -2322,18 +2275,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_raid",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient.r005"
      ],

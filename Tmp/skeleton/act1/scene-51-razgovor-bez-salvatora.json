@@ -1,0 +1,702 @@
+{
+ "id": "act1.razgovor-bez-salvatora",
+ "title": "Разговор без Сальватора",
+ "location": "loc.masterskaya-ruty",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.razgovor-bez-salvatora.intro",
+   "title": "(scene intro) Разговор без Сальватора",
+   "nodes": [
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если он ещё раз скажет, что не мог рассказать, потому что канал прослушивают, я ударю его через чип.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_tools-idle"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Технически это невозможно.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, хотя бы представлю.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он, возможно, единственный, кто знает, как найти закрытый контур. Но он не должен отсыпать нам правду порциями, как лекарство по чайной ложке.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не пойду к человеку, которого ни разу не видела, только потому, что он мастер говорить намёками. Хотел бы доверия — вышел бы навстречу лицом, а не загадками на чужой частоте.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда почему остаёшься?",
+     "face": {
+      "emotion": "blank",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что мне нужен доступ к старому архиву. Ваши интересы и мои пока идут по одной дороге. Кто первый свернёт — тот и платит за ужин. Не путай это с доверием.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Похоже, мы все здесь поэтому.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Я одна либо попадусь, либо натворю такого, что потом не отмоешься.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.r001",
+     "kind": "Remark",
+     "text": "Она произносит это слишком быстро. Рука идёт к ножу и останавливается на полпути.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Хочешь — повтори.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не хочу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Хорошо.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.r002",
+     "kind": "Remark",
+     "text": "Вы не переспрашиваете. Она смотрит на Вас и отворачивается к стене — но садится ближе, чем сидела.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я здесь, потому что хочу знать, кто на фотографиях. И потому что не хочу, чтобы за меня дописали, что моя жизнь кончилась там, где меня закрыли.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я здесь, потому что эти бумаги надо дочитать до конца, а кроме меня их некому читать. И потому что из клиники меня уже списали — идти мне всё равно некуда.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А я пока не знаю, зачем я здесь.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нормально.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не похоже.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю, нормально ли. Но придумывать ответ прямо сейчас ты не обязан.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.r003",
+     "kind": "Remark",
+     "text": "Вы говорите им про мастерскую на конечной. Не всё: про двухтональный звонок, про смену до шести и про то, что вчера Вы были в квартале от разворота и не дошли.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, у тебя есть адрес.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У меня есть павильон.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И женщина, которая сказала тебе не звонить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ты всё равно пойдёшь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.r004",
+     "kind": "Remark",
+     "text": "Она не спорит. Только говорит, что если идти, то не одному и не в шесть, а в пять — чтобы был час на то, чтобы уйти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Выйду в четыре.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d025"
+     ]
+    },
+    {
+     "id": "act1.razgovor-bez-salvatora.intro.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот и выйдешь в четыре.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-bez-salvatora.intro.d026"
+     ]
+    }
+   ]
+  }
+ ]
+}

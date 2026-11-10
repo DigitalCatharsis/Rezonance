@@ -1,0 +1,1297 @@
+{
+ "id": "act1.razgovor-kotoryy-nikto-ne-planiroval",
+ "title": "Разговор, который никто не планировал",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval",
+   "title": "(scene intro) Разговор, который никто не планировал",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r001",
+     "kind": "Remark",
+     "text": "Глория стоит спиной к стене и осматривает правую ладонь. На ней тонкая царапина от заусенца на краю банки. Она сгибает пальцы, проверяет, не мешает ли боль.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она чуть не выскользнула. Когда я тянула его за ремень, во второй руке была банка. Я вцепилась в неё всей ладонью и не разжала. Хотя могла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты её так и не бросила.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не бросила. Но в сцепке кто бы считал. Там было двое — и я с банкой гвоздей в руке.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r002",
+     "kind": "Remark",
+     "text": "Она трясёт кистью, будто стряхивает воду.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Адреналин.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r003",
+     "kind": "Remark",
+     "text": "Ирена смотрит на царапину на ладони Глории, затем — на гранаты у той за поясом. Ничего не говорит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты могла уронить её себе под ноги.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могла. Если боитесь, что попаду в вас, — в следующий раз носите сами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r004",
+     "kind": "Remark",
+     "text": "Она трёт ладонь о штанину, размазывая кровь с мозоли. Не смотрит ни на кого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не брошу — скажете, что от меня толку нет. Брошу не туда — скажете то же самое. Я хотя бы сама полезла.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d007"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты удержала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d008"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пока.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d009"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тебе не надо каждый раз доказывать, что тебя стоит взять с собой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d010"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ты злишься, когда руки дрожат. Не на руки — на всех вокруг.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d011"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r005",
+     "kind": "Remark",
+     "text": "Ирена резко поворачивается — будто готова ударить. Вместо этого сжимает пальцы, морщится от боли и отворачивается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отвали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d012"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r006",
+     "kind": "Remark",
+     "text": "Она бьёт кулаком по стене. Костяшки сдираются до крови. Глория отшатывается, но ничего не говорит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r007",
+     "kind": "Remark",
+     "text": "Ирена наматывает на сбитые костяшки полосу из рукава, не глядя ни на кого. Узел затягивает зубами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r007"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Вы давно так разговариваете?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d013"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Раньше мы молчали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d014"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И было спокойнее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d015"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Неправда. Было тише.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.d016"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r008",
+     "kind": "Remark",
+     "text": "Где-то в крыле привод доводит дверь до порога и хлопает. Разговор обрывается сам: все трое смотрят в одну сторону, и ни один не говорит то, что собирался.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.r008"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m001-o1",
+       "label": "Что ты почувствовала, когда вцепилась в банку?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m001-o2",
+       "label": "Ты хотела ударить её?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m001-o3",
+       "label": "Почему вы не доверяете друг другу?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m001-o4",
+       "label": "Сколько у нас времени?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.scene-intro-razgovor-kotoryy-nikto-ne-planiroval.m001-o5",
+       "label": "Найти внешний выход.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku",
+   "title": "«Что ты почувствовала, когда вцепилась в банку?»",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сначала — ничего. Потом поняла: разожми я пальцы — и в этом коридоре не останется никого. Ни их, ни нас. И самое противное, что я прикидывала, куда упасть, чтобы накрыть собой Ирену. Я даже это посчитала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.r001",
+     "kind": "Remark",
+     "text": "Она поднимает руку, переворачивает её ладонью вверх, потом вниз и кладёт себе на колено.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я никогда так не считаю. Обычно я просто рисую.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.r002",
+     "kind": "Remark",
+     "text": "Ирена молчит у стены до тех пор, пока Глория не опускает руку. Потом перекладывает прут в другую — ту, где костяшки сдраны, — и держит его так, чтобы обе это видели.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee",
+   "title": "«Ты хотела ударить её?»",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Не ударила, потому что знаю, каково это — когда тело двинулось раньше, чем ты. Не хочу делать с ней то, что ненавижу в них.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.r001",
+     "kind": "Remark",
+     "text": "Глория не благодарит и не смягчается. Она только перестаёт тереть ладонь о штанину и смотрит на кулак Ирены — на разорванную кожу поверх сбитых костяшек.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда не лезь между мной и стеной. Стена больнее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu",
+   "title": "«Почему вы не доверяете друг другу?»",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она называет опасным всё, до чего я не успела дотронуться. Иногда она права. Только вот балластом я быть не нанималась.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А она делает вид, что ей всё равно, пока не становится поздно. Иногда я не понимаю — вытаскиваю её или мешаю ей себя угробить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В сцепку она полезла с голой банкой в руке. Даже скобу не проверила.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проверила. Просто не при тебе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r001",
+     "kind": "Remark",
+     "text": "Отворачивается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r002",
+     "kind": "Remark",
+     "text": "Обе отвечают одновременно и обе замолкают, уступая друг другу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r003",
+     "kind": "Remark",
+     "text": "Передатчик на поясе Ирены оживает коротким треском. Ни позывного, ни слов — три секунды открытого канала. Ирена тянется к нему — сигнал обрывается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.c001",
+     "kind": "Conditional",
+     "text": "Если передатчик остался лежать в коридоре:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если передатчик остался лежать в коридоре:",
+      "binding": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.c001"
+     }
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r004",
+     "kind": "Remark",
+     "text": "Трещит настенная панель в двух метрах от Вас — те же три секунды, тот же обрыв.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r004"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если передатчик остался лежать в коридоре:",
+      "binding": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r004"
+     }
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r005",
+     "kind": "Remark",
+     "text": "Ирена успевает накрыть панель ладонью, но говорить по ней уже нельзя: динамик сгорел наполовину, и слова в нём разбираются на одни гласные.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.r005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Выход. Разговоры потом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni",
+   "title": "«Сколько у нас времени?»",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Обход раз в сорок минут. Судя по тому, как они забегали, следующий уже начался. Считай, что мы опаздываем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Обожаю точные цифры, после которых хочется бежать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда беги. Разговоры по дороге.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.r001",
+     "kind": "Remark",
+     "text": "Она говорит это и сама идёт первой: не быстро — быстро не выйдет, колено после рывка, — но без пауз на поворотах.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod",
+   "title": "Найти внешний выход",
+   "nodes": [
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r001",
+     "kind": "Remark",
+     "text": "Вы не вступаете в разговор. Проходите вдоль стены к торцу коридора, где из-под двери тянет сквозняком: сквозняк значит улицу или хотя бы шахту.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нашёл?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тянет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, там не тупик.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r002",
+     "kind": "Remark",
+     "text": "Глория догоняет Вас, на ходу вытирая ладонь о штанину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r003",
+     "kind": "Remark",
+     "text": "Она остановилась у самой двери и держит руку в полуметре от полотна: сквозняк шевелит ей рукав. Ирена проходит мимо и показывает двумя пальцами — сначала ей, потом Вам: стойте, пока я открою.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.r003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если за дверью стоят — я крикну одно слово. После него ложитесь и идём вниз. Больше от меня слов не будет, потом разберёмся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Вниз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Глория?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вниз. Мне нравится эта команда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod.d007"
+     ]
+    }
+   ]
+  }
+ ]
+}

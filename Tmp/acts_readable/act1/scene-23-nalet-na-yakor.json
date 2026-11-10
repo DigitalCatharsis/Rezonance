@@ -1,0 +1,3118 @@
+{
+ "id": "act1.nalet-na-yakor",
+ "title": "Налёт на «Якорь»",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor",
+   "title": "(scene intro) Налёт на «Якорь»",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Этого не должно было быть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты уже говорил.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Замок обычно срабатывает со второго раза.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А сейчас?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да ты перестанешь задавать вопросы и поможешь мне открыть дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r001",
+     "kind": "Remark",
+     "text": "Он снова нажимает на панель. Та коротко пищит и выводит над ручкой: ДОСТУП ПРИОСТАНОВЛЕН.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r002",
+     "kind": "Remark",
+     "text": "Ирена отходит от двери и меряет глазами ширину коридора. Здесь нельзя разойтись вдвоём: если из зала пойдут, драться придётся в очередь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r003",
+     "kind": "Remark",
+     "text": "Из зала доносится голос. Не крик, не команда на штурм — обычная громкость человека, уверенного, что его послушаются.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.golos-sotrudnika",
+      "labelRaw": "ГОЛОС СОТРУДНИКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Всем оставаться на местах. Проводится проверка медицинского статуса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.kto-to-iz-posetiteley",
+      "labelRaw": "КТО-ТО ИЗ ПОСЕТИТЕЛЕЙ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "В баре? Серьёзно?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.golos-sotrudnika",
+      "labelRaw": "ГОЛОС СОТРУДНИКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Проверка займёт несколько минут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот так они и начинают.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d009"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты их знаешь?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d010"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знаю, что если человек говорит \"несколько минут\", он уже решил, сколько у тебя будет времени.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d011"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r004",
+     "kind": "Remark",
+     "text": "В зале кто-то отодвигает стул. Потом ещё один. Никто пока не бежит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.golos-sotrudnika",
+      "labelRaw": "ГОЛОС СОТРУДНИКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Нам нужны три человека. Остальным оставаться на месте. Вмешательство будет зарегистрировано как содействие уклонению от медицинского предписания.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d012"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он сказал \"нам нужны\", будто мы забыли что-то ему выдать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d013"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он сказал три. Значит, остальные для него мебель.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d014"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r005",
+     "kind": "Remark",
+     "text": "Бармен кладёт ладонь на стойку так, что терминал уходит под её краем. Он делает это до того, как кто-нибудь из Вас успевает сказать «не смей»: ладонь на своём месте, терминал закрыт, лицо нейтральное. Он собирается молчать, и Вы понимаете это раньше, чем он.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда не дадим им сделать это тихо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d015"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сначала выведи людей из прохода. Потом шуми сколько хочешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d016"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r006",
+     "kind": "Remark",
+     "text": "Сотрудник со сканером подходит к двум клиентам, вставшим из-за стола. Один держит куртку в руке, второй пытается объяснить, что у него вообще-то смена начинается через час. Сотрудник не смотрит ни на куртку, ни на него.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Запястье на виду.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d017"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.klient",
+      "labelRaw": "КЛИЕНТ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Я просто ухожу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d018"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Вы услышали распоряжение.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d019"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r007",
+     "kind": "Remark",
+     "text": "Он берёт клиента за запястье. Ирена встаёт между ними.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Руку убрал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d020"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Отойдите. Последнее предупреждение.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d021"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я тоже не люблю повторять.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.d022"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r008",
+     "kind": "Remark",
+     "text": "Сотрудник тянется к ней. Ирена толкает его плечом в стойку; сканер пищит, ударившись о дерево. Она уже оттаскивает Глорию за бар.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.r008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.mg001",
+     "kind": "MiniGame",
+     "text": "Мини-игра",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.mg001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m001-o1",
+       "label": "Увести преследователей от посетителей.",
+       "branch": ""
+      },
+      {
+       "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m001-o2",
+       "label": "Пробиться через зал, мебель как укрытие.",
+       "branch": ""
+      },
+      {
+       "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m001-o3",
+       "label": "Отключить питание в служебном щитке.",
+       "branch": ""
+      },
+      {
+       "id": "act1.nalet-na-yakor.scene-intro-nalet-na-yakor.m001-o4",
+       "label": "Предупредить посетителей, что это не обычная проверка.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley",
+   "title": "Увести преследователей от посетителей.",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r001",
+     "kind": "Remark",
+     "text": "Вы бросаете пустой контейнер в дальний конец зала — так, чтобы он ударился о стекло, — и кричите, что выход там. Один сотрудник разворачивается. Вы бежите в узкий коридор между кухней и складом, и он бежит за Вами, потому что его учили догонять того, кто убегает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r002",
+     "kind": "Remark",
+     "text": "Ирена встречает его в узком месте, где нельзя размахнуться. Пара ударов — и он садится на пол, держась за колено.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Больше никто не пойдёт?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Пойдёт. Только не сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты специально дал ему пойти за тобой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я хотел, чтобы он смотрел на меня, а не на людей за столами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нимб не жмёт?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Поправляю его время от времени.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r003",
+     "kind": "Remark",
+     "text": "Вы говорите это на ходу; в узком коридоре длинная фраза не помещается целиком, и Вы всё-таки её говорите. Глория фыркает раньше, чем успевает повернуть голову, — из-за стойки её смех слышнее любого ответа.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смотри не урони, а то отвалится — жалко будет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r004",
+     "kind": "Remark",
+     "text": "Бармен стоит у стойки и не двигается. Когда сотрудник с коленом начинает подниматься, бармен говорит ему, что запасной выход за баром, — и смотрит при этом на Вас. Вы не понимаете, помогает он или отчитывается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.c001",
+     "kind": "Conditional",
+     "text": "Если Вы уже показывали бармену чип:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже показывали бармену чип:",
+      "binding": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.c001"
+     }
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r005",
+     "kind": "Remark",
+     "text": "Теперь он добавляет — тем же спокойным голосом и достаточно громко, чтобы слышали те, кто ещё в зале:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r005"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже показывали бармену чип:",
+      "binding": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r005"
+     }
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И то, что вы сунули мне под нос утром, здесь ни при чём. Это мой бар, я знаю, где у меня ступенька, и я отвечаю за тех, кто сидит за моими столами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r006",
+     "kind": "Remark",
+     "text": "Что именно было в чипе, он так и не узнал. Теперь у него есть готовое объяснение, и он сам в нём подписан.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r007",
+     "kind": "Remark",
+     "text": "Тем временем в кухонном проёме показывается второй. Он не бежит — идёт шагом и держит перед собой планшет, потому что здесь, в двух шагах от стойки, ему никто не помешает. Ирена разворачивается к нему боком — всем видом показывая, что встречает его одна.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В проход. Другого у нас нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.d009"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r008",
+     "kind": "Remark",
+     "text": "Вы уходите в проход, и коридор между кухней и складом остаётся за Вами с двумя людьми на полу: один с коленом, второй — с планшетом, которому теперь есть что записывать. Тот, кто держал куртку, идёт за Вами следом. Теперь он сможет описать Вас по лицу — и, судя по тому, как ровно он идёт за Вами, собирается это сделать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley.r008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie",
+   "title": "Пробиться через зал, мебель как укрытие.",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r001",
+     "kind": "Remark",
+     "text": "Группа переворачивает столы. Глория показывает, где короткое окно: промежуток между стойкой и колонной, и сотрудник со сканером туда не смотрит, потому что следит за дверью. Ирена идёт первой, Вы последним, и между Вами оказываются двое посетителей, которые не успели встать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r002",
+     "kind": "Remark",
+     "text": "Один получает локтем в висок — от сотрудника, не от Вас, но в Вашей драке. Второй падает на осколки стакана.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r003",
+     "kind": "Remark",
+     "text": "К Глории из-за стойки заходит третий. Она не замирает — сует ему в лицо бутылку, а пока он отмахивается, бьёт табуретом снизу, по колену. Табурет разваливается; сотрудник садится в щепки и сразу не встаёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Извините за стул! Он и до меня шатался!",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проход чист. Идём.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Там кровь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я видела.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r004",
+     "kind": "Remark",
+     "text": "Когда проход освобождается, Ирена останавливается у двери. Она не повышает голос.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты знал, что они пойдут за тобой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Надеялся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это не ответ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Другого нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r005",
+     "kind": "Remark",
+     "text": "Она смотрит на Вас, будто решает, стоит ли продолжать. Потом пропускает Глорию вперёд и встаёт рядом с Вами — не впереди и не позади.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "В следующий раз предупреди.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d009"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Если будет время.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d010"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Найди.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d011"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r006",
+     "kind": "Remark",
+     "text": "Столы остаются лежать на боку посреди зала, и между ними — двое посетителей: одному ватят висок, второй сидит на полу и смотрит, как у него из манжеты идёт кровь на бетон. Половина зала запомнила, как через их зал Вы шли первым ходом, и никто из них не помнит, чтобы Вы показывал им выход. Тот, кому через час на смену, встал и пошёл к выходу сам, не дожидаясь сканера: теперь он скажет, что видел, как Вас трое вели за бар.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r007",
+     "kind": "Remark",
+     "text": "Бармен поднимает перевёрнутые столы и говорит вслух, не Вам, — так, чтобы услышал кто-то из стоящих у входа:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мебель моя. Кого-то из моих гостей задели. Это считается по описи, и опись я буду показывать не вам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.d012"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r008",
+     "kind": "Remark",
+     "text": "Он начинает поднимать столы один. Один из сотрудников помогает ему — иначе со стороны выходит, что он стоит и смотрит на перевёрнутый зал. Бармен принимает помощь и не благодарит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie.r008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke",
+   "title": "Отключить питание в служебном щитке.",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r001",
+     "kind": "Remark",
+     "text": "Ниша у бара. Старый автомат с отвалившейся маркировкой. Вы сбрасываете его вниз — половина зала гаснет, остаются только аварийные полосы над дверями.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r002",
+     "kind": "Remark",
+     "text": "В темноте сотрудники двигаются хуже Вас: они не знают, где стоят столы. Вы знаете — Вы их только что переворачивали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r003",
+     "kind": "Remark",
+     "text": "Но аварийная дверь, которая должна была открыться, встаёт на блокировку. Электромагнит держит её мёртво.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что ты сделал?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Выключил свет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты выключил дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Остался лифт. Бармен сказал — лифт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Лифт в служебном проходе. Который не открывался. Который ты только что закрыл сильнее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r004",
+     "kind": "Remark",
+     "text": "Чтобы найти щиток вслепую, вернуть автомат и дождаться, пока замок щёлкнет, нужно всего ничего. Но это «всего ничего» придётся провести в темноте, где Вас уже ищут четверо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r005",
+     "kind": "Remark",
+     "text": "Вы отсчитываете шаги вслух: в темноте это единственный инструмент, который у Вас есть — ниша, стойка, проход. Ирена идёт на Ваш голос и не говорит, что ей так удобнее; когда Вы сбиваетесь, она поправляет:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Стена дальше. Левым плечом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r006",
+     "kind": "Remark",
+     "text": "Вы тянете её за рукав на полшага раньше, чем она успевает, и первый удар приходится в полку с посудой. Полка падает целиком — звон на весь зал, и теперь в темноте Вас слышно не только по голосу. Тот, кто шёл на звук, находит стеллаж, и стеллаж держится хуже, чем он.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r007",
+     "kind": "Remark",
+     "text": "Бармен в темноте делает то, чего никто не просил: встаёт у панели и держит её, пока Вы ищете автомат. Его нельзя увидеть, но слышно, как он дышит и как стучит костяшками по металлу, когда кто-то проходит слишком близко. Он стоит там, когда мог бы уже уйти в служебный коридор за Вами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.c001",
+     "kind": "Conditional",
+     "text": "Если Вы уже показывали бармену чип:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже показывали бармену чип:",
+      "binding": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.c001"
+     }
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "bartender",
+      "labelKey": "name.barmen",
+      "labelRaw": "БАРМЕН",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Утром вы сунули мне под нос штуку, названия которой я не знаю. Я не сдал её тогда и не сдам теперь. Но если из-за этого пострадает мой бар — я скажу, что не знал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d007"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Вы уже показывали бармену чип:",
+      "binding": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.d007"
+     }
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r008",
+     "kind": "Remark",
+     "text": "Он говорит это тем же голосом, каким раньше читал правила для терминала, и вторую половину фразы Вы запоминаете. Потом он замолкает и продолжает держать панель.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r009",
+     "kind": "Remark",
+     "text": "Автомат возвращается на место — не с первого раза. Свет включается половинами: сначала ниша, потом стойка. За то время, что Вы стояли у щитка, в зале успели произойти две вещи: кто-то вызвал подкрепление по внутреннему каналу, и теперь в коридоре под полом слышен второй лифт, который идёт вверх. Сброс записан: на панели висит бирка с номером контура и датой. Теперь у системы есть номер, по которому этот вечер можно вспомнить во всех инстанциях сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke.r009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr",
+   "title": "Предупредить посетителей, что это не обычная проверка.",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r001",
+     "kind": "Remark",
+     "text": "Вы встаёте на стул, перекрывая гул голосов:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это не проверка доступа. Они пришли за тремя людьми и называют это медицинским предписанием. Запасной выход за баром. Уходите сейчас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r002",
+     "kind": "Remark",
+     "text": "Часть людей встаёт сразу. Двое не верят — один говорит, что у него оплачен стол. Третья начинает собирать вещи и роняет сумку. Бармен встаёт в проходе и руками разводит поток, чтобы не было давки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.golos-sotrudnika",
+      "labelRaw": "ГОЛОС СОТРУДНИКА",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Оставайтесь на местах. Перемещение регистрируется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r003",
+     "kind": "Remark",
+     "text": "Половина зала всё равно идёт. Сотрудники не пытаются остановить всех — они ищут троих.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они не бегут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не все.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Думают, мы их разводим.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Или надеются, что пронесёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Или знают, что если побежишь — в тебя выстрелят первым.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_shot"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r004",
+     "kind": "Remark",
+     "text": "Тот, у кого оплачен стол, остаётся сидеть ровно до того момента, пока сканер не оказывается у него перед лицом. Тогда он встаёт, называет своё имя и говорит, что эти трое напали на его бар. Он говорит это громко, для тех, кто ещё в зале, и говорит это так, что спорить с ним в зале никто не берётся: чей-то стакан разбит, чей-то стул сломан, а бар — это его вечер.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r005",
+     "kind": "Remark",
+     "text": "Бармен не подтверждает и не опровергает. Он разворачивает поток так, чтобы люди шли вдоль стойки, держась от Вас на расстоянии вытянутой руки, и каждый, кто проходит, смотрит на Ваше лицо. Ирена это видит и говорит, не поднимая головы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.r005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Запомнили лица. Если кто-то из них сдаст — сдаст по лицу, а не по имени.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr.d008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nalet-na-yakor.prokhod-za-barom",
+   "title": "Проход за баром",
+   "nodes": [
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r001",
+     "kind": "Remark",
+     "text": "Проход за баром остаётся последним, куда сходятся все: сюда повели посетителей, сюда же идёт и всё, что ещё способно идти. Первыми зашли те, кому показали выход, за ними протиснулись двое, которым надо было попасть между стеллажом и стойкой. Эти двое успели встать поперёк раньше, чем кто-нибудь успел объяснить, кто здесь кому мешает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r002",
+     "kind": "Remark",
+     "text": "Проход упирается в тупик: шестеро прижались к стене, двое сотрудников стоят перед ними поперёк прохода и не хватаются за оружие — они просто не выпускают людей. Со стороны зала вдоль столов идёт сканер, отступать некуда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r003",
+     "kind": "Remark",
+     "text": "Глория роется в пакете и достаёт корпус, обмотанный изолентой. Держит его, не замахиваясь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сейчас я буду очень громкой. Всем к стене и на пол.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d001"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Там люди.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d002"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я вижу. Поэтому к стене.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d003"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r004",
+     "kind": "Remark",
+     "text": "Она бросает снизу, по плитке под ноги двоим — низкий бросок, чтобы взрыв вышиб их из дверного проёма, а не положил на месте. Хлопок резкий, сухой; гвозди и стеклянное крошево идут веером по проходу, с потолка сыплется побелка. Оба сотрудника садятся на пол, закрыв головы руками.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r005",
+     "kind": "Remark",
+     "text": "Проход к запасному выходу открыт. Даром это не проходит: в проходе кричит женщина — ладонь прижата к плечу, между пальцами проступает кровь, её зацепило гвоздём. У мужчины повыше стекло торчит из рукава, неглубоко, но крови много. Посетители выбираются через запасной выход, переступая через сидящих сотрудников, и никто не смотрит на Вас — все смотрят на женщину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я целилась в пол.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d004"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты целилась туда, куда бросила. Идём.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d005"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r006",
+     "kind": "Remark",
+     "text": "У запасного выхода стоит второй — не из зала, из коридора. Он не лезет в драку: выписывает уходящим номера на клочках и держит их у стены.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r007",
+     "kind": "Remark",
+     "text": "Проход остаётся открытым: второй считает и со стены не сходит — клочки у него кончились, и последние строки он выписывает на ладони.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r008",
+     "kind": "Remark",
+     "text": "Ваш номер он не выписал: поднял глаза, снова опустил и дописал строчку тому, кто вышел раньше. Ирена ведёт Вас между собой и створкой и не даёт Вам остановиться.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r009",
+     "kind": "Remark",
+     "text": "Глория прижимает к боку пакет с корпусами. Они стукаются друг о друга у неё под рукой — она придерживает их ладонью, не глядя. Дальше она не шутит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r009"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r010",
+     "kind": "Remark",
+     "text": "Немного позже Вы находите в кармане чужой платок — из тех, что лежали в клубной кладовой между полотенцами, — и протягиваете ей. У неё на ладони въелась ржавчина с корпуса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r010"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты раздаёшь людям вещи, которые тебе потом не вернут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d006"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я не собираюсь их возвращать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d007"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Плохой из тебя выйдет хозяин.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d008"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r011",
+     "kind": "Remark",
+     "text": "Она вытирает руку, сворачивает платок вчетверо и убирает в карман куртки — в тот, где корпуса. Потом перекладывает в другой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r011"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r012",
+     "kind": "Remark",
+     "text": "В разгаре этого сотрудник со сканером замирает. Он смотрит не на лицо — на рост, на то, как Вы держите левую руку. Рация у него на плече трещит, но он не вызывает подкрепление. Сканер выскальзывает у него из руки и стукается о кафель. Он пятится.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r012"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Vae?..",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d009"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что ты сказал?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d010"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r013",
+     "kind": "Remark",
+     "text": "Сотрудник не отвечает. Он резко разворачивается и почти бегом скрывается в проходе, сильно припадая на раненую ногу — подальше от Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r013"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он тебя узнал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d011"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ошибся.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d012"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Может быть, это фамилия? Victis Vae?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d013"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он бросил оружие и сбежал, Victis. Он тебя до смерти испугался.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d014"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r014",
+     "kind": "Remark",
+     "text": "Она говорит это не повышая голоса и уже разворачивается к проходу:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r014"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кажется, рацию он не нажал — ушёл в коридор. Его сегодня снимут с линии и начнут спрашивать, кого он видел. Значит, у них есть слово, и по этому слову пройдут всех, кто его слышал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d015"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это хуже.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d016"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это правильно. Поэтому мы уходим отсюда до того, как начнут опрашивать по одному.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d017"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что это сейчас было?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d018"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот у тебя и спрашиваю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d019"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Может, мы прекратим обмениваться вопросами? Я бы хотела к вечеру хотя бы один ответ.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d020"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r015",
+     "kind": "Remark",
+     "text": "Вы не отвечаете. Вы думаете о другом: до вечера ещё далеко, а Вы только что узнали про себя ещё одно слово, которое Вам не принадлежит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r015"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r016",
+     "kind": "Remark",
+     "text": "Ирена держит Вас за предплечье, пока Вы смотрите, кто ещё стоит в проходе. Пальцы у неё лежат там, где по рукаву засохли брызги из прохода. Своих брызг у Вас на рукаве не было, и она это видит — держит чуть дольше, чем нужно, чтобы остановить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r016"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Твоя?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d021"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d022"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда идём и не мажи по дороге.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.d023"
+     ]
+    },
+    {
+     "id": "act1.nalet-na-yakor.prokhod-za-barom.r017",
+     "kind": "Remark",
+     "text": "Она отпускает руку первой. Глория у двери придерживает пакет, чтобы корпуса снова не застучали, и ничего не говорит про то, как её зацепило.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nalet-na-yakor.prokhod-za-barom.r017"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -189,8 +189,10 @@ namespace Rezonance.VN.Import
         }
 
         /// <summary>
-        /// The desk folder: the settings field when it is filled, otherwise the conventional Desktop folder if this
-        /// machine has one. Empty means "no desk here", which is a normal state for a project on another machine.
+        /// The authoring folder, and nothing else: the settings field when it points somewhere that exists,
+        /// otherwise whatever the human picks when asked. The project does not guess it - not from a desktop
+        /// path, not from a folder name. Empty means "nobody told me", which is the normal state on a machine
+        /// where the source already lives in Source/.
         /// </summary>
         public static string ResolveAuthoringFolder(VNImportSettings settings, bool ask)
         {
@@ -198,28 +200,18 @@ namespace Rezonance.VN.Import
                 Directory.Exists(settings.authoringFolder))
                 return settings.authoringFolder.Replace('\\', '/');
 
-            var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-            if (!string.IsNullOrEmpty(desktop))
-            {
-                var guess = Path.Combine(desktop, AuthoringFolderName).Replace('\\', '/');
-                if (Directory.Exists(guess)) return guess;
-            }
-
             if (!ask || !EditorUtility.DisplayDialog("Rezonance",
-                    "The authoring folder was not found. Pick it, or cancel to leave Source/ untouched - the project " +
+                    "The authoring folder was not set. Pick it, or cancel to leave Source/ untouched - the project " +
                     "builds without it.", "Pick folder", "Cancel"))
                 return string.Empty;
 
-            var picked = EditorUtility.OpenFolderPanel("Authoring folder", Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), string.Empty);
+            var picked = EditorUtility.OpenFolderPanel("Authoring folder", VNImportSettings.ProjectRoot, string.Empty);
             if (string.IsNullOrEmpty(picked)) return string.Empty;
             settings.authoringFolder = picked.Replace('\\', '/');
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
             return settings.authoringFolder;
         }
-
-        /// <summary>Name of the desk folder on this project's machine, used only as a guess.</summary>
-        public const string AuthoringFolderName = "РЕЗОНАНС";
 
         // ------------------------------------------------------------------ independence
 
@@ -322,8 +314,9 @@ namespace Rezonance.VN.Import
                             + "while it holds every family)")
               .Append("\r\n");
             sb.Append("- Windows font folder (TMP font generator) and the Unity editor install (compile check) are machine facts, not project inputs.\r\n");
-            sb.Append("- with the authoring folder unset, the sync menu guesses the desk folder on the desktop and stops if it is not there. ")
-              .Append("Nothing else - not the import, not the build, not the running game - looks outside the project.\r\n");
+            sb.Append("- with the authoring folder unset, the sync menu asks and waits; the project never guesses a ")
+              .Append("folder of its own. Nothing else - not the import, not the build, not the running game - ")
+              .Append("looks outside the project.\r\n");
             sb.Append("\r\n## Sources scanned\r\n\r\n- ").Append(CountSources()).Append(" .cs files under Assets/Rezonance\r\n");
             return sb.ToString();
         }

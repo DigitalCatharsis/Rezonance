@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
-       "cue": "mus_storeroom_night",
-       "stop": false
+       "cue": "mus_storeroom_night"
       },
       {
        "at": "start",
@@ -278,58 +276,22 @@
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o1",
        "label": "Ты снова так сделаешь, если нам будет грозить захват?",
-       "goto": {
-        "branch": "act1.komu-nadoelo-pervym.ty-snova-tak-sdelaesh-esli-nam-budet-grozit-zakh",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komu-nadoelo-pervym.intro.m001-o1",
-        "chosen.act1.komu-nadoelo-pervym.intro.m001",
-        "menu.act1.komu-nadoelo-pervym.intro.m001.resume"
-       ]
+       "branch": "act1.komu-nadoelo-pervym.ty-snova-tak-sdelaesh-esli-nam-budet-grozit-zakh"
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o2",
        "label": "Скажи, если почувствуешь, что начинается.",
-       "goto": {
-        "branch": "act1.komu-nadoelo-pervym.skazhi-esli-pochuvstvuesh-chto-nachinaetsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komu-nadoelo-pervym.intro.m001-o2",
-        "chosen.act1.komu-nadoelo-pervym.intro.m001",
-        "menu.act1.komu-nadoelo-pervym.intro.m001.resume"
-       ]
+       "branch": "act1.komu-nadoelo-pervym.skazhi-esli-pochuvstvuesh-chto-nachinaetsya"
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o3",
        "label": "Ты боишься нас?",
-       "goto": {
-        "branch": "act1.komu-nadoelo-pervym.ty-boishsya-nas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komu-nadoelo-pervym.intro.m001-o3",
-        "chosen.act1.komu-nadoelo-pervym.intro.m001",
-        "menu.act1.komu-nadoelo-pervym.intro.m001.resume"
-       ]
+       "branch": "act1.komu-nadoelo-pervym.ty-boishsya-nas"
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o4",
        "label": "Не спрашивать больше.",
-       "goto": {
-        "branch": "act1.komu-nadoelo-pervym.ne-sprashivat-bolshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.komu-nadoelo-pervym.intro.m001-o4",
-        "chosen.act1.komu-nadoelo-pervym.intro.m001",
-        "menu.act1.komu-nadoelo-pervym.intro.m001.resume"
-       ]
+       "branch": "act1.komu-nadoelo-pervym.ne-sprashivat-bolshe"
       }
      ]
     }
@@ -1181,16 +1143,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_storeroom_night",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_knife_metal"

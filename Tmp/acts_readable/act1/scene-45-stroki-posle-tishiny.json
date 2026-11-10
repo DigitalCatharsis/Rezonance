@@ -1,0 +1,1465 @@
+{
+ "id": "act1.stroki-posle-tishiny",
+ "title": "Строки после тишины",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny",
+   "title": "(scene intro) Строки после тишины",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r001",
+     "kind": "Remark",
+     "text": "На выходе из узла интерфейс выдаёт техническое предупреждение: АРХИВ НЕ СООТВЕТСТВУЕТ ИСТОЧНИКУ / КОПИЯ НЕПОЛНАЯ. Либерти смотрит на него, пожимает плечами и говорит, что такие строки висят на половине архивов города. Предупреждение не доказывает подмену и не отменяет того, что Вы нашли. Чужого голоса в архиве не было.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r002",
+     "kind": "Remark",
+     "text": "Группа покидает узел через технический коридор. Ирена идёт первой и проверяет углы так, будто коридор должен ей денег. Только когда Вы выходите за пределы зоны ретранслятора, чип подаёт сигнал: полоска света собирается в строки, и строки идут чаще, чем печатают, когда спокойно разговаривают.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы вообще понимаете, что сделали? Нет, правда, я хочу прочитать это вашими словами. Вы полезли в архив, который я вам не давал, через узел, который я вам не согласовывал, в районе, где каждая камера считает меня лично оскорблённым.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мы выжили.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r003",
+     "kind": "Remark",
+     "text": "Строки идут рывками — он набирает на ходу и не подбирает выражений.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Поздравляю, великое достижение! Заодно вы засветили подпольную клинику, притон и чертов районный узел. По вашим следам теперь можно составить карту всех моих контактов за последние пять лет! Я просил — пройдите через прачечную и исчезните до смены караула. Но нет, вам же нужно было потрогать каждую мигающую херню на пути! Что из этого, по-вашему, должно было остаться незамеченным? Ваше триумфальное шествие?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r004",
+     "kind": "Remark",
+     "text": "Глория читает через Ваше плечо, Ирена — поверх Вашей руки. Ни одна не отводит глаз, пока строка не дойдёт до конца.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r004"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Вы обещали нам безопасное место.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d004"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я дал вам идеальный маршрут! А комнату должен был выдать посредник. Который — сюрприз! — испарился.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d005"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r005",
+     "kind": "Remark",
+     "text": "Строка встаёт и держится на месте столько, сколько он смотрит на экран, прежде чем набрать следующее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.r005"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Проверить посредника надо было. Не проверил — занят был, пересчитывал, сколько моих контактов вы засветили. А теперь выясняется, что он не испарился. Люди так не испаряются — чтобы без чека. Два дня назад он принял перевод. Скромный, со счёта, который имеет к моему делу ровно то отношение, какое имеет к вам: он очень хочет знать, кого я вожу по этому району.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d006"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть комнату нам всё-таки сдали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d007"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сдали. Только не вам, а тому, кто первым спросит про вас вежливым тоном. Поздравляю: вас забронировали, как столик.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d008"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Но ты можешь контролировать, что нам говоришь. Написать можешь — значит, выбираешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d009"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "О да. И, судя по тому, как феерично вы всё просрали, я написал вам слишком много слов. В следующий раз буду общаться междометиями.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.scene-intro-stroki-posle-tishiny.d010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.tri-sekundy",
+   "title": "Три секунды",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Перед тем как канал закрылся в клинике, ты начал фразу: \"Три секунды были мо…\"",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Были мои.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.r001",
+     "kind": "Remark",
+     "text": "Полоска мигает курсором и стоит. Он не торопится, но и не тянет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.r001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Три секунды открытого канала в клубе. Я проверял, живы ли вы. Одним запросом. Без имени, без адреса, без содержания. Система не умеет спрашивать \"как вы\". Она умеет спрашивать \"есть ли сигнал\". Я спросил.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И всё? Три секунды, из-за которых нас чуть не собрали в мешок, — это \"есть ли сигнал\"?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d004"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это оно и есть. Группу извлечения вы получили не потому, что я спросил. Вас уже искали. Мой запрос не добавил вам врагов — он добавил мне три секунды уверенности, что платить за вас рано.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d005"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему оборвал фразу в клинике?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d006"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что чип грелся, и я выбирал между объяснением и тем, чтобы он не сгорел у Вас в ладони. Я выбрал чип. Как видите, Вы потратили его на то, чтобы переспросить меня об этом сейчас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d007"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.r002",
+     "kind": "Remark",
+     "text": "Строки идут медленнее — он экономит не только слова, но и канал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.r002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.tri-sekundy.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Открытый канал я не комментирую. Закрытые у нас с вами на вес жетонов, а жетонов у вас, судя по всему, один. Следующий вопрос — по делу, или я закрываю его до утра.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.tri-sekundy.d008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.dalshe-po-delu",
+   "title": "Дальше — по делу",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы должны были пройти через прачечную, получить ключ и уйти до смены. Теперь я не знаю, кто видел ваши лица, кто запомнил чип и кто связал вас с моими людьми. Прекрасная стартовая позиция, я даже аплодировать не буду — руки заняты, разбираю ваши последствия.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.r001",
+     "kind": "Remark",
+     "text": "Вы крутите чип в пальцах, не активируя его.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.r001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знал, что нас могут отследить?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знал, что это возможно. Не знал, что у вас хватит времени сделать всё—",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не перекладывай на них то, что ты не объяснил.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d004"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.r002",
+     "kind": "Remark",
+     "text": "Строка обрывается на середине и не продолжается: Ирена сказала это вслух, в радиусе, где её слышит микрофон чипа. Новая строка собирается заметно осторожнее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.r002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оставьте ваше чувство вины для исповеди, меня оно не трогает. Я прошу об одной простой услуге: перестаньте рекламировать моё присутствие в этом районе. Устроите сеанс взаимных обвинений, когда будете в безопасности. Если доживёте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d005"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда объясни конкретно, что ты от нас хочешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d006"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Первое: перестаньте шататься по городу, будто можете в любой момент вызвать такси домой. Второе: доберитесь до укрытия. Когда забаррикадируетесь, обсудим, почему за вами охотятся — как охотятся за украденным личным кодом создателя этой системы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d007"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему не сейчас?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d008"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что прямо сейчас этот канал висит открытым на весь район, и я не собираюсь выкладывать все карты в сеть, где уже копаются ищейки. У меня нет ни малейшего желания облегчать им работу и сливать информацию прямо им в руки. Сначала спрячьтесь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d009"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.r003",
+     "kind": "Remark",
+     "text": "Полоска света идёт рывками, половина знаков сыплется.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.r003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ещё кое-что. В транспортных журналах есть накладная К-9: перевозка \"доноры\", транзит, точка выгрузки. К ней приложена форма согласия на стабилизацию. В шапке — \"добровольно\". Не верьте шапке. Посмотрите, кто подписал форму.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.d010"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.dalshe-po-delu.r004",
+     "kind": "Remark",
+     "text": "Экран гаснет. Чип остывает у Вас в ладони.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.dalshe-po-delu.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi",
+   "title": "Вопросы после связи",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.voprosy-posle-svyazi.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o1",
+       "label": "Он злится, потому что мы ошиблись или потому что план сорвался?",
+       "branch": ""
+      },
+      {
+       "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o2",
+       "label": "Почему мы должны продолжать с ним?",
+       "branch": ""
+      },
+      {
+       "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o3",
+       "label": "Что значит \"кто подписал форму\"?",
+       "branch": ""
+      },
+      {
+       "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o4",
+       "label": "Почему он не отвечает, когда он нам нужен?",
+       "branch": ""
+      },
+      {
+       "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o5",
+       "label": "Идти к укрытию Агаты.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan",
+   "title": "Злится на нас или на план",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И то, и другое. Ему плевать на нас. Этого достаточно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он сказал \"платить за вас рано\". Значит, он собирался платить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, у него есть цена на каждого из нас. Меня это успокаивает больше, чем его забота.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim",
+   "title": "Почему должны продолжать с ним",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У него информация, у нас — чип, который греется в самые интересные моменты. Взаимная выгода, ничего личного.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это звучит как сделка.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отлично, ты начал узнавать её по запаху. Я вот раньше путала сделки с дружбой. Теперь сначала проверяю карманы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu",
+   "title": "Что значит «кто подписал форму»",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Подпись есть. Что она значит — другой вопрос.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Какой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Помнил ли человек, что подписывает. Понимал ли. Отозвал ли — и дошёл ли отзыв.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.r001",
+     "kind": "Remark",
+     "text": "Она молчит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.r001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чаще всего — нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d004"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты говоришь про себя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d005"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я говорю про форму. Про себя я уже сказала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen",
+   "title": "Почему он не отвечает, когда нужен",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Объяснение Сальватора правдоподобно. Чип грелся, канал был короткий, он выбрал устройство вместо разговора. Но он может использовать это как удобную причину не отвечать никогда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И как проверить?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Никак. Пока мы не знаем, что из этого правда, мы будем пользоваться им и не верить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это называется \"работать\".",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty",
+   "title": "Идти к укрытию Агаты",
+   "nodes": [
+    {
+     "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r001",
+     "kind": "Remark",
+     "text": "Агата поднимается первой. Она не спрашивает, идут ли все, — она просто идёт, и все идут за ней.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r002",
+     "kind": "Remark",
+     "text": "Дорога не Ваша: три лестницы и один служебный ход, который с этой стороны идёт вверх. Ирена идёт замыкающей и каждый поворот провожает взглядом до конца.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r002"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r003",
+     "kind": "Remark",
+     "text": "На развилке два маркированных хода, верхний заколочен наискось.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r003"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Второй вход всё-таки есть. Почему молчала — уже не ко мне.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.d001"
+     ]
+    },
+    {
+     "id": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r004",
+     "kind": "Remark",
+     "text": "Агата не отвечает. Ход рассчитан на одного: на повороте расходятся двое, только если встанут боком. Обернуться она перестаёт на втором повороте — раньше, чем ход становится шире.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty.r004"
+     ]
+    }
+   ]
+  }
+ ]
+}

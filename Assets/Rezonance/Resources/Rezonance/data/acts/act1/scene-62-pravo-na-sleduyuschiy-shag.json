@@ -30,8 +30,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       }
      ],
      "stateWrites": [
@@ -668,58 +667,22 @@
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o1",
        "label": "Идём к точке доноров. Там люди, которых уже списали. С них начнём.",
-       "goto": {
-        "branch": "act1.pravo-na-sleduyuschiy-shag.k-tochke-donorov",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001-o1",
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001",
-        "menu.act1.pravo-na-sleduyuschiy-shag.spor.m001.resume"
-       ]
+       "branch": "act1.pravo-na-sleduyuschiy-shag.k-tochke-donorov"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o2",
        "label": "Ищем исходный журнал К-9. Сначала факты, потом выводы.",
-       "goto": {
-        "branch": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001-o2",
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001",
-        "menu.act1.pravo-na-sleduyuschiy-shag.spor.m001.resume"
-       ]
+       "branch": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o3",
        "label": "Сохранить копию и исчезнуть. Я не готов отвечать, кем был человек из записи.",
-       "goto": {
-        "branch": "act1.pravo-na-sleduyuschiy-shag.sokhranit-kopiyu-i-ischeznut",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001-o3",
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001",
-        "menu.act1.pravo-na-sleduyuschiy-shag.spor.m001.resume"
-       ]
+       "branch": "act1.pravo-na-sleduyuschiy-shag.sokhranit-kopiyu-i-ischeznut"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o4",
        "label": "Передать сведения наружу, даже если не сможем контролировать, что с ними сделают.",
-       "goto": {
-        "branch": "act1.pravo-na-sleduyuschiy-shag.peredat-svedeniya-naruzhu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001-o4",
-        "chosen.act1.pravo-na-sleduyuschiy-shag.spor.m001",
-        "menu.act1.pravo-na-sleduyuschiy-shag.spor.m001.resume"
-       ]
+       "branch": "act1.pravo-na-sleduyuschiy-shag.peredat-svedeniya-naruzhu"
       }
      ]
     }
@@ -1454,18 +1417,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.pravo-na-sleduyuschiy-shag.peredat-svedeniya-naruzhu.iv002"
      ]

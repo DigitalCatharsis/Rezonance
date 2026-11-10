@@ -1,0 +1,836 @@
+{
+ "id": "act1.nesovpadenie",
+ "title": "Несовпадение",
+ "location": "loc.masterskaya-ruty-day",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.nesovpadenie.intro",
+   "title": "(scene intro) Несовпадение",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.intro.r001",
+     "kind": "Remark",
+     "text": "Минерва сдвигает три распечатки к Вам, но один палец держит на верхнем углу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_tools-idle"
+      },
+      {
+       "at": "start",
+       "cue": "mus_minerva"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Эти записи не могут быть верными одновременно.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могут, если расходятся часы. Или если одну из них правили позже.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Часы я проверила.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Пока это не обвинение. Пока это причина не верить журналу на слово.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.r002",
+     "kind": "Remark",
+     "text": "Она убирает палец.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Берите или оставляйте. Мне нужно знать, что вы сделаете, чтобы понять, приходить ли ещё раз.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.intro.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nesovpadenie.vybor-kopii",
+   "title": "Выбор копии",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.vybor-kopii.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.vybor-kopii.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.lestnitsa.intro"
+     },
+     "options": [
+      {
+       "id": "act1.nesovpadenie.vybor-kopii.m001-o1",
+       "label": "Забрать копию несовпадения.",
+       "branch": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya"
+      },
+      {
+       "id": "act1.nesovpadenie.vybor-kopii.m001-o2",
+       "label": "Оставить листы Минерве.",
+       "branch": "act1.nesovpadenie.ostavit-listy-minerve"
+      },
+      {
+       "id": "act1.nesovpadenie.vybor-kopii.m001-o3",
+       "label": "Порвать лист с временными метками.",
+       "branch": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami"
+      },
+      {
+       "id": "act1.nesovpadenie.vybor-kopii.m001-o4",
+       "label": "Потребовать исходник.",
+       "branch": "act1.nesovpadenie.potrebovat-iskhodnik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya",
+   "title": "Забрать копию несовпадения",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.r001",
+     "kind": "Remark",
+     "text": "Вы берёте верхний лист — тот, где список выбывших стоит раньше закрытия шлюза. Минерва отпускает его сразу, без сопротивления.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.r001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда он ваш. И если его у вас найдут, объяснять, откуда он, будете вы.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.d001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сниму с него контрольную сумму до того, как мы куда-нибудь пойдём. По всем реестрам этот лист краденый сразу в трёх ведомствах. Если его увидят у нас, разговор будет про кражу, а не про шлюз.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nesovpadenie.ostavit-listy-minerve",
+   "title": "Оставить листы Минерве",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.ostavit-listy-minerve.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Храни у себя. У тебя их искать не будут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.ostavit-listy-minerve.d001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.ostavit-listy-minerve.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Будут. Только позже.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.ostavit-listy-minerve.d002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.ostavit-listy-minerve.r001",
+     "kind": "Remark",
+     "text": "Она складывает распечатки обратно в папку и не благодарит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.ostavit-listy-minerve.r001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.ostavit-listy-minerve.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Без бумаги мы чище. И она к нам ещё придёт: без нас ей эти листы показать некому.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.ostavit-listy-minerve.d003"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.ostavit-listy-minerve.r002",
+     "kind": "Remark",
+     "text": "Когда Минерва уходит, Агата добавляет вполголоса: если её возьмут, листы уйдут вместе с ней — и группа об этом даже не узнает. Возразить некому.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.ostavit-listy-minerve.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami",
+   "title": "Порвать лист с временными метками",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r001",
+     "kind": "Remark",
+     "text": "Вы берёте лист с отметками времени и рвёте его пополам, потом ещё раз. Все в комнате смотрят на руки, а не на Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Зачем?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Чтобы никто не построил на нём версию раньше, чем мы проверим часы.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Часы проверила я.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d003"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Одна.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d004"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r002",
+     "kind": "Remark",
+     "text": "Она молчит. Потом достаёт из внутреннего кармана второй такой же лист — мятый, со следом сгиба.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я ношу дубликаты. Это привычка, а не недоверие.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d005"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скажи спасибо, что она привыкла.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.d006"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r003",
+     "kind": "Remark",
+     "text": "После этого Минерва говорит коротко и только по делу. Агата переписывает контрольную сумму с обрывков — единственная в комнате — и никому не объясняет зачем.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.porvat-list-s-vremennymi-metkami.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.nesovpadenie.potrebovat-iskhodnik",
+   "title": "Потребовать исходник",
+   "nodes": [
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мне нужен исходник. Не копия.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.d001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я бы ответила, но по инструкции нужны три подписи. У вас две. И обе не те.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.d002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это отказ?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.d003"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это процедура. Отказ звучит короче.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.d004"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.r001",
+     "kind": "Remark",
+     "text": "Она не смотрит на Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.r001"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Исходник лежит в архиве К-9. Туда входят по трём подписям, и выходят не всегда. Хотите — сходим. Не сейчас.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.d005"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.r002",
+     "kind": "Remark",
+     "text": "Минерва складывает оставшиеся листы в папку. На одном виден обрезанный край строки; имя закрыто сгибом.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.r002"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.r003",
+     "kind": "Remark",
+     "text": "Когда папка закрывается, под ней остаётся один лист — то же время, но другая дата выгрузки. Она его не забирает.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.r003"
+     ]
+    },
+    {
+     "id": "act1.nesovpadenie.potrebovat-iskhodnik.r004",
+     "kind": "Remark",
+     "text": "Теперь у группы есть адрес, а не намёк. Для входа нужны три подписи — три человека с допуском. Ни одного у Вас нет. Искать придётся в открытом городе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.nesovpadenie.potrebovat-iskhodnik.r004"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1470 @@
+{
+ "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat",
+ "title": "Вопрос, который Ника не хочет слышать",
+ "location": "loc.rynok",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro",
+   "title": "(scene intro) Вопрос, который Ника не хочет слышать",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r001",
+     "kind": "Remark",
+     "text": "Вы уже в дверях, когда Ника говорит — не Вам, будто продолжая свою мысль:",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_market-crowd"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Откуда снял?",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r002",
+     "kind": "Remark",
+     "text": "Она смотрит на чип в Вашей руке. Вы не заметили, что достали его.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Не помню.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Плохой ответ.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Другого нет.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда спрячь в экранированный карман, не свети частотой. Это старый служебный формат. Корпоративный контур. Я не говорю, что ты из органов. Я говорю, что любой патруль на улице решит именно так и упакует до выяснения.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r003",
+     "kind": "Remark",
+     "text": "Вы загибаете подкладку у шва и видите второй слой ткани с просветом между ними. Карман есть. Вы не знали, что есть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Куртка с нашего склада. Такие шьют всем, кто проходит через диагностический блок, и кладут туда одну нитку. Она не даёт рамке взять Вас сразу — и по той же нитке любой, кто знает шов, находит карман руками.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Значит, вы сами...",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я ничего не сказала. Скажешь ты — и скажешь не здесь.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r004",
+     "kind": "Remark",
+     "text": "Она отворачивается к плате раньше, чем Вы успеваете задать следующий вопрос, и больше к теме не возвращается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты можешь проверить?",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могу подключить дебаггер. Но если я сделаю запрос в архив, система зафиксирует обращение к закрытому сектору. А если я увижу спецификацию, мне придется либо логи тереть, либо сдавать тебя конторе. Бесплатно я под такие риски не подписываюсь, у меня одна жизнь.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы договоримся. Назови свою цену.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не варик. Подставлять голову ради чужих логов я не нанималась. Маршрут на руках, на выход.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r005",
+     "kind": "Remark",
+     "text": "Рем держится на шаг позади, пока Ника возвращается к плате, и говорит, не поворачиваясь к остальным:",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "rem",
+      "labelKey": "name.rem",
+      "labelRaw": "РЕМ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не проси Нику проверять чип. Она боится не железа — она боится записи о том, что к нему прикасалась.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Откуда знаешь?",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "rem",
+      "labelKey": "name.rem",
+      "labelRaw": "РЕМ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она сама сказала. Ты просто не услышал, что было важнее.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r006",
+     "kind": "Remark",
+     "text": "Вы вспоминаете её слова о закрытом секторе и логе обращения. В этот раз они действительно звучат иначе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.rebenok-s-dvumya-profilyami.intro"
+     },
+     "options": [
+      {
+       "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o1",
+       "label": "Оставить вопрос.",
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros"
+      },
+      {
+       "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o2",
+       "label": "Сколько стоит расследование?",
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie"
+      },
+      {
+       "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o3",
+       "label": "Идти к Аннексу 14.",
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros",
+   "title": "Оставить вопрос",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ладно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот и славно.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.r001",
+     "kind": "Remark",
+     "text": "Она возвращается к работе. Но когда Вы уже подходите к двери, она негромко бросает вслед одной Ирене:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если по этому чипу пойдет пинг от вышки, накроет весь квадрат. Я просто не хочу оказаться в зоне поражения.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.d003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda"
+     },
+     "options": [
+      {
+       "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o1",
+       "label": "Спросить ещё раз.",
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz"
+      },
+      {
+       "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o2",
+       "label": "Выйти молча.",
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz",
+   "title": "Спросить ещё раз",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r001",
+     "kind": "Remark",
+     "text": "Вы останавливаетесь у косяка и разворачиваетесь плечом к верстаку — так, чтобы она видела: Вы говорите с ней, а не с остальными.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Всё-таки. Что за спецификация на этом чипе?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не торгуйся, земляк. Твой чип идет по статье \"измена\". Я не камикадзе, чтобы идти прицепом к твоему делу и на электрический стул садиться. Брысь!",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_power_arc"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.d002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r002",
+     "kind": "Remark",
+     "text": "Она не повышает голоса и не поднимает головы. Пинцет ложится на коврик рядом с платой тем же движением, которым она всю дорогу клала инструмент на место.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r003",
+     "kind": "Remark",
+     "text": "Вы выходите. Больше она к чипу не возвращается, и Вы успеваете только заметить, что тетрадь у неё на столе осталась открытой на той странице, где она записывает не цены.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha",
+   "title": "Выйти молча",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha.r001",
+     "kind": "Remark",
+     "text": "Вы не добавляете ни слова. Глория первая проходит в переход, за ней Ирена, и Вам остаётся только закрыть за собой ткань занавеса.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha.r002",
+     "kind": "Remark",
+     "text": "За верстаком щёлкает лампа: Ника включает её над платой и не смотрит на дверь.",
+     "face": {
+      "emotion": "worried",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda",
+   "title": "У стойки перехода",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r001",
+     "kind": "Remark",
+     "text": "Ирена не отвечает. Уже в переходе она придерживает Вас за плечо и тихо говорит:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Она права. Если код на твоём чипе активен, нас вычислят по первому же запросу в сеть. Нам нужно двигаться быстрее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r002",
+     "kind": "Remark",
+     "text": "Чип теперь под подкладкой. Ладонь Вы убираете с этого места только тогда, когда переход поворачивает и чужой локоть проходит ближе, чем нужно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r003",
+     "kind": "Remark",
+     "text": "Глория идёт у стенки и молчит. Обычно на чип у неё уже была шутка.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.u-stoyki-perekhoda.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie",
+   "title": "«Сколько стоит расследование?»",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смотря что за таска.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что означает строка в старом формате и кто её подписал.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "За подпись сразу забудь. Имя — это выход на живого оператора конторы, я такими данными не торгую. Себе дороже, сразу в утиль спишут.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А формат?",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d004"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Формат — два дня работы и одна услуга. Не жетоны, не деньги, чистый бартер. Пойдете по моему адресу, выдерните один рабочий модуль из аппаратной и принесете мне. Что за модуль — скажу перед выходом.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d005"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d006"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Я не успел ответить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d007"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я успела.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d008"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r001",
+     "kind": "Remark",
+     "text": "Ника не обижается и не настаивает. Она записывает в тетрадь одну строку и закрывает её.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Предложение живёт, пока я его не вычеркнула.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d009"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r002",
+     "kind": "Remark",
+     "text": "Когда Вы отходите, Глория тихо спрашивает:",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что это сейчас было?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d010"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сделка, которую мы упустили.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d011"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r003",
+     "kind": "Remark",
+     "text": "Ника не идёт за Вами и не зовёт обратно. Лампа над её платой остаётся включённой: гудение слышно даже через ткань перехода.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_hum_shift"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты собираешься к ней возвращаться?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d012"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "У неё в тетради одна строка не вычеркнута.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d013"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда запомни, где её будка. Второго раза по этому ряду не будет: смена, которая сейчас идёт сюда с другой стороны, видела нас троих в куртках из диагностического блока.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.d014"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r004",
+     "kind": "Remark",
+     "text": "Она говорит это ровно, без упрёка, и кладёт Вам ладонь на предплечье, только когда Вы уже сворачиваете из перехода. Оглянуться на будку у Вас не получается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14",
+   "title": "Идти к Аннексу 14",
+   "nodes": [
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нам пора.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Давно пора. Ты дёргаешься так, будто у тебя за спиной таймер тикает.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Вроде того.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d003"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r001",
+     "kind": "Remark",
+     "text": "Она достаёт из ящика верстака заглушку — короткую, в изоляции, без маркировки — и кладёт на столешницу между Вами.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r001"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "nika",
+      "labelKey": "name.nika",
+      "labelRaw": "НИКА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда шевелитесь. Заглушка даст шесть часов автономности, не больше. Как включишь — с этого и считай.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.d004"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r002",
+     "kind": "Remark",
+     "text": "Вы выходите в переход. Ника не идёт за Вами.",
+     "face": {
+      "emotion": "worried",
+      "slot": "FarRight",
+      "mode": "set",
+      "portrait": "por_nika_worried"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r002"
+     ]
+    },
+    {
+     "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r003",
+     "kind": "Remark",
+     "text": "Глория отворачивается от будки первой. Она идёт быстро и ни разу не спрашивает, сколько из этих шести часов съест сама дорога.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14.r003"
+     ]
+    }
+   ]
+  }
+ ]
+}

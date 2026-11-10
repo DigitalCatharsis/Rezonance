@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_server-fans",
-       "stop": false
+       "cue": "amb_server-fans"
       },
       {
        "at": "start",
-       "cue": "mus_raid",
-       "stop": false
+       "cue": "mus_raid"
       },
       {
        "at": "start",
@@ -359,30 +357,12 @@
       {
        "id": "act1.okhrana-uzla.ekzokostyum.m001-o1",
        "label": "Разрешить Глории бросить банку в проход.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.razreshit-brosit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ekzokostyum.m001-o1",
-        "chosen.act1.okhrana-uzla.ekzokostyum.m001",
-        "menu.act1.okhrana-uzla.ekzokostyum.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.razreshit-brosit"
       },
       {
        "id": "act1.okhrana-uzla.ekzokostyum.m001-o2",
        "label": "Не разрешать: в зале свои.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.ne-razreshat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ekzokostyum.m001-o2",
-        "chosen.act1.okhrana-uzla.ekzokostyum.m001",
-        "menu.act1.okhrana-uzla.ekzokostyum.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.ne-razreshat"
       }
      ]
     }
@@ -565,44 +545,17 @@
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o1",
        "label": "Отдать Агате эти щелчки.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.otdat-agate-eti-schelchki",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001-o1",
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001",
-        "menu.act1.okhrana-uzla.ne-razreshat.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.otdat-agate-eti-schelchki"
       },
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o2",
        "label": "Вытащить техника из прохода самому.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001-o2",
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001",
-        "menu.act1.okhrana-uzla.ne-razreshat.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu"
       },
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o3",
        "label": "Не тратить ни щелчка: зал важнее.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.ne-tratit-ni-schelchka",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001-o3",
-        "chosen.act1.okhrana-uzla.ne-razreshat.m001",
-        "menu.act1.okhrana-uzla.ne-razreshat.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.ne-tratit-ni-schelchka"
       }
      ]
     }
@@ -927,44 +880,17 @@
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o1",
        "label": "Держать серверный зал.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.derzhat-servernyy-zal",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o1",
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001",
-        "menu.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.derzhat-servernyy-zal"
       },
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o2",
        "label": "Заблокировать проходы стойками.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o2",
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001",
-        "menu.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami"
       },
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o3",
        "label": "Вывести техников до эскалации.",
-       "goto": {
-        "branch": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o3",
-        "chosen.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001",
-        "menu.act1.okhrana-uzla.ne-tratit-ni-schelchka.m001.resume"
-       ]
+       "branch": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii"
       }
      ]
     }
@@ -1578,18 +1504,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_server-fans",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_raid",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii.d011"
      ]

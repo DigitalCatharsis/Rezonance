@@ -1,0 +1,1823 @@
+{
+ "id": "act1.ne-baza-a-zadacha",
+ "title": "Не база, а задача",
+ "location": "loc.klinicheskaya-podsobka",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.ne-baza-a-zadacha.intro",
+   "title": "(scene intro) Не база, а задача",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r001",
+     "kind": "Remark",
+     "text": "Группа забивается в подсобку клиники. Агата сдвигает ящик с бинтами и подключает старый диагностический экран. На нём — узлы и время последней синхронизации. Не карта людей, только следы, которые сеть считает актуальными.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_monitor-hum"
+      },
+      {
+       "at": "start",
+       "cue": "mus_agata"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "До второй группы час. Может, полтора. Если собираетесь спорить — спорьте, глядя на экран.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот вы. Три сигнала. Они показывают не где вы сейчас, а где система уверена, что вы были.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r002",
+     "kind": "Remark",
+     "text": "Вы пересчитываете метки на экране пальцем: раз, два, три.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему метки отстают?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Данные приходят с задержкой. Старые ретрансляторы перегружены, и иногда узел повторяет старый пакет, потому что не может проверить новый.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Короче.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сеть отстаёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот это и надо было сказать.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И всё равно нас нашли.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что, с ваших слов, вы вошли в клуб, а там стоит новый ретранслятор. Он увидел ваши импланты и отправил совпадение. Дальше — автоматический запрос, подтверждение владельца, группа извлечения.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "То есть бармен нас не выдал первым.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он подтвердил сигнал. Но система заметила вас раньше. Если бы отказался — мог потерять лицензию. Если бы сообщил раньше — группа пришла бы раньше.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Удобно. Что ни сделай — всё равно виноват.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Для него — да. Для нас это ничего не меняет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А для него меняет. У него теперь разбитая стойка и, скорее всего, штраф.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не сказала, что ему легко.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r003",
+     "kind": "Remark",
+     "text": "Глория освобождает место на ящике и поворачивает экран к остальным. Сама отходит к двери, будто ей просто удобнее стоять там.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r004",
+     "kind": "Remark",
+     "text": "Агата отмечает на схеме районный узел.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Узел \"Гармонии\". Если изменим записи о ваших сигналах, появится время. Час-полтора форы.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Кто может это сделать?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не я. Мои полномочия отозваны. Но кто-то использует узел как зеркало: удаляет часть записей, подменяет время, скрывает маршруты. Не знаю, кто.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты знаешь, где узел.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Только я понятия не имею, что нас там ждёт.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда нам нужно туда.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это может быть ловушка.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Может быть ловушка. Но если ничего не менять, они будут приходить туда, где мы спим.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если там люди, которые работают на них?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Тогда узнаем, когда придём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d025"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d026",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Твоя тактическая гениальность войдёт в учебники. Посмертно.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d026"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d027",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Время смерти зафиксирую.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d027"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d028",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Святые угодники, она шутит! Занесите этот исторический момент в протокол!",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d028"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r005",
+     "kind": "Remark",
+     "text": "Вы переводите взгляд с одной на другую и ничего не отвечаете.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.d029",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Другого пока нет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.d029"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r006",
+     "kind": "Remark",
+     "text": "Ирена смотрит на Вас, потом на экран. Возражение у неё есть; времени на него — нет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r006"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r007",
+     "kind": "Remark",
+     "text": "Вы смотрите на схему дольше, чем требует разговор. Узел отмечен за транспортным кольцом, а за кольцом — развязка и разворот трамвая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r007"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.iv001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Развязка. Значит, я пройду там.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.iv001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.iv002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Пешком не успею. Трамваем — если выйдем на разворот сразу, как закончим здесь.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.iv002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r008",
+     "kind": "Remark",
+     "text": "Агата замечает, что Вы смотрите не на узел, а на то, что за ним, и ничего не говорит.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r008"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.intro.r009",
+     "kind": "Remark",
+     "text": "Ирена тоже смотрит на то место схемы, где разворот, — и на Вашу ладонь, которую Вы убрали с кармана. Она складывает это в один ряд и не говорит вслух ни про что.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.intro.r009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom",
+   "title": "Вопросы перед выбором",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.vkhod-ne-dlya-nikh.intro"
+     },
+     "options": [
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o1",
+       "label": "Что такое \"Гармония\"?",
+       "branch": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya"
+      },
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o2",
+       "label": "Почему узел не отключён?",
+       "branch": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen"
+      },
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o3",
+       "label": "Кто-то уже скрывает людей?",
+       "branch": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey"
+      },
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o4",
+       "label": "Можно просто уехать из города?",
+       "branch": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda"
+      },
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o5",
+       "label": "Где именно узел? Мне надо знать, что за ним.",
+       "branch": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim"
+      },
+      {
+       "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o6",
+       "label": "Идти к узлу.",
+       "branch": "act1.ne-baza-a-zadacha.idti-k-uzlu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya",
+   "title": "«Что такое \"Гармония\"?»",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Медицина, транспорт, трудовые допуски, выплаты и часть городского контроля. В рекламе — единая система поддержки. На деле — десятки ведомств, подрядчиков и старых программ, сшитых в одно тело, которое всё время пытается себя отторгнуть.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А Резонанс?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Резонанс считает прогноз. Гармония исполняет то, что из прогноза сделали. Сначала «вероятно, будет хуже», потом — «поэтому не пустим».",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Кто из них главный?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d004"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Никто. Поэтому система ещё как-то дышит.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_breath"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.d005"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya.r001",
+     "kind": "Remark",
+     "text": "Слово «Резонанс» Глория произнесла вслух и сама же замолчала: в подсобке горит экран, и на нём три метки. Она придвигает ящик так, чтобы сесть между дверью и остальными, и больше слово не повторяет.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.chto-takoe-garmoniya.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen",
+   "title": "«Почему узел не отключён?»",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отключишь всё — перестанут синхронизироваться медицинские записи, транспорт уйдёт в аварийный режим, часть людей не получит лекарства. Мы ударим по тем, кто даже не знает, что мы здесь.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Значит, отключают по частям.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "По частям отключают. И по частям же теряют контроль над тем, что осталось.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.r001",
+     "kind": "Remark",
+     "text": "Ирена слушает это и кивает один раз — не Вам, а формулировке. Ей важно, что в этом доме кто-то говорит вслух, что у чужих записей есть цена.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey",
+   "title": "«Кто-то уже скрывает людей?»",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Есть люди, которые подменяют записи, чтобы скрыть беглецов, должников, пациентов, иногда преступников. Не все делают это ради свободы. Некоторые прячут тех, кто им нужен.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Как нас сейчас?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вас сейчас никто не прячет. У вас просто испорченные данные. Прячут по-другому, и это держится дольше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda",
+   "title": "«Можно просто уехать из города?»",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Уехать можно, если есть действующие документы, деньги, транспортный допуск и причина пройти контроль. У вас нет ни одного из четырёх.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А если бы было одно?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Одного мало. Контроль проверяет не наличие, а совпадение всех четырёх. Это как с критическими показателями: если один в норме, а остальные три на нуле, пациент всё равно не жилец.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.r001",
+     "kind": "Remark",
+     "text": "Глория достаёт из пакета банку с надписью на донышке и смотрит на неё, как на документ, который не примут.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim",
+   "title": "«Где именно узел? Мне надо знать, что за ним.»",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "За транспортным кольцом, в здании районного диспетчерского пункта. Вход не с улицы — со двора, через пропускной тамбур.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что за кольцом?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Развязка, транзитный зал, разворот трамвая. Дальше промзона.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r001",
+     "kind": "Remark",
+     "text": "Вы киваете так, будто спросили просто так.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Понятно.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d004"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тебе зачем?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d005"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Чтобы представлять, куда идём.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.d006"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r002",
+     "kind": "Remark",
+     "text": "Ирена смотрит на Вас и отворачивается к схеме. Спрашивать второй раз она не станет.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r003",
+     "kind": "Remark",
+     "text": "Тетрадный листок под подкладкой хранит три слова в другом порядке, чем слова на схеме. Вы складываете их вместе и получаете адрес: конечная, разворот, третий. Вслух Вы не говорите, что этот адрес Вам уже отдали в ремонтном ряду.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.ne-baza-a-zadacha.idti-k-uzlu",
+   "title": "Идти к узлу",
+   "nodes": [
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Идём.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда слушайте порядок. Метку я не сниму, но сигналы запутаю. Для системы вы будете одновременно на севере и на выходе из сектора. Эффект временный. И он обнулится, как только приложите запястье к официальному считывателю.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d002"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сколько?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d003"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Час. Может, полтора. Больше я без доступа не сделаю.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d004"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А метка Ники?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d005"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Чья?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d006"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Неважно. Значит, у нас две метки и одна из них длиннее.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.d007"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.r001",
+     "kind": "Remark",
+     "text": "Вы выходите из подсобки. Кушетка в процедурной пуста: Терен ушёл сам, своим ходом, и никто не знает, в какую сторону.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.r001"
+     ]
+    },
+    {
+     "id": "act1.ne-baza-a-zadacha.idti-k-uzlu.r002",
+     "kind": "Remark",
+     "text": "На пороге подсобки Агата оставляет включённый экран: три метки на нём двигаются теперь несовпадающими колонками, и она не выключает их — она оставляет их гореть для того, кто придёт сюда после неё и будет искать по времени, а не по лицам.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.ne-baza-a-zadacha.idti-k-uzlu.r002"
+     ]
+    }
+   ]
+  }
+ ]
+}

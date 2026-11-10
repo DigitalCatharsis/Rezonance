@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_cell-roomtone",
-       "stop": false
+       "cue": "amb_cell-roomtone"
       },
       {
        "at": "start",
-       "cue": "mus_chip_theme",
-       "stop": false
+       "cue": "mus_chip_theme"
       },
       {
        "at": "start",
@@ -945,114 +943,42 @@
       {
        "id": "act1.signal.intro.m001-o1",
        "label": "Идти в восточный сектор.",
-       "goto": {
-        "branch": "act1.signal.idti-v-vostochnyy-sektor",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o1",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.idti-v-vostochnyy-sektor"
       },
       {
        "id": "act1.signal.intro.m001-o2",
        "label": "Спустить Ирену первой в лаз.",
-       "goto": {
-        "branch": "act1.signal.spustit-irenu-pervoy-v-laz",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o2",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.spustit-irenu-pervoy-v-laz"
       },
       {
        "id": "act1.signal.intro.m001-o3",
        "label": "Пойти через тамбур, под камеру.",
-       "goto": {
-        "branch": "act1.signal.poyti-cherez-tambur-pod-kameru",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o3",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.poyti-cherez-tambur-pod-kameru"
       },
       {
        "id": "act1.signal.intro.m001-o4",
        "label": "Victis. Это что-то тебе говорит?",
-       "goto": {
-        "branch": "act1.signal.victis-eto-chto-to-tebe-govorit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o4",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.victis-eto-chto-to-tebe-govorit"
       },
       {
        "id": "act1.signal.intro.m001-o5",
        "label": "Ты знаешь, кто в восточном секторе?",
-       "goto": {
-        "branch": "act1.signal.ty-znaesh-kto-v-vostochnom-sektore",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o5",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.ty-znaesh-kto-v-vostochnom-sektore"
       },
       {
        "id": "act1.signal.intro.m001-o6",
        "label": "Сальватор. Кто он?",
-       "goto": {
-        "branch": "act1.signal.salvator-kto-on",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o6",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.salvator-kto-on"
       },
       {
        "id": "act1.signal.intro.m001-o7",
        "label": "Почему ты не потребовала от Сальватора объяснений?",
-       "goto": {
-        "branch": "act1.signal.pochemu-ty-ne-potrebovala-ot-salvatora-obyasneni",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o7",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.pochemu-ty-ne-potrebovala-ot-salvatora-obyasneni"
       },
       {
        "id": "act1.signal.intro.m001-o8",
        "label": "Почему ты сказала своё имя — будто заключила договор?",
-       "goto": {
-        "branch": "act1.signal.pochemu-ty-skazala-svoe-imya-budto-zaklyuchila-d",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.signal.intro.m001-o8",
-        "chosen.act1.signal.intro.m001",
-        "menu.act1.signal.intro.m001.resume"
-       ]
+       "branch": "act1.signal.pochemu-ty-skazala-svoe-imya-budto-zaklyuchila-d"
       }
      ]
     }
@@ -2762,18 +2688,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_cell-roomtone",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_chip_theme",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.signal.pochemu-ty-skazala-svoe-imya-budto-zaklyuchila-d.d008"
      ]

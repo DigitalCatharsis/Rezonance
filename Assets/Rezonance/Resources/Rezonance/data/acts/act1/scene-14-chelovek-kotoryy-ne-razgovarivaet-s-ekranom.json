@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": false
+       "cue": "amb_street-traffic"
       },
       {
        "at": "start",
-       "cue": "mus_city_bed",
-       "stop": false
+       "cue": "mus_city_bed"
       },
       {
        "at": "start",
@@ -243,30 +241,12 @@
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o1",
        "label": "Помочь.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.pomoch",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o1",
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001",
-        "menu.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.pomoch"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o2",
        "label": "Пройти мимо.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.proyti-mimo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o2",
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001",
-        "menu.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.proyti-mimo"
       }
      ]
     }
@@ -834,44 +814,17 @@
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o1",
        "label": "Проспект. Быстро, даже если нас посчитают.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.prospekt",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o1",
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001",
-        "menu.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.prospekt"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o2",
        "label": "Рынок. Медленно, зато никто не разглядит.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.rynok",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o2",
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001",
-        "menu.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.rynok"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o3",
        "label": "Дворы. Воняет, но без свидетелей.",
-       "goto": {
-        "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.dvory",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o3",
-        "chosen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001",
-        "menu.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001.resume"
-       ]
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.dvory"
       }
      ]
     }
@@ -1650,18 +1603,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_city_bed",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.dvory.d006"
      ]

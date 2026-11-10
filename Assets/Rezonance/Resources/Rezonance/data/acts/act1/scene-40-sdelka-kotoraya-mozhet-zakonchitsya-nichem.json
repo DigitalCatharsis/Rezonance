@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_server-fans",
-       "stop": false
+       "cue": "amb_server-fans"
       },
       {
        "at": "start",
-       "cue": "mus_liberty",
-       "stop": false
+       "cue": "mus_liberty"
       },
       {
        "at": "start",
@@ -421,86 +419,32 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o1",
        "label": "Что ты знаешь о V.V.?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chto-ty-znaesh-o-v-v",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chto-ty-znaesh-o-v-v"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o2",
        "label": "Почему ты ищешь сестру именно здесь?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.pochemu-ischesh-sestru-imenno-zdes",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.pochemu-ischesh-sestru-imenno-zdes"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o3",
        "label": "Что будет, если ты найдёшь её, а она не захочет возвращаться?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.esli-ona-ne-zakhochet-vozvraschatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o3",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.esli-ona-ne-zakhochet-vozvraschatsya"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o4",
        "label": "Как ты относишься к обязательной стабилизации?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o4",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o5",
        "label": "Ты вообще собираешься нам помогать?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ty-voobsche-sobiraeshsya-nam-pomogat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o5",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ty-voobsche-sobiraeshsya-nam-pomogat"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o6",
        "label": "Контур восстановления — это то, что мы называем \"фермой\"?",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kontur-vosstanovleniya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o6",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kontur-vosstanovleniya"
       }
      ]
     }
@@ -813,30 +757,12 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o1",
        "label": "Иногда человека надо остановить, даже если он не согласен.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.inogda-nado-ostanovit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.inogda-nado-ostanovit"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o2",
        "label": "Несогласие не даёт права лечить человека насильно.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.nesoglasie-ne-daet-prava",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.nesoglasie-ne-daet-prava"
       }
      ]
     }
@@ -1537,58 +1463,22 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o1",
        "label": "Прикрыть техника и вывести его из линии удара.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prikryt-tekhnika",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prikryt-tekhnika"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o2",
        "label": "Бросить его и продолжить к терминалу.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.brosit-ego",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.brosit-ego"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o3",
        "label": "Использовать техника как прикрытие.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ispolzovat-kak-prikrytie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o3",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ispolzovat-kak-prikrytie"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o4",
        "label": "Отвлечь охрану на себя, дав технику уйти.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otvlech-okhranu-na-sebya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o4",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otvlech-okhranu-na-sebya"
       }
      ]
     }
@@ -2667,86 +2557,32 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o1",
        "label": "Попросить только скрыть сигналы и предложить будущую услугу.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-tolko-skryt-signaly-i-predlozhit-budusc",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-tolko-skryt-signaly-i-predlozhit-budusc"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o2",
        "label": "Уйти без сделки.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.uyti-bez-sdelki",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.uyti-bez-sdelki"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o3",
        "label": "Пригрозить разоблачить Либерти.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prigrozit-razoblachit-liberti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o3",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prigrozit-razoblachit-liberti"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o4",
        "label": "Согласиться на условия Либерти и помочь ей найти сестру.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.soglasitsya-na-usloviya-liberti-i-pomoch-ey-nayt",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o4",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.soglasitsya-na-usloviya-liberti-i-pomoch-ey-nayt"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o5",
        "label": "Соврать, что Вы знаете, где её сестра.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o5",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o6",
        "label": "Угрожать физически.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o6",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski"
       }
      ]
     }
@@ -3789,72 +3625,27 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o1",
        "label": "Чип твой. Веди к архиву.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chip-tvoy-vedi-k-arkhivu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chip-tvoy-vedi-k-arkhivu"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o2",
        "label": "Отпусти её. Бери меня.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otpusti-ee-beri-menya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otpusti-ee-beri-menya"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o3",
        "label": "Молчать: дать Агате говорить самой.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.molchat-dat-agate-govorit-samoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o3",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.molchat-dat-agate-govorit-samoy"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o4",
        "label": "Соврать, что Вы знаете, где её сестра (уже под резаком).",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o4",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o5",
        "label": "Угрожать физически (уже под резаком).",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o5",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski"
       }
      ]
     }
@@ -4904,44 +4695,17 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o1",
        "label": "Я передумал. Быстро сдать назад, аннулировать договор с Либерти и поддержать Ирену.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.skazat-chto-peredumal",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.skazat-chto-peredumal"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o2",
        "label": "Нам нужен этот терминал. Попробовать надавить на логику выживания и остудить её пыл без драки.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostudit-logikoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostudit-logikoy"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o3",
        "label": "Ирена, не надо. Защитить Либерти и попытаться успокоить Ирену словами.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-ne-trogat-liberti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o3",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-ne-trogat-liberti"
       }
      ]
     }
@@ -5976,30 +5740,12 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o1",
        "label": "Встать и взять чип из слота.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.vzyat-chip",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o1",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.vzyat-chip"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o2",
        "label": "Остаться на коленях рядом с Иреной.",
-       "goto": {
-        "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o2",
-        "chosen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001",
-        "menu.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001.resume"
-       ]
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya"
       }
      ]
     }
@@ -6601,18 +6347,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_server-fans",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_liberty",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya.r017"
      ]

@@ -30,13 +30,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": false
+       "cue": "amb_stair-echo"
       },
       {
        "at": "start",
-       "cue": "mus_liberty",
-       "stop": false
+       "cue": "mus_liberty"
       }
      ],
      "stateWrites": [
@@ -187,58 +185,22 @@
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o1",
        "label": "Ты считаешь, что я должен был помочь?",
-       "goto": {
-        "branch": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o1",
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001",
-        "menu.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001.resume"
-       ]
+       "branch": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch"
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o2",
        "label": "Если сестра не захочет возвращаться, ты оставишь её?",
-       "goto": {
-        "branch": "act1.razgovor-na-lestnitse.ostavish-li-ee",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o2",
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001",
-        "menu.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001.resume"
-       ]
+       "branch": "act1.razgovor-na-lestnitse.ostavish-li-ee"
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o3",
        "label": "Ты всегда говоришь так, будто споришь сама с собой?",
-       "goto": {
-        "branch": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o3",
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001",
-        "menu.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001.resume"
-       ]
+       "branch": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy"
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o4",
        "label": "Спуститься и уйти.",
-       "goto": {
-        "branch": "act1.razgovor-na-lestnitse.spustitsya-i-uyti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o4",
-        "chosen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001",
-        "menu.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001.resume"
-       ]
+       "branch": "act1.razgovor-na-lestnitse.spustitsya-i-uyti"
       }
      ]
     }
@@ -941,18 +903,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_liberty",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r008"
      ]

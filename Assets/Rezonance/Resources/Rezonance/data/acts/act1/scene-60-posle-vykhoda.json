@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_water-drip",
-       "stop": false
+       "cue": "amb_water-drip"
       }
      ],
      "stateWrites": [
@@ -632,18 +631,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_water-drip",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.posle-vykhoda.intro.d021"
      ]

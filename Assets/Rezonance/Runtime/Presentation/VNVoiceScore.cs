@@ -242,7 +242,9 @@ namespace Rezonance.VN.Presentation
         ///     surgeon of the smugglers, sits on F2 - below every other woman in the cast and six semitones
         ///     over Salvator's B1: she is the only other person here who has opened a body. Sera at B2 holds a
         ///     pause the length of a decay, and Miron at E3 is the comforter whose sluggishness and precision
-        ///     are the same string played in two registers.
+        ///     are the same string played in two registers. Ruta closes it at G3: the workshop owner of
+        ///     fifty-one whose principle is that help is never free when the price is somebody else's safety,
+        ///     and who already paid that price once for a boy she hid.
         ///   nylon - the people who walk in the street and the inside of the protagonist. Agata on E3, a fourth
         ///     under the player's A3: the doctor always speaks from below, from where she stood at the table.
         ///     The bartender owns G3, a tone under the player's A: the darkest room on the string that cold
@@ -256,9 +258,9 @@ namespace Rezonance.VN.Presentation
         ///     timetable against the night at F#4; and Edda Koval, seventy-three and readable only in irony, at
         ///     the top of the family's band, B4 - the brightest of the working strings and the last note a mode
         ///     of hers can lift to without being clamped.
-        ///   ukulele - the young and the quick. Nika on B3, Gloria on the open E, Liberty a fifth over her:
-        ///     the technician is the brightest sound in the cast, Ruta a fourth over Liberty, the tired girl
-        ///     with the highest string.
+        ///   ukulele - the shortest, brightest strings: sentences that land before the thought is finished.
+        ///     Nika on B3, Gloria on the open E, Liberty a fifth over her - the technician is the brightest
+        ///     sound in the cast.
         ///   harp - what does not let go: the note keeps ringing after the sentence has stopped. Liora on A3,
         ///     the same note name as the player's open string one instrument below - she remembers a voice, not
         ///     a pain, and the register says so. Maya at D4 buried a live child and still speaks in the terms of
@@ -288,6 +290,7 @@ namespace Rezonance.VN.Presentation
                 { "adel", new VNVoiceProfile("cello", 41, 33, 76) },
                 { "sera", new VNVoiceProfile("cello", 47, 33, 76) },
                 { "miron", new VNVoiceProfile("cello", 52, 33, 76) },
+                { "ruta", new VNVoiceProfile("cello", 55, 33, 76) },
 
                 { "agata", new VNVoiceProfile("nylon", 52, 45, 88) },
                 { "bartender", new VNVoiceProfile("nylon", 55, 45, 88) },
@@ -305,7 +308,6 @@ namespace Rezonance.VN.Presentation
                 { "nika", new VNVoiceProfile("ukulele", 59, 52, 95) },
                 { "gloria", new VNVoiceProfile("ukulele", 64, 52, 95) },
                 { "liberty", new VNVoiceProfile("ukulele", 71, 52, 95) },
-                { "ruta", new VNVoiceProfile("ukulele", 76, 52, 95) },
 
                 { "liora", new VNVoiceProfile("harp", 57, 50, 93) },
                 { "maya", new VNVoiceProfile("harp", 62, 50, 93) },

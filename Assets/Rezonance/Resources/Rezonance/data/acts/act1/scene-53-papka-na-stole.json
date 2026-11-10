@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
-       "cue": "mus_minerva",
-       "stop": false
+       "cue": "mus_minerva"
       }
      ],
      "stateWrites": [
@@ -917,44 +915,17 @@
       {
        "id": "act1.papka-na-stole.intro.m001-o1",
        "label": "Покажи версии. Все три.",
-       "goto": {
-        "branch": "act1.papka-na-stole.pokazhi-versii-vse-tri",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.papka-na-stole.intro.m001-o1",
-        "chosen.act1.papka-na-stole.intro.m001",
-        "menu.act1.papka-na-stole.intro.m001.resume"
-       ]
+       "branch": "act1.papka-na-stole.pokazhi-versii-vse-tri"
       },
       {
        "id": "act1.papka-na-stole.intro.m001-o2",
        "label": "Почему мы должны тебе верить?",
-       "goto": {
-        "branch": "act1.papka-na-stole.pochemu-my-dolzhny-tebe-verit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.papka-na-stole.intro.m001-o2",
-        "chosen.act1.papka-na-stole.intro.m001",
-        "menu.act1.papka-na-stole.intro.m001.resume"
-       ]
+       "branch": "act1.papka-na-stole.pochemu-my-dolzhny-tebe-verit"
       },
       {
        "id": "act1.papka-na-stole.intro.m001-o3",
        "label": "Проверить частоту на подмену.",
-       "goto": {
-        "branch": "act1.papka-na-stole.proverit-chastotu-na-podmenu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.papka-na-stole.intro.m001-o3",
-        "chosen.act1.papka-na-stole.intro.m001",
-        "menu.act1.papka-na-stole.intro.m001.resume"
-       ]
+       "branch": "act1.papka-na-stole.proverit-chastotu-na-podmenu"
       }
      ]
     }
@@ -1278,18 +1249,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_minerva",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.papka-na-stole.proverit-chastotu-na-podmenu.r002"
      ]

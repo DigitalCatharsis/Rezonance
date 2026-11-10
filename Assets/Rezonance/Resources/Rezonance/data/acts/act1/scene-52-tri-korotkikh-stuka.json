@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
-       "cue": "mus_minerva",
-       "stop": false
+       "cue": "mus_minerva"
       },
       {
        "at": "start",
@@ -145,44 +143,17 @@
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o1",
        "label": "Открыть дверь на цепочке.",
-       "goto": {
-        "branch": "act1.tri-korotkikh-stuka.otkryt-na-tsepochke",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o1",
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001",
-        "menu.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001.resume"
-       ]
+       "branch": "act1.tri-korotkikh-stuka.otkryt-na-tsepochke"
       },
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o2",
        "label": "Потребовать назвать имя и причину визита.",
-       "goto": {
-        "branch": "act1.tri-korotkikh-stuka.potrebovat-nazvat-imya-i-prichinu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o2",
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001",
-        "menu.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001.resume"
-       ]
+       "branch": "act1.tri-korotkikh-stuka.potrebovat-nazvat-imya-i-prichinu"
       },
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o3",
        "label": "Не открывать; вывести группу через задний проход.",
-       "goto": {
-        "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o3",
-        "chosen.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001",
-        "menu.act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001.resume"
-       ]
+       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod"
       }
      ]
     }
@@ -858,30 +829,12 @@
       {
        "id": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o1",
        "label": "Открыть папку сейчас.",
-       "goto": {
-        "branch": "act1.tri-korotkikh-stuka.otkryt-papku-seychas",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o1",
-        "chosen.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001",
-        "menu.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001.resume"
-       ]
+       "branch": "act1.tri-korotkikh-stuka.otkryt-papku-seychas"
       },
       {
        "id": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o2",
        "label": "Не открывать, пока не поговорим с Сальватором.",
-       "goto": {
-        "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-poka-ne-pogovorim-s-salvatorom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o2",
-        "chosen.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001",
-        "menu.act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001.resume"
-       ]
+       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-poka-ne-pogovorim-s-salvatorom"
       }
      ]
     }
@@ -1118,18 +1071,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_minerva",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.tri-korotkikh-stuka.ne-otkryvat-poka-ne-pogovorim-s-salvatorom.r004"
      ]

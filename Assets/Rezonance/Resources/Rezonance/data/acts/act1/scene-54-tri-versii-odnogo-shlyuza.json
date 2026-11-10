@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
-       "cue": "mus_minerva",
-       "stop": false
+       "cue": "mus_minerva"
       },
       {
        "at": "start",
@@ -376,58 +374,22 @@
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o1",
        "label": "Что именно ты подписала?",
-       "goto": {
-        "branch": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o1",
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001",
-        "menu.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001.resume"
-       ]
+       "branch": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala"
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o2",
        "label": "Почему список погибших появился раньше?",
-       "goto": {
-        "branch": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o2",
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001",
-        "menu.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001.resume"
-       ]
+       "branch": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe"
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o3",
        "label": "Проверить журнал доступа.",
-       "goto": {
-        "branch": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o3",
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001",
-        "menu.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001.resume"
-       ]
+       "branch": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa"
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o4",
        "label": "Ты могла сообщить раньше.",
-       "goto": {
-        "branch": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o4",
-        "chosen.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001",
-        "menu.act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001.resume"
-       ]
+       "branch": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe"
       }
      ]
     }
@@ -1054,18 +1016,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_minerva",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe.d005"
      ]

@@ -88,6 +88,17 @@ namespace Rezonance.VN.Engine
         private VNNode currentNode;
         private VNStageCues currentCues = VNStageCues.Empty;
         private string currentText = string.Empty;
+        /// <summary>
+        /// The string actually painted in the body label: format-1 text equals the localized line, a format-2
+        /// line carries its marked-up TMP form here so finishing or repainting a reveal cannot drop the tags.
+        /// </summary>
+        private string currentRendered = string.Empty;
+        /// <summary>Prepared markup of the current line; null for every format-1 node.</summary>
+        private VNPreparedLine prepared;
+        /// <summary>Resolved "who speaks" of the current line; null for format 1.</summary>
+        private VNSpeakerAnswer currentSpeaker;
+        private VNSpeakerResolver speakers;
+        private int unboundConditions;
         private int nodeIndexInBranch;
         private bool choicePending;
         /// <summary>Frame the last answer was taken in; an advance press in that same frame belongs to the choice.</summary>
@@ -279,6 +290,10 @@ namespace Rezonance.VN.Engine
             }
 
             currentScene = scene;
+            // A format-2 act registers its scenes as stubs, so the scene the run starts in is read here - the
+            // one call that format-1 data answers instantly (nothing is registered as a loader).
+            registry.EnsureScene(scene.id);
+            registry.PreloadNextScene(scene.id);
             SceneChanged?.Invoke(scene);
 
             var branch = scene.branches != null && scene.branches.Count > 0 ? scene.branches[0] : null;
@@ -541,8 +556,10 @@ namespace Rezonance.VN.Engine
             typing = false;
             deps.Voices?.End();
             if (typingCts != null && !typingCts.IsCancellationRequested) typingCts.Cancel();
-            if (TargetText != null) Typewriter.Finish(TargetText, currentText);
+            // The marked-up string is what the label holds; finishing the legacy field would print the tags.
+            if (TargetText != null) Typewriter.Finish(TargetText, currentRendered);
             ResolveTyping();
+            PlayLineSfx(currentNode, SfxAt.End, 0);
             ScheduleContinuation();
         }
 
@@ -561,6 +578,12 @@ namespace Rezonance.VN.Engine
                 var text = LocalizedText(currentNode);
                 var body = BodyText(currentNode, text);
                 currentText = text;
+                if (currentNode.v2 != null)
+                {
+                    prepared = VNTextMarkup.Prepare(text, IsKnownCue);
+                    currentRendered = prepared.Rendered;
+                    body = BodyText(currentNode, currentRendered);
+                }
                 context.text = body;
                 context.speakerName = ResolveSpeaker(currentNode);
                 if (body.Length == 0 && text.Length > 0) deps.ScreenText?.ShowPersistent(text);
@@ -580,7 +603,10 @@ namespace Rezonance.VN.Engine
                 if (entry == null || string.IsNullOrEmpty(entry.nodeId)) continue;
                 var node = deps.Registry != null ? deps.Registry.GetNode(entry.nodeId) : null;
                 if (node == null) continue;
+                // The journal reads the stripped line: a colour tag must not become two rows of letters.
                 entry.text = LocalizedText(node);
+                if (node.v2 != null && VNTextMarkup.MayContainMarkup(entry.text))
+                    entry.text = VNTextMarkup.Strip(entry.text);
                 entry.speakerName = ResolveSpeaker(node);
             }
         }
@@ -848,6 +874,9 @@ namespace Rezonance.VN.Engine
             if (scene != null && (currentScene == null || !string.Equals(scene.id, currentScene.id, StringComparison.Ordinal)))
             {
                 currentScene = scene;
+                // Entering a scene is the moment the next file is worth reading: the boundary itself is already
+                // paid for by AdvanceToFollowingBranch, so a lookahead of one costs nothing the player would feel.
+                if (registry != null) registry.PreloadNextScene(scene.id);
                 SceneChanged?.Invoke(scene);
                 Autosave(true);
             }
@@ -891,14 +920,27 @@ namespace Rezonance.VN.Engine
             currentCues = cues;
             var text = LocalizedText(node);
             currentText = text;
-            var body = BodyText(node, text);
 
+            // Format 2 only: the whitelist markup is parsed once per line and the three views of it - the plain
+            // string the journal/voice/keys read, the TMP string the screen paints, the pause and sfx events -
+            // travel together. A format-1 node leaves prepared null and every branch below collapses to today.
+            prepared = node.v2 != null ? VNTextMarkup.Prepare(text, IsKnownCue) : null;
+            var rendered = prepared != null ? prepared.Rendered : text;
+            currentRendered = rendered;
+
+            // The three answers of section 6, resolved before the presentation layer is told anything: the plate
+            // and the face come out of it, the voice never does.
+            currentSpeaker = node.v2 != null ? Speakers().Resolve(node, true) : null;
+
+            if (node.v2 != null) ApplyStateWrites(node);
+
+            var body = BodyText(node, rendered);
             MarkSeen(node);
 
             // Cues reach presentation first, the view sees the node afterwards (section 5).
-            ApplyPresentation(node, cues, text);
+            ApplyPresentation(node, cues, rendered);
 
-            if (!suppressBacklog) history.Add(node, ResolveSpeaker(node), text);
+            if (!suppressBacklog) history.Add(node, ResolveSpeaker(node), prepared != null ? prepared.Plain : text);
             EmitNode(node, cues, body);
 
             if (node.kind == VNNodeKind.MiniGame)
@@ -909,6 +951,59 @@ namespace Rezonance.VN.Engine
 
             if (node.kind == VNNodeKind.Menu && !OpenMenu(node)) return;
             StartTyping(body, cues);
+        }
+
+        /// <summary>
+        /// The resolver for the content the registry holds. Rebuilt whenever the act changes, because an act
+        /// switch swaps the registry under a runtime that keeps walking (the menu's act list does exactly that).
+        /// </summary>
+        private VNSpeakerResolver Speakers()
+        {
+            var act = deps.Registry != null ? deps.Registry.Act : null;
+            if (speakers != null && ReferenceEquals(speakersAct, act)) return speakers;
+            speakersAct = act;
+            speakers = new VNSpeakerResolver(act, this);
+            return speakers;
+        }
+
+        private VNActDataV2 speakersAct;
+
+        /// <summary>
+        /// A format-2 line may write state the file declares (spec section 9). The engine's own ledgers already
+        /// own the seen/visit/chosen/menu/minigame prefixes, so a declaration is checked against them instead of
+        /// written twice; anything outside them is one honest flag row.
+        /// </summary>
+        private void ApplyStateWrites(VNNode node)
+        {
+            var writes = node.v2 != null ? node.v2.StateWrites : null;
+            if (writes == null) return;
+            for (var i = 0; i < writes.Count; i++)
+            {
+                var w = writes[i];
+                if (string.IsNullOrEmpty(w)) continue;
+                if (w.StartsWith(VNDefaults.SeenFlagPrefix, StringComparison.Ordinal))
+                {
+                    MarkSeenRaw(w.Substring(VNDefaults.SeenFlagPrefix.Length));
+                    continue;
+                }
+                // Engine-owned declarations: the choice recorder, the branch counter and the mini-game result
+                // already write these keys at the moment they mean something. Re-writing them here would double
+                // a counter or mark a choice the player has not made yet.
+                if (w.StartsWith(VNDefaults.ChosenFlagPrefix, StringComparison.Ordinal) ||
+                    w.StartsWith(VNDefaults.MenuFlagPrefix, StringComparison.Ordinal) ||
+                    w.StartsWith(VNDefaults.MiniGameFlagPrefix, StringComparison.Ordinal) ||
+                    w.StartsWith(VNDefaults.VisitFlagPrefix, StringComparison.Ordinal))
+                    continue;
+                flags.Set(w, true);
+            }
+        }
+
+        /// <summary>True when the act's audioCues table knows the key - the check markup and sfx[] share.</summary>
+        private bool IsKnownCue(string cueKey)
+        {
+            var act = deps.Registry != null ? deps.Registry.Act : null;
+            if (act == null) return false;
+            return act.AudioCue(cueKey) != null;
         }
 
         /// <summary>
@@ -932,9 +1027,38 @@ namespace Rezonance.VN.Engine
         private VNStageCues CuesFor(VNNode node)
         {
             var overlay = deps.Overlay;
-            if (overlay == null) return VNStageCues.Empty;
-            var cues = overlay.ForNode(node);
-            return cues ?? VNStageCues.Empty;
+            var cues = overlay != null ? overlay.ForNode(node) : null;
+            if (node == null || node.v2 == null) return cues ?? VNStageCues.Empty;
+            return MergeV2Cues(node.v2, cues ?? VNStageCues.Empty);
+        }
+
+        /// <summary>
+        /// The file's own staging fields folded onto the hand-authored cue row. Section 8 puts the line's explicit
+        /// field above every table, so a screen text, a hold or a per-line speed written in the act wins; what the
+        /// file leaves empty stays whatever the overlay said, which is the format-1 answer.
+        /// </summary>
+        private static VNStageCues MergeV2Cues(VNNodeV2Payload payload, VNStageCues from)
+        {
+            var cues = new VNStageCues
+            {
+                backdropKey = from.backdropKey,
+                fade = from.fade,
+                fadeSeconds = from.fadeSeconds,
+                portraits = from.portraits,
+                hideAllPortraits = from.hideAllPortraits,
+                audio = from.audio,
+                screenText = from.screenText,
+                holdSeconds = from.holdSeconds,
+                typingSpeed = from.typingSpeed,
+                miniGameId = from.miniGameId
+            };
+            if (!string.IsNullOrEmpty(payload.ScreenText)) cues.screenText = payload.ScreenText;
+            if (payload.Hold > 0f) cues.holdSeconds = payload.Hold;
+            if (!string.IsNullOrEmpty(payload.miniGameId)) cues.miniGameId = payload.miniGameId;
+            var type = payload.Type;
+            if (type != null && type.speed > 0f) cues.typingSpeed = type.speed;
+            if (string.Equals(from.backdropKey, "inherit", StringComparison.OrdinalIgnoreCase)) cues.backdropKey = null;
+            return cues;
         }
 
         private void ApplyPresentation(VNNode node, VNStageCues cues, string text)
@@ -970,6 +1094,57 @@ namespace Rezonance.VN.Engine
 
             ApplyAudio(cues);
             ApplyPortraits(node, cues, settings);
+            ApplyFx(node);
+            PlayLineSfx(node, SfxAt.Start, 0);
+        }
+
+        /// <summary>
+        /// Scene effects of a format-2 line, handed to the director by id. Nothing is invented here: the director
+        /// draws the kinds the project really has a layer for and files the rest, once per id, in its own report.
+        /// </summary>
+        private void ApplyFx(VNNode node)
+        {
+            var fx = deps.Fx;
+            if (fx == null || node == null || node.v2 == null) return;
+            var ids = node.v2.Fx;
+            if (ids != null && ids.Count > 0) fx.Apply(ids);
+        }
+
+        /// <summary>
+        /// Line sound effects (spec sections 5 and 10). Everything speaks in audioCues keys: the bus, the loop
+        /// flag and the default level come from the act table, and a key that is not in the table is not played
+        /// at all - that is the validator's E-CUE-NOSUCH, the runtime only has to stay quiet about it once.
+        /// </summary>
+        private void PlayLineSfx(VNNode node, SfxAt at, int plainIndex)
+        {
+            var player = deps.LineSfx;
+            if (player == null || node == null || node.v2 == null) return;
+            var list = node.v2.Sfx;
+            if (list == null) return;
+            var act = deps.Registry != null ? deps.Registry.Act : null;
+
+            for (var i = 0; i < list.Count; i++)
+            {
+                var sfx = list[i];
+                if (sfx == null || string.IsNullOrEmpty(sfx.cue)) continue;
+                if (VNV2Parse.At(sfx.at) != at) continue;
+                if (at == SfxAt.Char && sfx.index != plainIndex) continue;
+                if (at != SfxAt.Char && sfx.index != 0) continue;
+
+                if (sfx.stop)
+                {
+                    player.Stop(sfx.cue);
+                    continue;
+                }
+                var row = act != null ? act.AudioCue(sfx.cue) : null;
+                if (row == null)
+                {
+                    WarnOnce("cue:" + sfx.cue,
+                             "E-CUE-NOSUCH: sfx '" + sfx.cue + "' is not a key of the act audioCues table - silence");
+                    continue;
+                }
+                player.Play(sfx.cue, sfx.volume * row.defaultVolume);
+            }
         }
 
         private void ApplyAudio(VNStageCues cues)
@@ -1012,7 +1187,8 @@ namespace Rezonance.VN.Engine
             // Staging rows win, but an unstyled scene still has to show who is talking: the speaker map gives
             // the slot, the delivery brief gives the emotion. Repeating the same portrait is a no-op inside the
             // director, so this runs on every line without restarting the fade.
-            if (!cues.hideAllPortraits)
+            if (node.v2 != null) ApplyFaceV2(node, cues, ref speakingSlot);
+            else if (!cues.hideAllPortraits)
             {
                 var spoken = SpokenPortrait(node, speakingSlot);
                 if (spoken.HasValue && spoken.Value.IsValid)
@@ -1024,6 +1200,96 @@ namespace Rezonance.VN.Engine
 
             if (speakingSlot != PortraitSlot.None)
                 portraits.SetFocus(speakingSlot, Clamp(settings.portraitDimming, 0f, 1f));
+        }
+
+        /// <summary>
+        /// The face answer of a format-2 line, in the section 8 order: what the file named, then what the reveal
+        /// state allows, then the cast row, then the naming rules. A silhouette is a procedural mask - the slot
+        /// holds a flat dark shape, never a new portrait (section 6, honesty rule 3).
+        /// </summary>
+        private void ApplyFaceV2(VNNode node, VNStageCues cues, ref PortraitSlot speakingSlot)
+        {
+            var answer = currentSpeaker;
+            var portraits = deps.Portraits;
+            if (answer == null || portraits == null) return;
+            var faces = deps.Portraits as IVNFaceDirector;
+
+            if (string.Equals(node.v2.faceMode, "inherit", StringComparison.Ordinal))
+            {
+                if (answer.Face.HasValue) speakingSlot = answer.Face.Value.slot;
+                return;
+            }
+
+            if (answer.FaceHidden)
+            {
+                portraits.HideAll(cues.fadeSeconds);
+                speakingSlot = PortraitSlot.None;
+                return;
+            }
+
+            var fade = cues.fadeSeconds;
+            if (answer.Silhouette)
+            {
+                var shape = FaceReference(answer, node);
+                if (faces != null && shape.HasValue)
+                {
+                    faces.ShowSilhouette(shape.Value, fade);
+                    speakingSlot = shape.Value.slot;
+                }
+                else WarnOnce("silhouette", "<silhouette> needs an IVNFaceDirector - the portrait layer bound here" +
+                                            " has no mask, the slot is left as it is");
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(answer.FaceKey))
+            {
+                if (faces != null)
+                {
+                    faces.ShowKey(answer.FaceKey, answer.SlotValue, fade);
+                    if (answer.SlotValue != PortraitSlot.None) speakingSlot = answer.SlotValue;
+                }
+                else WarnOnce("facekey", "an explicit face.portrait key needs an IVNFaceDirector - ignored");
+                return;
+            }
+
+            var face = FaceReference(answer, node);
+            if (face.HasValue && face.Value.IsValid)
+            {
+                portraits.Show(face.Value, fade);
+                speakingSlot = face.Value.slot;
+                return;
+            }
+
+            // Layer 5: the file named nobody the tables know, so the naming rules answer - the format-1 path.
+            if (!cues.hideAllPortraits)
+            {
+                var spoken = SpokenPortrait(node, speakingSlot);
+                if (spoken.HasValue && spoken.Value.IsValid)
+                {
+                    portraits.Show(spoken.Value, cues.fadeSeconds);
+                    speakingSlot = spoken.Value.slot;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The portrait the resolved answer points at. The emotion goes through the resolver of the project,
+        /// because that is where the closed set of sixteen lives: a face word the artist has no drawing for is
+        /// reported and downgraded there, never invented here.
+        /// </summary>
+        private PortraitRef? FaceReference(VNSpeakerAnswer answer, VNNode node)
+        {
+            var face = answer.Face;
+            if (!face.HasValue)
+            {
+                if (answer.SlotValue == PortraitSlot.None || string.IsNullOrEmpty(answer.Voice)) return null;
+                face = new PortraitRef(answer.Voice, string.Empty, answer.SlotValue);
+            }
+            var emotions = deps.Emotions;
+            var emotion = emotions != null
+                ? emotions.EmotionFor(answer.Voice, node != null ? node.delivery : null, face.Value.emotionId)
+                : face.Value.emotionId;
+            return new PortraitRef(face.Value.characterId, emotion, face.Value.slot);
         }
 
         /// <summary>
@@ -1156,19 +1422,129 @@ namespace Rezonance.VN.Engine
                 // strobe of blips is the sound of a machine gun, not of a character talking.
                 deps.Voices?.End();
                 typing = false;
+
+                // Section 7 rule 5 is the one exception the instant path has to keep: an authored <pause> stays,
+                // the letters do not. Only a manual run waits - fast, skip and a hop asked not to be held up.
+                if (prepared != null && prepared.Pauses.Count > 0 && mode == VNRunMode.Manual && !hopToChoice)
+                {
+                    PlayPreparedInstant(text, cps);
+                    return;
+                }
+
                 ResolveTyping();
+                PlayLineSfx(currentNode, SfxAt.End, 0);
                 ScheduleContinuation();
                 return;
             }
 
             deps.Voices?.Begin(currentNode != null ? currentNode.speaker : null,
                                currentNode != null ? currentNode.role : VNSpeakerRole.Unknown,
-                               text, VoiceEmotion(currentNode, cues));
+                               prepared != null ? prepared.Plain : text, VoiceEmotion(currentNode, cues));
             typing = true;
             deps.View?.NotifyBusy(true);
             if (typingCts != null) typingCts.Cancel();
             typingCts = new CancellationTokenSource();
+            if (prepared != null)
+            {
+                PlayPreparedTyping(text, cps, typingCts.Token, generation, prepared.Plain.Length).Forget();
+                return;
+            }
             PlayTyping(text, cps, typingCts.Token, generation, text.Length).Forget();
+        }
+
+        /// <summary>
+        /// A format-2 line typed through its markup map: the pace counts visible characters only, so a tag costs
+        /// nothing, and the two event lists - pause and inline sfx - fire at their plain index.
+        /// </summary>
+        private async UniTaskVoid PlayPreparedTyping(string text, float cps, CancellationToken ct, int gen, int length)
+        {
+            var line = prepared;
+            try
+            {
+                await Typewriter.PlayPrepared(
+                    line,
+                    TargetText,
+                    cps,
+                    Clamp(SettingsNow().autoReadDelaySeconds, VNDefaults.ReadDelayMin, VNDefaults.ReadDelayMax),
+                    mode == VNRunMode.Fast || mode == VNRunMode.SkipUnseen ? VNDefaults.FastMultiplier : 1f,
+                    ct,
+                    revealed =>
+                    {
+                        if (gen != generation) return;
+                        deps.Voices?.OnCharacter(revealed);
+                        PlaySfxAtChar(line, revealed);
+                        if (revealed >= length) TypingRevealed();
+                    });
+            }
+            catch (OperationCanceledException) { return; }
+            catch (Exception e)
+            {
+                VNLog.Warn(logArea, "typewriter failed: " + e.Message);
+            }
+            if (gen != generation || disposed) return;
+            typing = false;
+            ResolveTyping();
+            PlayLineSfx(currentNode, SfxAt.End, 0);
+            ScheduleContinuation();
+        }
+
+        /// <summary>
+        /// The instant reveal with pauses kept: the whole line is painted at once, then the authored waits run.
+        /// A click finishes it early, because the player is still the one who decides to move on.
+        /// </summary>
+        private void PlayPreparedInstant(string text, float cps)
+        {
+            var line = prepared;
+            typing = true;
+            deps.View?.NotifyBusy(true);
+            if (typingCts != null) typingCts.Cancel();
+            typingCts = new CancellationTokenSource();
+            PlayPreparedWaits(line, typingCts.Token, generation, text).Forget();
+        }
+
+        private async UniTaskVoid PlayPreparedWaits(VNPreparedLine line, CancellationToken ct, int gen, string text)
+        {
+            try
+            {
+                await Typewriter.PlayPrepared(
+                    line, TargetText, 0f, 0f, 1f, ct,
+                    revealed =>
+                    {
+                        if (gen != generation) return;
+                        PlaySfxAtChar(line, revealed);
+                    });
+            }
+            catch (OperationCanceledException) { return; }
+            catch (Exception e)
+            {
+                VNLog.Warn(logArea, "pause run failed: " + e.Message);
+            }
+            if (gen != generation || disposed) return;
+            typing = false;
+            ResolveTyping();
+            PlayLineSfx(currentNode, SfxAt.End, 0);
+            ScheduleContinuation();
+        }
+
+        /// <summary>The inline <c>&lt;sfx:cue&gt;</c> events that belong to one revealed character count.</summary>
+        private void PlaySfxAtChar(VNPreparedLine line, int revealedPlainCount)
+        {
+            var player = deps.LineSfx;
+            if (player == null || line == null || line.Sfx.Count == 0) return;
+            var act = deps.Registry != null ? deps.Registry.Act : null;
+            for (var i = 0; i < line.Sfx.Count; i++)
+            {
+                var e = line.Sfx[i];
+                if (e.AfterPlainIndex != revealedPlainCount || string.IsNullOrEmpty(e.Cue)) continue;
+                var row = act != null ? act.AudioCue(e.Cue) : null;
+                if (row == null)
+                {
+                    WarnOnce("cue:" + e.Cue,
+                             "E-CUE-NOSUCH: inline sfx '" + e.Cue + "' is not a key of the act audioCues table - silence");
+                    continue;
+                }
+                player.Play(e.Cue, row.defaultVolume);
+            }
         }
 
         private async UniTaskVoid PlayTyping(string text, float cps, CancellationToken ct, int gen, int length)
@@ -1478,6 +1854,24 @@ namespace Rezonance.VN.Engine
         private string ResolveSpeaker(VNNode node)
         {
             if (node.kind != VNNodeKind.Dialogue && node.kind != VNNodeKind.InnerVoice) return null;
+
+            // Format 2: the plate is the second of the three answers, so it is read from the resolved line, not
+            // from node.speaker - node.speaker holds the canonical voice, which must never paint a name.
+            if (node.v2 != null)
+            {
+                var answer = currentSpeaker != null && ReferenceEquals(currentNode, node)
+                    ? currentSpeaker
+                    : Speakers().Resolve(node, false);
+                var key = answer != null ? answer.PlateLabelKey : null;
+                if (!string.IsNullOrEmpty(key))
+                {
+                    var named = KeyText(key);
+                    if (!string.IsNullOrEmpty(named)) return named;
+                }
+                if (answer != null && !string.IsNullOrEmpty(answer.PlateLabel)) return answer.PlateLabel;
+                if (answer != null && string.IsNullOrEmpty(answer.LabelLayer)) return null;
+                // No label at all: the role plate below is the format-1 answer and the right one here too.
+            }
 
             var localizer = deps.Localizer;
             if (!string.IsNullOrEmpty(node.speaker) && localizer != null)

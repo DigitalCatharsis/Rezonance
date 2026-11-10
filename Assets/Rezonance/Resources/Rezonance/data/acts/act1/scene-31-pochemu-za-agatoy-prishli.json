@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
-       "cue": "mus_extraction",
-       "stop": false
+       "cue": "mus_extraction"
       }
      ],
      "stateWrites": [
@@ -558,58 +556,22 @@
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o1",
        "label": "Дай мне поговорить с ним.",
-       "goto": {
-        "branch": "act1.pochemu-za-agatoy-prishli.day-mne-pogovorit-s-nim",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001-o1",
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001",
-        "menu.act1.pochemu-za-agatoy-prishli.intro.m001.resume"
-       ]
+       "branch": "act1.pochemu-za-agatoy-prishli.day-mne-pogovorit-s-nim"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o2",
        "label": "Ирена, держи вход. Я помогу Агате.",
-       "goto": {
-        "branch": "act1.pochemu-za-agatoy-prishli.irena-derzhi-vkhod-ya-pomogu-agate",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001-o2",
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001",
-        "menu.act1.pochemu-za-agatoy-prishli.intro.m001.resume"
-       ]
+       "branch": "act1.pochemu-za-agatoy-prishli.irena-derzhi-vkhod-ya-pomogu-agate"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o3",
        "label": "Мы уходим. Если хочешь — догоняй.",
-       "goto": {
-        "branch": "act1.pochemu-za-agatoy-prishli.my-ukhodim-esli-khochesh-dogonyay",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001-o3",
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001",
-        "menu.act1.pochemu-za-agatoy-prishli.intro.m001.resume"
-       ]
+       "branch": "act1.pochemu-za-agatoy-prishli.my-ukhodim-esli-khochesh-dogonyay"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o4",
        "label": "Настоять: Почему ты в базе как активный специалист?",
-       "goto": {
-        "branch": "act1.pochemu-za-agatoy-prishli.pochemu-ty-v-baze-kak-aktivnyy-spetsialist",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001-o4",
-        "chosen.act1.pochemu-za-agatoy-prishli.intro.m001",
-        "menu.act1.pochemu-za-agatoy-prishli.intro.m001.resume"
-       ]
+       "branch": "act1.pochemu-za-agatoy-prishli.pochemu-ty-v-baze-kak-aktivnyy-spetsialist"
       }
      ]
     }
@@ -1627,16 +1589,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_extraction",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_interface_beep"

@@ -1,0 +1,970 @@
+{
+ "id": "act1.chelovek-kotoryy-ne-boets",
+ "title": "Человек, который не боец",
+ "location": "loc.anneks-14-dvor-aftermath",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.intro",
+   "title": "(scene intro) Человек, который не боец",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.r001",
+     "kind": "Remark",
+     "text": "У выхода Ирена не может сразу провернуть ручку: пальцы не слушаются после последнего напряжения. Глория придерживает дверь, пока Ирена меняет хват. Никто не предлагает считать это обычной усталостью.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_yard-distant"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.r002",
+     "kind": "Remark",
+     "text": "После боя Агата сидит рядом с Тереном, пока тот приходит в себя. Она смотрит на свои пальцы: сгибает их и разгибает — проверяет, не повторилась ли старая ошибка.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я не умею драться.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты только что остановила штурмовика, который пришёл за тобой.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я остановила его имплант. Победить человека — другое.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.r003",
+     "kind": "Remark",
+     "text": "Сумка Агаты стоит у её ноги, и флакон с синей крышкой звенит внутри каждый раз, когда она её передвигает. Журнал доступа она так и не взяла.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты можешь помочь нам скрыть сигналы?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могу попробовать. Не обещаю, что вы перестанете отображаться в системе. Я могу сделать ваши данные противоречивыми: три узла будут давать три разных ответа на один запрос. Автоматика такое не обрабатывает и ставит статус ручной проверки. Сколько это продержится — зависит от узла.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ты пойдёшь с нами?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я двигаюсь с вами до ближайшего распределителя. Первая группа фиксации здесь уже отработала, адрес задокументирован. Если останусь в приёмной — дождусь второй волны зачистки.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А дальше?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Дальше не обещаю.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.intro.r004",
+     "kind": "Remark",
+     "text": "Терен сидит на своей кушетке и слушает этот разговор не опустив головы. Его предплечье перевязано новой марлей, и он держит ложку не в кулаке, а на ладони, как человек, который привык, что вещь должны видеть.",
+     "face": {
+      "emotion": "tired",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_teren_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.intro.r004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate",
+   "title": "Вопросы к Агате",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.intro"
+     },
+     "options": [
+      {
+       "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o1",
+       "label": "Ты не боишься, что снова начнёшь делать то же самое?",
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe"
+      },
+      {
+       "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o2",
+       "label": "Почему ты не пошла к властям и не рассказала всё?",
+       "branch": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala"
+      },
+      {
+       "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o3",
+       "label": "Что будет, если ты отключишь имплант человека и он пострадает?",
+       "branch": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka"
+      },
+      {
+       "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o4",
+       "label": "Ты можешь научить меня отключать импланты?",
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty"
+      },
+      {
+       "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o5",
+       "label": "Уйти из клиники.",
+       "branch": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe",
+   "title": "«Ты не боишься, что снова начнёшь делать то же самое?»",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Боюсь. Поэтому я не должна оставаться единственным контролирующим звеном. Нужен кто-то, кто зафиксирует, если я снова перейду черту.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И кто эту роль выполняет сейчас?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы, если останетесь. Он, — она кивает на процедурную, — уже сказал один раз. Я услышала не сразу.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.r001",
+     "kind": "Remark",
+     "text": "Глория садится на ящик с бинтами и кладёт на колени ладонь — ту, где кожа после жести так и не затянулась.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.r001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда договор. Если Вы пойдёте к узлу, я скажу ей вслух, если она начнёт Вас чинить без спроса. И она мне скажет то же самое.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d004"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне никто не должен говорить это вслух. Мне должно быть нечем это оправдать.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala",
+   "title": "«Почему ты не пошла к властям и не рассказала всё?»",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я пыталась подать рапорт о девиациях. Документ завернули с формулировкой \"профессиональное выгорание\". Мне назначили курс реабилитации, выписали направление на санацию и вернули на объект.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты могла разорвать контракт и уйти.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я так и сделала. Только карты пациентов, которые я завизировала, из архива системы не исчезли.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ту реабилитацию? Тебе в итоге её провели?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d004"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Назначали дважды. Я оформила письменный отказ. Бумага до сих пор висит в статусе рассмотрения.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.d005"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.r001",
+     "kind": "Remark",
+     "text": "Глория открывает рот, чтобы спросить, какой год у этой бумаги, и сама себя останавливает: она уже слышала этот ответ сегодня, в проходе, на ходу.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka",
+   "title": "«Что будет, если ты отключишь имплант человека и он пострадает?»",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда будет разбор, акт и моё имя в графе \"ответственный\". Я подписывала такие акты на других. Подпишу и на себя.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И всё?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Бумаги займут около шести недель.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Шесть недель — это срок.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d004"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Шесть недель — это то, что отделяет человека от слова \"девиация\". Я работала в системе, где это разные сроки для разных сторон.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty",
+   "title": "«Ты можешь научить меня отключать импланты?»",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Могу показать, как выглядит перегруженный узел на экране. Руками — не научу.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "В бою согласие не спрашивают.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, в бою Вы вообще не полезете в чужой имплант. Ирена выведет нас из боя быстрее, чем Вы сожжёте чужой контур.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d003"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты сегодня уже выбирала.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d004"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Выбирала. Пальцы до сих пор дрожат. Не стойте ко мне близко.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.d005"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.r001",
+     "kind": "Remark",
+     "text": "Ирена смотрит на свои пальцы, потом на чужие и не отвечает. Она отходит к двери и становится так, чтобы между ней и Агатой стоял весь коридор.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki",
+   "title": "Уйти из клиники.",
+   "nodes": [
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.r001",
+     "kind": "Remark",
+     "text": "Вы говорите, что идём, и никто из Вас не ждёт, пока Агата соберётся. Сумку она застёгивает на ходу, и Терен не выходит из процедурной провожать.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.r001"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.r002",
+     "kind": "Remark",
+     "text": "У двери приёмной Ирена останавливает Вас одним пальцем и сама проверяет двор через стекло: синие огни у главного входа уже не мигают — они стоят.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_glass_break"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.r002"
+     ]
+    },
+    {
+     "id": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они не уехали. Они зашли с другой стороны.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki.d001"
+     ]
+    }
+   ]
+  }
+ ]
+}

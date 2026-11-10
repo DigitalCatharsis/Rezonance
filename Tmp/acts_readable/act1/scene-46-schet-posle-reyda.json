@@ -1,0 +1,1234 @@
+{
+ "id": "act1.schet-posle-reyda",
+ "title": "Счёт после рейда",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda",
+   "title": "(scene intro) Счёт после рейда",
+   "nodes": [
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r001",
+     "kind": "Remark",
+     "text": "Группа сидит в пожарной нише на два пролёта ниже выхода. Агата раскладывает бинты на сухом полотенце. Ирена чинит нож, проводя тряпкой по шарниру, хотя на металле уже нет крови. Глория держит чужие фотографии на коленях и перекладывает их с края на край, не глядя. Сверху через решётку капает вода: двумя пролётами выше, у выхода, уже пролили пену и ходят сапогами — тяжело, не торопясь, по два человека. Чип Вы держите в кулаке и не кладёте его рядом с фотографиями; на квитанции, где Вы собрались было писать цифры, остаётся только чайное пятно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Руку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Целая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r002",
+     "kind": "Remark",
+     "text": "Агата не спорит. Она ставит зеркало на ступеньку, чтобы Ирена сама увидела синяк под запястьем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они над нами. Два пролёта — и они там ходят.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Они ищут там, откуда шёл звук. Значит, вниз сойдут не первыми. Держимся этого порядка.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d004"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Две шашки и три маршрута, которые теперь знают наше лицо.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d005"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c001",
+     "kind": "Conditional",
+     "text": "Если жетон ушёл в городе — на суп в овощном ряду или на турникет:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если жетон ушёл в городе — на суп в овощном ряду или на турникет:",
+      "binding": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c001"
+     }
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И ни одного жетона. Совсем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d006"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если жетон ушёл в городе — на суп в овощном ряду или на турникет:",
+      "binding": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d006"
+     }
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c002",
+     "kind": "Conditional",
+     "text": "Если жетон ещё у группы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если жетон ещё у группы:",
+      "binding": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.c002"
+     }
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И один жетон. Он ещё у нас, я видела.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d007"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если жетон ещё у группы:",
+      "binding": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d007"
+     }
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r003",
+     "kind": "Remark",
+     "text": "Сверху снова проходят — ближе, чем в первый раз, и уже не по два человека. Глория досчитывает шаги и замолкает первой, чтобы счёт закончил кто-то другой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r004",
+     "kind": "Remark",
+     "text": "Глория перечисляет, что было в кладовой и куда ушло. Шашку меняют на жетон; жетон стоит три единицы, а в клубе его продают за четыре. Всё, что останется, она отодвигает к стене — чтобы не затёрлось, когда пойдут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r004"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сервопривод — двести жетонов. У нас в лучшем случае один. Масштаб понятен?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d008"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Клуб был ловушкой?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d009"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. Но бармен видел, как они закрывают двери, и всё равно сначала кинулся спасать терминал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d010"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он боялся потерять работу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d011"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И мы втянули его в риск. Одно не отменяет другого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d012"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r005",
+     "kind": "Remark",
+     "text": "Вы тянетесь за бинтом. Агата не отдаёт его сразу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.r005"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Скажите, кому Вы собирались помочь. Прежде чем брать чужое.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.d013"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m001-o1",
+       "label": "Отдать последнюю шашку Ирене.",
+       "branch": ""
+      },
+      {
+       "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m001-o2",
+       "label": "Оставить шашку группе.",
+       "branch": ""
+      },
+      {
+       "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m001-o3",
+       "label": "Признать, что группа использовала бармена как прикрытие.",
+       "branch": ""
+      },
+      {
+       "id": "act1.schet-posle-reyda.scene-intro-schet-posle-reyda.m001-o4",
+       "label": "Спросить, что у нас кроме шашек.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene",
+   "title": "Отдать последнюю шашку Ирене",
+   "nodes": [
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r001",
+     "kind": "Remark",
+     "text": "Вы кладёте шашку ей в ладонь. Она смотрит на неё, потом на Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У меня своя заряжена.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Твоя села ещё вчера. Браслет на твоей руке пищит и тянет от тебя, а не от блока.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А ещё это три единицы в любом ларьке, если тебя заинтересует экономика вопроса. День света по текущему курсу. Я считала вслух, ты пропустила.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Откуда ты знаешь про мой блок?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d004"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Когда ты клала его на стол в прачечной. Контакт потемнел, пружина не пружинит.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.d005"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r002",
+     "kind": "Remark",
+     "text": "Она убирает шашку в нагрудный карман — не в сумку, а в карман, ближе к телу. И больше не говорит об этом ни слова.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r003",
+     "kind": "Remark",
+     "text": "У группы остаётся одна шашка на троих: её хватит и на день света, и на плату у любой проверки — но только один раз. Ирена спасибо не говорит. Просто в следующий раз, когда Вы пойдёте первым, она будет идти в полушаге позади — там, откуда видно Вашу спину.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.schet-posle-reyda.ostavit-shashku-gruppe",
+   "title": "Оставить шашку группе",
+   "nodes": [
+    {
+     "id": "act1.schet-posle-reyda.ostavit-shashku-gruppe.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Оставим общую. Пойдёт тому, у кого сядет первая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.ostavit-shashku-gruppe.d001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.ostavit-shashku-gruppe.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "То есть никому, потому что все будут говорить, что у них целая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.ostavit-shashku-gruppe.d002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.ostavit-shashku-gruppe.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Правильно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.ostavit-shashku-gruppe.d003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.ostavit-shashku-gruppe.r001",
+     "kind": "Remark",
+     "text": "Шашка уходит в пакет к еде. Никто не назначен ответственным, и все трое это замечают. Вещь без хозяина расходуется первой — и благодарить за неё потом будет некого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.ostavit-shashku-gruppe.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena",
+   "title": "Признать, что группа использовала бармена",
+   "nodes": [
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Мы вошли в его клуб, зная, что у нас красные статусы. Мы разгрузили его поставку, чтобы он нас пустил. Мы спали в его кладовой. А потом в его зале стреляли, и он потерял стойку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И что?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "И ничего. Просто это надо сказать вслух, пока мы не начали считать, что он нас подставил.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он нас всё равно сдал.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d004"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Он нас всё равно сдал. После.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.d005"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.r001",
+     "kind": "Remark",
+     "text": "Агата смотрит на Вас и отдаёт бинт без слов.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.r001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.r002",
+     "kind": "Remark",
+     "text": "Вы только что признали вслух, что группа ходит по чужим жизням и оставляет их за собой. Каждый следующий спор будет начинаться с этой фразы. Зато Агата с этих пор даёт Вам бинт, не спрашивая разрешения.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek",
+   "title": "Что у нас кроме шашек",
+   "nodes": [
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Дальше. Что у нас кроме шашек?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Полторы банки еды. Ножи Ирены — оба, короткий и складной. Один нож Глории — нет, у Глории ножа нет, у Глории чужие фотографии, целая пачка из клубной кладовой. Передатчик — один. Носитель с этой строкой. Модуль с трещиной — если он у нас вообще есть. Шашки и жетоны я уже считала вслух, второй раз не буду — у меня голос не казённый. Банки с гвоздями кончились там же, в проходе. Слепить новую по дороге нечем: гвозди ещё поискать, а пороха в этом городе нет как класса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И запас тишины, который уже кончился.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мой кончился раньше твоего.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d004"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.r001",
+     "kind": "Remark",
+     "text": "Глория записывает всё это на той же квитанции, столбиком. У неё получается аккуратный список, в котором нет ни одного пункта, способного кого-нибудь спасти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.r001"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.r002",
+     "kind": "Remark",
+     "text": "Когда подсчёт почти закончен, чип оживает. Экран вспыхивает тем же техническим предупреждением: АРХИВ НЕ СООТВЕТСТВУЕТ ИСТОЧНИКУ / КОПИЯ НЕПОЛНАЯ. Звука голоса нет. Устройство гаснет, не сообщив источник сигнала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.r002"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это уже второй раз.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d005"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Предупреждение пришло на два разных устройства в двух разных местах. Значит, дело не в чипе. Дело в копии.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d006"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.r003",
+     "kind": "Remark",
+     "text": "Вы смотрите на часы над служебным выходом — казённые, с той же стрелкой, что и на всех табло в этом крыле. Десятый час вечера.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.r003"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Мастерская на конечной закрывается в шесть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d007"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я был в квартале от разворота. Я считал чужие строки в журнале, а она в это время гасила свет в павильоне.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d008"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Значит, завтра. Значит, я дойду завтра.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.d009"
+     ]
+    },
+    {
+     "id": "act1.schet-posle-reyda.chto-u-nas-krome-shashek.r004",
+     "kind": "Remark",
+     "text": "Глория спрашивает, что Вы там смотрите. Вы говорите: «Время». Она кивает и не спрашивает, зачем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.r004"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -370,6 +370,11 @@ namespace Rezonance.VN.Tools
 
         /// <summary>
         /// The lab's answer to "which real instrument plays which character", and the measurements behind it.
+        /// HISTORICAL: this A/B/C pass is the woodwind experiment of 06.11, kept so the numbers can be re-run.
+        /// The shipped score no longer waits on it - the palette answers with eight string families
+        /// (VNVoiceScore.Instruments), three of which have recordings from the sample pack
+        /// (VNVoiceScore.RealFamilies: double bass, guitar, mandolin), and the switch the reader actually has is
+        /// VNSettings.voiceTimbre. Nothing below is consulted by the game.
         ///   bassoon - the operator. The only family that reaches his coldest cadence (B1, the phrygian shift of
         ///     "cold") and stays inside half a semitone doing it: every probe read between -4 and +13 cents, where
         ///     tuba bent 44 cents flat on Ds3 and the bass clarinet has no B1 at all.
@@ -483,7 +488,7 @@ namespace Rezonance.VN.Tools
             var pack = settings.SamplePackAbsolute();
             if (string.IsNullOrEmpty(pack))
                 pack = EditorUtility.OpenFolderPanel("Sample pack folder",
-                    Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), string.Empty);
+                    VNImportSettings.ProjectRoot, string.Empty);
             if (string.IsNullOrEmpty(pack)) return string.Empty;
             if (!Directory.Exists(pack))
             {
@@ -794,7 +799,10 @@ namespace Rezonance.VN.Tools
         private static void WriteAuditionNotes(string outFolder)
         {
             var text =
-                "РЕЗОНАНС - audition of the three voiced characters, one line each, three ways.\r\n\r\n" +
+                "РЕЗОНАНС - audition of three characters, one line each, three ways. Historical: this is the\r\n" +
+                "woodwind A/B/C experiment of 06.11, kept so it can be re-run. The game does not listen to these\r\n" +
+                "files - the shipped timbre is the string palette of eight families, three of which have\r\n" +
+                "recordings (double bass / guitar / mandolin), and the reader switches it in the settings.\r\n\r\n" +
                 "Every file is the same sentence: ten plucks two characters apart, then the note of the full stop.\r\n" +
                 "  A_bank   what the game plays today - the baked plucked bank (bass / nylon / ukulele; the " +
                 "other five\r\n" +

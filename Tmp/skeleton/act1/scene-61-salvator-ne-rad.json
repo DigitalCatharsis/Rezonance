@@ -1,0 +1,1595 @@
+{
+ "id": "act1.salvator-ne-rad",
+ "title": "Сальватор не рад",
+ "location": "loc.staryy-transporternyy-koridor",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.salvator-ne-rad.intro",
+   "title": "(scene intro) Сальватор не рад",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.intro.r001",
+     "kind": "Remark",
+     "text": "Одноразовый канал, выданный Либерти, живёт ровно одну сессию, и это единственный способ выйти на Сальватора, не включая чип. Полоска на модуле собирается в строки — ровно, без его обычных обрывов. Раздражение в них не показное: группа подвергла риску его контакты.",
+     "face": {
+      "emotion": "blank",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_liberty_blank"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_water-drip"
+      },
+      {
+       "at": "start",
+       "cue": "mus_salvator"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вы открыли К-9?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты знал, что там?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я знал, что архив существует. Не знал, что Минерва сохранила копию, и не знал, что вы доберётесь до неё сегодня.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты знал достаточно, чтобы предупредить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. Я должен был сказать, что старые каналы могут привести к К-9. Не сказал, потому что хотел посмотреть, что ответит сеть. Я так сделал. Объяснять не буду.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d005"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты проверял сеть нашими жизнями.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d006"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d007"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.r002",
+     "kind": "Remark",
+     "text": "Он не пытается превратить признание в исповедь и не просит понимания. Следующая строка собирается без задержки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что ты хочешь теперь?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d008"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Метаданные. Не текст.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d009"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что это?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d010"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Отметки времени, цепочка доступа и контрольная сумма. По ним я найду, где лежит оригинал, и не засвечу, что у вас есть копия. Текст — это улика. Метаданные — это адрес.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d011"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А по адресу пойдёшь ты.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d012"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я. Вам туда нельзя: вас ищут по лицам, а не по бумагам.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d013"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Зачем тебе это?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d014"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оригинальная запись покажет, кто отключил обходной коридор. Если отправить её по открытому каналу, они узнают, что вы её нашли, и закроют всё раньше, чем вы дочитаете.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d015"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты получишь её, если объяснишь, что будешь делать дальше.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d016"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сначала найду исходный журнал. Потом проверю владельца команды.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d017"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что значит \"владелец команды\"?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d018"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "У команды на отключение обхода есть учётная запись, с которой её отправили. Учётная запись — это не человек. Но у неё есть допуск, а у допуска есть список. По списку видно, кто в ту смену имел право её отправить.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d019"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Их будет десять.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d020"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Восемь. Я считал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d021"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d022",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "А если запись указывает на меня?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d022"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d023",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не стану её стирать.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d023"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d024",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это должно нас успокоить?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d024"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.intro.d025",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Нет. Это должно дать вам повод решить, стоит ли со мной работать дальше.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.intro.d025"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy",
+   "title": "Вопросы после связи о накладной",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.salvator-ne-rad.chto-delat-s-kopiey"
+     },
+     "options": [
+      {
+       "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o1",
+       "label": "Ты использовал нас как приманку?",
+       "branch": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu"
+      },
+      {
+       "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o2",
+       "label": "Ты знаешь, что произошло в К-9?",
+       "branch": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo"
+      },
+      {
+       "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o3",
+       "label": "Что случится, если отключить систему?",
+       "branch": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy"
+      },
+      {
+       "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o4",
+       "label": "Почему тебе нужна копия?",
+       "branch": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu",
+   "title": "Использовал ли он группу",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я воспользовался шансом, которого не создавал и не понимал до конца. Управлял вашим побегом — нет. Знал, что может выйти, — да. Если тебе нужен виноватый, я подойду, но тогда ищите ещё одного: я в такой цепочке редко бываю последним.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.ispolzoval-li-on-gruppu.d001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo",
+   "title": "Знает ли он, что произошло",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Знаю, что шлюз закрыли вручную и что обход отключили раньше. Не знаю, что видел человек, который подтверждал закрытие. И не знаю, кто отправил команду на обход. Всё, что я скажу сверх этого, будет домыслом, а домыслы я не продаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo.d001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy",
+   "title": "Что случится при отключении системы",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Если система так опасна, почему не обрушить её архив прямо с этого узла?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что вместе с архивом встанут насосные станции, поставки лекарств и диспетчерская транспорта. Я не знаю, какие системы зависят от него напрямую, — а знать обязан, прежде чем такое предлагать. Рисковать водой и клиниками ради одного документа я не стану. Передайте метаданные. Саму копию пока не отправляйте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты говоришь \"пока\".",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d003"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "\"Пока\" — это единственное слово, которое я могу себе позволить.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy.d004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya",
+   "title": "Почему тебе нужна копия",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что без неё у меня нет основания прийти к человеку, у которого есть допуск к архиву. С метаданными я прихожу и говорю: \"вот отметки, вот сумма, покажите оригинал\". Без них я прихожу и прошу поверить мне на слово. Мне на слово не верят.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А нам на слово?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вам я ничего не должен. Вы мне — тоже.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.chto-delat-s-kopiey",
+   "title": "Что делать с копией",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.pravo-na-sleduyuschiy-shag.intro"
+     },
+     "options": [
+      {
+       "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o1",
+       "label": "Передать копию Сальватору.",
+       "branch": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru"
+      },
+      {
+       "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o2",
+       "label": "Отказать и сохранить копию у группы.",
+       "branch": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy"
+      },
+      {
+       "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o3",
+       "label": "Передать только технические метаданные, не сам документ.",
+       "branch": "act1.salvator-ne-rad.peredat-tolko-metadannye"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru",
+   "title": "Передать копию Сальватору",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.r001",
+     "kind": "Remark",
+     "text": "Вы прочитываете вслух в модуль отметки времени, цепочку доступа и контрольную сумму, а сам лист Агата фотографирует на устройство Руты и отправляет файл через тот же одноразовый канал. Канал сгорает сразу после передачи — так он и был рассчитан.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.r001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Принял. Больше по этой частоте не звоните.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И всё?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И всё.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d003"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "minerva",
+      "labelKey": "name.minerva",
+      "labelRaw": "МИНЕРВА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь единственная бумажная копия, которой я доверяла, лежит у человека, которого я ни разу не видела.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d004"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.r002",
+     "kind": "Remark",
+     "text": "Бумаги, за которую сажают, у группы больше нет, а Сальватор без листов торговаться не может: он перестаёт просить услуги и начинает выдавать адреса. Строки после этого идут короче и по делу. Что он сделает с файлом — проверить нельзя.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.r002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если этот канал слушал кто-то ещё, мы только что сообщили городу, что нашли листы.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d005"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда пойдём быстрее.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-kopiyu-salvatoru.d006"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy",
+   "title": "Отказать и сохранить копию у группы",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Повтори.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Нет. Копия остаётся у нас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d003"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r001",
+     "kind": "Remark",
+     "text": "Полоска гаснет. Когда строки возвращаются, они идут медленнее, чем он печатал до этого.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тогда до утра я не на связи. Я не обижаюсь — я считаю, сколько вы протянете без адреса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d004"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r002",
+     "kind": "Remark",
+     "text": "Экран на модуле гаснет. Одно касание — и строки уже не вернуть.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.n001",
+     "kind": "Narration",
+     "text": "ГЛОРИЯ (складывает листы в сухой конверт и протягивает его Вам): «Теперь это надо носить с собой.»",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.n001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "И не доставать на людях.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.d005"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r003",
+     "kind": "Remark",
+     "text": "Листы остаются у группы: чужим решением их теперь не отнять. Вы убираете конверт под куртку. Минерва засиживается дольше, чем собиралась, — ей нужно знать, где они лягут. Пути к архиву нет: Сальватор закрылся, и прийти с контрольной суммой больше не к кому.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_minerva_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.salvator-ne-rad.peredat-tolko-metadannye",
+   "title": "Передать только метаданные",
+   "nodes": [
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.r001",
+     "kind": "Remark",
+     "text": "Агата прочитывает вслух только отметки времени и контрольную сумму. Листы остаются на столе.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.r001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Адрес — твой. Бумага — наша.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d001"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Разумно. Мне это не нравится, но разумно.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что тебе не нравится?",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d003"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что метаданные всё равно уходят в канал. По ним видно, что кто-то читал журнал. Не видно, кто. Пока.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d004"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "\"Пока\" — твоё любимое слово.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d005"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "salvator",
+      "labelKey": "name.salvator",
+      "labelRaw": "САЛЬВАТОР",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Оно честное.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d006"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.r002",
+     "kind": "Remark",
+     "text": "Сальватор получает адрес и пойдёт в архив один: группе не придётся идти туда, где ищут по лицам. Но устройство, с которого читали журнал, он вычислит по задержке ответа — и проверить, дошёл ли он до адреса, не выйдет: канал сгорел, а второго он не даст.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.r002"
+     ]
+    },
+    {
+     "id": "act1.salvator-ne-rad.peredat-tolko-metadannye.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Адрес у нас есть. Способа проверить, что он там побывал, — нет. Фиксирую как факт.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d007"
+     ]
+    }
+   ]
+  }
+ ]
+}

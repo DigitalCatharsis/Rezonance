@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
@@ -634,58 +633,22 @@
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o1",
        "label": "Кто мог нас выпустить?",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o1",
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001",
-        "menu.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit"
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o2",
        "label": "Сальватор мог знать?",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.salvator-mog-znat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o2",
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001",
-        "menu.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.salvator-mog-znat"
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o3",
        "label": "Почему система ждёт контактов?",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o3",
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001",
-        "menu.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov"
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o4",
        "label": "Что будет, если мы перестанем искать ответы?",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o4",
-        "chosen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001",
-        "menu.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat"
       }
      ]
     }
@@ -1065,30 +1028,12 @@
       {
        "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o1",
        "label": "Сохранить журнал и искать Сальватора.",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o1",
-        "chosen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001",
-        "menu.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora"
       },
       {
        "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o2",
        "label": "Скрыть журнал и двигаться самостоятельно.",
-       "goto": {
-        "branch": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o2",
-        "chosen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001",
-        "menu.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001.resume"
-       ]
+       "branch": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno"
       }
      ]
     }
@@ -1367,16 +1312,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_interface_beep"

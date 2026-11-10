@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": false
+       "cue": "amb_drip-metal"
       },
       {
        "at": "start",
-       "cue": "mus_irena_thread",
-       "stop": false
+       "cue": "mus_irena_thread"
       }
      ],
      "stateWrites": [
@@ -1108,72 +1106,27 @@
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o1",
        "label": "Откуда ты знаешь, куда бросить?",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.intro.m001-o1",
-        "chosen.act1.chto-brosit-a-komu.intro.m001",
-        "menu.act1.chto-brosit-a-komu.intro.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit"
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o2",
        "label": "Почему я умею собирать такие вещи?",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.pochemu-ya-umeyu-sobirat-takie-veschi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.intro.m001-o2",
-        "chosen.act1.chto-brosit-a-komu.intro.m001",
-        "menu.act1.chto-brosit-a-komu.intro.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.pochemu-ya-umeyu-sobirat-takie-veschi"
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o3",
        "label": "Почему мы не можем просто драться?",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.pochemu-my-ne-mozhem-prosto-dratsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.intro.m001-o3",
-        "chosen.act1.chto-brosit-a-komu.intro.m001",
-        "menu.act1.chto-brosit-a-komu.intro.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.pochemu-my-ne-mozhem-prosto-dratsya"
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o4",
        "label": "Ты доверяешь мне устройство?",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.ty-doveryaesh-mne-ustroystvo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.intro.m001-o4",
-        "chosen.act1.chto-brosit-a-komu.intro.m001",
-        "menu.act1.chto-brosit-a-komu.intro.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.ty-doveryaesh-mne-ustroystvo"
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o5",
        "label": "Занять позиции.",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.zanyat-pozitsii",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.intro.m001-o5",
-        "chosen.act1.chto-brosit-a-komu.intro.m001",
-        "menu.act1.chto-brosit-a-komu.intro.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.zanyat-pozitsii"
       }
      ]
     }
@@ -1321,30 +1274,12 @@
       {
        "id": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o1",
        "label": "Остановить её тренировку.",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.ostanovit-ee-trenirovku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o1",
-        "chosen.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001",
-        "menu.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.ostanovit-ee-trenirovku"
       },
       {
        "id": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o2",
        "label": "Дать ей три замаха.",
-       "goto": {
-        "branch": "act1.chto-brosit-a-komu.dat-ey-tri-zamakha",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o2",
-        "chosen.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001",
-        "menu.act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001.resume"
-       ]
+       "branch": "act1.chto-brosit-a-komu.dat-ey-tri-zamakha"
       }
      ]
     }
@@ -1954,16 +1889,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_irena_thread",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_footsteps"

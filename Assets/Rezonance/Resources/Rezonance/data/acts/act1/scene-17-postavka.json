@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_loading",
-       "stop": false
+       "cue": "amb_loading"
       }
      ],
      "stateWrites": [
@@ -253,72 +252,27 @@
       {
        "id": "act1.postavka.intro.m001-o1",
        "label": "Осмотреть накладную.",
-       "goto": {
-        "branch": "act1.postavka.osmotret-nakladnuyu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.intro.m001-o1",
-        "chosen.act1.postavka.intro.m001",
-        "menu.act1.postavka.intro.m001.resume"
-       ]
+       "branch": "act1.postavka.osmotret-nakladnuyu"
       },
       {
        "id": "act1.postavka.intro.m001-o2",
        "label": "Поговорить с курьером.",
-       "goto": {
-        "branch": "act1.postavka.pogovorit-s-kurerom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.intro.m001-o2",
-        "chosen.act1.postavka.intro.m001",
-        "menu.act1.postavka.intro.m001.resume"
-       ]
+       "branch": "act1.postavka.pogovorit-s-kurerom"
       },
       {
        "id": "act1.postavka.intro.m001-o3",
        "label": "Помочь Ирене.",
-       "goto": {
-        "branch": "act1.postavka.pomoch-irene",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.intro.m001-o3",
-        "chosen.act1.postavka.intro.m001",
-        "menu.act1.postavka.intro.m001.resume"
-       ]
+       "branch": "act1.postavka.pomoch-irene"
       },
       {
        "id": "act1.postavka.intro.m001-o4",
        "label": "Отстать от группы и пойти за старшим грузчиком.",
-       "goto": {
-        "branch": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.intro.m001-o4",
-        "chosen.act1.postavka.intro.m001",
-        "menu.act1.postavka.intro.m001.resume"
-       ]
+       "branch": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom"
       },
       {
        "id": "act1.postavka.intro.m001-o5",
        "label": "Продолжать носить и не считать.",
-       "goto": {
-        "branch": "act1.postavka.prodolzhat-nosit-i-ne-schitat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.intro.m001-o5",
-        "chosen.act1.postavka.intro.m001",
-        "menu.act1.postavka.intro.m001.resume"
-       ]
+       "branch": "act1.postavka.prodolzhat-nosit-i-ne-schitat"
       }
      ]
     }
@@ -1109,58 +1063,22 @@
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o1",
        "label": "Согласиться. Промолчать и остаться должником.",
-       "goto": {
-        "branch": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o1",
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
-        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
-       ]
+       "branch": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o2",
        "label": "Отказаться и сказать бармену про коробку.",
-       "goto": {
-        "branch": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o2",
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
-        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
-       ]
+       "branch": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o3",
        "label": "Отказаться и промолчать.",
-       "goto": {
-        "branch": "act1.postavka.otkazatsya-i-promolchat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o3",
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
-        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
-       ]
+       "branch": "act1.postavka.otkazatsya-i-promolchat"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o4",
        "label": "Ирена: подойти и тихо объяснить ему, где стоит коробка.",
-       "goto": {
-        "branch": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o4",
-        "chosen.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001",
-        "menu.act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001.resume"
-       ]
+       "branch": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor"
       }
      ]
     }
@@ -1898,30 +1816,12 @@
       {
        "id": "act1.postavka.pomoch-irene.m001-o1",
        "label": "Помочь: забрать ящик, не комментируя.",
-       "goto": {
-        "branch": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.pomoch-irene.m001-o1",
-        "chosen.act1.postavka.pomoch-irene.m001",
-        "menu.act1.postavka.pomoch-irene.m001.resume"
-       ]
+       "branch": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya"
       },
       {
        "id": "act1.postavka.pomoch-irene.m001-o2",
        "label": "Дать пространство: отойти, но остаться в поле зрения.",
-       "goto": {
-        "branch": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.pomoch-irene.m001-o2",
-        "chosen.act1.postavka.pomoch-irene.m001",
-        "menu.act1.postavka.pomoch-irene.m001.resume"
-       ]
+       "branch": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni"
       }
      ]
     }
@@ -2214,30 +2114,12 @@
       {
        "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o1",
        "label": "Открыть последний ящик.",
-       "goto": {
-        "branch": "act1.postavka.otkryt-posledniy-yaschik",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o1",
-        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001",
-        "menu.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001.resume"
-       ]
+       "branch": "act1.postavka.otkryt-posledniy-yaschik"
       },
       {
        "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o2",
        "label": "Занести его в кладовку запечатанным.",
-       "goto": {
-        "branch": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o2",
-        "chosen.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001",
-        "menu.act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001.resume"
-       ]
+       "branch": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym"
       }
      ]
     }
@@ -3031,30 +2913,12 @@
       {
        "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o1",
        "label": "Подняться в кладовую молча.",
-       "goto": {
-        "branch": "act1.postavka.podnyatsya-v-kladovuyu-molcha",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o1",
-        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001",
-        "menu.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001.resume"
-       ]
+       "branch": "act1.postavka.podnyatsya-v-kladovuyu-molcha"
       },
       {
        "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o2",
        "label": "Спросить, почему на кладовой без товара стоит электронный замок.",
-       "goto": {
-        "branch": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o2",
-        "chosen.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001",
-        "menu.act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001.resume"
-       ]
+       "branch": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele"
       }
      ]
     }
@@ -3640,44 +3504,17 @@
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o1",
        "label": "Починить усилитель.",
-       "goto": {
-        "branch": "act1.postavka.pochinit-usilitel",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.vtoroy-zamok.m001-o1",
-        "chosen.act1.postavka.vtoroy-zamok.m001",
-        "menu.act1.postavka.vtoroy-zamok.m001.resume"
-       ]
+       "branch": "act1.postavka.pochinit-usilitel"
       },
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o2",
        "label": "Нажать через бармена: Открой. Он с тобой расплатится.",
-       "goto": {
-        "branch": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.vtoroy-zamok.m001-o2",
-        "chosen.act1.postavka.vtoroy-zamok.m001",
-        "menu.act1.postavka.vtoroy-zamok.m001.resume"
-       ]
+       "branch": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati"
       },
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o3",
        "label": "Ирена: осмотреть картридер самой.",
-       "goto": {
-        "branch": "act1.postavka.irena-osmotret-kartrider-samoy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.postavka.vtoroy-zamok.m001-o3",
-        "chosen.act1.postavka.vtoroy-zamok.m001",
-        "menu.act1.postavka.vtoroy-zamok.m001.resume"
-       ]
+       "branch": "act1.postavka.irena-osmotret-kartrider-samoy"
       }
      ]
     }
@@ -4297,16 +4134,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_loading",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_lock_click"

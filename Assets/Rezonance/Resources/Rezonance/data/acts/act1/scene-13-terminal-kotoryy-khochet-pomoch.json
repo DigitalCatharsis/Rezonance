@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": false
+       "cue": "amb_street-traffic"
       },
       {
        "at": "start",
@@ -490,44 +489,17 @@
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o1",
        "label": "Почему вы не отключите имплант?",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.pochemu-vy-ne-otklyuchite-implant",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001-o1",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.intro.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pochemu-vy-ne-otklyuchite-implant"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o2",
        "label": "Помочь ей добраться до живого оператора.",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.pomoch-ey-dobratsya-do-zhivogo-operatora",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001-o2",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.intro.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pomoch-ey-dobratsya-do-zhivogo-operatora"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o3",
        "label": "Раствориться в толпе.",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.rastvoritsya-v-tolpe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001-o3",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.intro.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.intro.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.rastvoritsya-v-tolpe"
       }
      ]
     }
@@ -1301,44 +1273,17 @@
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o1",
        "label": "Показывай своего человека. Идём.",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.pokazyvay-svoego-cheloveka-idem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o1",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pokazyvay-svoego-cheloveka-idem"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o2",
        "label": "Проверить товар при нём.",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.proverit-tovar-pri-nem",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o2",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.proverit-tovar-pri-nem"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o3",
        "label": "Мы бедные и глупые. Проходи мимо.",
-       "goto": {
-        "branch": "act1.terminal-kotoryy-khochet-pomoch.my-bednye-i-glupye-prokhodi-mimo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o3",
-        "chosen.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001",
-        "menu.act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001.resume"
-       ]
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.my-bednye-i-glupye-prokhodi-mimo"
       }
      ]
     }
@@ -1794,18 +1739,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_street-traffic",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.terminal-kotoryy-khochet-pomoch.my-bednye-i-glupye-prokhodi-mimo.d004"
      ]

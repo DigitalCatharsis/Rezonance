@@ -1,0 +1,873 @@
+{
+ "id": "act1.razgovor-na-lestnitse",
+ "title": "Разговор на лестнице",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse",
+   "title": "(scene intro) Разговор на лестнице",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты злишься.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Сервопривод на правом плече сгорел к чертям. Знаешь, сколько стоит замена?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Либерти…",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Двести жетонов. Я потратила его, чтобы удержать эту дверь для вас. Так что не надо мне тут рассказывать про мотивы. Я просто устала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Только не надо вот этого \"всё получилось\". Мы подписали сделку, а я потеряла ещё один шанс проверить запись. Будет ли следующий — молчит даже расписание.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.d005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.r001",
+     "kind": "Remark",
+     "text": "Она называет цену и кладёт её на ступеньку между Вами — как кладут счёт на стол. Без упрёков и без скидки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.scene-intro-razgovor-na-lestnitse.r001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene",
+   "title": "Вопросы к Либерти о цене",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o1",
+       "label": "Ты считаешь, что я должен был помочь?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o2",
+       "label": "Если сестра не захочет возвращаться, ты оставишь её?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o3",
+       "label": "Ты всегда говоришь так, будто споришь сама с собой?",
+       "branch": ""
+      },
+      {
+       "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o4",
+       "label": "Спуститься и уйти.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch",
+   "title": "Должен ли был помочь",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я считаю, что ты должен был хотя бы посмотреть на ценник, прежде чем отказываться. Вот и всё, чего я хочу. Скромно, правда?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.r001",
+     "kind": "Remark",
+     "text": "Она не ждёт извинений. Ей нужно, чтобы Вы повторили вслух её цифру — двести. Вашей цифры в этом разговоре не прозвучало.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вот видишь. Ты даже не спросил, сколько я отдала за вашу же дверь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.r002",
+     "kind": "Remark",
+     "text": "Двести она назвала сама.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse.ostavish-li-ee",
+   "title": "Оставишь ли её",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.ostavish-li-ee.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю. Хочется сказать: конечно, заберу. А если вытащу её, а она посмотрит на меня как на постороннюю? Два года ожидания окажутся дешёвыми.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.ostavish-li-ee.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.ostavish-li-ee.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "По-моему, ты уже всё решила и просто подбираешь слова.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.ostavish-li-ee.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.ostavish-li-ee.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если бы я решила, я бы не разговаривала с тобой, а копала.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.ostavish-li-ee.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy",
+   "title": "Всегда споришь сама с собой",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да. С собой спорить дешевле. Ты хотя бы не можешь встать и уйти посреди фразы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.r001",
+     "kind": "Remark",
+     "text": "Она замечает, что Вы всё ещё стоите рядом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это не приглашение. Просто факт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy.d002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti",
+   "title": "Спуститься и уйти",
+   "nodes": [
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r001",
+     "kind": "Remark",
+     "text": "Вы спускаетесь. Либерти остаётся на площадке: сервопривод остывает, и плечо лучше держать неподвижно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r002",
+     "kind": "Remark",
+     "text": "На площадке между пролётами она останавливается у настенной панели и дважды тыкает пальцем в экран. В журнале выхода за сегодня появляется строка: ОТКЛОНЕНИЙ НЕТ. Хотя отклонений в зале хватило бы на три рапорта.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты и себя стёрла. Экзокостюм под курткой — это же статья.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d001"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Статья уже три года, с тех пор как его списали, а я не сдала. Я стёрла строку про неисправность оборудования. Вы в ней шли сносочкой — самой мелкой из доступных. Не льстите себе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d002"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Сносочка не держала бы дверь плечом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А плечо не спрашивало ничьих оценок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r003",
+     "kind": "Remark",
+     "text": "Она возвращается к панели, водит пальцем по пустой строке ниже и добавляет вторую: ОТКЛОНЕНИЕ: СЛУЖЕБНЫЙ ПОСТ / ПИТАНИЕ. Палец уходит с экрана быстро — она не даёт себе времени передумать.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r003"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты только что подставила человека.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я распределила ответственность. Теперь у одного техника сгорит смена, и он не узнает, за что.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r004",
+     "kind": "Remark",
+     "text": "Между двумя строками на панели теперь противоречие: «отклонений нет» и отклонение, вписанное рукой той, кто писала первую. Агата видит это раньше Вас.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r004"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r005",
+     "kind": "Remark",
+     "text": "Агата ничего к этому не добавляет; её вердикт виден по одному движению челюсти.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r005"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r006",
+     "kind": "Remark",
+     "text": "Кого назначат на этот служебный пост по её строке — не говорит никто. Либерти отступает к перилам, держась так, чтобы обойти пост с другой стороны, даже если этот путь длиннее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_footsteps"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r006"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r007",
+     "kind": "Remark",
+     "text": "Либерти отворачивается от панели и протягивает Вам съёмный модуль — маленький, с трещиной на корпусе.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r007"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Одноразовый канал. Один вызов, потом сгорит. Не для \"привет\". Для \"у нас всё плохо, а ты единственная, у кого есть ключ\".",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d007"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Почему нам?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d008"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что вы тратили секунды на техника, которого не знали, а теперь тратите их на моё плечо. Математика пока складывается в вашу пользу. Не привыкайте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d009"
+     ]
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.c001",
+     "kind": "Conditional",
+     "text": "Если терминал у техника отобрали силой — или если в зале остался его труп:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если терминал у техника отобрали силой — или если в зале остался его труп:",
+      "binding": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.c001"
+     }
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "liberty",
+      "labelKey": "name.liberti",
+      "labelRaw": "ЛИБЕРТИ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Канала не будет. Секунды на техника вы тоже потратили — только в качестве щита. Математика не сложилась.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.d010"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если терминал у техника отобрали силой — или если в зале остался его труп:",
+      "binding": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.d010"
+     }
+    },
+    {
+     "id": "act1.razgovor-na-lestnitse.spustitsya-i-uyti.r008",
+     "kind": "Remark",
+     "text": "Она спускается первой и больше не оборачивается.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.razgovor-na-lestnitse.spustitsya-i-uyti.r008"
+     ]
+    }
+   ]
+  }
+ ]
+}

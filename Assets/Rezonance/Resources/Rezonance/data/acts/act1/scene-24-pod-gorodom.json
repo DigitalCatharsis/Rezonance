@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_water-flow",
-       "stop": false
+       "cue": "amb_water-flow"
       },
       {
        "at": "start",
-       "cue": "mus_undercity",
-       "stop": false
+       "cue": "mus_undercity"
       },
       {
        "at": "start",
@@ -307,44 +305,17 @@
       {
        "id": "act1.pod-gorodom.intro.m001-o1",
        "label": "Водоотвод.",
-       "goto": {
-        "branch": "act1.pod-gorodom.vodootvod",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.intro.m001-o1",
-        "chosen.act1.pod-gorodom.intro.m001",
-        "menu.act1.pod-gorodom.intro.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.vodootvod"
       },
       {
        "id": "act1.pod-gorodom.intro.m001-o2",
        "label": "Через рынок.",
-       "goto": {
-        "branch": "act1.pod-gorodom.cherez-rynok",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.intro.m001-o2",
-        "chosen.act1.pod-gorodom.intro.m001",
-        "menu.act1.pod-gorodom.intro.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.cherez-rynok"
       },
       {
        "id": "act1.pod-gorodom.intro.m001-o3",
        "label": "Сервисный подъёмник.",
-       "goto": {
-        "branch": "act1.pod-gorodom.servisnyy-podemnik",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.intro.m001-o3",
-        "chosen.act1.pod-gorodom.intro.m001",
-        "menu.act1.pod-gorodom.intro.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.servisnyy-podemnik"
       }
      ]
     }
@@ -686,44 +657,17 @@
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o1",
        "label": "Отдать банку еды.",
-       "goto": {
-        "branch": "act1.pod-gorodom.otdat-banku-edy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.vodootvod.m001-o1",
-        "chosen.act1.pod-gorodom.vodootvod.m001",
-        "menu.act1.pod-gorodom.vodootvod.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.otdat-banku-edy"
       },
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o2",
        "label": "Идти в обход, через водосброс.",
-       "goto": {
-        "branch": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.vodootvod.m001-o2",
-        "chosen.act1.pod-gorodom.vodootvod.m001",
-        "menu.act1.pod-gorodom.vodootvod.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros"
       },
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o3",
        "label": "Идти напролом.",
-       "goto": {
-        "branch": "act1.pod-gorodom.idti-naprolom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.vodootvod.m001-o3",
-        "chosen.act1.pod-gorodom.vodootvod.m001",
-        "menu.act1.pod-gorodom.vodootvod.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.idti-naprolom"
       }
      ]
     }
@@ -1386,30 +1330,12 @@
       {
        "id": "act1.pod-gorodom.cherez-rynok.m001-o1",
        "label": "Взять две банки, пока Ирена держит рукав.",
-       "goto": {
-        "branch": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.cherez-rynok.m001-o1",
-        "chosen.act1.pod-gorodom.cherez-rynok.m001",
-        "menu.act1.pod-gorodom.cherez-rynok.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav"
       },
       {
        "id": "act1.pod-gorodom.cherez-rynok.m001-o2",
        "label": "Убрать руку и идти к другому краю.",
-       "goto": {
-        "branch": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.cherez-rynok.m001-o2",
-        "chosen.act1.pod-gorodom.cherez-rynok.m001",
-        "menu.act1.pod-gorodom.cherez-rynok.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu"
       }
      ]
     }
@@ -1940,30 +1866,12 @@
       {
        "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o1",
        "label": "Отдать банку еды грузчику.",
-       "goto": {
-        "branch": "act1.pod-gorodom.otdat-banku-edy-gruzchiku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001-o1",
-        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001",
-        "menu.act1.pod-gorodom.servisnyy-podemnik.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.otdat-banku-edy-gruzchiku"
       },
       {
        "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o2",
        "label": "Не платить и пройти мимо.",
-       "goto": {
-        "branch": "act1.pod-gorodom.ne-platit-i-proyti-mimo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001-o2",
-        "chosen.act1.pod-gorodom.servisnyy-podemnik.m001",
-        "menu.act1.pod-gorodom.servisnyy-podemnik.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.ne-platit-i-proyti-mimo"
       }
      ]
     }
@@ -2571,58 +2479,22 @@
       {
        "id": "act1.pod-gorodom.kanal.m001-o1",
        "label": "Нам нужно понять, как они нас находят.",
-       "goto": {
-        "branch": "act1.pod-gorodom.kak-oni-nas-nakhodyat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.kanal.m001-o1",
-        "chosen.act1.pod-gorodom.kanal.m001",
-        "menu.act1.pod-gorodom.kanal.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.kak-oni-nas-nakhodyat"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o2",
        "label": "Нам нужен человек, который разбирается в имплантах.",
-       "goto": {
-        "branch": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.kanal.m001-o2",
-        "chosen.act1.pod-gorodom.kanal.m001",
-        "menu.act1.pod-gorodom.kanal.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o3",
        "label": "Нам нужно место, где можно спрятаться, прежде чем думать дальше.",
-       "goto": {
-        "branch": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.kanal.m001-o3",
-        "chosen.act1.pod-gorodom.kanal.m001",
-        "menu.act1.pod-gorodom.kanal.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o4",
        "label": "Сначала выясним, что означает Vae.",
-       "goto": {
-        "branch": "act1.pod-gorodom.chto-oznachaet-vae",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.kanal.m001-o4",
-        "chosen.act1.pod-gorodom.kanal.m001",
-        "menu.act1.pod-gorodom.kanal.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.chto-oznachaet-vae"
       }
      ]
     }
@@ -3161,30 +3033,12 @@
       {
        "id": "act1.pod-gorodom.voprosy-u-vody.m001-o1",
        "label": "Почему Глория не ушла одна",
-       "goto": {
-        "branch": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.voprosy-u-vody.m001-o1",
-        "chosen.act1.pod-gorodom.voprosy-u-vody.m001",
-        "menu.act1.pod-gorodom.voprosy-u-vody.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna"
       },
       {
        "id": "act1.pod-gorodom.voprosy-u-vody.m001-o2",
        "label": "Почему все продолжают вместе",
-       "goto": {
-        "branch": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.pod-gorodom.voprosy-u-vody.m001-o2",
-        "chosen.act1.pod-gorodom.voprosy-u-vody.m001",
-        "menu.act1.pod-gorodom.voprosy-u-vody.m001.resume"
-       ]
+       "branch": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste"
       }
      ]
     }
@@ -3412,18 +3266,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_water-flow",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_undercity",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste.r001"
      ]

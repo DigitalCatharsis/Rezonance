@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": false
+       "cue": "amb_roomtone-small"
       },
       {
        "at": "start",
@@ -463,58 +462,22 @@
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o1",
        "label": "Можно ли подделать время в журнале?",
-       "goto": {
-        "branch": "act1.proverka-vremeni.mozhno-li-poddelat-vremya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o1",
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001",
-        "menu.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001.resume"
-       ]
+       "branch": "act1.proverka-vremeni.mozhno-li-poddelat-vremya"
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o2",
        "label": "Кто мог подготовить маршрут заранее?",
-       "goto": {
-        "branch": "act1.proverka-vremeni.kto-mog-podgotovit-marshrut-zaranee",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o2",
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001",
-        "menu.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001.resume"
-       ]
+       "branch": "act1.proverka-vremeni.kto-mog-podgotovit-marshrut-zaranee"
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o3",
        "label": "Почему они не схватили нас сразу?",
-       "goto": {
-        "branch": "act1.proverka-vremeni.pochemu-ne-skhvatili-srazu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o3",
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001",
-        "menu.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001.resume"
-       ]
+       "branch": "act1.proverka-vremeni.pochemu-ne-skhvatili-srazu"
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o4",
        "label": "Мог ли Сальватор быть частью этого?",
-       "goto": {
-        "branch": "act1.proverka-vremeni.mog-li-salvator-byt-chastyu-etogo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o4",
-        "chosen.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001",
-        "menu.act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001.resume"
-       ]
+       "branch": "act1.proverka-vremeni.mog-li-salvator-byt-chastyu-etogo"
       }
      ]
     }
@@ -722,18 +685,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_roomtone-small",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.proverka-vremeni.mog-li-salvator-byt-chastyu-etogo.d003"
      ]

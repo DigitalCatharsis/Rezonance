@@ -1,0 +1,976 @@
+{
+ "id": "act1.vykhod-kotoryy-nichego-ne-stiraet",
+ "title": "Выход, который ничего не стирает",
+ "location": "loc.staryy-transporternyy-koridor",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro",
+   "title": "(scene intro) Выход, который ничего не стирает",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r001",
+     "kind": "Remark",
+     "text": "Рута открывает люк за верстаком ровно в семь — раньше она сама не выходит и никому не открывает.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_ruta_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "amb_water-drip"
+      },
+      {
+       "at": "start",
+       "cue": "mus_undercity"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "ruta",
+      "labelKey": "name.ruta",
+      "labelRaw": "РУТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тоннель выводит за пределы ретранслятора. Дальше не знаю. И если вы вернётесь с людьми в серых шлемах, я вас не впущу.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_ruta_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Справедливо.",
+     "face": {
+      "emotion": "tired",
+      "slot": "FarLeft",
+      "mode": "set",
+      "portrait": "por_ruta_tired"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "ruta",
+      "labelKey": "name.ruta",
+      "labelRaw": "РУТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не говори мне, что это справедливо. Просто запомни.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d003"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r002",
+     "kind": "Remark",
+     "text": "Она открывает люк за верстаком и светит внутрь фонарём, держа его не перед собой, а сбоку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "ruta",
+      "labelKey": "name.ruta",
+      "labelRaw": "РУТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Идите по левой стене. Там, где капает, — поворот. Не орите.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.d004"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r003",
+     "kind": "Remark",
+     "text": "Группа движется через старый транспортный коридор. Впереди, за поворотом, двигаются огни: идут навстречу, не спеша.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r003"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r004",
+     "kind": "Remark",
+     "text": "На повороте Глория отламывает от кабельной стойки полуметровый кусок трубы и взвешивает его в руке. Грохотать в этом коридоре нечем: банка с гвоздями осталась в серверном зале, а слепить новую было не из чего. Шумом коридор не расчистить и грохотом не заглушить: дальше — либо тихо мимо, либо врукопашную.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r004"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r005",
+     "kind": "Remark",
+     "text": "Навстречу идут трое сотрудников извлечения: один с подавителем в торце, двое с фонарями. Свет их двигается ровно — видно, что не спешат: они знают, что выхода с двух сторон нет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.r005"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.mg001",
+     "kind": "MiniGame",
+     "text": "Мини-игра",
+     "face": {
+      "emotion": "",
+      "slot": "",
+      "mode": "hide-all",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.mg001",
+      "minigame.mg_vykhod-kotoryy-nichego-ne-stiraet_intro_1"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001",
+     "kind": "Menu",
+     "text": "Что делаете Вы:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele"
+     },
+     "options": [
+      {
+       "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o1",
+       "label": "Идти по жёлобу, в воде и в темноте.",
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu"
+      },
+      {
+       "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o2",
+       "label": "Подняться на технологическую лестницу и пройти над ними.",
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse"
+      },
+      {
+       "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o3",
+       "label": "Принять бой в нише у стоек.",
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe"
+      },
+      {
+       "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o4",
+       "label": "Отправить Ирену вперёд, чтобы она прорвала проход одна.",
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu",
+   "title": "По жёлобу",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r001",
+     "kind": "Remark",
+     "text": "Вы спускаетесь в дренаж по скобам. Вода по щиколотку, холодно, в конце жёлоба — решётка, которую Агата поднимает двумя руками, а Глория держит её плечом. Фонарь проходит над головой, луч скользит по воде и не задерживается.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тепло от нас уходит в воду. Сканирование по теплу здесь не работает.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "soft",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_soft"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.d001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r002",
+     "kind": "Remark",
+     "text": "Перекрытие проходят тихо: никого не ударили, и лиц Ваших в коридоре никто не видел. Из воды чип выносят с забитым песком портом.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Следующая синхронизация может не пройти. Не обещаю.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.d002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r003",
+     "kind": "Remark",
+     "text": "Сумка шла в воде. Та шашка, что лежала у самого дна, вздулась и замкнула: ни включить с неё что-то, ни расплатиться ею — тоже.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse",
+   "title": "По технологической лестнице",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r001",
+     "kind": "Remark",
+     "text": "Ирена лезет первой и проверяет площадку на груз. Ржавчина держит. Вы идёте по ней гуськом, пригибаясь; снизу видны только ноги в темноте, если не поднимать фонарь вверх.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r002",
+     "kind": "Remark",
+     "text": "На середине Глория роняет из кармана сухарь. Он падает в воду. Все стоят и смотрят, как его уносит.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.sotrudnik",
+      "labelRaw": "СОТРУДНИК",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Слышал?",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "",
+      "labelKey": "name.vtoroi",
+      "labelRaw": "ВТОРОЙ",
+      "reveal": "auto",
+      "role": "Ambient"
+     },
+     "text": "Крысы.",
+     "face": {
+      "emotion": "serious",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_serious"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Извини. Я тебя на потом берегла.",
+     "delivery": "soft",
+     "face": {
+      "emotion": "soft",
+      "slot": "Center",
+      "mode": "set",
+      "portrait": "por_gloria_soft"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.d003"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r003",
+     "kind": "Remark",
+     "text": "Перекрытие проходят сверху: чип сухой, шашки целы, никого не задели. Но первый сотрудник долго светит фонарём в воду и говорит что-то в рацию. Какую часть тоннеля он назвал — с площадки не слышно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe",
+   "title": "Принять бой в нише",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe.r001",
+     "kind": "Remark",
+     "text": "Ирена сдвигает кабельную стойку так, чтобы она закрыла подавитель от ниши. Агата держит фонарь. Вы идёте первым. Глория — второй, со своей трубой; бьёт коротко, по ногам и по фонарям. Без гранат выходит тише, зато дольше.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe.r001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe.r002",
+     "kind": "Remark",
+     "text": "Проход расчищен, дальше коридор пуст. Двое из группы ранены. Кисть Ирены — та самая, разбитая — после стойки отказывает окончательно: нож в этой руке она больше не удержит. Звон от ударов уходит по тоннелю дальше ниши — слышно ли его за ретранслятором, никто проверять не стал.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_impact_metal"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_knife_metal"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe.r002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu",
+   "title": "Отправить Ирену одну",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Один проход. Один раз.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Ты можешь ещё раз сделать рывок?",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могу ещё раз. Один раз. Дальше — час лёжа, и ногами не пойдём вообще.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d003"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r001",
+     "kind": "Remark",
+     "text": "Она говорит это ровно, как называют грузоподъёмность троса.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_thruster_pass"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c001",
+     "kind": "Conditional",
+     "text": "Если Ирена уже несколько раз использовала усиленный рывок:",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Ирена уже несколько раз использовала усиленный рывок:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c001"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r002",
+     "kind": "Remark",
+     "text": "Она стоит ровно, но при переносе веса её ведёт вправо. Она это знает и заранее берёт левее.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если Ирена уже несколько раз использовала усиленный рывок:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r002"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если упаду — не поднимайте. Проход держите открытым три секунды и уходите.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d004"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r003",
+     "kind": "Remark",
+     "text": "Проход открывается быстро: один рывок — и тот, что с подавителем, сидит в воде, двое других жмутся к стенам. Группа проходит, пока они разбираются, где кто. Ирена выходит из ниши последней, держась за стену.",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r003"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c002",
+     "kind": "Conditional",
+     "text": "Если после этого потребовать от неё второй рывок:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если после этого потребовать от неё второй рывок:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.c002"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r004",
+     "kind": "Remark",
+     "text": "Она делает шаг и на мокром бетоне уходит вниз, правым боком в стойки. Поднимается сама, но коридор группа доходит без неё: в следующую драку она уже не встанет.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_water"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r004"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если после этого потребовать от неё второй рывок:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.r004"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я сказала, что могу один раз. Ты услышал \"сколько угодно\".",
+     "face": {
+      "emotion": "calm",
+      "slot": "Left",
+      "mode": "set",
+      "portrait": "por_irena_calm"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu.d005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele",
+   "title": "Сервисная отметка в тоннеле",
+   "nodes": [
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c001",
+     "kind": "Conditional",
+     "text": "Если техника на узле оставили в живых и не принуждали:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если техника на узле оставили в живых и не принуждали:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c001"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r001",
+     "kind": "Remark",
+     "text": "На стене тоннеля, на уровне плеча, — свежая сервисная отметка: мелкий штрих по ржавчине и стрелка к ручному обходу. Её оставил тот техник, у которого смена и сын. Она не открывает дверь, но показывает, где створку можно снять с блокировки руками.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r001"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если техника на узле оставили в живых и не принуждали:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r001"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он знал, что мы пойдём здесь.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.d001"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Он знал, что кто-нибудь пойдёт.",
+     "face": {
+      "emotion": "cold",
+      "slot": "Right",
+      "mode": "set",
+      "portrait": "por_agata_cold"
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.d002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r002",
+     "kind": "Remark",
+     "text": "Створка снимается с блокировки руками. Группа выходит к развязке засветло — створка сэкономла ей целый переход в темноте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_door_heavy"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r002"
+     ]
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c002",
+     "kind": "Conditional",
+     "text": "Если техника убили или запугали:",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c002"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если техника убили или запугали:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.c002"
+     }
+    },
+    {
+     "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r003",
+     "kind": "Remark",
+     "text": "Отметки нет. Группа ищет другой путь и выходит в темноте.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r003"
+     ],
+     "condition": {
+      "expr": "",
+      "raw": "Если техника убили или запугали:",
+      "binding": "act1.vykhod-kotoryy-nichego-ne-stiraet.servisnaya-otmetka-v-tonnele.r003"
+     }
+    }
+   ]
+  }
+ ]
+}

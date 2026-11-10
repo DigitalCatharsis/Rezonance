@@ -1,0 +1,15 @@
+{
+ "format": 2,
+ "startAct": "act1",
+ "acts": [
+  {
+   "id": "act1",
+   "dir": "act1",
+   "title": "Акт I — Белая комната",
+   "order": 1,
+   "enabled": true,
+   "contentSha": "05986c307f8b9e1df54016ec6df89d6250b2ca543c6e892441f25e2f8b0deb81",
+   "scenes": 63
+  }
+ ]
+}

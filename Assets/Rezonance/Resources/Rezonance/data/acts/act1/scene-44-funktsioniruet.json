@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_server-fans",
-       "stop": false
+       "cue": "amb_server-fans"
       },
       {
        "at": "start",
-       "cue": "mus_ada",
-       "stop": false
+       "cue": "mus_ada"
       },
       {
        "at": "start",
@@ -359,100 +357,37 @@
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o1",
        "label": "Когда ты видела её в последний раз?",
-       "goto": {
-        "branch": "act1.funktsioniruet.kogda-videla-v-posledniy-raz",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o1",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.kogda-videla-v-posledniy-raz"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o2",
        "label": "Почему ты думаешь, что она не может сама выйти?",
-       "goto": {
-        "branch": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o2",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.pochemu-ne-mozhet-sama-vyyti"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o3",
        "label": "Что значит \"функционирует\" — своими словами?",
-       "goto": {
-        "branch": "act1.funktsioniruet.svoimi-slovami",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o3",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.svoimi-slovami"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o4",
        "label": "Ты знаешь, чего она хотела до программы?",
-       "goto": {
-        "branch": "act1.funktsioniruet.chego-ona-khotela-do-programmy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o4",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.chego-ona-khotela-do-programmy"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o5",
        "label": "Ты хочешь спасти её или вернуть прежнюю?",
-       "goto": {
-        "branch": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o5",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.spasti-ili-vernut-prezhnyuyu"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o6",
        "label": "Где она была? Я видел, как ты пролистнула.",
-       "goto": {
-        "branch": "act1.funktsioniruet.gde-ona-byla",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o6",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.gde-ona-byla"
       },
       {
        "id": "act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o7",
        "label": "Закрыть запись и уходить.",
-       "goto": {
-        "branch": "act1.funktsioniruet.zakryt-zapis-i-ukhodit",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001-o7",
-        "chosen.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001",
-        "menu.act1.funktsioniruet.voprosy-k-liberti-o-sestre.m001.resume"
-       ]
+       "branch": "act1.funktsioniruet.zakryt-zapis-i-ukhodit"
       }
      ]
     }
@@ -1171,18 +1106,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_server-fans",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_ada",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.funktsioniruet.zakryt-zapis-i-ukhodit.d003"
      ]

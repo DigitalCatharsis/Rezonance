@@ -591,462 +591,520 @@
   {
    "id": "amb_cell-roomtone",
    "bus": "Ambience",
-   "resource": "ambience/cell-roomtone",
+   "resource": "amb_cell-roomtone",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Камера с нарисованной дверью»"
   },
   {
    "id": "amb_checkpoint_queue",
    "bus": "Ambience",
-   "resource": "ambience/checkpoint-queue",
+   "resource": "amb_checkpoint_queue",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Переход со стойкой проверки»"
   },
   {
    "id": "amb_clinic_queue",
    "bus": "Ambience",
-   "resource": "ambience/clinic-queue",
+   "resource": "amb_clinic_queue",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Автоматическая клиника (стойка, экраны статусов)»"
   },
   {
    "id": "amb_club_roomtone",
    "bus": "Ambience",
-   "resource": "ambience/club-roomtone",
+   "resource": "amb_club_roomtone",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Клуб «Якорь»: зал, стойка, эстрада»"
   },
   {
    "id": "amb_drip-metal",
    "bus": "Ambience",
-   "resource": "ambience/drip-metal",
+   "resource": "amb_drip-metal",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Кладовая/подсобка учреждения (полки с расходкой)»"
   },
   {
    "id": "amb_hum-ventilation",
    "bus": "Ambience",
-   "resource": "ambience/hum-ventilation",
+   "resource": "amb_hum-ventilation",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Белая комната (палата-процедурная учреждения)»"
   },
   {
    "id": "amb_hydraulics",
    "bus": "Ambience",
-   "resource": "ambience/hydraulics",
+   "resource": "amb_hydraulics",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Шлюз (три версии)»"
   },
   {
    "id": "amb_loading",
    "bus": "Ambience",
-   "resource": "ambience/loading",
+   "resource": "amb_loading",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Клуб «Якорь»: служебный вход / приёмка»"
   },
   {
    "id": "amb_machinery-deep",
    "bus": "Ambience",
-   "resource": "ambience/machinery-deep",
+   "resource": "amb_machinery-deep",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Шахта»"
   },
   {
    "id": "amb_market-crowd",
    "bus": "Ambience",
-   "resource": "ambience/market-crowd",
+   "resource": "amb_market-crowd",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Рынок: ряды, прилавки, весы»"
   },
   {
    "id": "amb_monitor-hum",
    "bus": "Ambience",
-   "resource": "ambience/monitor-hum",
+   "resource": "amb_monitor-hum",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Процедурная (кушетка, лоток, Терен)»"
   },
   {
    "id": "amb_paper-room",
    "bus": "Ambience",
-   "resource": "ambience/paper-room",
+   "resource": "amb_paper-room",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Архив с журналами»"
   },
   {
    "id": "amb_roomtone-large",
    "bus": "Ambience",
-   "resource": "ambience/roomtone-large",
+   "resource": "amb_roomtone-large",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Кабинет Сальватора»"
   },
   {
    "id": "amb_roomtone-small",
    "bus": "Ambience",
-   "resource": "ambience/roomtone-small",
+   "resource": "amb_roomtone-small",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Кладовая без окна (клуб «Якорь»)»"
   },
   {
    "id": "amb_server-fans",
    "bus": "Ambience",
-   "resource": "ambience/server-fans",
+   "resource": "amb_server-fans",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Тамбур под камерой»"
   },
   {
    "id": "amb_stair-echo",
    "bus": "Ambience",
-   "resource": "ambience/stair-echo",
+   "resource": "amb_stair-echo",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Лестничная клетка / пожарная ниша»"
   },
   {
    "id": "amb_street-traffic",
    "bus": "Ambience",
-   "resource": "ambience/street-traffic",
+   "resource": "amb_street-traffic",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Ремонтный ряд (будки и автоматы)»"
   },
   {
    "id": "amb_tools-idle",
    "bus": "Ambience",
-   "resource": "ambience/tools-idle",
+   "resource": "amb_tools-idle",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Мастерская Руты»"
   },
   {
    "id": "amb_trains-distant",
    "bus": "Ambience",
-   "resource": "ambience/trains-distant",
+   "resource": "amb_trains-distant",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Грузовой коридор под платформой»"
   },
   {
    "id": "amb_transit_pa",
    "bus": "Ambience",
-   "resource": "ambience/transit-pa",
+   "resource": "amb_transit_pa",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Транзитный зал»"
   },
   {
    "id": "amb_washers",
    "bus": "Ambience",
-   "resource": "ambience/washers",
+   "resource": "amb_washers",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Прачечная»"
   },
   {
    "id": "amb_water-drip",
    "bus": "Ambience",
-   "resource": "ambience/water-drip",
+   "resource": "amb_water-drip",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Коллектор / под городом»"
   },
   {
    "id": "amb_water-flow",
    "bus": "Ambience",
-   "resource": "ambience/water-flow",
+   "resource": "amb_water-flow",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Канал / служебный двор у воды»"
   },
   {
    "id": "amb_water-still",
    "bus": "Ambience",
-   "resource": "ambience/water-still",
+   "resource": "amb_water-still",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Подтопленный двор»"
   },
   {
    "id": "amb_yard-distant",
    "bus": "Ambience",
-   "resource": "ambience/yard-distant",
+   "resource": "amb_yard-distant",
+   "defaultVolume": 1,
    "loop": true,
    "note": "эмбиент локации «Дворы»"
   },
   {
    "id": "mus_ada",
    "bus": "Music",
-   "resource": "music/ada",
+   "resource": "mus_ada",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Ада: детское искажённое повторы"
   },
   {
    "id": "mus_agata",
    "bus": "Music",
-   "resource": "music/agata",
+   "resource": "mus_agata",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Агата: ровный профессиональный пульс"
   },
   {
    "id": "mus_annex_approach",
    "bus": "Music",
-   "resource": "music/annex-approach",
+   "resource": "mus_annex_approach",
+   "defaultVolume": 1,
    "loop": true,
    "note": "подход к Аннаксу: пустота двора"
   },
   {
    "id": "mus_chip_theme",
    "bus": "Music",
-   "resource": "music/chip-theme",
+   "resource": "mus_chip_theme",
+   "defaultVolume": 1,
    "loop": true,
    "note": "чип/Сальватор: тонкий импульсный слой"
   },
   {
    "id": "mus_city_bed",
    "bus": "Music",
-   "resource": "music/city-bed",
+   "resource": "mus_city_bed",
+   "defaultVolume": 1,
    "loop": true,
    "note": "город: фоновый гул с мелодией на втором плане"
   },
   {
    "id": "mus_extraction",
    "bus": "Music",
-   "resource": "music/extraction",
+   "resource": "mus_extraction",
+   "defaultVolume": 1,
    "loop": true,
    "note": "извлечение: приближение"
   },
   {
    "id": "mus_failover",
    "bus": "Music",
-   "resource": "music/failover",
+   "resource": "mus_failover",
+   "defaultVolume": 1,
    "loop": true,
    "note": "отказ питания: низкий дроун, без ритма"
   },
   {
    "id": "mus_finale_transit",
    "bus": "Music",
-   "resource": "music/finale-transit",
+   "resource": "mus_finale_transit",
+   "defaultVolume": 1,
    "loop": true,
    "note": "транзитный зал: последняя тема акта"
   },
   {
    "id": "mus_first_air",
    "bus": "Music",
-   "resource": "music/first-air",
+   "resource": "mus_first_air",
+   "defaultVolume": 1,
    "loop": true,
    "note": "первый выход на улицу: широкий, но грязный"
   },
   {
    "id": "mus_gloria_mother",
    "bus": "Music",
-   "resource": "music/gloria-mother",
+   "resource": "mus_gloria_mother",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Глория и мать: бытовая фотография, зерно плёнки"
   },
   {
    "id": "mus_hands",
    "bus": "Music",
-   "resource": "music/hands",
+   "resource": "mus_hands",
+   "defaultVolume": 1,
    "loop": true,
    "note": "кисть Ирены: напряжение на одной струне"
   },
   {
    "id": "mus_irena_thread",
    "bus": "Music",
-   "resource": "music/irena-thread",
+   "resource": "mus_irena_thread",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Ирена — тема доверия (2 ноты, струна)"
   },
   {
    "id": "mus_liberty",
    "bus": "Music",
-   "resource": "music/liberty",
+   "resource": "mus_liberty",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Либерти: синтезатор, который звучит как усталость"
   },
   {
    "id": "mus_market_bed",
    "bus": "Music",
-   "resource": "music/market-bed",
+   "resource": "mus_market_bed",
+   "defaultVolume": 1,
    "loop": true,
    "note": "рынок: толпа как текстура, не как веселье"
   },
   {
    "id": "mus_minerva",
    "bus": "Music",
-   "resource": "music/minerva",
+   "resource": "mus_minerva",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Минерва: бумага и часы"
   },
   {
    "id": "mus_pressure_hold",
    "bus": "Music",
-   "resource": "music/pressure-hold",
+   "resource": "mus_pressure_hold",
+   "defaultVolume": 1,
    "loop": true,
    "note": "удержание двери, перкуссия по металлу"
   },
   {
    "id": "mus_raid",
    "bus": "Music",
-   "resource": "music/raid",
+   "resource": "mus_raid",
+   "defaultVolume": 1,
    "loop": true,
    "note": "налёт: ритм, обрываемый на полутакт"
   },
   {
    "id": "mus_registry",
    "bus": "Music",
-   "resource": "music/registry",
+   "resource": "mus_registry",
+   "defaultVolume": 1,
    "loop": true,
    "note": "проверка документов: канцелярский минимализм"
   },
   {
    "id": "mus_salvator",
    "bus": "Music",
-   "resource": "music/salvator",
+   "resource": "mus_salvator",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Сальватор: ровные строки, слишком спокойные"
   },
   {
    "id": "mus_storeroom_night",
    "bus": "Music",
-   "resource": "music/storeroom-night",
+   "resource": "mus_storeroom_night",
+   "defaultVolume": 1,
    "loop": true,
    "note": "ночная кладовая: почти тишина с капающей водой"
   },
   {
    "id": "mus_teren",
    "bus": "Music",
-   "resource": "music/teren",
+   "resource": "mus_teren",
+   "defaultVolume": 1,
    "loop": true,
    "note": "Терен: одна нота виолончели"
   },
   {
    "id": "mus_undercity",
    "bus": "Music",
-   "resource": "music/undercity",
+   "resource": "mus_undercity",
+   "defaultVolume": 1,
    "loop": true,
    "note": "под городом: вода и металл"
   },
   {
    "id": "mus_workshop_motif",
    "bus": "Music",
-   "resource": "music/workshop-motif",
+   "resource": "mus_workshop_motif",
+   "defaultVolume": 1,
    "loop": true,
    "note": "мастерская/канифоль: тёплый шум"
   },
   {
    "id": "mus_yakor_room",
    "bus": "Music",
-   "resource": "music/yakor-room",
+   "resource": "mus_yakor_room",
+   "defaultVolume": 1,
    "loop": true,
    "note": "«Якорь»: живой зал из-за стены"
   },
   {
-   "id": "none",
-   "bus": "Music",
-   "resource": "music/none",
-   "loop": false,
-   "note": ""
-  },
-  {
    "id": "sfx_alarm_burst",
    "bus": "Sfx",
-   "resource": "sfx/alarm-burst",
+   "resource": "sfx_alarm_burst",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: сирена/тревога"
   },
   {
    "id": "sfx_breath",
    "bus": "Sfx",
-   "resource": "sfx/breath",
+   "resource": "sfx_breath",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: дыхание/стон"
   },
   {
    "id": "sfx_door_heavy",
    "bus": "Sfx",
-   "resource": "sfx/door-heavy",
+   "resource": "sfx_door_heavy",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: тяжёлая дверь"
   },
   {
    "id": "sfx_footsteps",
    "bus": "Sfx",
-   "resource": "sfx/footsteps",
+   "resource": "sfx_footsteps",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: шаги"
   },
   {
    "id": "sfx_glass_break",
    "bus": "Sfx",
-   "resource": "sfx/glass-break",
+   "resource": "sfx_glass_break",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: стекло"
   },
   {
    "id": "sfx_hum_shift",
    "bus": "Sfx",
-   "resource": "sfx/hum-shift",
+   "resource": "sfx_hum_shift",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: сдвиг гула вентиляции"
   },
   {
    "id": "sfx_impact_metal",
    "bus": "Sfx",
-   "resource": "sfx/impact-metal",
+   "resource": "sfx_impact_metal",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: удар по металлу/бетону"
   },
   {
    "id": "sfx_interface_beep",
    "bus": "Sfx",
-   "resource": "sfx/interface-beep",
+   "resource": "sfx_interface_beep",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: интерфейс"
   },
   {
    "id": "sfx_knife_metal",
    "bus": "Sfx",
-   "resource": "sfx/knife-metal",
+   "resource": "sfx_knife_metal",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: нож / инструмент"
   },
   {
    "id": "sfx_lock_click",
    "bus": "Sfx",
-   "resource": "sfx/lock-click",
+   "resource": "sfx_lock_click",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: защёлка, замок"
   },
   {
    "id": "sfx_paper",
    "bus": "Sfx",
-   "resource": "sfx/paper",
+   "resource": "sfx_paper",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: бумага"
   },
   {
    "id": "sfx_power_arc",
    "bus": "Sfx",
-   "resource": "sfx/power-arc",
+   "resource": "sfx_power_arc",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: электричество"
   },
   {
    "id": "sfx_scanner",
    "bus": "Sfx",
-   "resource": "sfx/scanner",
+   "resource": "sfx_scanner",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: сканер"
   },
   {
    "id": "sfx_shot",
    "bus": "Sfx",
-   "resource": "sfx/shot",
+   "resource": "sfx_shot",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: выстрел"
   },
   {
    "id": "sfx_thruster_pass",
    "bus": "Sfx",
-   "resource": "sfx/thruster-pass",
+   "resource": "sfx_thruster_pass",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: подъёмный ранец"
   },
   {
    "id": "sfx_water",
    "bus": "Sfx",
-   "resource": "sfx/water",
+   "resource": "sfx_water",
+   "defaultVolume": 1,
    "loop": false,
    "note": "по слову в тексте узла: вода"
   }
@@ -1121,7 +1179,7 @@
    "labels": [
     "ИРЕНА"
    ],
-   "slot": "Left",
+   "slot": 2,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1131,7 +1189,7 @@
    "labels": [
     "ГЛОРИЯ"
    ],
-   "slot": "Center",
+   "slot": 3,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1141,7 +1199,7 @@
    "labels": [
     "АГАТА"
    ],
-   "slot": "Right",
+   "slot": 4,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1151,7 +1209,7 @@
    "labels": [
     "ЛИБЕРТИ"
    ],
-   "slot": "FarLeft",
+   "slot": 1,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1161,7 +1219,7 @@
    "labels": [
     "МИНЕРВА"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1171,7 +1229,7 @@
    "labels": [
     "ТЕРЕН"
    ],
-   "slot": "FarRight",
+   "slot": 5,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1181,7 +1239,7 @@
    "labels": [
     "НИКА"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1191,7 +1249,7 @@
    "labels": [
     "РУТА"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1201,7 +1259,7 @@
    "labels": [
     "САЛЬВАТОР"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1211,7 +1269,7 @@
    "labels": [
     "БАРМЕН"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1221,7 +1279,7 @@
    "labels": [
     "СЕМЁН"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1231,7 +1289,7 @@
    "labels": [
     "РЕМ"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1247,7 +1305,7 @@
     "ЭКРАН ПЕРЕДАТЧИКА",
     "ГОЛОС СИСТЕМЫ"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}",
    "reveal": {
     "before": {
@@ -1268,7 +1326,7 @@
    "labels": [
     "Вы"
    ],
-   "slot": "None",
+   "slot": 0,
    "faceRule": "por_{id}_{emotion}"
   },
   {
@@ -1276,10 +1334,11 @@
    "nameKey": "name.devushka",
    "voiceKey": "",
    "labels": [
-    "ДЕВУШКА"
+    "ДЕВУШКА",
+    "НЕИЗВЕСТНАЯ"
    ],
-   "slot": "None",
-   "faceRule": "por_{id}_{emotion}",
+   "slot": 0,
+   "faceRule": "",
    "reveal": {
     "before": {
      "label": "ДЕВУШКА",
@@ -1299,8 +1358,8 @@
    "labels": [
     "ВТОРОЙ ГОЛОС"
    ],
-   "slot": "None",
-   "faceRule": "por_{id}_{emotion}",
+   "slot": 0,
+   "faceRule": "",
    "reveal": {
     "before": {
      "label": "ВТОРОЙ ГОЛОС",
@@ -1314,6 +1373,7 @@
    }
   }
  ],
+ "states": [],
  "scenes": [
   {
    "id": "act1.belaya-komnata",

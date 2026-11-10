@@ -1,0 +1,1326 @@
+{
+ "id": "act1.oshibka-v-zhurnale",
+ "title": "Ошибка в журнале",
+ "location": "",
+ "openingFx": [],
+ "branches": [
+  {
+   "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale",
+   "title": "(scene intro) Ошибка в журнале",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.r001",
+     "kind": "Remark",
+     "text": "То же утро, что и с фотографиями. Комната над мастерской Руты. Агата разложила на верстаке три листа: копию медицинского журнала, снятую Либерти с узла, свою схему цепочки и распечатку транспортного запроса. Прямого адреса фермы на них нет. Есть цепочка: медицинский контур → внешний аннекс → подтверждение трёх идентификаторов → запрос на возврат.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_scanner"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.r001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Смотрите сюда.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Когда человек уходит из закрытого учреждения, система ставит ему статус \"самовольный выход\" и блокирует доступ к услугам. Через час его нечем кормить и некуда пускать. Это работает лучше любой охраны.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d003"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А здесь?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d004"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "А здесь другое.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d005"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st001",
+     "kind": "ScreenText",
+     "text": "ПЕРЕМЕЩЕНИЕ: ВНЕШНИЙ КОНТУР",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 0,
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st002",
+     "kind": "ScreenText",
+     "text": "ПРИЧИНА: ПРОВЕРКА ПЕРЕДАЧИ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 0,
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st003",
+     "kind": "ScreenText",
+     "text": "СТАТУС: ВОЗВРАТ НЕ ТРЕБУЕТСЯ ДО ПОДТВЕРЖДЕНИЯ КОНТАКТОВ",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "hold": 0,
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.st003"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d006",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "\"Возврат не требуется\". Меня так в клинике не записывали.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d006"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d007",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Вас так и не записывали. Вас списали раньше.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d007"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d008",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Что значит \"до подтверждения контактов\"?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d008"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d009",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Что немедленный перехват им не интересен. Им интересно, с кем вы заговорите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d009"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d010",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Почему?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d010"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d011",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Не знаю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d011"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d012",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Но предположить можешь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d012"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d013",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Могу. Человека можно спрятать. Связи человека спрятать труднее — их много, и они живут в чужих журналах. Если вам дали уйти, значит, хотели посмотреть, куда вы пойдёте и кому позвоните.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d013"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d014",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты думаешь, нас выпустили?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d014"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d015",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я думаю, что эту версию нельзя снять со стола. Есть и другие: запись повреждена, статус чужой, протокол сработал сам. Но если статус настоящий, вопрос уже не в том, почему нас ищут. Вопрос в том, почему нам дали время.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d015"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d016",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Если нас выпустили, зачем пришли в клуб?",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d016"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d017",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Потому что вы пришли в клуб. Потому что там появился Сальватор. Потому что вы открыли узел. Или потому что статус изменили после первого подтверждённого контакта.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d017"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d018",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "То есть мы могли быть приманкой.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d018"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d019",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Да.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d019"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.r002",
+     "kind": "Remark",
+     "text": "Она переворачивает лист и кладёт его обратно — ровно, край к краю.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.r002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d020",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "С кем вы заговорите.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d020"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d021",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "InnerVoice"
+     },
+     "text": "Я заговорил позавчера. Со служебной линии, которая пишется. Я поставил отметку в чужом журнале — и мастер сказал мне об этом заранее, а я всё равно не положил трубку.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.scene-intro-oshibka-v-zhurnale.d021"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil",
+   "title": "Вопросы о том, кто их выпустил",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o1",
+       "label": "Кто мог нас выпустить?",
+       "branch": ""
+      },
+      {
+       "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o2",
+       "label": "Сальватор мог знать?",
+       "branch": ""
+      },
+      {
+       "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o3",
+       "label": "Почему система ждёт контактов?",
+       "branch": ""
+      },
+      {
+       "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o4",
+       "label": "Что будет, если мы перестанем искать ответы?",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit",
+   "title": "Кто мог нас выпустить",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Тот, у кого есть доступ к маршрутам и право менять статус. Человек внутри. Внешний подрядчик. Автоматический протокол, который сработал по условию, которого мы не видим. Или ошибка, которую никто не поправил, потому что поправлять некому.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Ты говоришь \"или\" так, будто цена у всех одинаковая.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "По цене — да. По смыслу — нет. Если это человек, у него есть мотив. Если протокол, мотива нет, и договориться не с кем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.kto-mog-nas-vypustit.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.salvator-mog-znat",
+   "title": "Сальватор мог знать",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.salvator-mog-znat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мог. И если знал, это ещё не значит, что он нас сдал. Это значит, что он посчитал, будто имеет право нам не говорить.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.salvator-mog-znat.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.salvator-mog-znat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне этого достаточно, чтобы злиться.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.salvator-mog-znat.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.salvator-mog-znat.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Мне тоже. Но злость не заменяет вопрос. Вопрос в том, что он знал до того, как мы вошли в клуб, и что узнал после.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.salvator-mog-znat.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov",
+   "title": "Почему система ждёт контактов",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Контакты раскрывают сеть. Один человек может исчезнуть. Десять человек, с которыми он заговорил за сутки, исчезнуть не могут — они живут в чужих журналах, и эти журналы пишем не мы.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Значит, мы для них — не цель. Мы инструмент.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Я бы сказала мягче, но не скажу.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov.d003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat",
+   "title": "Что будет, если перестанем искать",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Будем жить с чужой версией того, кто мы такие.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Люди живут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Живут. А потом находят вот такое — и объясняют себе, почему все эти годы не задавали вопросов.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d003"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "irena",
+      "labelKey": "name.irena",
+      "labelRaw": "ИРЕНА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, копаем дальше.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d004"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d005",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Значит, сначала доедаем. Потом копаем.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.d005"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m002",
+     "kind": "Menu",
+     "text": "Что делаете Вы",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m002"
+     ],
+     "goto": {
+      "branch": "",
+      "menu": "",
+      "resume": ""
+     },
+     "options": [
+      {
+       "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o1",
+       "label": "Сохранить журнал и искать Сальватора.",
+       "branch": ""
+      },
+      {
+       "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o2",
+       "label": "Скрыть журнал и двигаться самостоятельно.",
+       "branch": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora",
+   "title": "Сохранить журнал и искать Сальватора",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r001",
+     "kind": "Remark",
+     "text": "Глория заворачивает копию в сухой конверт — один ей с утра дала Рута. Смотрит на это, потом вынимает листы и перекладывает их в пустой пакет из-под шашек.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "gloria",
+      "labelKey": "name.gloriya",
+      "labelRaw": "ГЛОРИЯ",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Твоё — отдельно. Наше — отдельно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r002",
+     "kind": "Remark",
+     "text": "Агата переписывает контрольную сумму себе на манжету — дважды, чтобы сверять листы даже без листов.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь я докажу, что их не подменили. Даже если их отберут.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r003",
+     "kind": "Remark",
+     "text": "На полоске долго не собирается ни одна строка. Потом приходит короткий вопрос — у кого пакет, — Вы отвечаете вслух, и прощальная строка обрывается на полслова раньше, чем он обычно.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora.r003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno",
+   "title": "Скрыть журнал и двигаться самостоятельно",
+   "nodes": [
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r001",
+     "kind": "Remark",
+     "text": "Вы говорите Агате сложить листы в её футляр, а Глории — не доставать конверт при посторонних. В чип Вы говорите одну фразу: «Мы живы. Документов нет.»",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d001",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Это ложь.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d001"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d002",
+     "kind": "Line",
+     "speaker": {
+      "voice": "player",
+      "labelKey": "name.vy",
+      "labelRaw": "Вы",
+      "reveal": "auto",
+      "role": "Player"
+     },
+     "text": "Это неполный отчёт.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d003",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Продержится ровно до первой проверки.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d003"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r002",
+     "kind": "Remark",
+     "text": "Агата убирает листы в футляр и сама защёлкивает замок.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_lock_click"
+      },
+      {
+       "at": "start",
+       "cue": "sfx_paper"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r002"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d004",
+     "kind": "Line",
+     "speaker": {
+      "voice": "agata",
+      "labelKey": "name.agata",
+      "labelRaw": "АГАТА",
+      "reveal": "auto",
+      "role": "Character"
+     },
+     "text": "Теперь каждое Ваше слово я буду сверять прежде, чем передать дальше. Это процедура.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.d004"
+     ]
+    },
+    {
+     "id": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r003",
+     "kind": "Remark",
+     "text": "Строки на чипе идут длиннее и охотнее: торговаться с теми, у кого, как ему кажется, ничего нет, он не может — и разъясняет сам.",
+     "face": {
+      "emotion": "",
+      "slot": "auto",
+      "mode": "inherit",
+      "portrait": ""
+     },
+     "backdrop": "inherit",
+     "fx": [],
+     "sfx": [
+      {
+       "at": "start",
+       "cue": "sfx_interface_beep"
+      }
+     ],
+     "stateWrites": [
+      "seen.act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno.r003"
+     ]
+    }
+   ]
+  }
+ ]
+}

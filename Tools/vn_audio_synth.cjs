@@ -349,7 +349,7 @@ const PALETTE = {
     temperament: 'body-and-price',
     says: 'взрослая тяжесть: руки, которые что-то сделали, и цена, которую за это платят',
     band: [40, 57],
-    voices: ['adel', 'sera', 'miron'],
+    voices: ['adel', 'sera', 'miron', 'ruta'],
   },
   nylon: {
     temperament: 'street',
@@ -364,10 +364,10 @@ const PALETTE = {
     voices: ['ilmar', 'elias', 'taliya', 'hemera', 'edda'],
   },
   ukulele: {
-    temperament: 'young-and-quick',
-    says: 'молодые и быстрые: самый светлый звук в составе',
+    temperament: 'short-and-bright',
+    says: 'самый короткий и светлый звук: реплики, которые прилетают раньше мысли',
     band: [59, 76],
-    voices: ['nika', 'gloria', 'liberty', 'ruta'],
+    voices: ['nika', 'gloria', 'liberty'],
   },
   harp: {
     temperament: 'does-not-let-go',
@@ -410,7 +410,7 @@ const AUDITION = {
   minerva: { instrument: 'bass', root: 47, emotions: ['neutral', 'cold', 'serious', 'thinking', 'sad'] },
   salvator: { instrument: 'bass', root: 35, emotions: ['neutral', 'worried', 'tense', 'tired', 'soft'] },
   nika: { instrument: 'ukulele', root: 59, emotions: ['neutral', 'worried', 'sad', 'smile', 'surprised'] },
-  ruta: { instrument: 'ukulele', root: 76, emotions: ['neutral', 'tired', 'blank', 'soft', 'cold'] },
+  ruta: { instrument: 'cello', root: 55, emotions: ['neutral', 'tired', 'blank', 'soft', 'cold'] },
   teren: { instrument: 'bass', root: 52, emotions: ['neutral', 'tired', 'cold', 'serious', 'angry'] },
   semen: { instrument: 'nylon', root: 59, emotions: ['neutral', 'calm', 'worried', 'blank', 'soft'] },
   rem: { instrument: 'nylon', root: 69, emotions: ['neutral', 'blank', 'cold', 'thinking', 'sad'] },

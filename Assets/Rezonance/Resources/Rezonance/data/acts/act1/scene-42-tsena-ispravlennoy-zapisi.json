@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_server-fans",
-       "stop": false
+       "cue": "amb_server-fans"
       },
       {
        "at": "start",
@@ -465,72 +464,27 @@
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o1",
        "label": "Обработать рану и дать копию изменённого журнала.",
-       "goto": {
-        "branch": "act1.tsena-ispravlennoy-zapisi.obrabotat-ranu-i-dat-kopiyu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001-o1",
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001",
-        "menu.act1.tsena-ispravlennoy-zapisi.intro.m001.resume"
-       ]
+       "branch": "act1.tsena-ispravlennoy-zapisi.obrabotat-ranu-i-dat-kopiyu"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o2",
        "label": "Убедить его отложить отправку на десять минут.",
-       "goto": {
-        "branch": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001-o2",
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001",
-        "menu.act1.tsena-ispravlennoy-zapisi.intro.m001.resume"
-       ]
+       "branch": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o3",
        "label": "Забрать терминал силой.",
-       "goto": {
-        "branch": "act1.tsena-ispravlennoy-zapisi.zabrat-terminal-siloy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001-o3",
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001",
-        "menu.act1.tsena-ispravlennoy-zapisi.intro.m001.resume"
-       ]
+       "branch": "act1.tsena-ispravlennoy-zapisi.zabrat-terminal-siloy"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o4",
        "label": "Убить техника до отправки журнала.",
-       "goto": {
-        "branch": "act1.tsena-ispravlennoy-zapisi.ubit-tekhnika-do-otpravki-zhurnala",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001-o4",
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001",
-        "menu.act1.tsena-ispravlennoy-zapisi.intro.m001.resume"
-       ]
+       "branch": "act1.tsena-ispravlennoy-zapisi.ubit-tekhnika-do-otpravki-zhurnala"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o5",
        "label": "Уйти и оставить это ему.",
-       "goto": {
-        "branch": "act1.tsena-ispravlennoy-zapisi.uyti-i-ostavit-eto-emu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001-o5",
-        "chosen.act1.tsena-ispravlennoy-zapisi.intro.m001",
-        "menu.act1.tsena-ispravlennoy-zapisi.intro.m001.resume"
-       ]
+       "branch": "act1.tsena-ispravlennoy-zapisi.uyti-i-ostavit-eto-emu"
       }
      ]
     }
@@ -1520,16 +1474,6 @@
      "backdrop": "inherit",
      "fx": [],
      "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_server-fans",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      },
       {
        "at": "start",
        "cue": "sfx_interface_beep"

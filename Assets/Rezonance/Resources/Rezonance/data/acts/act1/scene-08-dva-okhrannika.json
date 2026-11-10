@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": false
+       "cue": "amb_drip-metal"
       },
       {
        "at": "start",
@@ -325,58 +324,22 @@
       {
        "id": "act1.dva-okhrannika.intro.m001-o1",
        "label": "Позволить ему доползти.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.pozvolit-emu-dopolzti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.intro.m001-o1",
-        "chosen.act1.dva-okhrannika.intro.m001",
-        "menu.act1.dva-okhrannika.intro.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.pozvolit-emu-dopolzti"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o2",
        "label": "Оттолкнуть его от панели.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.ottolknut-ego-ot-paneli",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.intro.m001-o2",
-        "chosen.act1.dva-okhrannika.intro.m001",
-        "menu.act1.dva-okhrannika.intro.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.ottolknut-ego-ot-paneli"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o3",
        "label": "Забрать сканер.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.zabrat-skaner",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.intro.m001-o3",
-        "chosen.act1.dva-okhrannika.intro.m001",
-        "menu.act1.dva-okhrannika.intro.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.zabrat-skaner"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o4",
        "label": "Помочь раненому: перевернуть, проверить дыхание.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.intro.m001-o4",
-        "chosen.act1.dva-okhrannika.intro.m001",
-        "menu.act1.dva-okhrannika.intro.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie"
       }
      ]
     }
@@ -1133,58 +1096,22 @@
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o1",
        "label": "Потому что он больше не опасен.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o1",
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
-        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o2",
        "label": "Потому что так надо.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.potomu-chto-tak-nado",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o2",
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
-        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.potomu-chto-tak-nado"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o3",
        "label": "Не знаю.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.ne-znayu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o3",
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
-        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.ne-znayu"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o4",
        "label": "Оставить вопрос без ответа.",
-       "goto": {
-        "branch": "act1.dva-okhrannika.ostavit-vopros-bez-otveta",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o4",
-        "chosen.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001",
-        "menu.act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001.resume"
-       ]
+       "branch": "act1.dva-okhrannika.ostavit-vopros-bez-otveta"
       }
      ]
     }
@@ -1766,18 +1693,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_drip-metal",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.dva-okhrannika.ostavit-vopros-bez-otveta.d005"
      ]

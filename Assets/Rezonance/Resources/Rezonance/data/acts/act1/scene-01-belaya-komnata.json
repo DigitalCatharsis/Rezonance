@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": false
+       "cue": "amb_hum-ventilation"
       },
       {
        "at": "start",
@@ -440,58 +439,22 @@
       {
        "id": "act1.belaya-komnata.intro.m001-o1",
        "label": "Что вы мне ввели?",
-       "goto": {
-        "branch": "act1.belaya-komnata.chto-vy-mne-vveli",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.belaya-komnata.intro.m001-o1",
-        "chosen.act1.belaya-komnata.intro.m001",
-        "menu.act1.belaya-komnata.intro.m001.resume"
-       ]
+       "branch": "act1.belaya-komnata.chto-vy-mne-vveli"
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o2",
        "label": "Сколько я здесь?",
-       "goto": {
-        "branch": "act1.belaya-komnata.skolko-ya-zdes",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.belaya-komnata.intro.m001-o2",
-        "chosen.act1.belaya-komnata.intro.m001",
-        "menu.act1.belaya-komnata.intro.m001.resume"
-       ]
+       "branch": "act1.belaya-komnata.skolko-ya-zdes"
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o3",
        "label": "Попытаться произнести имя.",
-       "goto": {
-        "branch": "act1.belaya-komnata.popytatsya-proiznesti-imya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.belaya-komnata.intro.m001-o3",
-        "chosen.act1.belaya-komnata.intro.m001",
-        "menu.act1.belaya-komnata.intro.m001.resume"
-       ]
+       "branch": "act1.belaya-komnata.popytatsya-proiznesti-imya"
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o4",
        "label": "Молчать.",
-       "goto": {
-        "branch": "act1.belaya-komnata.molchat",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.belaya-komnata.intro.m001-o4",
-        "chosen.act1.belaya-komnata.intro.m001",
-        "menu.act1.belaya-komnata.intro.m001.resume"
-       ]
+       "branch": "act1.belaya-komnata.molchat"
       }
      ]
     }
@@ -1593,18 +1556,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_hum-ventilation",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "hold": 1.2,
      "screenText": "КОНТУР 3: НЕСООТВЕТСТВИЕ ТЕЛЕМЕТРИИ",
      "stateWrites": [

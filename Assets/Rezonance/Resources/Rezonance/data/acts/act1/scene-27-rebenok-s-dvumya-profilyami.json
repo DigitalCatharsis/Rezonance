@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_checkpoint_queue",
-       "stop": false
+       "cue": "amb_checkpoint_queue"
       },
       {
        "at": "start",
-       "cue": "mus_registry",
-       "stop": false
+       "cue": "mus_registry"
       }
      ],
      "stateWrites": [
@@ -458,44 +456,17 @@
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
        "label": "Помочь мальчику связаться с опекуном, которого он назвал.",
-       "goto": {
-        "branch": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
-        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
-       ]
+       "branch": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom"
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
        "label": "Попросить сотрудника дать мальчику поговорить с обоими взрослыми до подтверждения.",
-       "goto": {
-        "branch": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
-        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
-       ]
+       "branch": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi"
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o3",
        "label": "Не вмешиваться.",
-       "goto": {
-        "branch": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001-o3",
-        "chosen.act1.rebenok-s-dvumya-profilyami.intro.m001",
-        "menu.act1.rebenok-s-dvumya-profilyami.intro.m001.resume"
-       ]
+       "branch": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya"
       }
      ]
     }
@@ -1138,30 +1109,12 @@
       {
        "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o1",
        "label": "Спросить, кого именно подтвердили.",
-       "goto": {
-        "branch": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o1",
-        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001",
-        "menu.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001.resume"
-       ]
+       "branch": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili"
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o2",
        "label": "Промолчать и идти.",
-       "goto": {
-        "branch": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o2",
-        "chosen.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001",
-        "menu.act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001.resume"
-       ]
+       "branch": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti"
       }
      ]
     }
@@ -1644,18 +1597,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_checkpoint_queue",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_registry",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya.r005"
      ]

@@ -23,8 +23,7 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": false
+       "cue": "amb_stair-echo"
       },
       {
        "at": "start",
@@ -490,58 +489,22 @@
       {
        "id": "act1.schet-posle-reyda.intro.m001-o1",
        "label": "Отдать последнюю шашку Ирене.",
-       "goto": {
-        "branch": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.schet-posle-reyda.intro.m001-o1",
-        "chosen.act1.schet-posle-reyda.intro.m001",
-        "menu.act1.schet-posle-reyda.intro.m001.resume"
-       ]
+       "branch": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o2",
        "label": "Оставить шашку группе.",
-       "goto": {
-        "branch": "act1.schet-posle-reyda.ostavit-shashku-gruppe",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.schet-posle-reyda.intro.m001-o2",
-        "chosen.act1.schet-posle-reyda.intro.m001",
-        "menu.act1.schet-posle-reyda.intro.m001.resume"
-       ]
+       "branch": "act1.schet-posle-reyda.ostavit-shashku-gruppe"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o3",
        "label": "Признать, что группа использовала бармена как прикрытие.",
-       "goto": {
-        "branch": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.schet-posle-reyda.intro.m001-o3",
-        "chosen.act1.schet-posle-reyda.intro.m001",
-        "menu.act1.schet-posle-reyda.intro.m001.resume"
-       ]
+       "branch": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o4",
        "label": "Спросить, что у нас кроме шашек.",
-       "goto": {
-        "branch": "act1.schet-posle-reyda.chto-u-nas-krome-shashek",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.schet-posle-reyda.intro.m001-o4",
-        "chosen.act1.schet-posle-reyda.intro.m001",
-        "menu.act1.schet-posle-reyda.intro.m001.resume"
-       ]
+       "branch": "act1.schet-posle-reyda.chto-u-nas-krome-shashek"
       }
      ]
     }
@@ -1277,18 +1240,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_stair-echo",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "none",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.schet-posle-reyda.chto-u-nas-krome-shashek.r004"
      ]

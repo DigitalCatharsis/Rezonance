@@ -214,11 +214,12 @@ namespace Rezonance.VN.Core
         public string nameKey;
         public string voiceKey;
         public List<string> labels;
-        public int slot;
+        /// <summary>Slot word ("Left", "None") or a number; the spec writes enumerables as words.</summary>
+        public string slot;
         public string faceRule;
         public VNRevealV2 reveal;
 
-        public PortraitSlot Slot => (PortraitSlot)VNV2Parse.ClampInt(slot, 0, 5);
+        public PortraitSlot Slot => VNV2Parse.Slot(slot);
 
         /// <summary>por_{id}_{emotion} with the authored rule honoured; the spec default when the field is empty.</summary>
         public string FaceKey(string emotionId)
@@ -351,6 +352,8 @@ namespace Rezonance.VN.Core
         /// <summary>Key into audioCues; a path is a build error (spec section 10).</summary>
         public string cue;
         public float volume = 1f;
+        /// <summary>True = this entry stops the cue instead of starting it (the generator emits it for ambience beds).</summary>
+        public bool stop;
     }
 
     /// <summary>type object: per-line pacing.</summary>
@@ -385,9 +388,23 @@ namespace Rezonance.VN.Core
     {
         public string id;
         public string label;
-        /// <summary>Branch id inside the same scene file, or a full dotted branch id.</summary>
+        /// <summary>Branch id inside the same scene file, or a full dotted branch id (the shape of spec section 4).</summary>
         public string branch;
+        /// <summary>
+        /// The generated act files write the target as a goto object here too, exactly like a node does; the JSON
+        /// key is "goto" and the field is renamed by <see cref="VNJsonV2.NormalizeGoto"/> because goto is a
+        /// C# keyword. When both are present goto.branch wins, since the two carry the same reference.
+        /// </summary>
+        public VNGotoV2 gotoV2;
         public bool returnsToMenu;
+        /// <summary>Declarations of what the engine writes when this option is taken (spec section 9).</summary>
+        public List<string> stateWrites;
+
+        /// <summary>Branch reference of the option, whichever of the two shapes the file used.</summary>
+        public string BranchRef => gotoV2 != null && !string.IsNullOrEmpty(gotoV2.branch) ? gotoV2.branch : branch;
+
+        /// <summary>A "menu" goto is the question form: the branch answers and hands the same menu back.</summary>
+        public bool BackToMenu => returnsToMenu || (gotoV2 != null && !string.IsNullOrEmpty(gotoV2.menu));
     }
 
     // ------------------------------------------------------------------ word-to-enum parsers

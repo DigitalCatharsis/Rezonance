@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": false
+       "cue": "amb_tools-idle"
       },
       {
        "at": "start",
-       "cue": "mus_minerva",
-       "stop": false
+       "cue": "mus_minerva"
       },
       {
        "at": "start",
@@ -207,58 +205,22 @@
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o1",
        "label": "Забрать копию несовпадения.",
-       "goto": {
-        "branch": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nesovpadenie.vybor-kopii.m001-o1",
-        "chosen.act1.nesovpadenie.vybor-kopii.m001",
-        "menu.act1.nesovpadenie.vybor-kopii.m001.resume"
-       ]
+       "branch": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o2",
        "label": "Оставить листы Минерве.",
-       "goto": {
-        "branch": "act1.nesovpadenie.ostavit-listy-minerve",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nesovpadenie.vybor-kopii.m001-o2",
-        "chosen.act1.nesovpadenie.vybor-kopii.m001",
-        "menu.act1.nesovpadenie.vybor-kopii.m001.resume"
-       ]
+       "branch": "act1.nesovpadenie.ostavit-listy-minerve"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o3",
        "label": "Порвать лист с временными метками.",
-       "goto": {
-        "branch": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nesovpadenie.vybor-kopii.m001-o3",
-        "chosen.act1.nesovpadenie.vybor-kopii.m001",
-        "menu.act1.nesovpadenie.vybor-kopii.m001.resume"
-       ]
+       "branch": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o4",
        "label": "Потребовать исходник.",
-       "goto": {
-        "branch": "act1.nesovpadenie.potrebovat-iskhodnik",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.nesovpadenie.vybor-kopii.m001-o4",
-        "chosen.act1.nesovpadenie.vybor-kopii.m001",
-        "menu.act1.nesovpadenie.vybor-kopii.m001.resume"
-       ]
+       "branch": "act1.nesovpadenie.potrebovat-iskhodnik"
       }
      ]
     }
@@ -864,18 +826,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_tools-idle",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_minerva",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.nesovpadenie.potrebovat-iskhodnik.r004"
      ]

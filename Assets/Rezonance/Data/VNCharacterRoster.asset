@@ -99,8 +99,8 @@ MonoBehaviour:
     nameKey: name.ruta
     role: 1
     slot: 0
-    voiceInstrument: 3
-    rootMidi: 76
+    voiceInstrument: 4
+    rootMidi: 55
     instrument: 
     art: []
   - id: salvator

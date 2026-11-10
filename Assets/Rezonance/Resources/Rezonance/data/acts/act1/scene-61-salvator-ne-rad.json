@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_water-drip",
-       "stop": false
+       "cue": "amb_water-drip"
       },
       {
        "at": "start",
-       "cue": "mus_salvator",
-       "stop": false
+       "cue": "mus_salvator"
       },
       {
        "at": "start",
@@ -685,58 +683,22 @@
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o1",
        "label": "Ты использовал нас как приманку?",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o1",
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001",
-        "menu.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu"
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o2",
        "label": "Ты знаешь, что произошло в К-9?",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o2",
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001",
-        "menu.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo"
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o3",
        "label": "Что случится, если отключить систему?",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o3",
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001",
-        "menu.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy"
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o4",
        "label": "Почему тебе нужна копия?",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o4",
-        "chosen.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001",
-        "menu.act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya"
       }
      ]
     }
@@ -1001,44 +963,17 @@
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o1",
        "label": "Передать копию Сальватору.",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o1",
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001",
-        "menu.act1.salvator-ne-rad.chto-delat-s-kopiey.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru"
       },
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o2",
        "label": "Отказать и сохранить копию у группы.",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o2",
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001",
-        "menu.act1.salvator-ne-rad.chto-delat-s-kopiey.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy"
       },
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o3",
        "label": "Передать только технические метаданные, не сам документ.",
-       "goto": {
-        "branch": "act1.salvator-ne-rad.peredat-tolko-metadannye",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o3",
-        "chosen.act1.salvator-ne-rad.chto-delat-s-kopiey.m001",
-        "menu.act1.salvator-ne-rad.chto-delat-s-kopiey.m001.resume"
-       ]
+       "branch": "act1.salvator-ne-rad.peredat-tolko-metadannye"
       }
      ]
     }
@@ -1650,18 +1585,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_water-drip",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_salvator",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.salvator-ne-rad.peredat-tolko-metadannye.d007"
      ]

@@ -23,13 +23,11 @@
      "sfx": [
       {
        "at": "start",
-       "cue": "amb_trains-distant",
-       "stop": false
+       "cue": "amb_trains-distant"
       },
       {
        "at": "start",
-       "cue": "mus_first_air",
-       "stop": false
+       "cue": "mus_first_air"
       },
       {
        "at": "start",
@@ -645,58 +643,22 @@
       {
        "id": "act1.snaruzhi.intro.m001-o1",
        "label": "Соврать: Это чужая вещь.",
-       "goto": {
-        "branch": "act1.snaruzhi.sovrat-eto-chuzhaya-vesch",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.intro.m001-o1",
-        "chosen.act1.snaruzhi.intro.m001",
-        "menu.act1.snaruzhi.intro.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.sovrat-eto-chuzhaya-vesch"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o2",
        "label": "Отмахнуться: Не твоё дело.",
-       "goto": {
-        "branch": "act1.snaruzhi.otmakhnutsya-ne-tvoe-delo",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.intro.m001-o2",
-        "chosen.act1.snaruzhi.intro.m001",
-        "menu.act1.snaruzhi.intro.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.otmakhnutsya-ne-tvoe-delo"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o3",
        "label": "Правда: Он отслеживает меня.",
-       "goto": {
-        "branch": "act1.snaruzhi.pravda-on-otslezhivaet-menya",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.intro.m001-o3",
-        "chosen.act1.snaruzhi.intro.m001",
-        "menu.act1.snaruzhi.intro.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.pravda-on-otslezhivaet-menya"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o4",
        "label": "Прикрытие: попросить показать школьный пропуск на сканер.",
-       "goto": {
-        "branch": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.intro.m001-o4",
-        "chosen.act1.snaruzhi.intro.m001",
-        "menu.act1.snaruzhi.intro.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner"
       }
      ]
     }
@@ -1305,30 +1267,12 @@
       {
        "id": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o1",
        "label": "Ничего. Показалось.",
-       "goto": {
-        "branch": "act1.snaruzhi.nichego-pokazalos",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o1",
-        "chosen.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001",
-        "menu.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.nichego-pokazalos"
       },
       {
        "id": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o2",
        "label": "У неё были серые глаза.",
-       "goto": {
-        "branch": "act1.snaruzhi.u-nee-byli-serye-glaza",
-        "menu": "",
-        "resume": ""
-       },
-       "stateWrites": [
-        "chosen.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o2",
-        "chosen.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001",
-        "menu.act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001.resume"
-       ]
+       "branch": "act1.snaruzhi.u-nee-byli-serye-glaza"
       }
      ]
     }
@@ -1829,18 +1773,6 @@
      },
      "backdrop": "inherit",
      "fx": [],
-     "sfx": [
-      {
-       "at": "start",
-       "cue": "amb_trains-distant",
-       "stop": true
-      },
-      {
-       "at": "start",
-       "cue": "mus_first_air",
-       "stop": true
-      }
-     ],
      "stateWrites": [
       "seen.act1.snaruzhi.u-nee-byli-serye-glaza.r007"
      ]
