@@ -1,6 +1,6 @@
 # REZONANCE - engine self tests
 
-- run at (UTC): 2026-11-10 17:37:51
+- run at (UTC): 2026-11-11 20:33:16
 - unity: 6000.6.0f1
 
 ## Ids and slugs - PASS (7 ok, 0 bad)
@@ -151,7 +151,7 @@
 - ok   quoted wording resolves to a real option id [chosen("act1.testovaya-stsena.intro.m001-o1") vs chosen("act1.testovaya-stsena.intro.m001-o1")]
 - ok   a phrase with no option falls back to a flag term [flag("nichego-podobnogo")]
 
-## Repeat question gives another reply - PASS (24 ok, 0 bad)
+## Repeat question gives another reply - PASS (28 ok, 0 bad)
 
 - ok   the wording is recognised as a repeat [read as a world fact]
 - ok   a plain world fact is not [read as a repeat]
@@ -169,14 +169,95 @@
 - ok   the question menu parsed [2]
 - ok   both options found their branch [exact / exact]
 - ok   the flag is read from the bindings file [lost on the second parse]
-- ok   a question-shaped label is reported, not obeyed [Спросить про рывок]
+- ok   a question-shaped label reads as a question [Спросить про рывок]
 - ok   an action label is not [Промолчать]
+- ok   and the question rule really hands the menu back [return]
+- ok   the plain answer of the pair still steps [advance]
+- ok   the rule's decisions are listed for the report [1]
+- ok   an authored tick is not counted as the rule [the binding was credited to the machine]
 - ok   the scene stops on the menu [act1.stsena-s-voprosom.intro.m001]
 - ok   asking brings the same menu back [act1.stsena-s-voprosom.intro.m001]
 - ok   asking does not spend the next beat [the scene moved on behind the answer]
 - ok   asking twice stacks one return, not two [act1.stsena-s-voprosom.intro.m001]
 - ok   an action moves the scene on [the ending never played]
 - ok   the menu never comes back after the scene moved [pending False, ended True]
+
+## Choice semantics (brackets, flows, badges) - FAIL (35 ok, 1 bad)
+
+- ok   the bracketed menu parsed [8]
+- ok   the bracket is metadata, not wording [Что вы мне ввели?]
+- ok   a capital letter does not hide a marker [Забрать сканер. / return]
+- ok   the cut label is what the ladder matched [normalized / normalized]
+- ok   (продолжить) on a question is a step [advance]
+- ok   that override is listed for the author [1]
+- ok   a marked step is not counted as the rule's guess [the bracket was credited to the machine]
+- ok   an unknown bracket stays on screen [Спросить ещё раз (подождать)]
+- ok   an unknown bracket is reported [1]
+- ok   (назад) closes this list [back]
+- ok   a back option is not an unresolved route [exit -> ]
+- ok   and the ladder reported nothing [0 option(s) left without a branch]
+- ok   a bare question hands the menu back [return]
+- ok   a bare statement stays a step [advance]
+- ok   the rule signed for both of them [2]
+- ok   the author signed for the rest [5 / 1]
+- ok   every option carries a drawable badge
+- ok   a question reads as a question [speech]
+- ok   hands-on is hands-on [hand]
+- ok   with the rule off a question steps [advance]
+- ok   a bracket survives the rule being off [return]
+- ok   an older question tick still returns with the rule off [return]
+- ok   the binder overrules the rule [advance]
+- ok   but not the author's bracket [return]
+- ok   a stored act answers through the legacy bool [FlowOrDefault drifted]
+- ok   the corner mark follows the flow [corner table]
+- ok   the outer menu parsed with a sub-list [2]
+- ok   the scene stops on the outer list [act1.stsena-s-podmenyu.intro.m001]
+- ok   the sub-list opened [act1.stsena-s-podmenyu.sprosit-pro-ryvok.m001]
+- ok   the sub-list carries exactly one way back [1]
+- ok   every option of the sub-list reaches the player live [2 flag(s) for 2 option(s)]
+- ok   an inner question hands the inner list back [act1.stsena-s-podmenyu.sprosit-pro-ryvok.m001]
+- FAIL back closes the sub-list and lands on the outer one [act1.stsena-s-podmenyu.sprosit-pro-ryvok.m001]
+- ok   backing out spends the entry it was given, it does not stack another [resume is (none)]
+- ok   an answer is a decision, backing out is not [the ledger counts the way back as a choice]
+- ok   and the answer the player read stayed in the journal [the answer never reached the backlog]
+
+## Choice icons (prototype glyphs) - PASS (18 ok, 0 bad)
+
+- ok   every badge and every mark the vocabulary names is drawn [18 of 18]
+- ok   every glyph is rasterised on the square drawing grid [64 px]
+- ok   no glyph paints an empty plate
+- ok   no glyph paints a filled plate
+- ok   a key is rasterised once and shared after that [two plates for one glyph]
+- ok   a key outside the vocabulary draws nothing
+- ok   an empty key draws nothing [an empty key painted something]
+- ok   the legacy bool reaches the same corner [CornerOf drifted]
+- ok   the list built one glyph pair per option [8 + 8 for 8 rows]
+- ok   every tile draws what its own option says
+- ok   a question offers the list again [vn_choice_icon_return]
+- ok   a step forward carries no mark and shows no slot [clean]
+- ok   the way back looks like the way back [vn_choice_icon_back]
+- ok   the row is wide enough for the layout to mean anything [1872 px]
+- ok   the badge sits left of the caption, not on it [-858 against -858]
+- ok   the mark sits right of the caption [892 against 896]
+- ok   the caption keeps most of the row [1750]
+- ok   both glyphs live inside the row [-892 .. 926]
+
+## Choice layout - PASS (14 ok, 0 bad)
+
+- ok   a bounded band is what the reference screen actually has [262 .. 924 = 662]
+- ok   eight answers keep the comfortable row and stay inside the band [64 px, 554 of 662]
+- ok   ten answers fit once the box has lent its height [60.8 px, 661 of 662]
+- ok   a row never goes under the touch floor - such a list scrolls instead [44 px needs 1494]
+- ok   the same seam the bootstrap binds is the one the screens use [open]
+- ok   a question makes the reading box give up its spare height [420 -> 176]
+- ok   the list starts where the box leaves off [262 against 262]
+- ok   the band stops under the HUD strip, whatever the window [924]
+- ok   every one of the ten rows lies inside the band
+- ok   no row is thinner than a finger
+- ok   closing hands the height back and fires the hook once more [420, open,close]
+- ok   thirty rows overflow the band instead of the screen [1494 in 662]
+- ok   the focused last row is dragged into sight [-331 .. -287 in -331 .. 331]
+- ok   the list really moved: the first row is now out of sight above [1119]
 
 ## Staging overlay merge - PASS (15 ok, 0 bad)
 
@@ -271,7 +352,7 @@
 - ok   no query reads as an empty story [ui.backlog.empty]
 - ok   a failed search reads as a failed search [ui.glossary.empty]
 
-## Voice score - PASS (37 ok, 0 bad)
+## Voice score - FAIL (36 ok, 1 bad)
 
 - ok   every portrait emotion has a mode [0 without a mode]
 - ok   the score invents no emotion of its own [0 extra rows]
@@ -305,13 +386,13 @@
 - ok   nobody in the cast is left without a note [0 voiceless of 31]
 - ok   every family of the palette has at least one string in the code table [8 of 8, first empty ]
 - ok   every voice in the score owns its own first note [0 collisions, 31 distinct, first ]
-- ok   the roster on disk gives every character their own string [0 collisions across 14 rows, first ]
+- FAIL the roster on disk gives every character their own string [1 collisions across 13 rows, first bartender = player (vo_nylon_45_plain)]
 - ok   narration has no voice to give it [0]
 - ok   the switch stops the score without rewiring the engine [8 of 8]
 - ok   a clock that never moves is not allowed to strobe [1]
 - ok   whitespace never sounds [0]
 
-## Voice timbre - PASS (18 ok, 0 bad)
+## Voice timbre - FAIL (17 ok, 1 bad)
 
 - ok   a settings file that says nothing means the synthesised bank [0]
 - ok   the switch changes only the prefix of the cue [vo_ / vr_]
@@ -330,7 +411,7 @@
 - ok   the synthesised declaration names no instrument the score does not have [0 rows of nothing, first ]
 - ok   a string outside the baked window is heard at its edge [200 -> vr_ukulele_95_plain, 95 -> vr_ukulele_95_plain, 10 -> vr_ukulele_52_plain]
 - ok   the code table gives every character their own string [0 pairs, first ]
-- ok   the roster on disk gives every character their own string [0 pairs, first ]
+- FAIL the roster on disk gives every character their own string [1 pairs, first bartender and player]
 
 ## Character roster - PASS (35 ok, 0 bad)
 
@@ -407,9 +488,9 @@
 - ok   a HUD chip never goes below the touch floor [64]
 - ok   a canvas that has not measured yet keeps the designed chip
 - ok   the event system is reused, never duplicated [1 before, 1 after]
-- ok   the canvas width helper follows the scaler's geometric match [1662.769 vs 1662.769 at 640x480]
+- ok   the canvas width helper follows the scaler's geometric match [1920 vs 1920 at 1280x720]
 - ok   at match zero the helper answers the reference width [1920]
-- ok   at match one the helper fits the height [1440 for 640x480]
+- ok   at match one the helper fits the height [1920 for 1280x720]
 
 ## Reveal and click targets - PASS (10 ok, 0 bad)
 
@@ -513,5 +594,5 @@
 
 ## Totals
 
-- passed: 424
-- failed: 0
+- passed: 493
+- failed: 3

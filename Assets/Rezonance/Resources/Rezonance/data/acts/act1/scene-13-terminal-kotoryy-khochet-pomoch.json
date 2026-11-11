@@ -489,17 +489,24 @@
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o1",
        "label": "Почему вы не отключите имплант?",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.pochemu-vy-ne-otklyuchite-implant"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pochemu-vy-ne-otklyuchite-implant",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o2",
        "label": "Помочь ей добраться до живого оператора.",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.pomoch-ey-dobratsya-do-zhivogo-operatora"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pomoch-ey-dobratsya-do-zhivogo-operatora",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.intro.m001-o3",
        "label": "Раствориться в толпе.",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.rastvoritsya-v-tolpe"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.rastvoritsya-v-tolpe",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }
@@ -1273,17 +1280,23 @@
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o1",
        "label": "Показывай своего человека. Идём.",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.pokazyvay-svoego-cheloveka-idem"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.pokazyvay-svoego-cheloveka-idem",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o2",
        "label": "Проверить товар при нём.",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.proverit-tovar-pri-nem"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.proverit-tovar-pri-nem",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.terminal-kotoryy-khochet-pomoch.tot-kto-sprashivaet-kuda-vy-toropites.m001-o3",
        "label": "Мы бедные и глупые. Проходи мимо.",
-       "branch": "act1.terminal-kotoryy-khochet-pomoch.my-bednye-i-glupye-prokhodi-mimo"
+       "branch": "act1.terminal-kotoryy-khochet-pomoch.my-bednye-i-glupye-prokhodi-mimo",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

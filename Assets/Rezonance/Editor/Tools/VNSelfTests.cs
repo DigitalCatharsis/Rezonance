@@ -60,7 +60,7 @@ namespace Rezonance.VN.Tools
             {
                 Ids(), Conditions(), Flags(), StateRoundTrip(), Localization(), SyntheticAct(), RealSource(), MenuBindings(),
                 MenuWordingBindings(), MenuContainsRanking(),
-                ConditionBindings(), RepeatQuestion(), Overlay(), Emotions(), MiniGames(), SaveSlots(), BacklogSearch(),
+                ConditionBindings(), RepeatQuestion(), ChoiceSemantics(), ChoiceIcons(), ChoiceLayout(), Overlay(), Emotions(), MiniGames(), SaveSlots(), BacklogSearch(),
                 VoiceScore(),
                 VoiceTimbre(),
                 Roster(),
@@ -3022,9 +3022,19 @@ namespace Rezonance.VN.Tools
             var reReadMenu = FirstMenu(reRead);
             s.Check("the flag is read from the bindings file",
                     reReadMenu != null && reReadMenu.options[0].returnsToMenu, "lost on the second parse");
-            s.Check("a question-shaped label is reported, not obeyed", VNMarkdownParser.LooksLikeQuestion(asked.label),
+            s.Check("a question-shaped label reads as a question", VNMarkdownParser.LooksLikeQuestion(asked.label),
                     asked.label);
             s.Check("an action label is not", !VNMarkdownParser.LooksLikeQuestion(acted.label), acted.label);
+            // The rule is no longer report-only: what it reads, it does. Asked without any authoring, this option
+            // now comes back out of the parser as a question, which is exactly the Editor's standing instruction.
+            s.Check("and the question rule really hands the menu back", asked.returnsToMenu && asked.flow == "return",
+                    asked.flow ?? "(none)");
+            s.Check("the plain answer of the pair still steps", !acted.returnsToMenu && acted.flow == "advance",
+                    acted.flow ?? "(none)");
+            s.Check("the rule's decisions are listed for the report", qRes.RuleReturned.Contains(asked.id),
+                    Num(qRes.RuleReturned.Count));
+            s.Check("an authored tick is not counted as the rule", !reRead.RuleReturned.Contains(reReadMenu.options[0].id),
+                    "the binding was credited to the machine");
 
             asked.returnsToMenu = true;
             using (var h = new Headless(qRes.Registry))
@@ -3057,6 +3067,684 @@ namespace Rezonance.VN.Tools
             }
             return s;
         }
+
+        // ------------------------------------------------------------------ choice semantics
+
+        /// <summary>
+        /// What an option does to the flow is decided in one order and nowhere else: the author's bracket in the
+        /// source, then the Menu Binder, then the Editor's question rule, then silence. The brackets are metadata
+        /// and never reach the player; the badge comes from the same closed dictionary the icons draw from.
+        /// </summary>
+        static Suite ChoiceSemantics()
+        {
+            var s = new Suite("Choice semantics (brackets, flows, badges)");
+
+            var res = VNMarkdownParser.Parse(MarkerSource, "act1", "memory:markers.md");
+            var menu = FirstMenu(res);
+            s.Check("the bracketed menu parsed", menu != null && menu.options != null && menu.options.Count == 8,
+                    menu == null ? "no menu" : menu.options == null ? "null options" : Num(menu.options.Count));
+            if (menu == null || menu.options == null || menu.options.Count < 8) return s;
+            var o = menu.options;
+
+            // 1. the bracket is cut off the words the player reads, and the case of the letter does not matter.
+            s.Check("the bracket is metadata, not wording", o[0].label == "Что вы мне ввели?" && o[0].marker == "return",
+                    o[0].label);
+            s.Check("a capital letter does not hide a marker", o[1].label == "Забрать сканер." && o[1].flow == "return",
+                    o[1].label + " / " + (o[1].flow ?? "(none)"));
+            s.Check("the cut label is what the ladder matched", o[0].resolved && o[1].resolved,
+                    o[0].matchMode + " / " + o[1].matchMode);
+
+            // 2. the author can silence the rule on one option, and the report has to say so.
+            s.Check("(продолжить) on a question is a step", !o[3].returnsToMenu && o[3].flow == "advance",
+                    o[3].flow ?? "(none)");
+            s.Check("that override is listed for the author", res.QuestionButAdvance.Contains(o[3].id),
+                    Num(res.QuestionButAdvance.Count));
+            s.Check("a marked step is not counted as the rule's guess", !res.RuleReturned.Contains(o[3].id),
+                    "the bracket was credited to the machine");
+
+            // 3. a word outside the vocabulary is never swallowed.
+            s.Check("an unknown bracket stays on screen", o[4].label.EndsWith("(подождать)", StringComparison.Ordinal) &&
+                    string.IsNullOrEmpty(o[4].marker), o[4].label);
+            s.Check("an unknown bracket is reported", HasCode(res, "CHOICE_MARKER_UNKNOWN") &&
+                    res.UnknownMarkerWords.Contains("подождать"), Num(res.UnknownMarkerWords.Count));
+
+            // 4. the way back is not a route: it owes the ladder nothing and it closes the list.
+            s.Check("(назад) closes this list", o[5].backToParent && o[5].flow == "back", o[5].flow ?? "(none)");
+            s.Check("a back option is not an unresolved route", o[5].resolved && o[5].matchMode == "exit" &&
+                    string.IsNullOrEmpty(o[5].targetBranchId), o[5].matchMode + " -> " + o[5].targetBranchId);
+            s.Check("and the ladder reported nothing", CountCode(res, "MENU_UNRESOLVED") == 0,
+                    Num(CountCode(res, "MENU_UNRESOLVED")) + " option(s) left without a branch");
+
+            // 5. the question rule: what it reads, it does - and says so in the report.
+            s.Check("a bare question hands the menu back", o[6].flow == "return" && o[6].returnsToMenu,
+                    o[6].flow ?? "(none)");
+            s.Check("a bare statement stays a step", o[7].flow == "advance" && !o[7].returnsToMenu, o[7].flow ?? "(none)");
+            s.Check("the rule signed for both of them", res.RuleReturned.Contains(o[6].id) &&
+                    res.RuleReturned.Contains(o[4].id) && !res.RuleReturned.Contains(o[7].id),
+                    Num(res.RuleReturned.Count));
+            s.Check("the author signed for the rest", res.MarkedOptions == 5 && res.BackOptions == 1,
+                    Num(res.MarkedOptions) + " / " + Num(res.BackOptions));
+
+            // 6. every option carries a badge the icon table can actually draw.
+            var badgeless = string.Empty;
+            for (var i = 0; i < o.Count; i++)
+                if (!VNChoiceSemantics.IsToneBadge(o[i].badge)) { badgeless = o[i].id + " = " + (o[i].badge ?? "(null)"); break; }
+            s.Check("every option carries a drawable badge", badgeless.Length == 0, badgeless);
+            s.Check("a question reads as a question", o[6].badge == "speech", o[6].badge ?? "(null)");
+            s.Check("hands-on is hands-on", o[1].badge == "hand", o[1].badge ?? "(null)");
+
+            // 7. the tiers underneath: the switch, the inherited tick, and the binder overruling the rule.
+            var ruleOff = FirstMenu(VNMarkdownParser.Parse(MarkerSource, "act1", "memory:markers.md", null, false)).options;
+            s.Check("with the rule off a question steps", ruleOff[6].flow == "advance" && ruleOff[4].flow == "advance",
+                    ruleOff[6].flow ?? "(none)");
+            s.Check("a bracket survives the rule being off", ruleOff[0].flow == "return" && ruleOff[3].flow == "advance",
+                    ruleOff[0].flow ?? "(none)");
+
+            var tick = new VNMenuBindingFile { actId = "act1" };
+            tick.GetOrAdd(o[7].id).returnsToMenu = true;
+            var inherited = FirstMenu(VNMarkdownParser.Parse(MarkerSource, "act1", "memory:markers.md", tick, false)).options;
+            s.Check("an older question tick still returns with the rule off", inherited[7].flow == "return" &&
+                    inherited[7].returnsToMenu, inherited[7].flow ?? "(none)");
+
+            var binder = new VNMenuBindingFile { actId = "act1" };
+            binder.GetOrAdd(o[6].id).flow = "advance";
+            binder.GetOrAdd(o[0].id).flow = "advance";
+            var over = FirstMenu(VNMarkdownParser.Parse(MarkerSource, "act1", "memory:markers.md", binder));
+            s.Check("the binder overrules the rule", over.options[6].flow == "advance", over.options[6].flow ?? "(none)");
+            s.Check("but not the author's bracket", over.options[0].flow == "return", over.options[0].flow ?? "(none)");
+
+            // 8. an act written before any of this existed still answers, through the bool it stored.
+            s.Check("a stored act answers through the legacy bool",
+                    VNChoiceSemantics.FlowOrDefault(null, true) == "return" &&
+                    VNChoiceSemantics.FlowOrDefault(string.Empty, false) == "advance", "FlowOrDefault drifted");
+            s.Check("the corner mark follows the flow", VNChoiceSemantics.CornerOf("submenu", false) == "submenu" &&
+                    VNChoiceSemantics.CornerOf("advance", false) == string.Empty &&
+                    VNChoiceSemantics.CornerOf(string.Empty, true) == "return", "corner table");
+
+            // 9. the walk the whole feature exists for: a sub-list, an answer, and the way back.
+            var nested = VNMarkdownParser.Parse(SubmenuSource, "act1", "memory:nested.md");
+            var outer = FirstMenu(nested);
+            s.Check("the outer menu parsed with a sub-list", outer != null && outer.options.Count == 2 &&
+                    outer.options[0].flow == "submenu" && outer.options[0].returnsToMenu,
+                    outer == null ? "no menu" : Num(outer.options.Count));
+            if (outer == null || outer.options == null || outer.options.Count < 2) return s;
+
+            using (var h = new Headless(nested.Registry))
+            {
+                h.Runtime.StartAct();
+                s.Check("the scene stops on the outer list", h.Runtime.ChoicePending && h.Runtime.CurrentNode == outer,
+                        h.Runtime.CurrentNode == null ? "none" : h.Runtime.CurrentNode.id);
+
+                h.Runtime.Choose(0);
+                var guard = 0;
+                while (!h.Runtime.ChoicePending && !h.Runtime.AtEndOfAct && guard++ < 8) h.Runtime.Advance();
+                var inner = h.Runtime.CurrentNode;
+                s.Check("the sub-list opened", h.Runtime.ChoicePending && inner != null && !ReferenceEquals(inner, outer),
+                    inner == null ? "none" : inner.id);
+                if (inner == null || inner.options == null || inner.options.Count < 2) return s;
+                var backId = string.Empty;
+                for (var i = 0; i < inner.options.Count; i++)
+                    if (inner.options[i].backToParent) backId = inner.options[i].id;
+                s.Check("the sub-list carries exactly one way back",
+                        CountBack(inner) == 1 && backId.Length > 0, Num(CountBack(inner)));
+                // The tiles are drawn from the enabled list the engine hands the view, so that list is the only
+                // honest place to ask whether the way back is offered or greyed out.
+                s.Check("every option of the sub-list reaches the player live",
+                        ReferenceEquals(h.View.LastChoicesMenu, inner) &&
+                        h.View.LastChoicesEnabled.Count == inner.options.Count &&
+                        !h.View.LastChoicesEnabled.Contains(false),
+                        h.View.LastChoicesEnabled.Count + " flag(s) for " + Num(inner.options.Count) + " option(s)");
+
+                h.Runtime.Choose(0);
+                guard = 0;
+                while (!h.Runtime.ChoicePending && !h.Runtime.AtEndOfAct && guard++ < 8) h.Runtime.Advance();
+                s.Check("an inner question hands the inner list back",
+                        h.Runtime.ChoicePending && ReferenceEquals(h.Runtime.CurrentNode, inner),
+                        h.Runtime.CurrentNode == null ? "none" : h.Runtime.CurrentNode.id);
+
+                h.Runtime.Choose(1);
+                guard = 0;
+                while (!h.Runtime.ChoicePending && !h.Runtime.AtEndOfAct && guard++ < 8) h.Runtime.Advance();
+                s.Check("back closes the sub-list and lands on the outer one",
+                        h.Runtime.ChoicePending && ReferenceEquals(h.Runtime.CurrentNode, outer),
+                        h.Runtime.CurrentNode == null ? "none" : h.Runtime.CurrentNode.id);
+                s.Check("backing out spends the entry it was given, it does not stack another",
+                        h.Runtime.ResumeBranchId == null, "resume is " + (h.Runtime.ResumeBranchId ?? "(none)"));
+                s.Check("an answer is a decision, backing out is not",
+                        TookOption(h.Runtime, inner.options[0].id) && !TookOption(h.Runtime, backId),
+                        "the ledger counts the way back as a choice");
+                s.Check("and the answer the player read stayed in the journal",
+                        HasBacklogText(h.Runtime, SubmenuAnswer), "the answer never reached the backlog");
+            }
+            return s;
+        }
+
+        /// <summary>Options of one menu that only close it.</summary>
+        static int CountBack(VNNode menu)
+        {
+            var n = 0;
+            if (menu == null || menu.options == null) return 0;
+            for (var i = 0; i < menu.options.Count; i++)
+                if (menu.options[i] != null && menu.options[i].backToParent) n++;
+            return n;
+        }
+
+        /// <summary>True when the decision ledger carries this option id.</summary>
+        static bool TookOption(VNRuntime runtime, string optionId)
+        {
+            var choices = runtime != null && runtime.Flags != null ? runtime.Flags.Choices : null;
+            if (choices == null || string.IsNullOrEmpty(optionId)) return false;
+            for (var i = 0; i < choices.Count; i++)
+                if (choices[i] != null && choices[i].optionId == optionId) return true;
+            return false;
+        }
+
+        // ------------------------------------------------------------------ choice icons
+
+        /// <summary>Keys a player could never be shown: a flow without a mark, a language, an old guess.</summary>
+        static readonly string[] UndrawableKeys = { "advance", "question", "vopros", "flirt", "hint", "check", "arrow", "none" };
+
+        /// <summary>
+        /// The glyph pass of round 11.11. Every key the closed vocabulary names has to draw, has to draw
+        /// something that is neither an empty plate nor a filled one, and has to land in the tile without
+        /// covering the words. The art pass comes later; until it does, this is all a menu has to be read by.
+        /// </summary>
+        static Suite ChoiceIcons()
+        {
+            var s = new Suite("Choice icons (prototype glyphs)");
+
+            var keys = new List<string>();
+            for (var i = 0; i < VNChoiceSemantics.ToneBadges.Length; i++) keys.Add(VNChoiceSemantics.ToneBadges[i]);
+            for (var i = 0; i < VNChoiceSemantics.CornerMarks.Length; i++) keys.Add(VNChoiceSemantics.CornerMarks[i]);
+
+            // 1. the drawing table covers the vocabulary, and each key answers through its own door.
+            var missing = string.Empty;
+            var sprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            for (var i = 0; i < keys.Count; i++)
+            {
+                var k = keys[i];
+                if (!UiIcons.Draws(k)) { missing += k + " "; continue; }
+                var sp = VNChoiceSemantics.IsToneBadge(k) ? UiIcons.Tone(k) : UiIcons.Corner(k);
+                if (sp == null) { missing += k + "(null) "; continue; }
+                sprites[k] = sp;
+            }
+            s.Check("every badge and every mark the vocabulary names is drawn",
+                    missing.Length == 0 && sprites.Count == keys.Count,
+                    missing + Num(sprites.Count) + " of " + Num(keys.Count));
+
+            // 2. a routine that quietly draws nothing is worse than no icon: the slot reads as a promise kept.
+            var blank = string.Empty;
+            var oversized = string.Empty;
+            var wrongPlate = string.Empty;
+            foreach (var kv in sprites)
+            {
+                var t = kv.Value.texture;
+                if (t == null || t.width != UiIcons.PixelSize || t.height != UiIcons.PixelSize)
+                {
+                    wrongPlate += kv.Key + " ";
+                    continue;
+                }
+                var ink = InkPercent(kv.Value);
+                if (ink < 1) blank += kv.Key + " " + Num(ink) + "%, ";
+                else if (ink > 95) oversized += kv.Key + " " + Num(ink) + "%, ";
+            }
+            s.Check("every glyph is rasterised on the square drawing grid", wrongPlate.Length == 0,
+                    wrongPlate + Num(UiIcons.PixelSize) + " px");
+            s.Check("no glyph paints an empty plate", blank.Length == 0, blank);
+            s.Check("no glyph paints a filled plate", oversized.Length == 0, oversized);
+
+            // 3. one plate per key: a menu of ten rows must not build ten hearts.
+            s.Check("a key is rasterised once and shared after that",
+                    ReferenceEquals(UiIcons.Tone("heart"), UiIcons.Tone("heart")) &&
+                    ReferenceEquals(UiIcons.Corner("return"), UiIcons.Corner("return")), "two plates for one glyph");
+
+            // 4. the closed set is closed: an unknown key leaves the tile clean instead of promising wrongly.
+            var leak = string.Empty;
+            for (var i = 0; i < UndrawableKeys.Length; i++)
+            {
+                var k = UndrawableKeys[i];
+                if (UiIcons.Draws(k) || UiIcons.Tone(k) != null || UiIcons.Corner(k) != null) leak += k + " ";
+            }
+            s.Check("a key outside the vocabulary draws nothing", leak.Length == 0, leak);
+            s.Check("an empty key draws nothing", UiIcons.Tone(null) == null && UiIcons.Tone(string.Empty) == null &&
+                    UiIcons.Corner(null) == null && UiIcons.Corner(string.Empty) == null && !UiIcons.Draws(null) &&
+                    !UiIcons.Draws(string.Empty), "an empty key painted something");
+
+            // 5. an act imported before the flow keys existed still gets its mark, through the legacy bool.
+            s.Check("the legacy bool reaches the same corner",
+                    UiIcons.CornerOf(null, true) == UiIcons.Corner("return") &&
+                    UiIcons.CornerOf(string.Empty, false) == null &&
+                    UiIcons.CornerOf("submenu", false) == UiIcons.Corner("submenu"), "CornerOf drifted");
+
+            // 6. the live tile: what the option says and what the row draws must be one and the same object.
+            var menu = FirstMenu(VNMarkdownParser.Parse(MarkerSource, "act1", "memory:icons.md"));
+            if (menu == null || menu.options == null || menu.options.Count < 8)
+            {
+                s.Check("the bracketed menu parsed", false, menu == null ? "no menu" : "too few options");
+                return s;
+            }
+
+            var canvasGo = new GameObject("selftest_icons", typeof(RectTransform), typeof(Canvas));
+            ChoiceScreen screen = null;
+            try
+            {
+                var canvas = canvasGo.GetComponent<RectTransform>();
+                canvas.sizeDelta = new Vector2(1920f, 1080f);
+                screen = ChoiceScreen.Mount(canvas);
+                screen.Show(menu, null, null);
+
+                var tones = ImagesNamed(screen.transform, "Tone");
+                var corners = ImagesNamed(screen.transform, "Corner");
+                var captions = RectsNamed(screen.transform, "Label");
+                s.Check("the list built one glyph pair per option",
+                        screen.IsOpen && screen.Count == menu.options.Count && tones.Count == screen.Count &&
+                        corners.Count == screen.Count && captions.Count == screen.Count,
+                        Num(tones.Count) + " + " + Num(corners.Count) + " for " + Num(screen.Count) + " rows");
+                if (tones.Count != screen.Count || corners.Count != screen.Count || captions.Count != screen.Count)
+                    return s;
+
+                var wrongTile = string.Empty;
+                for (var i = 0; i < screen.Count && i < menu.options.Count; i++)
+                {
+                    var o = menu.options[i];
+                    var wantTone = UiIcons.Tone(o.badge);
+                    var wantCorner = UiIcons.CornerOf(o.flow, o.returnsToMenu);
+                    if (tones[i].sprite != wantTone || tones[i].enabled != (wantTone != null))
+                        wrongTile += o.id + " tone ";
+                    if (corners[i].sprite != wantCorner || corners[i].enabled != (wantCorner != null))
+                        wrongTile += o.id + " corner ";
+                }
+                s.Check("every tile draws what its own option says", wrongTile.Length == 0, wrongTile);
+
+                s.Check("a question offers the list again", corners[0].sprite == UiIcons.Corner("return") &&
+                        corners[0].enabled, corners[0].sprite == null ? "(none)" : corners[0].sprite.name);
+                s.Check("a step forward carries no mark and shows no slot",
+                        corners[2].sprite == null && !corners[2].enabled, corners[2].sprite == null ? "clean" : corners[2].sprite.name);
+                s.Check("the way back looks like the way back",
+                        corners[5].sprite == UiIcons.Corner("back") && corners[5].enabled,
+                        corners[5].sprite == null ? "(none)" : corners[5].sprite.name);
+
+                // 7. the glyphs may not sit on the words the player is reading.
+                var cell = tones[0].rectTransform.parent as RectTransform;
+                var cellR = LocalRect(cell, cell);
+                var toneR = LocalRect(tones[0].rectTransform, cell);
+                var cornerR = LocalRect(corners[0].rectTransform, cell);
+                var labelR = LocalRect(captions[0], cell);
+                s.Check("the row is wide enough for the layout to mean anything", cellR.width > 600f,
+                        Num((int)cellR.width) + " px");
+                s.Check("the badge sits left of the caption, not on it", toneR.xMax <= labelR.xMin + 0.6f,
+                        Num((int)toneR.xMax) + " against " + Num((int)labelR.xMin));
+                s.Check("the mark sits right of the caption", labelR.xMax <= cornerR.xMin + 0.6f,
+                        Num((int)labelR.xMax) + " against " + Num((int)cornerR.xMin));
+                s.Check("the caption keeps most of the row", labelR.width > 0.5f * cellR.width, Num((int)labelR.width));
+                s.Check("both glyphs live inside the row",
+                        toneR.xMin >= cellR.xMin - 0.5f && cornerR.xMax <= cellR.xMax + 0.5f,
+                        Num((int)toneR.xMin) + " .. " + Num((int)cornerR.xMax));
+            }
+            catch (Exception e)
+            {
+                s.Check("the mounted list survived", false, e.GetType().Name + ": " + e.Message);
+            }
+            finally
+            {
+                if (screen != null) UnityEngine.Object.DestroyImmediate(screen.gameObject);
+                UnityEngine.Object.DestroyImmediate(canvasGo);
+            }
+            return s;
+        }
+
+        /// <summary>
+        /// Task 99. The editor's screenshot showed a menu of eight answers painted straight through the HUD strip
+        /// and off the top of the screen. The cause was arithmetic, not taste: the list grew upward from a fixed
+        /// floor of 506 and had no ceiling at all, while eight comfortable rows need 596 px and the reference
+        /// screen leaves 426 above that floor. Three things changed - the reading box lends its spare height while
+        /// a question is up, the band is now bounded by the HUD strip and scrolls when the rows no longer fit, and
+        /// the focused row is dragged back into sight. This suite pins all three, because none of them is visible
+        /// to a check that only counts nodes.
+        /// </summary>
+        static Suite ChoiceLayout()
+        {
+            var s = new Suite("Choice layout");
+
+            // 1. the arithmetic first, with no canvas in the way. On the reference screen the band runs from the
+            //    shrunken box (262) to just under the HUD strip (1080 - 156), which is 662 px of room.
+            var floor = DialogueScreen.PanelBottom + DialogueScreen.ModalPanelMinHeight + DialogueScreen.HintGap +
+                        DialogueScreen.ChoicesHintHeight + DialogueScreen.ChoicesHintGap;
+            var room = UiStyle.ReferenceHeight - ChoiceScreen.HudReserved - floor;
+            s.Check("a bounded band is what the reference screen actually has",
+                    floor == 262f && Mathf.Abs(room - 662f) <= 1f,
+                    Num(floor) + " .. " + Num(UiStyle.ReferenceHeight - ChoiceScreen.HudReserved) +
+                    " = " + Num((int)room));
+
+            var eight = ChoiceScreen.RowFit(8, room);
+            s.Check("eight answers keep the comfortable row and stay inside the band",
+                    Mathf.Abs(eight.x - UiStyle.ButtonHeight) < 0.5f && 8f * eight.x + 7f * eight.y <= room + 0.5f,
+                    Num(eight.x) + " px, " + Num((int)(8f * eight.x + 7f * eight.y)) + " of " + Num((int)room));
+            // The widest menu Act I really has. At the old floor of 506 ten rows needed 746 px in 426.
+            var ten = ChoiceScreen.RowFit(10, room);
+            s.Check("ten answers fit once the box has lent its height",
+                    ten.x >= UIBuilder.MinTouchSize - 0.01f && ten.x < UiStyle.ButtonHeight &&
+                    10f * ten.x + 9f * ten.y <= room + 0.5f,
+                    Num(ten.x) + " px, " + Num((int)(10f * ten.x + 9f * ten.y)) + " of " + Num((int)room));
+            var many = ChoiceScreen.RowFit(30, room);
+            s.Check("a row never goes under the touch floor - such a list scrolls instead",
+                    Mathf.Abs(many.x - UIBuilder.MinTouchSize) < 0.01f && 30f * many.x + 29f * many.y > room,
+                    Num(many.x) + " px needs " + Num((int)(30f * many.x + 29f * many.y)));
+
+            // 2. the live stack: the box gives, the list takes, and every row lands between the two edges.
+            //    A self-test canvas has no Game view to agree with, so the scaler is pinned to match one - "fit the
+            //    height" - which makes the canvas exactly 1080 units tall whatever window the editor happens to have.
+            var canvasGo = new GameObject("selftest_choice_layout", typeof(RectTransform), typeof(Canvas));
+            ChoiceScreen screen = null;
+            DialogueScreen dialogue = null;
+            GameObject borrowedCanvas = null;
+            try
+            {
+                var canvas = canvasGo.GetComponent<RectTransform>();
+                canvas.sizeDelta = new Vector2(1920f, 1080f);
+                var scaler = canvasGo.AddComponent<UnityEngine.UI.CanvasScaler>();
+                scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(UiStyle.ReferenceWidth, UiStyle.ReferenceHeight);
+                scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                scaler.matchWidthOrHeight = 1f;
+
+                // Mounting the HUD asks UIBuilder for its canvas; only a canvas this suite brought into the world
+                // is taken back out of it again.
+                var canvasBefore = GameObject.Find(UIBuilder.CanvasName);
+                dialogue = DialogueScreen.Mount(canvas);
+                screen = ChoiceScreen.Mount(canvas);
+                if (canvasBefore == null) borrowedCanvas = GameObject.Find(UIBuilder.CanvasName);
+
+                var hookCalls = new List<string>();
+                screen.ModalHook = on =>
+                {
+                    hookCalls.Add(on ? "open" : "close");
+                    if (dialogue != null) dialogue.SetChoiceMode(on);
+                };
+                // Bound exactly the way GameBootstrap binds them: the hook lets the box shrink, and the box hands
+                // its new top edge back to the list through Dialogue.Choices.
+                dialogue.Choices = screen;
+                screen.SetChooser(index => { });
+
+                var line = new VNNode
+                {
+                    id = "act1.menu.layout", kind = VNNodeKind.Menu, speaker = "IRENA",
+                    role = VNSpeakerRole.Character, text = "Что делаете Вы?",
+                    menuPrompt = "Что делаете Вы?"
+                };
+                line.options = MenuOptions(10);
+                dialogue.Render(new VNRenderContext
+                {
+                    node = line, text = line.text, role = line.role, mode = VNRunMode.Manual
+                });
+                var wholePanel = PanelHeightOf(dialogue);
+                screen.Show(line, null, null);
+                var lentPanel = PanelHeightOf(dialogue);
+
+                s.Check("the same seam the bootstrap binds is the one the screens use",
+                        hookCalls.Count == 1 && hookCalls[0] == "open", string.Join(",", hookCalls.ToArray()));
+                s.Check("a question makes the reading box give up its spare height",
+                        wholePanel == DialogueScreen.PanelHeight && lentPanel < wholePanel &&
+                        Mathf.Abs(lentPanel - DialogueScreen.ModalPanelMinHeight) <= 1f,
+                        Num(wholePanel) + " -> " + Num(lentPanel));
+                s.Check("the list starts where the box leaves off",
+                        Mathf.Abs(screen.BandBottom - dialogue.ChoiceListBottom) <= 1f &&
+                        screen.BandBottom < ChoiceScreen.ListBottom,
+                        Num(screen.BandBottom) + " against " + Num(dialogue.ChoiceListBottom));
+                s.Check("the band stops under the HUD strip, whatever the window",
+                        Mathf.Abs(screen.BandTop - (UiStyle.ReferenceHeight - ChoiceScreen.HudReserved)) <= 1f,
+                        Num(screen.BandTop));
+
+                var content = screen.Content;
+                var outside = string.Empty;
+                var thin = string.Empty;
+                var rootRt = screen.transform as RectTransform;
+                if (content == null || content.childCount != 10)
+                {
+                    s.Check("ten rows built", false, content == null ? "no content" : Num(content.childCount));
+                    return s;
+                }
+                for (var i = 0; i < content.childCount; i++)
+                {
+                    var row = content.GetChild(i) as RectTransform;
+                    if (row == null || !row.gameObject.activeSelf) { outside += "row" + i + " missing "; continue; }
+                    var r = LocalRect(row, rootRt);
+                    // Root space has its origin in the middle of the canvas; the band's edges are measured from
+                    // its bottom edge, so half the canvas height is the offset between the two.
+                    var lo = screen.BandBottom - rootRt.rect.height * 0.5f;
+                    var hi = screen.BandTop - rootRt.rect.height * 0.5f;
+                    if (r.yMin < lo - 1f || r.yMax > hi + 1f) outside += "row" + (i + 1) + " ";
+                    if (r.height < UIBuilder.MinTouchSize - 0.5f) thin += "row" + (i + 1) + " ";
+                }
+                s.Check("every one of the ten rows lies inside the band", outside.Length == 0, outside);
+                s.Check("no row is thinner than a finger", thin.Length == 0, thin);
+
+                // 3. the box takes its height back the moment an answer is taken.
+                screen.Hide();
+                var backPanel = PanelHeightOf(dialogue);
+                s.Check("closing hands the height back and fires the hook once more",
+                        hookCalls.Count == 2 && hookCalls[1] == "close" &&
+                        Mathf.Abs(backPanel - DialogueScreen.PanelHeight) <= 1f,
+                        Num(backPanel) + ", " + string.Join(",", hookCalls.ToArray()));
+
+                // 4. past the capacity the list scrolls instead of climbing out of the screen, and the focus is
+                //    dragged back into sight - otherwise the arrow keys choose a row nobody can see.
+                var longMenu = new VNNode
+                {
+                    id = "act1.menu.long", kind = VNNodeKind.Menu, text = "Что делаете Вы?",
+                    menuPrompt = "Что делаете Вы?"
+                };
+                longMenu.options = MenuOptions(30);
+                screen.Show(longMenu, null, null);
+                var view = screen.Scroll != null ? screen.Scroll.viewport : null;
+                var tall = screen.Content != null && view != null &&
+                           screen.Content.rect.height > view.rect.height + 1f;
+                s.Check("thirty rows overflow the band instead of the screen", tall,
+                        screen.Content == null || view == null
+                            ? "no scroll list"
+                            : Num(screen.Content.rect.height) + " in " + Num(view.rect.height));
+                if (tall)
+                {
+                    screen.SetFocus(29);
+                    var lastRow = screen.Content.GetChild(29) as RectTransform;
+                    var inView = LocalRect(lastRow, view);
+                    s.Check("the focused last row is dragged into sight",
+                            lastRow != null && inView.yMin >= view.rect.yMin - 1f &&
+                            inView.yMax <= view.rect.yMax + 1f,
+                            Num(inView.yMin) + " .. " + Num(inView.yMax) + " in " +
+                            Num(view.rect.yMin) + " .. " + Num(view.rect.yMax));
+                    s.Check("the list really moved: the first row is now out of sight above",
+                            LocalRect(screen.Content.GetChild(0) as RectTransform, view).yMin > view.rect.yMax - 1f,
+                            Num(LocalRect(screen.Content.GetChild(0) as RectTransform, view).yMin));
+                }
+                screen.Hide();
+            }
+            catch (Exception e)
+            {
+                s.Check("the bounded list survived", false, e.GetType().Name + ": " + e.Message);
+            }
+            finally
+            {
+                if (screen != null) UnityEngine.Object.DestroyImmediate(screen.gameObject);
+                if (dialogue != null) UnityEngine.Object.DestroyImmediate(dialogue.gameObject);
+                if (borrowedCanvas != null) UnityEngine.Object.DestroyImmediate(borrowedCanvas);
+                UnityEngine.Object.DestroyImmediate(canvasGo);
+            }
+            return s;
+        }
+
+        /// <summary>Height of the reading box as it is anchored right now, in canvas units.</summary>
+        static float PanelHeightOf(DialogueScreen screen)
+        {
+            if (screen == null) return -1f;
+            var found = screen.transform.Find("DialoguePanel");
+            var rt = found as RectTransform;
+            return rt == null ? -1f : rt.rect.height;
+        }
+
+        /// <summary>A menu of <paramref name="count"/> ordinary options - the shape the list has to lay out.</summary>
+        static List<VNMenuOption> MenuOptions(int count)
+        {
+            var options = new List<VNMenuOption>();
+            for (var i = 0; i < count; i++)
+                options.Add(new VNMenuOption
+                {
+                    id = "opt" + (i + 1),
+                    label = "Вариант " + (i + 1) + ": достаточно длинная строка, чтобы проверка высоты строки была честной.",
+                    targetBranchId = "b" + (i + 1),
+                    resolved = true,
+                    flow = "return",
+                    badge = "speech"
+                });
+            return options;
+        }
+
+        /// <summary>How much of its plate a glyph paints, in percent. Zero means the routine drew nothing.</summary>
+        static int InkPercent(Sprite sprite)
+        {
+            var tex = sprite != null ? sprite.texture : null;
+            if (tex == null) return -1;
+            var px = tex.GetPixels32();
+            var ink = 0;
+            for (var i = 0; i < px.Length; i++) if (px[i].a > 8) ink++;
+            return (int)Math.Round(100.0 * ink / px.Length);
+        }
+
+        /// <summary>Glyph slots in creation order - the tiles are built lazily, so the count is a fact to check.</summary>
+        static List<Image> ImagesNamed(Component root, string name)
+        {
+            var list = new List<Image>();
+            var all = root.GetComponentsInChildren<Image>(true);
+            for (var i = 0; i < all.Length; i++)
+                if (all[i] != null && all[i].name == name) list.Add(all[i]);
+            return list;
+        }
+
+        /// <summary>The same for any child rect, captions included.</summary>
+        static List<RectTransform> RectsNamed(Component root, string name)
+        {
+            var list = new List<RectTransform>();
+            var all = root.GetComponentsInChildren<RectTransform>(true);
+            for (var i = 0; i < all.Length; i++)
+                if (all[i] != null && all[i].name == name) list.Add(all[i]);
+            return list;
+        }
+
+        /// <summary>Bounding box of one rect measured in another rect's local space.</summary>
+        static Rect LocalRect(RectTransform self, RectTransform space)
+        {
+            if (self == null || space == null) return new Rect(0f, 0f, -1f, -1f);
+            var corners = new Vector3[4];
+            self.GetWorldCorners(corners);
+            var min = new Vector2(float.MaxValue, float.MaxValue);
+            var max = new Vector2(float.MinValue, float.MinValue);
+            for (var i = 0; i < 4; i++)
+            {
+                var p = space.InverseTransformPoint(corners[i]);
+                min = Vector2.Min(min, new Vector2(p.x, p.y));
+                max = Vector2.Max(max, new Vector2(p.x, p.y));
+            }
+            return new Rect(min.x, min.y, max.x - min.x, max.y - min.y);
+        }
+
+        const string MarkerSource =
+            "## Сцена со скобками\n" +
+            "\n" +
+            "**Что делаете Вы:**\n" +
+            "\n" +
+            "- Что вы мне ввели? (вопрос)\n" +
+            "- Забрать сканер. (Опционально)\n" +
+            "- Идти в восточный сектор. (продолжить)\n" +
+            "- Это что-то тебе говорит? (продолжить)\n" +
+            "- Спросить ещё раз (подождать)\n" +
+            "- Назад (назад)\n" +
+            "- Про срок?\n" +
+            "- Промолчать\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Что вы мне ввели\n" +
+            "\n" +
+            "Ирена: \"Седативное.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Забрать сканер\n" +
+            "\n" +
+            "Ирена: \"Сканер у тебя.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Идти в восточный сектор\n" +
+            "\n" +
+            "Ирена: \"Восточный сектор.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Это что-то тебе говорит\n" +
+            "\n" +
+            "Ирена: \"Нет.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Спросить ещё раз\n" +
+            "\n" +
+            "Ирена: \"Я уже ответила.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Про срок\n" +
+            "\n" +
+            "Ирена: \"Четыре часа.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Промолчать\n" +
+            "\n" +
+            "Ирена: \"Ты промолчал.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Эпилог\n" +
+            "\n" +
+            "Свет гаснет. Ни одна опция не ведёт сюда - это следующий бит сцены.\n";
+
+        const string SubmenuAnswer = "Четыре часа";
+
+        const string SubmenuSource =
+            "## Сцена с подменю\n" +
+            "\n" +
+            "**Что делаете Вы:**\n" +
+            "\n" +
+            "- Спросить про рывок (подменю)\n" +
+            "- Промолчать (продолжить)\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Спросить про рывок\n" +
+            "\n" +
+            "**Что делаете Вы:**\n" +
+            "\n" +
+            "- Про срок (вопрос)\n" +
+            "- Назад (назад)\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Про срок\n" +
+            "\n" +
+            "Ирена: \"" + SubmenuAnswer + ", не больше.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Промолчать\n" +
+            "\n" +
+            "Ирена: \"Ты промолчал.\"\n" +
+            "\n" +
+            "---\n" +
+            "\n" +
+            "### Эпилог\n" +
+            "\n" +
+            "Свет гаснет. Ни одна опция не ведёт сюда - это следующий бит сцены.\n";
 
         const string EpilogueLine = "Свет гаснет";
 
@@ -3240,6 +3928,9 @@ namespace Rezonance.VN.Tools
             public int ChoicesShown;
             public int LineTextUpdates;
             public string LastLineText;
+            /// <summary>Menu and per-option availability of the last ShowChoices: what the tiles would really draw.</summary>
+            public VNNode LastChoicesMenu;
+            public readonly List<bool> LastChoicesEnabled = new List<bool>();
 
             public void Render(VNRenderContext context) { Renders++; }
 
@@ -3249,7 +3940,13 @@ namespace Rezonance.VN.Tools
                 LastLineText = text;
             }
 
-            public void ShowChoices(VNNode menuNode, IReadOnlyList<string> localizedLabels, IReadOnlyList<bool> enabledFlags) { ChoicesShown++; }
+            public void ShowChoices(VNNode menuNode, IReadOnlyList<string> localizedLabels, IReadOnlyList<bool> enabledFlags)
+            {
+                ChoicesShown++;
+                LastChoicesMenu = menuNode;
+                LastChoicesEnabled.Clear();
+                if (enabledFlags != null) LastChoicesEnabled.AddRange(enabledFlags);
+            }
 
             public void HideChoices() { }
 

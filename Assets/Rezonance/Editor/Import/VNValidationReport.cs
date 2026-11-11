@@ -89,8 +89,12 @@ namespace Rezonance.VN.Import
             Line(sb, "| implicit scene-intro branches | " + Num(res.SceneIntroBranches) + " | - |");
             Line(sb, "| fuzzy matched options | " + Num(res.FuzzyMatchedOptions) + " | - |");
             Line(sb, "| manually bound options | " + Num(res.ManualMatchedOptions) + " | - |");
-            Line(sb, "| options authored as questions | " + Num(res.QuestionOptions) + " | - |");
-            Line(sb, "| question-shaped options awaiting a tick | " + Num(res.QuestionGuesses.Count) + " | - |");
+            Line(sb, "| options that hand the menu back | " + Num(res.QuestionOptions) + " | - |");
+            Line(sb, "| ... decided by the author's bracket | " + Num(res.MarkedOptions) + " | - |");
+            Line(sb, "| ... inherited from a Menu Binder tick | " + Num(res.InheritedOptions) + " | - |");
+            Line(sb, "| ... guessed by the question rule | " + Num(res.RuleReturned.Count) + " | - |");
+            Line(sb, "| options that only close the list | " + Num(res.BackOptions) + " | - |");
+            Line(sb, "| brackets outside the marker vocabulary | " + Num(res.UnknownMarkerWords.Count) + " | - |");
             Line(sb, string.Empty);
             Line(sb, "> ARCHITECTURE.md section 1 quotes 77 conditional markers while V9 has " + Num(conditionals) +
                       "; the source wins, the document line is stale.");
@@ -108,10 +112,11 @@ namespace Rezonance.VN.Import
             WriteEmptyText(sb, res);
             WriteUnresolved(sb, res);
             WriteResume(sb, res);
-            WriteIssues(sb, "## 7. Other parser findings", res, new HashSet<string>(StringComparer.Ordinal)
+            WriteChoices(sb, res);
+            WriteIssues(sb, "## 8. Other parser findings", res, new HashSet<string>(StringComparer.Ordinal)
             {
                 "DUP_ID", "EMPTY_TEXT", "MENU_UNRESOLVED", "RESUME_FALLBACK", "RESUME_NONE", "MENU_BINDING_STALE",
-                "MENU_BINDING_AMBIGUOUS"
+                "MENU_BINDING_AMBIGUOUS", "CHOICE_MARKER_UNKNOWN"
             });
             WriteSpeakers(sb, run);
             WriteConditionals(sb, run);
@@ -200,24 +205,66 @@ namespace Rezonance.VN.Import
                 Line(sb, "- the rule worked for every menu: no fallbacks");
             for (var i = 0; i < fallback.Count; i++) Line(sb, "- fallback (L" + Num(fallback[i].Line) + ") " + fallback[i].Text);
             for (var i = 0; i < none.Count; i++) Line(sb, "- no resume at all (L" + Num(none[i].Line) + ") " + none[i].Text);
-
-            // The rule above assumes every option is a step. An option that only asks something should hand the
-            // same menu back, and the act text does not say which is which - the flag is authored per option in
-            // Rezonance/Menu Binder, and this block says how many the author still has to look at.
             Line(sb, string.Empty);
-            Line(sb, "- options authored as questions (answer returns to the menu): " + Num(res.QuestionOptions));
-            Line(sb, "- labels that read as a question and are not authored yet: " + Num(res.QuestionGuesses.Count));
-            for (var i = 0; i < res.QuestionGuesses.Count && i < 60; i++)
+        }
+
+        /// <summary>
+        /// Who decided what each option does. The order is the law - the author's bracket, then a Menu Binder tick
+        /// recorded before brackets existed, then the question rule, then silence - and the Editor reads this list
+        /// to catch every place where the machine spoke for him.
+        /// </summary>
+        static void WriteChoices(StringBuilder sb, VNParseResult res)
+        {
+            Line(sb, "## 7. What decides a choice");
+            Line(sb, string.Empty);
+            Line(sb, "- options that hand the same menu back: " + Num(res.QuestionOptions));
+            Line(sb, "-   of them marked by the author in brackets: " + Num(res.MarkedOptions));
+            Line(sb, "-   decided by an earlier Menu Binder tick: " + Num(res.InheritedOptions));
+            Line(sb, "-   guessed by the question rule: " + Num(res.RuleReturned.Count));
+            Line(sb, "- options that only close this list (the author wrote the back marker): " + Num(res.BackOptions));
+            Line(sb, string.Empty);
+            if (res.RuleReturned.Count > 0)
             {
-                var id = res.QuestionGuesses[i];
+                Line(sb, "### Options the question rule turned into a question");
+                Line(sb, string.Empty);
+                Line(sb, "> A label ending in \"?\" (or opening with \"ask/clarify\") now hands the menu back after the");
+                Line(sb, "> answer instead of spending the scene's next beat. Where that is wrong, put the continue");
+                Line(sb, "> marker on the line in the source and reimport - the bracket always wins.");
+                Line(sb, string.Empty);
+                WriteOptionList(sb, res, res.RuleReturned);
+            }
+            if (res.QuestionButAdvance.Count > 0)
+            {
+                Line(sb, string.Empty);
+                Line(sb, "### Question wording the author marked as a step (the bracket overrode the rule)");
+                WriteOptionList(sb, res, res.QuestionButAdvance);
+            }
+            var unknown = Collect(res, "CHOICE_MARKER_UNKNOWN");
+            if (unknown.Count > 0)
+            {
+                Line(sb, string.Empty);
+                Line(sb, "### Brackets outside the vocabulary");
+                Line(sb, string.Empty);
+                for (var i = 0; i < unknown.Count; i++)
+                    Line(sb, "- L" + Num(unknown[i].Line) + " " + unknown[i].Text);
+                Line(sb, "> The words stay on the option and the flow was decided without them.");
+            }
+            Line(sb, string.Empty);
+        }
+
+        static void WriteOptionList(StringBuilder sb, VNParseResult res, List<string> ids)
+        {
+            var cap = Math.Min(ids.Count, 80);
+            for (var i = 0; i < cap; i++)
+            {
+                var id = ids[i];
                 int line;
                 res.OptionLines.TryGetValue(id, out line);
-                Line(sb, "  - L" + Num(line) + " " + id);
+                string text;
+                if (!res.OptionTexts.TryGetValue(id, out text)) text = id;
+                Line(sb, "- L" + Num(line) + " " + text);
             }
-            if (res.QuestionGuesses.Count > 60) Line(sb, "  - (+ " + Num(res.QuestionGuesses.Count - 60) + " more)");
-            Line(sb, "> Reading is a heuristic on the wording (\"ask\", \"clarify\", a trailing \"?\"); nothing about the");
-            Line(sb, "> flow changes until the option is ticked in the Menu Binder and the act is reimported.");
-            Line(sb, string.Empty);
+            if (ids.Count > cap) Line(sb, "- (+ " + Num(ids.Count - cap) + " more)");
         }
 
         struct Row
@@ -260,7 +307,7 @@ namespace Rezonance.VN.Import
         {
             var res = run.Parse;
             var map = run.SpeakerSeed;
-            Line(sb, "## 8. Speaker map coverage");
+            Line(sb, "## 9. Speaker map coverage");
             Line(sb, string.Empty);
             Line(sb, "- labels found in the script: " + Num(res.SpeakerOrder.Count));
             if (map != null)
@@ -298,7 +345,7 @@ namespace Rezonance.VN.Import
         {
             var res = run.Parse;
             var apply = run.ConditionApply;
-            Line(sb, "## 9. Conditional bindings");
+            Line(sb, "## 10. Conditional bindings");
             Line(sb, string.Empty);
             Line(sb, "- markers: " + Num(res.AllNodes.Count == 0 ? 0 : CountKind(res, VNNodeKind.Conditional)));
             if (apply != null)
@@ -325,7 +372,7 @@ namespace Rezonance.VN.Import
         static void WriteMenuBindings(StringBuilder sb, VNImportRun run)
         {
             var audit = run.MenuAudit;
-            Line(sb, "## 10. Menu option bindings");
+            Line(sb, "## 11. Menu option bindings");
             Line(sb, string.Empty);
             Line(sb, "- authored file: `" + run.Settings.MenuBindingsPath + "` (Rezonance/Menu Binder edits it, the importer applies it)");
             if (audit == null)
@@ -360,7 +407,7 @@ namespace Rezonance.VN.Import
 
         static void WriteTools(StringBuilder sb, VNImportRun run)
         {
-            Line(sb, "## 11. Asset tools");
+            Line(sb, "## 12. Asset tools");
             Line(sb, string.Empty);
             if (run.OverlaySeed != null)
             {
@@ -377,7 +424,7 @@ namespace Rezonance.VN.Import
 
         static void WriteTodos(StringBuilder sb, VNImportRun run)
         {
-            Line(sb, "## 12. TODO(contract) and assumptions");
+            Line(sb, "## 13. TODO(contract) and assumptions");
             Line(sb, string.Empty);
             if (run.ContractTodos.Count == 0) Line(sb, "- none");
             for (var i = 0; i < run.ContractTodos.Count; i++) Line(sb, "- " + run.ContractTodos[i]);

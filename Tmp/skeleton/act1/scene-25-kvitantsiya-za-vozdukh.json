@@ -2240,12 +2240,16 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o1",
        "label": "Предложить помощь.",
-       "branch": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch"
+       "branch": "act1.kvitantsiya-za-vozdukh.predlozhit-pomosch",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.ochered-za-supom.m001-o2",
        "label": "Отказаться.",
-       "branch": "act1.kvitantsiya-za-vozdukh.otkazatsya"
+       "branch": "act1.kvitantsiya-za-vozdukh.otkazatsya",
+       "flow": "advance",
+       "badge": "halt"
       }
      ]
     }
@@ -3090,17 +3094,23 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o1",
        "label": "Дать жетон.",
-       "branch": "act1.kvitantsiya-za-vozdukh.dat-zheton"
+       "branch": "act1.kvitantsiya-za-vozdukh.dat-zheton",
+       "flow": "advance",
+       "badge": "coin"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o2",
        "label": "Соврать, что не можешь помочь.",
-       "branch": "act1.kvitantsiya-za-vozdukh.sovrat-chto-ne-mozhesh-pomoch"
+       "branch": "act1.kvitantsiya-za-vozdukh.sovrat-chto-ne-mozhesh-pomoch",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.zhenschina-bez-aktivnogo-implanta.m001-o3",
        "label": "Пройти, не останавливаясь.",
-       "branch": "act1.kvitantsiya-za-vozdukh.proyti-ne-ostanavlivayas"
+       "branch": "act1.kvitantsiya-za-vozdukh.proyti-ne-ostanavlivayas",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -4379,52 +4389,81 @@
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o1",
        "label": "Кто ты?",
-       "branch": "act1.kvitantsiya-za-vozdukh.kto-ty"
+       "branch": "act1.kvitantsiya-za-vozdukh.kto-ty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o2",
        "label": "Почему ты приняла нас за отказников?",
-       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-prinyala-za-otkaznikov"
+       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-prinyala-za-otkaznikov",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o3",
        "label": "Что здесь называют нестабильными?",
-       "branch": "act1.kvitantsiya-za-vozdukh.nestabilnye"
+       "branch": "act1.kvitantsiya-za-vozdukh.nestabilnye",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o4",
        "label": "Кто такие серые?",
-       "branch": "act1.kvitantsiya-za-vozdukh.serye"
+       "branch": "act1.kvitantsiya-za-vozdukh.serye",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o5",
        "label": "Ты знаешь, что такое ферма?",
-       "branch": "act1.kvitantsiya-za-vozdukh.ferma"
+       "branch": "act1.kvitantsiya-za-vozdukh.ferma",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o6",
        "label": "Ты можешь скрыть наши сигналы?",
-       "branch": "act1.kvitantsiya-za-vozdukh.mozhet-li-skryt-signaly"
+       "branch": "act1.kvitantsiya-za-vozdukh.mozhet-li-skryt-signaly",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o7",
        "label": "Ты знаешь мастерские, где чинят приёмники и утюги?",
-       "branch": "act1.kvitantsiya-za-vozdukh.masterskie-gde-chinyat-priemniki-i-utyugi"
+       "branch": "act1.kvitantsiya-za-vozdukh.masterskie-gde-chinyat-priemniki-i-utyugi",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o8",
        "label": "Кто здесь работает со старыми форматами записей?",
-       "branch": "act1.kvitantsiya-za-vozdukh.kto-rabotaet-so-starymi-formatami"
+       "branch": "act1.kvitantsiya-za-vozdukh.kto-rabotaet-so-starymi-formatami",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o9",
        "label": "Почему ты нам помогаешь?",
-       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-ty-nam-pomogaesh"
+       "branch": "act1.kvitantsiya-za-vozdukh.pochemu-ty-nam-pomogaesh",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001-o10",
        "label": "Закончить разговор и идти к Аннексу 14.",
-       "branch": "act1.kvitantsiya-za-vozdukh.zakonchit-razgovor-i-idti-k-anneksu-14"
+       "branch": "act1.kvitantsiya-za-vozdukh.zakonchit-razgovor-i-idti-k-anneksu-14",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

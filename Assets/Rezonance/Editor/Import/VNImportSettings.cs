@@ -130,6 +130,13 @@ namespace Rezonance.VN.Import
         /// </summary>
         public bool unboundConditionalsDefaultTrue = true;
 
+        /// <summary>
+        /// The Editor's standing rule: an option that asks something hands the same menu back after the answer,
+        /// so reading a reply is not spending the scene's next beat. An author bracket or a Menu Binder tick
+        /// always outranks it, and switching this off only removes the guesses - it never moves a marked option.
+        /// </summary>
+        public bool questionsReturnToMenu = true;
+
         /// <summary>Prefix of backdrop asset keys.</summary>
         public string backdropPrefix = "bg_";
 

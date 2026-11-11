@@ -953,32 +953,48 @@
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o1",
        "label": "Что такое \"Гармония\"?",
-       "branch": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya"
+       "branch": "act1.ne-baza-a-zadacha.chto-takoe-garmoniya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o2",
        "label": "Почему узел не отключён?",
-       "branch": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen"
+       "branch": "act1.ne-baza-a-zadacha.pochemu-uzel-ne-otklyuchen",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o3",
        "label": "Кто-то уже скрывает людей?",
-       "branch": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey"
+       "branch": "act1.ne-baza-a-zadacha.kto-to-uzhe-skryvaet-lyudey",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o4",
        "label": "Можно просто уехать из города?",
-       "branch": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda"
+       "branch": "act1.ne-baza-a-zadacha.mozhno-prosto-uekhat-iz-goroda",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o5",
        "label": "Где именно узел? Мне надо знать, что за ним.",
-       "branch": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim"
+       "branch": "act1.ne-baza-a-zadacha.gde-imenno-uzel-mne-nado-znat-chto-za-nim",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.ne-baza-a-zadacha.voprosy-pered-vyborom.m001-o6",
        "label": "Идти к узлу.",
-       "branch": "act1.ne-baza-a-zadacha.idti-k-uzlu"
+       "branch": "act1.ne-baza-a-zadacha.idti-k-uzlu",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

@@ -216,6 +216,10 @@ namespace Rezonance.VN.Bootstrap
                 Runtime.TargetText = Dialogue.TypingTarget;
             }
             if (Choices != null) Choices.SetChooser(index => TryCatch("choose", () => Runtime.Choose(index)));
+            // The two screens share one vertical space and neither knows the other's size, so the list asks the
+            // reading box for its spare height through this seam. Eight answers used to grow straight through the
+            // HUD and off the top of the screen because the only room the box left was 426 px.
+            if (Choices != null) Choices.ModalHook = on => { if (Dialogue != null) Dialogue.SetChoiceMode(on); };
 
             MainMenu = MainMenuScreen.Mount();
             if (MainMenu != null)

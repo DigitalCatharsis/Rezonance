@@ -922,17 +922,24 @@
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o1",
        "label": "Спросить, что именно она знала о ручных правках.",
-       "branch": "act1.imya-v-zhurnale.sprosit-pro-ruchnye-pravki"
+       "branch": "act1.imya-v-zhurnale.sprosit-pro-ruchnye-pravki",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o2",
        "label": "Сказать, что её молчание тоже имело последствия.",
-       "branch": "act1.imya-v-zhurnale.skazat-pro-molchanie"
+       "branch": "act1.imya-v-zhurnale.skazat-pro-molchanie",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.imya-v-zhurnale.chto-skazat-minerve.m001-o3",
        "label": "Не обвинять её до появления исходника.",
-       "branch": "act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika"
+       "branch": "act1.imya-v-zhurnale.ne-obvinyat-do-iskhodnika",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }

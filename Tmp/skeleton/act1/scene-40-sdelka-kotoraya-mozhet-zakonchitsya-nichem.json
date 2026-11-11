@@ -419,32 +419,50 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o1",
        "label": "Что ты знаешь о V.V.?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chto-ty-znaesh-o-v-v"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chto-ty-znaesh-o-v-v",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o2",
        "label": "Почему ты ищешь сестру именно здесь?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.pochemu-ischesh-sestru-imenno-zdes"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.pochemu-ischesh-sestru-imenno-zdes",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o3",
        "label": "Что будет, если ты найдёшь её, а она не захочет возвращаться?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.esli-ona-ne-zakhochet-vozvraschatsya"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.esli-ona-ne-zakhochet-vozvraschatsya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o4",
        "label": "Как ты относишься к обязательной стабилизации?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o5",
        "label": "Ты вообще собираешься нам помогать?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ty-voobsche-sobiraeshsya-nam-pomogat"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ty-voobsche-sobiraeshsya-nam-pomogat",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.razgovor-do-sdelki.m001-o6",
        "label": "Контур восстановления — это то, что мы называем \"фермой\"?",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kontur-vosstanovleniya"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kontur-vosstanovleniya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -757,12 +775,16 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o1",
        "label": "Иногда человека надо остановить, даже если он не согласен.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.inogda-nado-ostanovit"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.inogda-nado-ostanovit",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.kak-ty-otnosishsya-k-obyazatelnoy-stabilizatsii.m001-o2",
        "label": "Несогласие не даёт права лечить человека насильно.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.nesoglasie-ne-daet-prava"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.nesoglasie-ne-daet-prava",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -1463,22 +1485,30 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o1",
        "label": "Прикрыть техника и вывести его из линии удара.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prikryt-tekhnika"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prikryt-tekhnika",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o2",
        "label": "Бросить его и продолжить к терминалу.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.brosit-ego"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.brosit-ego",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o3",
        "label": "Использовать техника как прикрытие.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ispolzovat-kak-prikrytie"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ispolzovat-kak-prikrytie",
+       "flow": "advance",
+       "badge": "coin"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.svidetel-v-zone-boya.m001-o4",
        "label": "Отвлечь охрану на себя, дав технику уйти.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otvlech-okhranu-na-sebya"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otvlech-okhranu-na-sebya",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }
@@ -2557,32 +2587,44 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o1",
        "label": "Попросить только скрыть сигналы и предложить будущую услугу.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-tolko-skryt-signaly-i-predlozhit-budusc"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-tolko-skryt-signaly-i-predlozhit-budusc",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o2",
        "label": "Уйти без сделки.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.uyti-bez-sdelki"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.uyti-bez-sdelki",
+       "flow": "advance",
+       "badge": "door"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o3",
        "label": "Пригрозить разоблачить Либерти.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prigrozit-razoblachit-liberti"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prigrozit-razoblachit-liberti",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o4",
        "label": "Согласиться на условия Либерти и помочь ей найти сестру.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.soglasitsya-na-usloviya-liberti-i-pomoch-ey-nayt"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.soglasitsya-na-usloviya-liberti-i-pomoch-ey-nayt",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o5",
        "label": "Соврать, что Вы знаете, где её сестра.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sdelka.m001-o6",
        "label": "Угрожать физически.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -3625,27 +3667,37 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o1",
        "label": "Чип твой. Веди к архиву.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chip-tvoy-vedi-k-arkhivu"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.chip-tvoy-vedi-k-arkhivu",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o2",
        "label": "Отпусти её. Бери меня.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otpusti-ee-beri-menya"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otpusti-ee-beri-menya",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o3",
        "label": "Молчать: дать Агате говорить самой.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.molchat-dat-agate-govorit-samoy"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.molchat-dat-agate-govorit-samoy",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o4",
        "label": "Соврать, что Вы знаете, где её сестра (уже под резаком).",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.sovrat-chto-vy-znaete-gde-ee-sestra",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.zakhvat-zalozhnitsy.m001-o5",
        "label": "Угрожать физически (уже под резаком).",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ugrozhat-fizicheski",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -4695,17 +4747,23 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o1",
        "label": "Я передумал. Быстро сдать назад, аннулировать договор с Либерти и поддержать Ирену.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.skazat-chto-peredumal"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.skazat-chto-peredumal",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o2",
        "label": "Нам нужен этот терминал. Попробовать надавить на логику выживания и остудить её пыл без драки.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostudit-logikoy"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostudit-logikoy",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.prut-poperek.m001-o3",
        "label": "Ирена, не надо. Защитить Либерти и попытаться успокоить Ирену словами.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-ne-trogat-liberti"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.poprosit-ne-trogat-liberti",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }
@@ -5740,12 +5798,16 @@
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o1",
        "label": "Встать и взять чип из слота.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.vzyat-chip"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.vzyat-chip",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.otoydi-ya-sama.m001-o2",
        "label": "Остаться на коленях рядом с Иреной.",
-       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya"
+       "branch": "act1.sdelka-kotoraya-mozhet-zakonchitsya-nichem.ostatsya",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }

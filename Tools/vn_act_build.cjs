@@ -25,6 +25,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const P = require('./paths.cjs');
+// Словарь выборов: маркеры автора, правило вопроса, значки тона. Один источник на все слои
+// (движок читает сгенерированный из него VNChoiceSemantics.cs, планировка - то же модуль).
+const CS = require('./vn_choice_semantics.cjs');
 
 // ─────────────────────────────────────────────────────────────
 // 0. CLI
@@ -39,7 +42,7 @@ const opt = (name, dflt) => {
 if (flag('help')) {
   console.log([
     'node Tools/vn_act_build.cjs [--act act1] [--from-v1|--from-readable] [--source <md>] [--out <dir>]',
-    '                            [--stage <файл>] [--no-stage] [--no-index] [--no-report] [--quiet]',
+    '                            [--stage <файл>] [--no-stage] [--pin-sidecar] [--no-index] [--no-report] [--quiet]',
     '',
     'Собирает акт в формат v2. Походный режим: --from-v1, если есть v1-json, иначе --from-readable.',
     '--source перебивает читаемый markdown (для --from-readable), --out — куда писать (по умолчанию',
@@ -48,6 +51,11 @@ if (flag('help')) {
     'Сайдкар режиссуры (§17) по умолчанию читается из Assets/Rezonance/Data/<act>.stage.json: всё, что в',
     'нём написано, сборка применяет поверх правила движка и приносит в отчёт отдельным разделом.',
     '--no-stage собирает без него (так делают скелет: id без человеческих решений).',
+    '',
+    'Поток пункта решает приоритет: скобка в конце подписи (продолжить | вопрос | опционально | подменю |',
+    'назад) > флаг returnsToMenu из v1 > правило «вопрос возвращает меню» > advance. Правило снимается',
+    'флагом --no-question-rule (только для эксперимента: без него 165 вопросов Act I молча двигают сцену).',
+    'Разбор по каждому пункту — Reports/choices_<act>.md.',
   ].join('\n'));
   process.exit(0);
 }
@@ -60,6 +68,60 @@ const ACT_DIR = OUT_ROOT + '/' + ACT_DIR_NAME;
 const WRITE_INDEX = !flag('no-index');
 const WRITE_REPORT = !flag('no-report');
 const QUIET = flag('quiet');
+// Правило Редактора: вопрос без авторской скобки возвращает меню, а не двигает сцену. Снимается только
+// для эксперимента (--no-question-rule), иначе 165 пунктов вели бы себя как действия.
+const QUESTIONS_RETURN = !flag('no-question-rule');
+
+// Учёт выборов: по нему Report/ВЫБОРЫ_ACT1.md показывает, что именно решила за игрока скобка, а что -
+// правило, и ни одно неизвестное слово автора не теряется.
+const choiceStats = {
+  flow: { advance: 0, return: 0, submenu: 0, back: 0 },
+  byMarker: 0, byRule: 0, byLegacy: 0, bySilence: 0,
+  unknownMarkers: new Map(), badge: new Map(), rows: [], graphDiff: []
+};
+// Считаем по-честному: «правило вопроса» — это только те пункты, где правило сработало и вернуло
+// меню. Пункт без скобки, без вопроса и без legacy-флага решил не правило, а молчание (advance);
+// раньше он тоже попадал в byRule, и строка говорила «правило 404» там, где правило тронуло 165.
+function decidedBy(opt) {
+  if (opt.marker) return 'маркер';
+  if (opt.legacy) return 'флаг v1';
+  if (opt.flow === 'return' && CS.looksLikeQuestion(opt.label)) return 'правило вопроса';
+  return 'молчание';
+}
+function noteChoice(sceneId, branchId, opt) {
+  choiceStats.flow[opt.flow] = (choiceStats.flow[opt.flow] || 0) + 1;
+  const d = decidedBy(opt);
+  if (d === 'маркер') choiceStats.byMarker++;
+  else if (d === 'флаг v1') choiceStats.byLegacy++;
+  else if (d === 'правило вопроса') choiceStats.byRule++;
+  else choiceStats.bySilence++;
+  choiceStats.badge.set(opt.badge, (choiceStats.badge.get(opt.badge) || 0) + 1);
+  choiceStats.rows.push({
+    scene: sceneId, branch: branchId, option: opt.id, line: opt.optionLine || 0,
+    label: opt.label, marker: opt.marker || '', flow: opt.flow, badge: opt.badge,
+    decided: d
+  });
+}
+// Один проход для обоих входов: срез скобки, неизвестное слово в учёт, поток и значок.
+function decorateOption(o, legacyReturns) {
+  const cut = CS.splitMarker(o.label || '');
+  if (cut.unknown) choiceStats.unknownMarkers.set(cut.unknown, (choiceStats.unknownMarkers.get(cut.unknown) || 0) + 1);
+  let flow;
+  if (cut.marker) flow = CS.resolveFlow(cut.marker, cut.label);
+  else if (legacyReturns) flow = 'return';
+  else if (QUESTIONS_RETURN) flow = CS.resolveFlow('', cut.label);
+  else flow = 'advance';
+  const tone = CS.classifyTone(cut.label);
+  o.label = cut.label;
+  o.marker = cut.marker;
+  o.flow = flow;
+  o.legacy = !!legacyReturns && !cut.marker;
+  o.badge = tone.badge;
+  o.badgeSecondary = tone.secondary;
+  o.returnsToMenu = flow === 'return' || flow === 'submenu';
+  o.backToParent = flow === 'back';
+  return o;
+}
 
 // ─────────────────────────────────────────────────────────────
 // 1. Помощники
@@ -266,10 +328,16 @@ function buildFromV1() {
           srcLine: n.sourceLine || 0,
           conditionRaw: n.conditionRaw || '',
           conditionExpr: n.conditionExpr || '',
-          options: (n.options || []).map((o) => ({
-            id: o.id, label: o.label || '', targetBranchId: o.targetBranchId || '',
-            returnsToMenu: !!o.resolved && !!o.returnsToMenu, resolved: !!o.resolved,
-          })),
+          options: (n.options || []).map((o) => {
+            // В flat-входе returnsToMenu уже стоит руками импортёра: он и есть авторский флаг, пока
+            // у пункта нет своей скобки. Прочее решает тот же словарь, что и в читаемой версии.
+            const decorated = decorateOption(
+              { id: o.id, label: o.label || '', targetBranchId: o.targetBranchId || '', resolved: !!o.resolved,
+                optionLine: n.sourceLine || (dn && dn.sourceLine) || 0 },
+              !!o.resolved && !!o.returnsToMenu);
+            noteChoice(s.id, b.id, decorated);
+            return decorated;
+          }),
           resumeBranchId: n.resumeBranchId || '',
           doc: dn,
           docBranch: docBranch.get(b.id) || null,
@@ -376,19 +444,22 @@ function buildFromReadable(text, actId) {
     const opts = pendingMenu.Options;
     const mNode = pushNode('Menu', pendingMenu.promptLine, {
       text: pendingMenu.prompt, speakerRole: '', kind: 'Menu',
-      options: opts.map((o, i) => ({
+      options: opts.map((o, i) => decorateOption({
         id: pendingMenu.branchId + '.m' + String(pendingMenu.ordinal).padStart(3, '0') + '-o' + (i + 1),
-        label: o.label, targetBranchId: '', optionLine: o.line,
-      })),
+        label: o.label, rawLabel: o.label, targetBranchId: '', optionLine: o.line,
+      }, false)),
     });
     for (const o of mNode.options) {
-      const found = scene.branches.find((b) => b.title === o.label) ||
+      // Заголовок ветки автор пишет без скобки, а метку пункта - с ней: ищем по обоим видам.
+      const alt = o.rawLabel || o.label;
+      const found = scene.branches.find((b) => b.title === o.label || b.title === alt) ||
         scene.branches.find((b) => slugOf(b.title) === slugOf(o.label));
       if (found) o.targetBranchId = found.id;
     }
     const idx = scene.branches.findIndex((b) => b.id === pendingMenu.branchId);
     const resume = scene.branches[idx + 1];
     mNode.resumeBranchId = resume ? resume.id : '';
+    for (const o of mNode.options) noteChoice(scene.id, branch ? branch.id : mNode.id, o);
     pendingMenu = null;
   };
   const closeConditional = () => { condMarker = null; condTakesContent = false; };
@@ -762,16 +833,31 @@ function buildNode(n, scene) {
   }
 
   // — goto / options —
-  // §4 не описывает, как выглядит пункт меню, поэтому форма взята ровно та, которую читает рантайм
-  // (VNOptionV2: id | label | branch | returnsToMenu). chosen.<option> и menu.<id>.resume движок пишет
-  // сам (§9), поэтому перечислять их в файле не нужно.
+  // §4 не описывает, как выглядит пункт меню, поэтому форма взята ровно та, которую читает рантайм.
+  // flow/marker/badge пишет словарь vn_choice_semantics.cjs; returnsToMenu остаётся для старых сохранений
+  // и для того случая, когда пункт собран из flat-входа без скобки (там решает оверлей документа).
+  // chosen.<option> и menu.<id>.resume движок пишет сам (§9), поэтому перечислять их в файле не нужно.
   if (n.kind === 'Menu') {
     out.goto = { branch: '', menu: '', resume: n.resumeBranchId || ((dn && dn.menu && dn.menu.resumeBranchId) || '') };
     const docOpts = (dn && dn.menu && dn.menu.options) || [];
     out.options = (n.options || []).map((o) => {
       const d = docOpts.find((x) => x.id === o.id) || docOpts.find((x) => (x.label || '').trim() === (o.label || '').trim());
+      const flow = o.flow || 'advance';
       const oo = { id: o.id, label: o.label, branch: (d && d.targetBranchId) || o.targetBranchId || '' };
-      if (d && d.returnsToMenu) oo.returnsToMenu = true;
+      oo.flow = flow;
+      if (o.marker) oo.marker = o.marker;
+      oo.badge = o.badge || CS.FALLBACK_BADGE;
+      if (flow === 'back') oo.backToParent = true;
+      // Ключ пишем только когда true: отсутствие поля значит то же самое и не раздувает файл.
+      // returnsToMenu никогда не спорит с flow: движок читает flow, а поле оставили для прочитанных
+      // раньше файлов. Расхождение со обходом графа из постановочного документа - не приказ, а
+      // находка: она уходит в отчёт выборов на сверку глазами (там же, где правило вопроса).
+      const reopen = flow === 'return' || flow === 'submenu';
+      if (reopen) oo.returnsToMenu = true;
+      if (d && !o.marker && !!d.returnsToMenu !== reopen) {
+        choiceStats.graphDiff.push({ node: n.id, option: o.id, label: o.label, flow,
+          graph: d.returnsToMenu ? 'обход возвращается в меню' : 'обход уходит из меню', outcome: d.outcome || '' });
+      }
       return oo;
     });
     stats.menuOptions += out.options.length;
@@ -1148,6 +1234,18 @@ if (STAGE_FILE && fs.existsSync(STAGE_FILE)) {
       for (const w of e.writes) if (!set.has(w)) { set.add(w); ch = true; }
       if (ch) { o.writes = [...set]; stageLines.push('choice ' + e.id + ' → writes'); }
     }
+    // Значок и поток из сайдкара — решение автора, оно перекрывает и скобку, и правило вопроса.
+    // Само значение проверяет не сборка, а валидатор (E-CHOICE-BADGE / E-CHOICE-FLOW): закон словаря
+    // живёт в одном месте, иначе два скрипта начнут расходиться.
+    if (e.badge && o.badge !== e.badge) { o.badge = e.badge; stageLines.push('choice ' + e.id + ' → badge'); }
+    if (e.flow && o.flow !== e.flow) {
+      o.flow = e.flow;
+      const reopen = e.flow === 'return' || e.flow === 'submenu';
+      const back = e.flow === 'back';
+      if (reopen) o.returnsToMenu = true; else delete o.returnsToMenu;
+      if (back) o.backToParent = true; else delete o.backToParent;
+      stageLines.push('choice ' + e.id + ' → flow');
+    }
   }
 
   for (const e of stage.conditions || []) {
@@ -1245,6 +1343,22 @@ function contentShaOf(dir) {
 }
 const contentSha = contentShaOf(ACT_DIR);
 
+// --pin-sidecar: скелет пересобран осознанно (в акте появился новый законный слой - потоки и значки
+// выборов), и сайдкар надо перевыпустить против нового digest, иначе E-STAGE-STALE кричит на законную
+// сборку. Правится одна строка "skeleton", остальной файл не трогается: это авторский текст.
+if (flag('pin-sidecar')) {
+  if (!flag('no-stage')) die('--pin-sidecar имеет смысл только на сборке скелета (--no-stage): валидатор сверяет сайдкар со скелетом, не с актом');
+  const side = opt('stage', '') || path.join(P.DATA, ACT_ID + '.stage.json');
+  if (!fs.existsSync(side)) die('--pin-sidecar: нет сайдкара ' + side);
+  const t = fs.readFileSync(side, 'utf8');
+  const m = t.match(/"skeleton":\s*"[0-9a-fA-F]{64}"/);
+  let next;
+  if (m) next = t.split(m[0]).join('"skeleton": "' + contentSha + '"');
+  else next = t.replace(/"format":\s*"rezonance\.stage\/1"/, '"format": "rezonance.stage/1",\n  "skeleton": "' + contentSha + '"');
+  if (next === t) say('  сайдкар уже закреплен за этим скелетом: ' + contentSha.slice(0, 12));
+  else { fs.writeFileSync(side, next, 'utf8'); say('  сайдкар закреплен за скелетом: ' + contentSha.slice(0, 12)); }
+}
+
 let index = { format: 2, startAct: ACT_ID, acts: [] };
 const indexFile = OUT_ROOT + '/index.json';
 if (WRITE_INDEX) {
@@ -1296,6 +1410,27 @@ if (WRITE_REPORT) {
     'characterCount', 'revealCount', 'audioCueCount', 'locationCount'])
     push('- ' + k + ': ' + (stats[k] || 0));
   push('');
+  push('## Выборы: кто решил поток');
+  push('');
+  push('- потоки: advance ' + (choiceStats.flow.advance || 0) + ' · return ' + (choiceStats.flow.return || 0) +
+    ' · submenu ' + (choiceStats.flow.submenu || 0) + ' · back ' + (choiceStats.flow.back || 0));
+  push('- решило: скобка автора ' + choiceStats.byMarker + ' · флаг v1 ' + choiceStats.byLegacy +
+    ' · правило вопроса ' + choiceStats.byRule + ' · молчание (advance) ' + choiceStats.bySilence +
+    (QUESTIONS_RETURN ? '' : ' (правило выключено: --no-question-rule)'));
+  push('- правило вернуло меню ' + choiceStats.rows.filter((r) => r.decided === 'правило вопроса' && r.flow !== 'advance').length +
+    ' пунктов · с обходом графа разошлось ' + choiceStats.graphDiff.length + ' (список — Reports/choices_' + ACT_ID + '.md)');
+  const unknownMark = [...choiceStats.unknownMarkers.entries()].sort((a, b) => b[1] - a[1]);
+  if (unknownMark.length) {
+    push('');
+    push('### Скобки, которых нет в пяти словах (подпись оставлена как есть, поток решил не скобка)');
+    for (const [w, n] of unknownMark) push('- `' + w + '` — ' + n);
+  }
+  push('');
+  push('### Значки');
+  const badges = [...choiceStats.badge.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  const gloss = CS.vocabulary().badges;
+  for (const [k, n] of badges) push('- ' + k + ': ' + n + (gloss[k] ? ' — ' + gloss[k] : ''));
+  push('');
   push('## Сайдкар режиссуры (§17)');
   push('');
   push('- файл: `' + stageInfo + '` · применено клеток: ' + stageLines.length + ' · не применено: ' + stageSkipped.length +
@@ -1332,6 +1467,59 @@ if (WRITE_REPORT) {
   if (problems.length) { push('## Замечания сборки'); for (const p of problems) push('- ' + p); push(''); }
   push('*Сгенерировано `Tools/vn_act_build.cjs`. В акте нет ни пути наружу, ни даты прогона.*');
   writeFile(path.join(P.REPORTS, 'act_build.md'), lines.join('\r\n') + '\r\n');
+
+  // Пакетный разбор выборов: Редактор выбирает «Вариант 1» (правило вопроса включено для всех),
+  // значит каждый пункт, решённый не его рукой, должен быть виден строкой и узлом, а не счётчиком.
+  const cl = [];
+  cl.push('# REZONANCE — потоки и значки выборов (' + ACT_ID + ')');
+  cl.push('');
+  cl.push('Приоритет решения: скобка автора > флаг v1 (то, что уже стояло в act1.json) > правило вопроса > молчание (advance).');
+  cl.push('Словарь: `Tools/vn_choice_semantics.cjs`; тот же словарь генерирует `VNChoiceSemantics.cs`, которым пользуется UI.');
+  cl.push('');
+  const sec = (title, list, note) => {
+    cl.push('## ' + title + ' — ' + list.length);
+    cl.push('');
+    if (note) { cl.push(note); cl.push(''); }
+    if (!list.length) { cl.push('- пусто'); cl.push(''); return; }
+    cl.push('| строка источника | узел меню | пункт | что написано | поток | значок |');
+    cl.push('|---|---|---|---|---|---|');
+    for (const r of list.slice().sort((a, b) => a.line - b.line)) {
+      cl.push('| ' + (r.line || '') + ' | `' + r.option.split('-o')[0] + '` | `' + r.option.split('.').pop() + '` | ' +
+        r.label.replace(/\|/g, '\\|') + ' | ' + r.flow + (r.marker ? ' (`' + r.marker + '`)' : '') + ' | ' + r.badge + ' |');
+    }
+    cl.push('');
+  };
+  const rule = choiceStats.rows.filter((r) => r.decided === 'правило вопроса');
+  const silent = choiceStats.rows.filter((r) => r.decided === 'молчание');
+  const returned = rule.filter((r) => r.flow !== 'advance');
+  const mark = choiceStats.rows.filter((r) => r.decided === 'маркер');
+  const leg = choiceStats.rows.filter((r) => r.decided === 'флаг v1');
+  sec('Решила скобка автора', mark, 'Эти пункты Редактор разметил сам; правило к ним не применялось.');
+  sec('Вернуло меню правило вопроса — проверить', returned,
+    'Вопрос по форме, скобки нет: движок отдаст это меню обратно. Если вопрос здесь звучит как приказ ' +
+    'или как дело, поставьте в конце строки `(продолжить)`.');
+  cl.push('## Молча продвигает сцену — ' + silent.length);
+  cl.push('');
+  cl.push('Остальные пункты без скобки и без вопроса: поток `advance`, отдельной проверки не требуют.');
+  cl.push('');
+  sec('Наследие flat-входа', leg, 'returnsToMenu пришёл из act1.json, собранного импортёром движка; скобка его не перебила.');
+  cl.push('## Правило спорит с обходом графа — ' + choiceStats.graphDiff.length);
+  cl.push('');
+  cl.push('Постановочный документ знает, куда реально приходит обход после пункта. Здесь он не согласен с ' +
+    'формой подписи - это находка уровня сценария: либо ветка должна возвращаться к меню, либо подпись ' +
+    'обещает лишнее. Файл всё равно делает то, что велит `flow`; список только на чтение глазами.');
+  cl.push('');
+  if (!choiceStats.graphDiff.length) cl.push('- пусто');
+  else {
+    cl.push('| узел меню | пункт | что написано | поток файла | обход графа |');
+    cl.push('|---|---|---|---|---|');
+    for (const g of choiceStats.graphDiff) {
+      cl.push('| `' + g.node + '` | `' + g.option.split('.').pop() + '` | ' + g.label.replace(/\|/g, '\\|') +
+        ' | ' + g.flow + ' | ' + g.graph + (g.outcome ? ' (' + g.outcome + ')' : '') + ' |');
+    }
+  }
+  cl.push('');
+  writeFile(path.join(P.REPORTS, 'choices_' + ACT_ID + '.md'), cl.join('\r\n') + '\r\n');
 }
 
 say('vn_act_build: режим ' + MODE + ', акт ' + ACT_ID);
@@ -1342,6 +1530,11 @@ say('  backdrop: явных ' + stats.backdropExplicit + ' · inherit ' + stats.
 say('  sfx[] куэ: ' + stats.sfxCues + ' (отброшено без слова в тексте: ' + (stats.sfxDropped || 0) + ') · fx: ' + stats.fx);
 say('  условий: ' + stats.conditions + ' · без expr: ' + stats.unboundConditions);
 say('  персонажей: ' + characters.length + ' · reveal: ' + revealNoMeeting.length + ' · audioCues: ' + audioCues.size + ' · locations: ' + locations.size);
+say('  выборы: advance ' + choiceStats.flow.advance + ' · return ' + choiceStats.flow.return +
+  ' · submenu ' + choiceStats.flow.submenu + ' · back ' + choiceStats.flow.back +
+  ' (скобка ' + choiceStats.byMarker + ' · флаг v1 ' + choiceStats.byLegacy +
+  ' · правило вернуло ' + choiceStats.byRule + ' · молчанием advance ' + choiceStats.bySilence + ')' +
+  (choiceStats.unknownMarkers.size ? ' · незнакомых скобок: ' + choiceStats.unknownMarkers.size : ''));
 say('  сайдкар: ' + stageInfo + ' · применено ' + stageLines.length + ' · не применено ' + stageSkipped.length + ' · состояний ' + stageStates.length);
 say('  contentSha: ' + contentSha);
 say('  каталог: ' + ACT_DIR);

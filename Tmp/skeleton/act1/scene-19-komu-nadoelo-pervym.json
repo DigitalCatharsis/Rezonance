@@ -276,22 +276,32 @@
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o1",
        "label": "Ты снова так сделаешь, если нам будет грозить захват?",
-       "branch": "act1.komu-nadoelo-pervym.ty-snova-tak-sdelaesh-esli-nam-budet-grozit-zakh"
+       "branch": "act1.komu-nadoelo-pervym.ty-snova-tak-sdelaesh-esli-nam-budet-grozit-zakh",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o2",
        "label": "Скажи, если почувствуешь, что начинается.",
-       "branch": "act1.komu-nadoelo-pervym.skazhi-esli-pochuvstvuesh-chto-nachinaetsya"
+       "branch": "act1.komu-nadoelo-pervym.skazhi-esli-pochuvstvuesh-chto-nachinaetsya",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o3",
        "label": "Ты боишься нас?",
-       "branch": "act1.komu-nadoelo-pervym.ty-boishsya-nas"
+       "branch": "act1.komu-nadoelo-pervym.ty-boishsya-nas",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komu-nadoelo-pervym.intro.m001-o4",
        "label": "Не спрашивать больше.",
-       "branch": "act1.komu-nadoelo-pervym.ne-sprashivat-bolshe"
+       "branch": "act1.komu-nadoelo-pervym.ne-sprashivat-bolshe",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }

@@ -562,32 +562,49 @@
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o1",
        "label": "Почему вы помогаете Агате, если не доверяете ей?",
-       "branch": "act1.komnata-nad-masterskoy.pochemu-pomogaete-agate"
+       "branch": "act1.komnata-nad-masterskoy.pochemu-pomogaete-agate",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o2",
        "label": "Вы знаете, что такое ферма?",
-       "branch": "act1.komnata-nad-masterskoy.vy-znaete-chto-takoe-ferma"
+       "branch": "act1.komnata-nad-masterskoy.vy-znaete-chto-takoe-ferma",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o3",
        "label": "Почему вы не отключите импланты всем, кто просит?",
-       "branch": "act1.komnata-nad-masterskoy.pochemu-ne-otklyuchite-implanty-vsem"
+       "branch": "act1.komnata-nad-masterskoy.pochemu-ne-otklyuchite-implanty-vsem",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o4",
        "label": "Кто ещё приходит сюда?",
-       "branch": "act1.komnata-nad-masterskoy.kto-esche-prikhodit-syuda"
+       "branch": "act1.komnata-nad-masterskoy.kto-esche-prikhodit-syuda",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o5",
        "label": "Здесь чинят приёмники и утюги?",
-       "branch": "act1.komnata-nad-masterskoy.zdes-chinyat-priemniki-i-utyugi"
+       "branch": "act1.komnata-nad-masterskoy.zdes-chinyat-priemniki-i-utyugi",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.komnata-nad-masterskoy.voprosy-rute.m001-o6",
        "label": "Уйти наверх и лечь спать.",
-       "branch": "act1.komnata-nad-masterskoy.uyti-naverkh-i-lech-spat"
+       "branch": "act1.komnata-nad-masterskoy.uyti-naverkh-i-lech-spat",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

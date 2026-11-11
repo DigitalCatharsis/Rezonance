@@ -911,27 +911,41 @@
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o1",
        "label": "Ты знал, кто мы?",
-       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my"
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-znal-kto-my",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o2",
        "label": "Почему сказал, что брони не было?",
-       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo"
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.pochemu-skazal-chto-broni-ne-bylo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o3",
        "label": "Кто тебе платит?",
-       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit"
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.kto-tebe-platit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o4",
        "label": "Ты можешь дать нам выход?",
-       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod"
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.ty-mozhesh-dat-nam-vykhod",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.intro.m001-o5",
        "label": "Уйти через грузовой коридор, не спрашивая.",
-       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya"
+       "branch": "act1.utro-kotoroe-ne-dolzhno-bylo-nachatsya.uyti-cherez-gruzovoy-koridor-ne-sprashivaya",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

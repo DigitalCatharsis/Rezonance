@@ -543,47 +543,72 @@
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o1",
        "label": "Кто ты такая?",
-       "branch": "act1.zhenschina-za-terminalom.kto-ty-takaya"
+       "branch": "act1.zhenschina-za-terminalom.kto-ty-takaya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o2",
        "label": "Почему ты удаляешь записи?",
-       "branch": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi"
+       "branch": "act1.zhenschina-za-terminalom.pochemu-ty-udalyaesh-zapisi",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o3",
        "label": "Ты работаешь на сопротивление?",
-       "branch": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie"
+       "branch": "act1.zhenschina-za-terminalom.ty-rabotaesh-na-soprotivlenie",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o4",
        "label": "Почему система восстанавливает копию?",
-       "branch": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu"
+       "branch": "act1.zhenschina-za-terminalom.pochemu-sistema-vosstanavlivaet-kopiyu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o5",
        "label": "Что ты пытаешься стереть?",
-       "branch": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret"
+       "branch": "act1.zhenschina-za-terminalom.chto-ty-pytaeshsya-steret",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o6",
        "label": "Ты знаешь Сальватора?",
-       "branch": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora"
+       "branch": "act1.zhenschina-za-terminalom.ty-znaesh-salvatora",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o7",
        "label": "Поищи по лицу. Имени я не знаю.",
-       "branch": "act1.zhenschina-za-terminalom.poischi-po-litsu"
+       "branch": "act1.zhenschina-za-terminalom.poischi-po-litsu",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o8",
        "label": "Что за графа \"доноры\" в транспортных журналах?",
-       "branch": "act1.zhenschina-za-terminalom.chto-za-grafa-donory"
+       "branch": "act1.zhenschina-za-terminalom.chto-za-grafa-donory",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.zhenschina-za-terminalom.voprosy-k-liberti.m001-o9",
        "label": "Предложить сделку.",
-       "branch": "act1.zhenschina-za-terminalom.predlozhit-sdelku"
+       "branch": "act1.zhenschina-za-terminalom.predlozhit-sdelku",
+       "flow": "advance",
+       "badge": "coin"
       }
      ]
     }

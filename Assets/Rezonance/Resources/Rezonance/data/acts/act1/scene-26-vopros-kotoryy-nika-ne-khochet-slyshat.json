@@ -501,17 +501,24 @@
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o1",
        "label": "Оставить вопрос.",
-       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros"
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros",
+       "flow": "advance",
+       "badge": "door"
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o2",
        "label": "Сколько стоит расследование?",
-       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie"
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.skolko-stoit-rassledovanie",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.intro.m001-o3",
        "label": "Идти к Аннексу 14.",
-       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14"
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.idti-k-anneksu-14",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -636,12 +643,17 @@
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o1",
        "label": "Спросить ещё раз.",
-       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz"
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.sprosit-esche-raz",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.ostavit-vopros.m001-o2",
        "label": "Выйти молча.",
-       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha"
+       "branch": "act1.vopros-kotoryy-nika-ne-khochet-slyshat.vyyti-molcha",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

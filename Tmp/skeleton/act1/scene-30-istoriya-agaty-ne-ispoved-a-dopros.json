@@ -957,17 +957,25 @@
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o1",
        "label": "Ты могла отказаться?",
-       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya"
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ty-mogla-otkazatsya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o2",
        "label": "Ищешь искупления?",
-       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya"
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.ischesh-iskupleniya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.istoriya-agaty-ne-ispoved-a-dopros.intro.m001-o3",
        "label": "Показать Агате данные передатчика.",
-       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika"
+       "branch": "act1.istoriya-agaty-ne-ispoved-a-dopros.pokazat-agate-dannye-peredatchika",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

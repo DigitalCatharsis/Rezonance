@@ -281,22 +281,31 @@
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o1",
        "label": "Остаться и помочь разогнуть пальцы.",
-       "branch": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy"
+       "branch": "act1.paltsy-ne-razzhimayutsya.ostatsya-i-pomoch-razognut-paltsy",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o2",
        "label": "Оставить её в покое.",
-       "branch": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe"
+       "branch": "act1.paltsy-ne-razzhimayutsya.ostavit-ee-v-pokoe",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o3",
        "label": "Использовать момент: Что с тобой сделали?",
-       "branch": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali"
+       "branch": "act1.paltsy-ne-razzhimayutsya.ispolzovat-moment-chto-s-toboy-sdelali",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.paltsy-ne-razzhimayutsya.intro.m001-o4",
        "label": "Поднять нож и убрать.",
-       "branch": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat"
+       "branch": "act1.paltsy-ne-razzhimayutsya.podnyat-nozh-i-ubrat",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

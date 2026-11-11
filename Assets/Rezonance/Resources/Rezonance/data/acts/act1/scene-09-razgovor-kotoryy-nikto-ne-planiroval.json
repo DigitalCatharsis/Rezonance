@@ -553,27 +553,41 @@
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o1",
        "label": "Что ты почувствовала, когда вцепилась в банку?",
-       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku"
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.chto-ty-pochuvstvovala-kogda-vtsepilas-v-banku",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o2",
        "label": "Ты хотела ударить её?",
-       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee"
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.ty-khotela-udarit-ee",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o3",
        "label": "Почему вы не доверяете друг другу?",
-       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu"
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.pochemu-vy-ne-doveryaete-drug-drugu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o4",
        "label": "Сколько у нас времени?",
-       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni"
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.skolko-u-nas-vremeni",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-kotoryy-nikto-ne-planiroval.intro.m001-o5",
        "label": "Найти внешний выход.",
-       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod"
+       "branch": "act1.razgovor-kotoryy-nikto-ne-planiroval.nayti-vneshniy-vykhod",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

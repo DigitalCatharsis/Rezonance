@@ -752,22 +752,30 @@
       {
        "id": "act1.nalet-na-yakor.intro.m001-o1",
        "label": "Увести преследователей от посетителей.",
-       "branch": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley"
+       "branch": "act1.nalet-na-yakor.uvesti-presledovateley-ot-posetiteley",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o2",
        "label": "Пробиться через зал, мебель как укрытие.",
-       "branch": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie"
+       "branch": "act1.nalet-na-yakor.probitsya-cherez-zal-mebel-kak-ukrytie",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o3",
        "label": "Отключить питание в служебном щитке.",
-       "branch": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke"
+       "branch": "act1.nalet-na-yakor.otklyuchit-pitanie-v-sluzhebnom-schitke",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.nalet-na-yakor.intro.m001-o4",
        "label": "Предупредить посетителей, что это не обычная проверка.",
-       "branch": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr"
+       "branch": "act1.nalet-na-yakor.predupredit-posetiteley-chto-eto-ne-obychnaya-pr",
+       "flow": "advance",
+       "badge": "coin"
       }
      ]
     }

@@ -42,13 +42,37 @@ if (fs.existsSync(MAP)) {
   for (const m of fs.readFileSync(MAP, 'utf8').matchAll(/^\s*characterId:\s*(\S+)\s*$/gm)) engineChars.add(m[1]);
 } else console.log('no VNSpeakerMap.asset at ' + MAP + ' - character check skipped');
 
+// Choice vocabulary, straight out of the module the runtime and the importer both call: tone badges,
+// corner marks and the flow keys the author's brackets answer to. Read from the .cs, never from memory.
+const SEM = fs.readFileSync(path.join(CORE, 'VNChoiceSemantics.cs'), 'utf8');
+const unesc = (s) => s.replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
+function constArray(name) {
+  const m = SEM.match(new RegExp('string\\[\\]\\s+' + name + '\\s*=\\s*\\{([\\s\\S]*?)\\};'));
+  if (!m) throw new Error('array ' + name + ' not found in VNChoiceSemantics.cs');
+  return [...m[1].matchAll(/"([a-z_]+)"/g)].map(x => x[1]);
+}
+const TONE = asSet(constArray('ToneBadges'));
+const MARKS = asSet(constArray('CornerMarks'));
+const mwBlock = SEM.match(/string\[\]\[\]\s+MarkerWords\s*=\s*new string\[\]\[\][\s\S]*?\{([\s\S]*?)\n\s*\};/);
+if (!mwBlock) throw new Error('MarkerWords table not found in VNChoiceSemantics.cs');
+const FLOWS = new Set();
+const bracketLegend = [];
+for (const row of mwBlock[1].split('\n')) {
+  const cells = [...row.matchAll(/"([^"]+)"/g)].map(x => unesc(x[1]));
+  if (cells.length < 2) continue;
+  FLOWS.add(cells[0]);
+  bracketLegend.push(cells.slice(1).join('|') + '->' + cells[0]);
+}
+
 const TARGETS = process.argv.slice(2);
 if (!fs.existsSync(DOC)) { console.error('missing ' + DOC); process.exit(1); }
 const doc = JSON.parse(fs.readFileSync(DOC, 'utf8'));
 
 const r = { nodeFields: {}, stageFields: {}, audioFields: {}, optionFields: {}, speakerFields: {},
-  emotions: {}, slots: {}, buses: {}, actions: {}, roles: {}, portraitModes: {}, kinds: {} };
-const bad = { kindId: {}, slot: [], emotion: [], char: [], bus: [], role: [], audio: [], action: [], kind: [] };
+  emotions: {}, slots: {}, buses: {}, actions: {}, roles: {}, portraitModes: {}, kinds: {}, flows: {}, corners: {} };
+const bad = { kind: [], kindId: {}, slot: [], emotion: [], char: [], bus: [], role: [], audio: [], action: [],
+  badge: [], badge2: [], flow: [], marker: [], corner: [], cornerFlow: [] };
+let unknownBrackets = 0;
 const bump = (m, k) => m[k] = (m[k] || 0) + 1;
 const samples = {};
 
@@ -98,6 +122,24 @@ for (const scene of doc.scenes) {
     if (n.menu) for (const o of n.menu.options || []) {
       for (const f of Object.keys(o)) bump(r.optionFields, f);
       if (t && !samples[scene.id].menuShape) samples[scene.id].menuShape = { menu: n.id, resumeBranchId: n.menu.resumeBranchId, option0: o };
+      // Словарь выборов: документ не имеет права обещать значок или поток, которых движок не знает.
+      if (o.badge !== undefined && !TONE.has(o.badge)) bad.badge.push(n.id + ' badge=' + o.badge);
+      if (o.badgeSecondary && !TONE.has(o.badgeSecondary)) bad.badge2.push(n.id + ' secondary=' + o.badgeSecondary);
+      if (o.flow !== undefined) {
+        bump(r.flows, o.flow);
+        if (!FLOWS.has(o.flow)) bad.flow.push(n.id + ' flow=' + o.flow);
+      }
+      if (o.marker) {
+        if (!FLOWS.has(o.marker)) bad.marker.push(n.id + ' marker=' + o.marker);
+        if (o.flow && o.marker !== o.flow) bad.marker.push(n.id + ' ' + o.marker + '!=' + o.flow);
+      }
+      if (o.corner !== undefined) {
+        bump(r.corners, o.corner || '(чисто)');
+        if (o.corner && !MARKS.has(o.corner)) bad.corner.push(n.id + ' corner=' + o.corner);
+        const want = o.flow === 'advance' || !o.flow ? '' : o.flow;
+        if (o.flow && o.corner !== want) bad.cornerFlow.push(n.id + ' ' + o.flow + '/' + (o.corner || '(пусто)'));
+      }
+      if (o.markerUnknown) unknownBrackets++;
     }
   }
 }
@@ -118,12 +160,15 @@ console.log('эмоции:     ' + head(r.emotions, 20));
 console.log('слоты:      ' + head(r.slots));
 console.log('шины:       ' + head(r.buses) + ' | действия: ' + head(r.actions));
 console.log('роли:       ' + head(r.roles));
+console.log('потоки:     ' + head(r.flows) + ' | угловые метки: ' + head(r.corners));
 console.log('kind/условия/тайминги: ' + head(r.kinds, 20));
 console.log('');
 // Вердикт считается, а не печатается: раньше строка всегда говорила «НЕ СООТВЕТСТВУЕТ», и зелёный
 // прогон читался как красные цифры.
 const badTotal = bad.kind.length + bad.slot.length + bad.emotion.length + bad.char.length +
-  bad.bus.length + bad.role.length + bad.audio.length + bad.action.length + Object.keys(bad.kindId).length;
+  bad.bus.length + bad.role.length + bad.audio.length + bad.action.length +
+  bad.badge.length + bad.badge2.length + bad.flow.length + bad.marker.length + bad.corner.length +
+  bad.cornerFlow.length + Object.keys(bad.kindId).length;
 console.log(badTotal === 0
   ? 'СООТВЕТСТВУЕТ КОНТРАКТУ ДВИЖКА: нарушений 0 (словари взяты из .cs, не из памяти генератора)'
   : 'НЕ СООТВЕТСТВУЕТ КОНТРАКТУ ДВИЖКА: ' + badTotal + ' нарушений');
@@ -138,6 +183,15 @@ line('шина вне VNAudioBus .......', bad.bus);
 line('роль вне VNSpeakerRole ....', bad.role);
 line('audio без cue .............', bad.audio);
 line('audio action вне play|stop', bad.action);
+line('badge вне ToneBadges ......', bad.badge);
+line('secondary вне ToneBadges ..', bad.badge2);
+line('flow вне MarkerWords ......', bad.flow);
+line('marker != flow ............', bad.marker);
+line('corner вне CornerMarks ....', bad.corner);
+line('corner != потоку .........', bad.cornerFlow);
+console.log('\nдвижок объявляет ' + TONE.size + ' значков (' + [...TONE].join(' ') + '),');
+console.log('углов ' + MARKS.size + ' (' + [...MARKS].join(' ') + '), потоков ' + FLOWS.size + ' (' + bracketLegend.join(', ') + ');');
+console.log('скобок вне словаря в документе: ' + unknownBrackets + ' (импортёр на них пишет CHOICE_MARKER_UNKNOWN).');
 console.log('\nсправка: резолвер принимает ' + EMOTIONS.size + ' эмоций (' + [...EMOTIONS].join(' ') + '),');
 console.log('карта говорящих решает ' + (engineChars ? engineChars.size : '?') + ' id; эмоция вне списка = лицо всё равно выйдет, но ключ файла другой.');
 if (TARGETS.length) console.log('\nобразцы: ' + JSON.stringify(samples, null, 1).slice(0, 6000));

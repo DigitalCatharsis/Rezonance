@@ -324,22 +324,30 @@
       {
        "id": "act1.dva-okhrannika.intro.m001-o1",
        "label": "Позволить ему доползти.",
-       "branch": "act1.dva-okhrannika.pozvolit-emu-dopolzti"
+       "branch": "act1.dva-okhrannika.pozvolit-emu-dopolzti",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o2",
        "label": "Оттолкнуть его от панели.",
-       "branch": "act1.dva-okhrannika.ottolknut-ego-ot-paneli"
+       "branch": "act1.dva-okhrannika.ottolknut-ego-ot-paneli",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o3",
        "label": "Забрать сканер.",
-       "branch": "act1.dva-okhrannika.zabrat-skaner"
+       "branch": "act1.dva-okhrannika.zabrat-skaner",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.dva-okhrannika.intro.m001-o4",
        "label": "Помочь раненому: перевернуть, проверить дыхание.",
-       "branch": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie"
+       "branch": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }
@@ -1096,22 +1104,30 @@
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o1",
        "label": "Потому что он больше не опасен.",
-       "branch": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen"
+       "branch": "act1.dva-okhrannika.potomu-chto-on-bolshe-ne-opasen",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o2",
        "label": "Потому что так надо.",
-       "branch": "act1.dva-okhrannika.potomu-chto-tak-nado"
+       "branch": "act1.dva-okhrannika.potomu-chto-tak-nado",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o3",
        "label": "Не знаю.",
-       "branch": "act1.dva-okhrannika.ne-znayu"
+       "branch": "act1.dva-okhrannika.ne-znayu",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.dva-okhrannika.pomoch-ranenomu-perevernut-proverit-dykhanie.m001-o4",
        "label": "Оставить вопрос без ответа.",
-       "branch": "act1.dva-okhrannika.ostavit-vopros-bez-otveta"
+       "branch": "act1.dva-okhrannika.ostavit-vopros-bez-otveta",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

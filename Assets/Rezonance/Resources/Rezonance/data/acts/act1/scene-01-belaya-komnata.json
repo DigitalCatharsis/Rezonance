@@ -447,22 +447,33 @@
       {
        "id": "act1.belaya-komnata.intro.m001-o1",
        "label": "Что вы мне ввели?",
-       "branch": "act1.belaya-komnata.chto-vy-mne-vveli"
+       "branch": "act1.belaya-komnata.chto-vy-mne-vveli",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o2",
        "label": "Сколько я здесь?",
-       "branch": "act1.belaya-komnata.skolko-ya-zdes"
+       "branch": "act1.belaya-komnata.skolko-ya-zdes",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o3",
        "label": "Попытаться произнести имя.",
-       "branch": "act1.belaya-komnata.popytatsya-proiznesti-imya"
+       "branch": "act1.belaya-komnata.popytatsya-proiznesti-imya",
+       "flow": "return",
+       "badge": "user",
+       "returnsToMenu": true
       },
       {
        "id": "act1.belaya-komnata.intro.m001-o4",
        "label": "Молчать.",
-       "branch": "act1.belaya-komnata.molchat"
+       "branch": "act1.belaya-komnata.molchat",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }

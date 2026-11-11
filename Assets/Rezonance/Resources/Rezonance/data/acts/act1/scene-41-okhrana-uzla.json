@@ -357,12 +357,16 @@
       {
        "id": "act1.okhrana-uzla.ekzokostyum.m001-o1",
        "label": "Разрешить Глории бросить банку в проход.",
-       "branch": "act1.okhrana-uzla.razreshit-brosit"
+       "branch": "act1.okhrana-uzla.razreshit-brosit",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.okhrana-uzla.ekzokostyum.m001-o2",
        "label": "Не разрешать: в зале свои.",
-       "branch": "act1.okhrana-uzla.ne-razreshat"
+       "branch": "act1.okhrana-uzla.ne-razreshat",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -545,17 +549,23 @@
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o1",
        "label": "Отдать Агате эти щелчки.",
-       "branch": "act1.okhrana-uzla.otdat-agate-eti-schelchki"
+       "branch": "act1.okhrana-uzla.otdat-agate-eti-schelchki",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o2",
        "label": "Вытащить техника из прохода самому.",
-       "branch": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu"
+       "branch": "act1.okhrana-uzla.vytaschit-tekhniku-iz-prokhoda-samomu",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.okhrana-uzla.ne-razreshat.m001-o3",
        "label": "Не тратить ни щелчка: зал важнее.",
-       "branch": "act1.okhrana-uzla.ne-tratit-ni-schelchka"
+       "branch": "act1.okhrana-uzla.ne-tratit-ni-schelchka",
+       "flow": "advance",
+       "badge": "coin"
       }
      ]
     }
@@ -880,17 +890,23 @@
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o1",
        "label": "Держать серверный зал.",
-       "branch": "act1.okhrana-uzla.derzhat-servernyy-zal"
+       "branch": "act1.okhrana-uzla.derzhat-servernyy-zal",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o2",
        "label": "Заблокировать проходы стойками.",
-       "branch": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami"
+       "branch": "act1.okhrana-uzla.zablokirovat-prokhody-stoykami",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.okhrana-uzla.ne-tratit-ni-schelchka.m001-o3",
        "label": "Вывести техников до эскалации.",
-       "branch": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii"
+       "branch": "act1.okhrana-uzla.vyvesti-tekhnikov-do-eskalatsii",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }

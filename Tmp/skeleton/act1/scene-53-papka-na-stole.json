@@ -915,17 +915,24 @@
       {
        "id": "act1.papka-na-stole.intro.m001-o1",
        "label": "Покажи версии. Все три.",
-       "branch": "act1.papka-na-stole.pokazhi-versii-vse-tri"
+       "branch": "act1.papka-na-stole.pokazhi-versii-vse-tri",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.papka-na-stole.intro.m001-o2",
        "label": "Почему мы должны тебе верить?",
-       "branch": "act1.papka-na-stole.pochemu-my-dolzhny-tebe-verit"
+       "branch": "act1.papka-na-stole.pochemu-my-dolzhny-tebe-verit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.papka-na-stole.intro.m001-o3",
        "label": "Проверить частоту на подмену.",
-       "branch": "act1.papka-na-stole.proverit-chastotu-na-podmenu"
+       "branch": "act1.papka-na-stole.proverit-chastotu-na-podmenu",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

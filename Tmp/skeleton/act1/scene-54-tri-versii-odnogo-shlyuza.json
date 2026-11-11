@@ -374,22 +374,32 @@
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o1",
        "label": "Что именно ты подписала?",
-       "branch": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala"
+       "branch": "act1.tri-versii-odnogo-shlyuza.chto-imenno-ty-podpisala",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o2",
        "label": "Почему список погибших появился раньше?",
-       "branch": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe"
+       "branch": "act1.tri-versii-odnogo-shlyuza.pochemu-spisok-pogibshikh-poyavilsya-ranshe",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o3",
        "label": "Проверить журнал доступа.",
-       "branch": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa"
+       "branch": "act1.tri-versii-odnogo-shlyuza.proverit-zhurnal-dostupa",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.tri-versii-odnogo-shlyuza.proverka-arkhiva.m001-o4",
        "label": "Ты могла сообщить раньше.",
-       "branch": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe"
+       "branch": "act1.tri-versii-odnogo-shlyuza.ty-mogla-soobschit-ranshe",
+       "flow": "advance",
+       "badge": "clock"
       }
      ]
     }

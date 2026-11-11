@@ -1,10 +1,10 @@
 # REZONANCE — сборка акта в формат v2
 
-- прогон (UTC): 2026-11-10T19:48:15.129Z
+- прогон (UTC): 2026-11-11T19:40:05.472Z
 - режим: --from-v1 · акт: act1
 - источник текста: Resonance_ACT_1_Readable_V9.md · sha256 1beb3c3b40145404268160f8e5d75ddfdcf6f50e24d873e7009103ba76fa9dbd
 - результат: Assets/Rezonance/Resources/Rezonance/data/acts/act1 (63 файлов сцен, 51.0 KiB act.json)
-- contentSha: c2abfc2a775706d1604d261e5ee34305f960689331e194fbc306edb2824d2f96
+- contentSha: 1a89d4cb6c38262f0b7d5d4873fb02e108793be0e993ae98f0489fc69d813cdb
 
 ## Счётчики (по собранному акту, то есть после сайдкара)
 - nodes: 5174
@@ -28,9 +28,31 @@
 - audioCueCount: 65
 - locationCount: 52
 
+## Выборы: кто решил поток
+
+- потоки: advance 239 · return 165 · submenu 0 · back 0
+- решило: скобка автора 0 · флаг v1 0 · правило вопроса 165 · молчание (advance) 239
+- правило вернуло меню 165 пунктов · с обходом графа разошлось 165 (список — Reports/choices_act1.md)
+
+### Значки
+- speech: 178 — слово: спросить / ответить
+- hand: 48 — руками: сделать / проверить
+- walk: 36 — куда идём
+- fist: 29 — давление или сила
+- heart: 19 — сближение / починить контакт
+- mask: 17 — молчание / увод темы
+- scale: 15 — принцип, цена, риск
+- eye: 14 — скрытность / обход
+- door: 13 — закрыть разговор / уйти
+- coin: 9 — заплатить / обменять / пройти
+- go: 9 — согласиться: действие / идём дальше
+- halt: 6 — отказаться: не делать / отложить
+- user: 6 — за другого / о себе
+- clock: 5 — выбор момента
+
 ## Сайдкар режиссуры (§17)
 
-- файл: `E:/Study/Unity/Rezonance/Assets/Rezonance/Data/act1.stage.json` · применено клеток: 14 · не применено: 0 · состояний объявлено: 2
+- файл: `E:/Study/Unity/Rezonance/Assets/Rezonance/Data/act1.stage.json` · применено клеток: 16 · не применено: 0 · состояний объявлено: 2
 
 ### Что решил человек
 - scene act1.oshibka-pokhozhaya-na-shans → openingFx fx.dim-half
@@ -43,6 +65,8 @@
 - line act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku.r001
 - line act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam.r001
 - range act1.belaya-komnata.intro.n002…act1.belaya-komnata.intro.r005 → 14 строк
+- choice act1.belaya-komnata.intro.m001-o3 → flow
+- choice act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o1 → badge
 - condition act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit.c001 → expr
 - condition act1.oshibka-pokhozhaya-na-shans.mogu-idem.c001 → expr
 - condition act1.oshibka-pokhozhaya-na-shans.mogu-idem.c002 → expr

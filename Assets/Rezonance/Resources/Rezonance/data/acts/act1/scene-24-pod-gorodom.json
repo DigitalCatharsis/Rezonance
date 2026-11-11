@@ -305,17 +305,23 @@
       {
        "id": "act1.pod-gorodom.intro.m001-o1",
        "label": "Водоотвод.",
-       "branch": "act1.pod-gorodom.vodootvod"
+       "branch": "act1.pod-gorodom.vodootvod",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.pod-gorodom.intro.m001-o2",
        "label": "Через рынок.",
-       "branch": "act1.pod-gorodom.cherez-rynok"
+       "branch": "act1.pod-gorodom.cherez-rynok",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.pod-gorodom.intro.m001-o3",
        "label": "Сервисный подъёмник.",
-       "branch": "act1.pod-gorodom.servisnyy-podemnik"
+       "branch": "act1.pod-gorodom.servisnyy-podemnik",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }
@@ -657,17 +663,23 @@
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o1",
        "label": "Отдать банку еды.",
-       "branch": "act1.pod-gorodom.otdat-banku-edy"
+       "branch": "act1.pod-gorodom.otdat-banku-edy",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o2",
        "label": "Идти в обход, через водосброс.",
-       "branch": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros"
+       "branch": "act1.pod-gorodom.idti-v-obkhod-cherez-vodosbros",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.pod-gorodom.vodootvod.m001-o3",
        "label": "Идти напролом.",
-       "branch": "act1.pod-gorodom.idti-naprolom"
+       "branch": "act1.pod-gorodom.idti-naprolom",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -1330,12 +1342,16 @@
       {
        "id": "act1.pod-gorodom.cherez-rynok.m001-o1",
        "label": "Взять две банки, пока Ирена держит рукав.",
-       "branch": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav"
+       "branch": "act1.pod-gorodom.vzyat-dve-banki-poka-irena-derzhit-rukav",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.pod-gorodom.cherez-rynok.m001-o2",
        "label": "Убрать руку и идти к другому краю.",
-       "branch": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu"
+       "branch": "act1.pod-gorodom.ubrat-ruku-i-idti-k-drugomu-krayu",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1866,12 +1882,16 @@
       {
        "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o1",
        "label": "Отдать банку еды грузчику.",
-       "branch": "act1.pod-gorodom.otdat-banku-edy-gruzchiku"
+       "branch": "act1.pod-gorodom.otdat-banku-edy-gruzchiku",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.pod-gorodom.servisnyy-podemnik.m001-o2",
        "label": "Не платить и пройти мимо.",
-       "branch": "act1.pod-gorodom.ne-platit-i-proyti-mimo"
+       "branch": "act1.pod-gorodom.ne-platit-i-proyti-mimo",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -2479,22 +2499,30 @@
       {
        "id": "act1.pod-gorodom.kanal.m001-o1",
        "label": "Нам нужно понять, как они нас находят.",
-       "branch": "act1.pod-gorodom.kak-oni-nas-nakhodyat"
+       "branch": "act1.pod-gorodom.kak-oni-nas-nakhodyat",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o2",
        "label": "Нам нужен человек, который разбирается в имплантах.",
-       "branch": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh"
+       "branch": "act1.pod-gorodom.chelovek-kotoryy-razbiraetsya-v-implantakh",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o3",
        "label": "Нам нужно место, где можно спрятаться, прежде чем думать дальше.",
-       "branch": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya"
+       "branch": "act1.pod-gorodom.mesto-gde-mozhno-spryatatsya",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.pod-gorodom.kanal.m001-o4",
        "label": "Сначала выясним, что означает Vae.",
-       "branch": "act1.pod-gorodom.chto-oznachaet-vae"
+       "branch": "act1.pod-gorodom.chto-oznachaet-vae",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -3033,12 +3061,16 @@
       {
        "id": "act1.pod-gorodom.voprosy-u-vody.m001-o1",
        "label": "Почему Глория не ушла одна",
-       "branch": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna"
+       "branch": "act1.pod-gorodom.pochemu-gloriya-ne-ushla-odna",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.pod-gorodom.voprosy-u-vody.m001-o2",
        "label": "Почему все продолжают вместе",
-       "branch": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste"
+       "branch": "act1.pod-gorodom.pochemu-vse-prodolzhayut-vmeste",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

@@ -439,6 +439,22 @@ namespace Rezonance.VN.Engine
                 return;
             }
             var registry = deps.Registry;
+
+            // «назад» is not an answer: it closes the list it was opened from. Nothing is written to the journal
+            // and no flag moves, because backing out of a sub-list must not read as a decision in the ledger.
+            if (option.backToParent)
+            {
+                if (resumeStack.Count == 0)
+                {
+                    VNLog.Warn(logArea, "option '" + option.id + "' is marked back but no parent list is open");
+                    return;
+                }
+                CloseMenuUi();
+                chooseFrame = Time.frameCount;
+                if (PopResume()) return;
+                // The parent entry was stale: fall through to the target the importer resolved, if any.
+                if (string.IsNullOrEmpty(option.targetBranchId)) return;
+            }
             if (string.IsNullOrEmpty(option.targetBranchId))
             {
                 VNLog.Warn(logArea, "menu option '" + (option.id ?? optionIndex.ToString(CultureInfo.InvariantCulture)) +
@@ -808,31 +824,9 @@ namespace Rezonance.VN.Engine
         {
             var registry = deps.Registry;
 
-            if (resumeStack.Count > 0)
-            {
-                var resumeId = resumeStack[resumeStack.Count - 1];
-                resumeStack.RemoveAt(resumeStack.Count - 1);
-                var resume = registry != null ? registry.GetBranch(resumeId) : null;
-                if (resume != null)
-                {
-                    SetBranch(resume, 0);
-                    return true;
-                }
-
-                // A resume written as a node id is the question that asked to come back: land on that very node
-                // - the open menu - instead of replaying the lines that led to it.
-                var landing = registry != null ? registry.GetNode(resumeId) : null;
-                if (landing != null)
-                {
-                    var host = FindBranchOf(registry, landing, resumeId);
-                    if (host != null)
-                    {
-                        SetBranch(host, IndexOf(host, resumeId));
-                        return true;
-                    }
-                }
-                VNLog.Warn(logArea, "resume branch '" + resumeId + "' is missing, continuing on the mainline");
-            }
+            // A fork left a resume entry: the branch that just ended was only an answer, the story goes back
+            // to where the question is still on screen.
+            if (PopResume()) return true;
 
             var next = registry != null ? registry.NextBranch(currentBranch) : null;
             if (next != null)
@@ -849,6 +843,42 @@ namespace Rezonance.VN.Engine
             }
 
             FinishAct();
+            return false;
+        }
+
+        /// <summary>
+        /// Takes the top resume entry and lands on it. A branch id is the plain fork resume; a node id is the
+        /// question form - the player goes back to the open menu itself, not to the lines that led to it.
+        /// False when the stack is empty or the entry no longer resolves, which is how the caller falls back
+        /// to the mainline.
+        /// </summary>
+        private bool PopResume()
+        {
+            var registry = deps.Registry;
+            if (resumeStack.Count == 0) return false;
+            var resumeId = resumeStack[resumeStack.Count - 1];
+            resumeStack.RemoveAt(resumeStack.Count - 1);
+
+            var resume = registry != null ? registry.GetBranch(resumeId) : null;
+            if (resume != null)
+            {
+                SetBranch(resume, 0);
+                return true;
+            }
+
+            // A resume written as a node id is the question that asked to come back: land on that very node
+            // - the open menu - instead of replaying the lines that led to it.
+            var landing = registry != null ? registry.GetNode(resumeId) : null;
+            if (landing != null)
+            {
+                var host = FindBranchOf(registry, landing, resumeId);
+                if (host != null)
+                {
+                    SetBranch(host, IndexOf(host, resumeId));
+                    return true;
+                }
+            }
+            VNLog.Warn(logArea, "resume branch '" + resumeId + "' is missing, continuing on the mainline");
             return false;
         }
 
@@ -1405,7 +1435,12 @@ namespace Rezonance.VN.Engine
 
         private bool OptionAvailable(VNMenuOption option)
         {
-            if (option == null || string.IsNullOrEmpty(option.targetBranchId)) return false;
+            if (option == null) return false;
+            // A way back is not a route: it needs a list underneath this one, not a branch in the act. Asking it
+            // to carry a target would grey out the one option whose whole job is to leave, and a list that only
+            // offers the way back would read as an unusable menu and get skipped.
+            if (option.backToParent) return resumeStack.Count > 0;
+            if (string.IsNullOrEmpty(option.targetBranchId)) return false;
             var registry = deps.Registry;
             if (registry == null) return true;
             return registry.GetBranch(option.targetBranchId) != null;

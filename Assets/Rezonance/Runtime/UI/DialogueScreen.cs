@@ -44,6 +44,36 @@ namespace Rezonance.VN.UI
         /// <summary>Height of the reading box in reference pixels, measured from <see cref="PanelBottom"/>.</summary>
         public const float PanelHeight = 420f;
 
+        /// <summary>
+        /// Smallest reading box a choice menu may leave behind. The 420 px box is sized for a six-line paragraph,
+        /// while a menu prompt is one line - and the space the prompt does not need belongs to the options.
+        /// Without this the eight answers of «Сигнал» had nowhere to grow but upward, straight through the HUD
+        /// strip and off the top of the screen.
+        /// </summary>
+        public const float ModalPanelMinHeight = 176f;
+
+        /// <summary>
+        /// What the box spends on itself around the text: the speaker plate band, its inset above and the two text
+        /// margins below. A prompt of <c>need</c> pixels therefore wants <c>need + PanelTextChrome</c> of height.
+        /// </summary>
+        public const float PanelTextChrome = 92f;
+
+        /// <summary>Top inset of the HUD chip row, its height, and the same for the key-hint strip under it.</summary>
+        public const float HudTopInset = 24f;
+        public const float HudRowHeight = 64f;
+        public const float KeyHintTopOffset = 100f;
+        public const float KeyHintHeight = 48f;
+
+        /// <summary>
+        /// How much of the top of the screen the HUD chips and the key-hint strip own together, plus the gap a
+        /// player needs so the last option does not touch the tiles. The options list stops here.
+        /// </summary>
+        public const float HudReservedHeight = KeyHintTopOffset + KeyHintHeight + 8f;
+
+        /// <summary>Height of the choices hint line and the gap between it and the lowest option tile.</summary>
+        public const float ChoicesHintHeight = 40f;
+        public const float ChoicesHintGap = 16f;
+
         /// <summary>Distance from the screen bottom to the first line of body text (the top of the text band).</summary>
         public const float TextBandTop = 372f;
 
@@ -111,6 +141,15 @@ namespace Rezonance.VN.UI
 
         /// <summary>True while a modal screen covers the stage; it owns the HUD visibility too.</summary>
         private bool modalCoversHud;
+
+        /// <summary>
+        /// Live height of the reading box. It is <see cref="PanelHeight"/> while the story is told and gives room
+        /// to the options while a menu is open - see <see cref="SetChoiceMode"/>.
+        /// </summary>
+        private float panelHeight = PanelHeight;
+
+        /// <summary>True while the box is shrunk for a choice menu.</summary>
+        private bool choiceMode;
 
         private readonly Button[] modeButtons = new Button[3];
 
@@ -409,7 +448,8 @@ namespace Rezonance.VN.UI
             hudChipWidth = HudChipWidthFor(available);
 
             UIBuilder.SetRect(hudRow, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-                              new Vector2(-24f, -24f), new Vector2(HudStripWidth(hudChipWidth), 64f));
+                              new Vector2(-HudTopInset, -HudTopInset),
+                              new Vector2(HudStripWidth(hudChipWidth), HudRowHeight));
             for (var i = 0; i < hudChips.Count; i++)
             {
                 var le = hudChips[i];
@@ -545,6 +585,79 @@ namespace Rezonance.VN.UI
         // The mini-game screen belongs to MiniGameStubHost, which raises its own modal panel in ModalLayer and
         // answers with the real completion callback. A second placeholder here used to hide itself and forward a
         // plain Advance: with a mini-game pending the machine ignores that, so its button would have done nothing.
+
+        // ---------------------------------------------------------------- choice modal
+
+        /// <summary>Bottom edge, in canvas units, where the lowest option tile may start.</summary>
+        public float ChoiceListBottom
+        {
+            get { return PanelBottom + panelHeight + HintGap + ChoicesHintHeight + ChoicesHintGap; }
+        }
+
+        /// <summary>
+        /// Shrinks the reading box to what the menu prompt actually needs and hands the rest of the screen to the
+        /// options. Called by the bootstrap's modal hook from <see cref="ChoiceScreen.Show"/> and again from
+        /// <see cref="ChoiceScreen.Hide"/>, so the box is whole again the moment an answer is taken - including the
+        /// path where the list hides itself after a click.
+        /// </summary>
+        public void SetChoiceMode(bool on)
+        {
+            if (!on && !choiceMode) return;
+            choiceMode = on;
+            ApplyPanelHeight(on ? ModalPanelHeightForPrompt() : PanelHeight);
+            // The list reads its floor from the box, so the new edge has to be pushed before FitBand measures -
+            // that is the whole point of shrinking the panel. Without the push the options still start at the old
+            // 506 and the height the box gave up stays empty.
+            if (Choices != null) Choices.SetBandBottom(ChoiceListBottom);
+        }
+
+        /// <summary>
+        /// Height the box needs for the prompt that is on screen right now: the paragraph the localizer already
+        /// painted, plus the plate band and the two margins - never less than <see cref="ModalPanelMinHeight"/>,
+        /// never more than the reading box of a normal line.
+        /// </summary>
+        private float ModalPanelHeightForPrompt()
+        {
+            var need = 0f;
+            if (bodyLabel != null && !string.IsNullOrEmpty(bodyLabel.text))
+            {
+                var inner = bodyLabel.rectTransform.rect.width - bodyLabel.margin.x - bodyLabel.margin.z;
+                if (inner > 40f) need = bodyLabel.GetPreferredValues(bodyLabel.text, inner, 0f).y;
+            }
+            return Mathf.Clamp(Mathf.Max(need + PanelTextChrome, ModalPanelMinHeight),
+                               ModalPanelMinHeight, PanelHeight);
+        }
+
+        /// <summary>
+        /// Re-anchors the four rects that hang off the height of the box. The speaker plate lives inside the panel
+        /// with top anchors, so it follows the edge by itself; the hint line and the mode chip are anchored to the
+        /// bottom of the screen and have to be moved by hand.
+        /// </summary>
+        private void ApplyPanelHeight(float height)
+        {
+            panelHeight = height;
+            if (panel != null)
+            {
+                var pr = panel.rectTransform;
+                pr.sizeDelta = new Vector2(pr.sizeDelta.x, height);
+            }
+            if (bodyLabel != null)
+            {
+                var br = bodyLabel.rectTransform;
+                br.sizeDelta = new Vector2(br.sizeDelta.x, Mathf.Max(40f, height - PanelTextChrome));
+            }
+            if (hintLabel != null)
+            {
+                var hr = hintLabel.rectTransform;
+                hr.anchoredPosition = new Vector2(hr.anchoredPosition.x, PanelBottom + height + HintGap);
+            }
+            if (modeLabel != null)
+            {
+                var mr = modeLabel.rectTransform;
+                mr.anchoredPosition = new Vector2(mr.anchoredPosition.x,
+                                                  PanelBottom + height - PlateBandHeight + 16f);
+            }
+        }
 
         // ---------------------------------------------------------------- IVNRuntimeView
 

@@ -950,27 +950,41 @@
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o1",
        "label": "Он злится, потому что мы ошиблись или потому что план сорвался?",
-       "branch": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan"
+       "branch": "act1.stroki-posle-tishiny.zlitsya-na-nas-ili-na-plan",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o2",
        "label": "Почему мы должны продолжать с ним?",
-       "branch": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim"
+       "branch": "act1.stroki-posle-tishiny.pochemu-dolzhny-prodolzhat-s-nim",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o3",
        "label": "Что значит \"кто подписал форму\"?",
-       "branch": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu"
+       "branch": "act1.stroki-posle-tishiny.chto-znachit-kto-podpisal-formu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o4",
        "label": "Почему он не отвечает, когда он нам нужен?",
-       "branch": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen"
+       "branch": "act1.stroki-posle-tishiny.pochemu-on-ne-otvechaet-kogda-nuzhen",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.stroki-posle-tishiny.voprosy-posle-svyazi.m001-o5",
        "label": "Идти к укрытию Агаты.",
-       "branch": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty"
+       "branch": "act1.stroki-posle-tishiny.idti-k-ukrytiyu-agaty",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

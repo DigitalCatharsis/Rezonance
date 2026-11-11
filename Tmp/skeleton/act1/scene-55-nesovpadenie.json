@@ -205,22 +205,30 @@
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o1",
        "label": "Забрать копию несовпадения.",
-       "branch": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya"
+       "branch": "act1.nesovpadenie.zabrat-kopiyu-nesovpadeniya",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o2",
        "label": "Оставить листы Минерве.",
-       "branch": "act1.nesovpadenie.ostavit-listy-minerve"
+       "branch": "act1.nesovpadenie.ostavit-listy-minerve",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o3",
        "label": "Порвать лист с временными метками.",
-       "branch": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami"
+       "branch": "act1.nesovpadenie.porvat-list-s-vremennymi-metkami",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.nesovpadenie.vybor-kopii.m001-o4",
        "label": "Потребовать исходник.",
-       "branch": "act1.nesovpadenie.potrebovat-iskhodnik"
+       "branch": "act1.nesovpadenie.potrebovat-iskhodnik",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }

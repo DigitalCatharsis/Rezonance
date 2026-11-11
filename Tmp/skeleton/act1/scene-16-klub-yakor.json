@@ -150,47 +150,69 @@
       {
        "id": "act1.klub-yakor.intro.m001-o1",
        "label": "Ты сейчас откроешь нам комнату. И не заставляй повторять.",
-       "branch": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay"
+       "branch": "act1.klub-yakor.ty-seychas-otkroesh-nam-komnatu-i-ne-zastavlyay",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.klub-yakor.intro.m001-o2",
        "label": "Покажи журнал бронирования, иначе найду сам.",
-       "branch": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam"
+       "branch": "act1.klub-yakor.pokazhi-zhurnal-bronirovaniya-inache-naydu-sam",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.klub-yakor.intro.m001-o3",
        "label": "Схватить за воротник.",
-       "branch": "act1.klub-yakor.skhvatit-za-vorotnik"
+       "branch": "act1.klub-yakor.skhvatit-za-vorotnik",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.klub-yakor.intro.m001-o4",
        "label": "Кто обычно бронирует комнаты?",
-       "branch": "act1.klub-yakor.kto-obychno-broniruet-komnaty"
+       "branch": "act1.klub-yakor.kto-obychno-broniruet-komnaty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.klub-yakor.intro.m001-o5",
        "label": "Вы давно здесь работаете?",
-       "branch": "act1.klub-yakor.vy-davno-zdes-rabotaete"
+       "branch": "act1.klub-yakor.vy-davno-zdes-rabotaete",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.klub-yakor.intro.m001-o6",
        "label": "У вас часто бывают люди без документов?",
-       "branch": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov"
+       "branch": "act1.klub-yakor.u-vas-chasto-byvayut-lyudi-bez-dokumentov",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.klub-yakor.intro.m001-o7",
        "label": "Ферма. Слышали это слово?",
-       "branch": "act1.klub-yakor.ferma-slyshali-eto-slovo"
+       "branch": "act1.klub-yakor.ferma-slyshali-eto-slovo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.klub-yakor.intro.m001-o8",
        "label": "Предложить оплату, не называя Сальватора.",
-       "branch": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora"
+       "branch": "act1.klub-yakor.predlozhit-oplatu-ne-nazyvaya-salvatora",
+       "flow": "advance",
+       "badge": "coin"
       },
       {
        "id": "act1.klub-yakor.intro.m001-o9",
        "label": "Человек обещал нам место. Проверьте ещё раз.",
-       "branch": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz"
+       "branch": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz",
+       "flow": "advance",
+       "badge": "speech"
       }
      ]
     }
@@ -2016,12 +2038,16 @@
       {
        "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o1",
        "label": "Назвать Сальватора.",
-       "branch": "act1.klub-yakor.nazvat-salvatora"
+       "branch": "act1.klub-yakor.nazvat-salvatora",
+       "flow": "advance",
+       "badge": "user"
       },
       {
        "id": "act1.klub-yakor.chelovek-obeschal-nam-mesto-proverte-esche-raz.m001-o2",
        "label": "Не втягивать Сальватора: Посредник обещал ключ.",
-       "branch": "act1.klub-yakor.ne-vtyagivat-salvatora"
+       "branch": "act1.klub-yakor.ne-vtyagivat-salvatora",
+       "flow": "advance",
+       "badge": "halt"
       }
      ]
     }
@@ -2378,27 +2404,37 @@
       {
        "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o1",
        "label": "Мы разгрузим поставку. Трое на одну ночь.",
-       "branch": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch"
+       "branch": "act1.klub-yakor.my-razgruzim-postavku-troe-na-odnu-noch",
+       "flow": "advance",
+       "badge": "coin"
       },
       {
        "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o2",
        "label": "Спроси, сколько стоит молчание.",
-       "branch": "act1.klub-yakor.sprosi-skolko-stoit-molchanie"
+       "branch": "act1.klub-yakor.sprosi-skolko-stoit-molchanie",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o3",
        "label": "У меня есть вещь ценнее денег.",
-       "branch": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg"
+       "branch": "act1.klub-yakor.u-menya-est-vesch-tsennee-deneg",
+       "flow": "advance",
+       "badge": "coin"
       },
       {
        "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o4",
        "label": "Глория может остаться с вами на ночь.",
-       "branch": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch"
+       "branch": "act1.klub-yakor.gloriya-mozhet-ostatsya-s-vami-na-noch",
+       "flow": "advance",
+       "badge": "user"
       },
       {
        "id": "act1.klub-yakor.ne-vtyagivat-salvatora.m001-o5",
        "label": "Ничего. Уходим.",
-       "branch": "act1.klub-yakor.nichego-ukhodim"
+       "branch": "act1.klub-yakor.nichego-ukhodim",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }
@@ -3446,12 +3482,16 @@
       {
        "id": "act1.klub-yakor.nichego-ukhodim.m001-o1",
        "label": "Вернуться в клуб и взять разгрузку.",
-       "branch": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku"
+       "branch": "act1.klub-yakor.vernutsya-v-klub-i-vzyat-razgruzku",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.klub-yakor.nichego-ukhodim.m001-o2",
        "label": "Пойти к другому служебному входу и дождаться утра там.",
-       "branch": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya"
+       "branch": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }
@@ -3651,12 +3691,17 @@
       {
        "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o1",
        "label": "Можно позвонить?",
-       "branch": "act1.klub-yakor.mozhno-pozvonit"
+       "branch": "act1.klub-yakor.mozhno-pozvonit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.klub-yakor.poyti-k-drugomu-sluzhebnomu-vkhodu-i-dozhdatsya.m001-o2",
        "label": "Дождаться поставки.",
-       "branch": "act1.klub-yakor.dozhdatsya-postavki"
+       "branch": "act1.klub-yakor.dozhdatsya-postavki",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

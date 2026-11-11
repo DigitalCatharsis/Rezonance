@@ -243,22 +243,30 @@
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o1",
        "label": "Идти по жёлобу, в воде и в темноте.",
-       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu"
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-zhelobu",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o2",
        "label": "Подняться на технологическую лестницу и пройти над ними.",
-       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse"
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.po-tekhnologicheskoy-lestnitse",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o3",
        "label": "Принять бой в нише у стоек.",
-       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe"
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.prinyat-boy-v-nishe",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.vykhod-kotoryy-nichego-ne-stiraet.intro.m001-o4",
        "label": "Отправить Ирену вперёд, чтобы она прорвала проход одна.",
-       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu"
+       "branch": "act1.vykhod-kotoryy-nichego-ne-stiraet.otpravit-irenu-odnu",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

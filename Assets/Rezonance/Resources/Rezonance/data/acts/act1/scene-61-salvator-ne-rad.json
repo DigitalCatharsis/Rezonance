@@ -683,22 +683,34 @@
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o1",
        "label": "Ты использовал нас как приманку?",
-       "branch": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu"
+       "branch": "act1.salvator-ne-rad.ispolzoval-li-on-gruppu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o2",
        "label": "Ты знаешь, что произошло в К-9?",
-       "branch": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo"
+       "branch": "act1.salvator-ne-rad.znaet-li-on-chto-proizoshlo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o3",
        "label": "Что случится, если отключить систему?",
-       "branch": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy"
+       "branch": "act1.salvator-ne-rad.chto-sluchitsya-pri-otklyuchenii-sistemy",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.salvator-ne-rad.voprosy-posle-svyazi-o-nakladnoy.m001-o4",
        "label": "Почему тебе нужна копия?",
-       "branch": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya"
+       "branch": "act1.salvator-ne-rad.pochemu-tebe-nuzhna-kopiya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -963,17 +975,23 @@
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o1",
        "label": "Передать копию Сальватору.",
-       "branch": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru"
+       "branch": "act1.salvator-ne-rad.peredat-kopiyu-salvatoru",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o2",
        "label": "Отказать и сохранить копию у группы.",
-       "branch": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy"
+       "branch": "act1.salvator-ne-rad.otkazat-i-sokhranit-kopiyu-u-gruppy",
+       "flow": "advance",
+       "badge": "halt"
       },
       {
        "id": "act1.salvator-ne-rad.chto-delat-s-kopiey.m001-o3",
        "label": "Передать только технические метаданные, не сам документ.",
-       "branch": "act1.salvator-ne-rad.peredat-tolko-metadannye"
+       "branch": "act1.salvator-ne-rad.peredat-tolko-metadannye",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

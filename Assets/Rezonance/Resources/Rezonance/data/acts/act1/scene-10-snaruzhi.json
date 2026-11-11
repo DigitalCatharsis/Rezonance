@@ -643,22 +643,30 @@
       {
        "id": "act1.snaruzhi.intro.m001-o1",
        "label": "Соврать: Это чужая вещь.",
-       "branch": "act1.snaruzhi.sovrat-eto-chuzhaya-vesch"
+       "branch": "act1.snaruzhi.sovrat-eto-chuzhaya-vesch",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o2",
        "label": "Отмахнуться: Не твоё дело.",
-       "branch": "act1.snaruzhi.otmakhnutsya-ne-tvoe-delo"
+       "branch": "act1.snaruzhi.otmakhnutsya-ne-tvoe-delo",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o3",
        "label": "Правда: Он отслеживает меня.",
-       "branch": "act1.snaruzhi.pravda-on-otslezhivaet-menya"
+       "branch": "act1.snaruzhi.pravda-on-otslezhivaet-menya",
+       "flow": "advance",
+       "badge": "user"
       },
       {
        "id": "act1.snaruzhi.intro.m001-o4",
        "label": "Прикрытие: попросить показать школьный пропуск на сканер.",
-       "branch": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner"
+       "branch": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1267,12 +1275,16 @@
       {
        "id": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o1",
        "label": "Ничего. Показалось.",
-       "branch": "act1.snaruzhi.nichego-pokazalos"
+       "branch": "act1.snaruzhi.nichego-pokazalos",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.snaruzhi.prikrytie-poprosit-pokazat-propusk-na-skaner.m001-o2",
        "label": "У неё были серые глаза.",
-       "branch": "act1.snaruzhi.u-nee-byli-serye-glaza"
+       "branch": "act1.snaruzhi.u-nee-byli-serye-glaza",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

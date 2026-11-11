@@ -68,6 +68,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Bootstrap\GameBootstrap.cs" />
     <Compile Include="Assets\Rezonance\Runtime\UI\ToastService.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\VNVoiceScore.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Core\VNChoiceSemantics.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNTextMarkup.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\PresentationRoot.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNCharacterRoster.cs" />
@@ -119,6 +120,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Presentation\VoiceBlipPlayer.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Bootstrap\VNContent.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNSpeakerMap.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\UI\UiIcons.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Presentation\BackdropDirector.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Core\VNData.cs" />
   </ItemGroup>

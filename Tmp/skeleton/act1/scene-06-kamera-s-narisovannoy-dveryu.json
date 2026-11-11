@@ -1245,22 +1245,33 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o1",
        "label": "Почему ты не подошла к выходу?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-ne-podoshla-k-vykhodu"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-ne-podoshla-k-vykhodu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o2",
        "label": "Что с тобой сделали?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-s-toboy-sdelali"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-s-toboy-sdelali",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o3",
        "label": "Рисунок. Он помогает?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.risunok-on-pomogaet"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.risunok-on-pomogaet",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.uzkaya-dver-bez-nomera.m001-o4",
        "label": "Сейчас не время. Идём.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem",
+       "flow": "advance",
+       "badge": "go"
       }
      ]
     }
@@ -2113,12 +2124,16 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o1",
        "label": "Обернуться на неё в первом же пролёте.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.obernutsya-na-nee-v-pervom-zhe-prolete"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.obernutsya-na-nee-v-pervom-zhe-prolete",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.seychas-ne-vremya-idem.m001-o2",
        "label": "Идти, не оборачиваясь.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -2720,17 +2735,24 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o1",
        "label": "Идём вместе. Если передумаешь — скажи до того, как выйдем.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.idem-vmeste"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.idem-vmeste",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o2",
        "label": "Уговаривать не буду. Идёшь или нет?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ugovarivat-ne-budu"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ugovarivat-ne-budu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.idti-ne-oborachivayas.m001-o3",
        "label": "От тебя будет только шум. Но Ирена упёрлась, так что тащи свой зад следом и не отсвечивай.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.taschi-svoy-zad-sledom-i-ne-otsvechivay"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.taschi-svoy-zad-sledom-i-ne-otsvechivay",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -3565,17 +3587,24 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o1",
        "label": "Забрать передатчик под решёткой.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.zabrat-peredatchik-pod-reshetkoy"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.zabrat-peredatchik-pod-reshetkoy",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o2",
        "label": "Спросить у раненого охранника, куда ведёт дверь.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.za-tyazheloy-dveryu.m001-o3",
        "label": "Оставить его и идти.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ostavit-ego-i-idti"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ostavit-ego-i-idti",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -3937,12 +3966,16 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o1",
        "label": "Добить его.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.dobit-ego"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.dobit-ego",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.sprosit-u-ranenogo-okhrannika-kuda-vedet-dver.m001-o2",
        "label": "Не стоит.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ne-stoit"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ne-stoit",
+       "flow": "advance",
+       "badge": "halt"
       }
      ]
     },
@@ -4892,27 +4925,41 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o1",
        "label": "Что будет, если рывок повторится?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya",
+       "flow": "return",
+       "badge": "fist",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o2",
        "label": "Ты можешь контролировать силу?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ty-mozhesh-kontrolirovat-silu"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ty-mozhesh-kontrolirovat-silu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o3",
        "label": "Почему ты скрываешь дрожь?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o4",
        "label": "Это сделало тебя лучше?",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.eto-sdelalo-tebya-luchshe"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.eto-sdelalo-tebya-luchshe",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.obschiy-final.m001-o5",
        "label": "Продолжить побег.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.prodolzhit-pobeg"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.prodolzhit-pobeg",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -5036,12 +5083,16 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o1",
        "label": "Сказать, что колено держит.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-koleno-derzhit"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-koleno-derzhit",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.chto-budet-esli-ryvok-povtoritsya.m001-o2",
        "label": "Промолчать.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }
@@ -5187,12 +5238,16 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o1",
        "label": "Рывок — когда сама решишь.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-sama-reshish"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-sama-reshish",
+       "flow": "advance",
+       "badge": "clock"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.promolchat.m001-o2",
        "label": "Рывок — когда скажу я.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-skazhu-ya"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.ryvok-kogda-skazhu-ya",
+       "flow": "advance",
+       "badge": "clock"
       }
      ]
     }
@@ -5484,12 +5539,16 @@
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o1",
        "label": "Сказать, что руки видно по тому, как она держит прут.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-ruki-vidno-po-tomu-kak-ona-derzhit-p"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.skazat-chto-ruki-vidno-po-tomu-kak-ona-derzhit-p",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.kamera-s-narisovannoy-dveryu.pochemu-ty-skryvaesh-drozh.m001-o2",
        "label": "Промолчать и смотреть вперёд.",
-       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat-i-smotret-vpered"
+       "branch": "act1.kamera-s-narisovannoy-dveryu.promolchat-i-smotret-vpered",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }

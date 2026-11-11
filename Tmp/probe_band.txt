@@ -1,0 +1,2 @@
+playing=False paused=False frame=6
+canvases=0

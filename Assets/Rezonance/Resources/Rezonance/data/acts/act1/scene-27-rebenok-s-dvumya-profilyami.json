@@ -456,17 +456,23 @@
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o1",
        "label": "Помочь мальчику связаться с опекуном, которого он назвал.",
-       "branch": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom"
+       "branch": "act1.rebenok-s-dvumya-profilyami.svyazatsya-s-vybrannym-opekunom",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o2",
        "label": "Попросить сотрудника дать мальчику поговорить с обоими взрослыми до подтверждения.",
-       "branch": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi"
+       "branch": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.intro.m001-o3",
        "label": "Не вмешиваться.",
-       "branch": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya"
+       "branch": "act1.rebenok-s-dvumya-profilyami.ne-vmeshivatsya",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }
@@ -1109,12 +1115,17 @@
       {
        "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o1",
        "label": "Спросить, кого именно подтвердили.",
-       "branch": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili"
+       "branch": "act1.rebenok-s-dvumya-profilyami.sprosit-kogo-imenno-podtverdili",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.rebenok-s-dvumya-profilyami.poprosit-pogovorit-s-oboimi.m001-o2",
        "label": "Промолчать и идти.",
-       "branch": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti"
+       "branch": "act1.rebenok-s-dvumya-profilyami.promolchat-i-idti",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }

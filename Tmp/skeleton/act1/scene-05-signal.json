@@ -943,42 +943,63 @@
       {
        "id": "act1.signal.intro.m001-o1",
        "label": "Идти в восточный сектор.",
-       "branch": "act1.signal.idti-v-vostochnyy-sektor"
+       "branch": "act1.signal.idti-v-vostochnyy-sektor",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.signal.intro.m001-o2",
        "label": "Спустить Ирену первой в лаз.",
-       "branch": "act1.signal.spustit-irenu-pervoy-v-laz"
+       "branch": "act1.signal.spustit-irenu-pervoy-v-laz",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.signal.intro.m001-o3",
        "label": "Пойти через тамбур, под камеру.",
-       "branch": "act1.signal.poyti-cherez-tambur-pod-kameru"
+       "branch": "act1.signal.poyti-cherez-tambur-pod-kameru",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.signal.intro.m001-o4",
        "label": "Victis. Это что-то тебе говорит?",
-       "branch": "act1.signal.victis-eto-chto-to-tebe-govorit"
+       "branch": "act1.signal.victis-eto-chto-to-tebe-govorit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.signal.intro.m001-o5",
        "label": "Ты знаешь, кто в восточном секторе?",
-       "branch": "act1.signal.ty-znaesh-kto-v-vostochnom-sektore"
+       "branch": "act1.signal.ty-znaesh-kto-v-vostochnom-sektore",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.signal.intro.m001-o6",
        "label": "Сальватор. Кто он?",
-       "branch": "act1.signal.salvator-kto-on"
+       "branch": "act1.signal.salvator-kto-on",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.signal.intro.m001-o7",
        "label": "Почему ты не потребовала от Сальватора объяснений?",
-       "branch": "act1.signal.pochemu-ty-ne-potrebovala-ot-salvatora-obyasneni"
+       "branch": "act1.signal.pochemu-ty-ne-potrebovala-ot-salvatora-obyasneni",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.signal.intro.m001-o8",
        "label": "Почему ты сказала своё имя — будто заключила договор?",
-       "branch": "act1.signal.pochemu-ty-skazala-svoe-imya-budto-zaklyuchila-d"
+       "branch": "act1.signal.pochemu-ty-skazala-svoe-imya-budto-zaklyuchila-d",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

@@ -35,8 +35,20 @@ namespace Rezonance.VN.Core
         /// <summary>
         /// Authored by the Menu Binder: the option is a question, not a step. Its branch answers and hands the same
         /// menu back instead of continuing the scene, so asking is not the same as acting.
+        /// Kept beside <see cref="flow"/> because the saves and the resume stack already speak this bool.
         /// </summary>
         public bool returnsToMenu;
+        /// <summary>
+        /// What the option does to the flow: advance, return, submenu, back. Empty on an act imported before the
+        /// author's brackets existed - read it through VNChoiceSemantics.FlowOrDefault, never by hand.
+        /// </summary>
+        public string flow;
+        /// <summary>Marker id the author wrote in brackets (продолжить / вопрос / опционально / подменю / назад), empty when the flow came from the question rule.</summary>
+        public string marker;
+        /// <summary>Tone badge the player reads before the words: heart, fist, speech, ... Empty means "not classified yet".</summary>
+        public string badge;
+        /// <summary>True on «назад»: choosing it closes this list and hands back the list it was opened from.</summary>
+        public bool backToParent;
     }
 
     /// <summary>Single script node. Localization key equals <see cref="id"/>.</summary>

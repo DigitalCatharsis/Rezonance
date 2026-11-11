@@ -372,42 +372,10 @@ const EMOTION_OVERRIDE = {
 // ─────────────────────────────────────────────────────────────
 // 6. INTENT: что игрок делает, выбирая пункт.
 // ─────────────────────────────────────────────────────────────
-const INTENT_RULES = [
-  ['povtor', /ещ[ёе] ?раз|повтор|вновь|снова спросит/i, 'переспросить то же'],
-  ['vopros', /[?]|спросить|уточнить|выяснить|попросить объяс|что значит|почему|зачем|как ты|как вы|поговорить с/i, 'вопрос / завязать разговор'],
-  ['otvet', /^(не знаю|знаю|потому что|правда|ложь|могу|можу|не стоит|ничего|показалось|да |нет |конечно|разумеется)|ответить|сказать, что/i, 'ответ, а не вопрос'],
-  ['flirt', /шутк|пошут|подмиг|улыбн|комплимент|ласк|приблиз|задерж(ать|у) взгляд|наклон|снять перчатки|сердц/i, 'флирт / сближение'],
-  ['primirenie', /извин|сглаж|налад|призна[юй]|вернуть разговор|предложить мир|снять напряжение|не злись|забудь/i, 'починить контакт'],
-  ['podderzhka', /поддерж|помощ|помочь|помогу|остаться[^.]{0,24}рядом|рядом с |проводить|поделиться|уступ|придерж(ать|у)|подать руку|защит|дать ей|позволить|пространств/i, 'забота / поддержка'],
-  ['davlenie', /требовать|требую|давить|давлен|напомнить о долге|напомню, кто|пригроз|угроз|заставить|заставляй|поторопить|отрез(ать|аю)|нажать|за воротник|не отсвечивай|тащи/i, 'давление'],
-  ['priznanie', /рассказ(ать|ю) о себе|признат|сказать правду|правда:|не скрывать|назвать своё|назвать сальватора|своё имя|имя вслух|произнести имя|прислал тебя|нам прислал/i, 'раскрыть себя / назвать'],
-  ['sokrytie', /соврать|солгать|не отвечать|не отвечу|проигнорировать|увести разговор|переве(сти|ду) тему|скрыть|не твоё дело|отмахн|без ответа/i, 'скрыть / увести'],
-  ['omolchanie', /промолчат|молчать|молча |молчание|ничего не отвеч|не спорить|не спрашивать больше|не просить объяснять|в покое/i, 'молчание'],
-  ['deystvie', /(встать|сесть|отойти|подойти|придержать|подать|забрать|открыть|закрыть|держать|положить|убрать|достать|отступить|оттолкнуть|рвануть|занять|поднять|опустить|починить|активировать|спустить|занести|разобрать|положить обратно|вернуть (лист|папку|чип|руку|предмет)|дойти|дождаться|переждать|уснуть|тренировк|замах|добить|оставить руку|отпустить|приложить|подхватить|переодеть|одеть|позвать|позови)/i, 'физическое действие'],
-  ['popytka', /попытакт|попробу|попытк|наугад|вслепую/i, 'попытка: исход не гарантирован'],
-  ['soglasie', /согласиться|согласен|принять|принимаю|кивнуть|как скаж|выполнить|идём|пошли|давай/i, 'согласиться / двинуть дальше'],
-  ['otkaz', /отказ|не соглас|не пойду|не буду|не трогать|не втягивать|не сейчас|сейчас не время|не стоит/i, 'отказаться / отложить'],
-  ['risk', /риск|сыграть на|поставить на|бросить жребий|ставка|проверить на себе|сыграем|даже если нас посчитают/i, 'риск'],
-  ['resurs', /потрат|тратить|не трать|ни щелчка|отдать|разменя|использовать|заплат|жетон|у меня есть вещь|ценнее денег/i, 'потратить ресурс'],
-  ['torg', /сделк|обмен|условие|на одну ночь|взамен|оплат|ключ за|двести|ценой|предложить[^.]{0,40}(взамен|ночь|ключ|цен|услов|двести|долг)/i, 'сделка / условия'],
-  ['marshrut', /(проспект|рынок|дворы|лаз|проход|выход|обход|путь|свернуть|подняться|спуститься|выйти|вернуться|обойти|продолжить побег|продолж|водоотвод|подъёмник|техдвор|аннекс|сектор|узл|тамбур|жёлоб|коридор|лестниц|крыльц|депон|шатёр|прилавок|кабина|будк|перрон)/i, 'маршрут / куда идём'],
-  ['skrytnost', /раствор|толп|отвлечь|не замет|спрят|увести|без свидетелей|медленно, зато/i, 'скрытность / отвлечение'],
-  ['prikaz', /(покажи|скажи|дай |иди |встань|не ходи|садись|молчи|повтори|принеси|показывай)/i, 'приказ другому'],
-  ['za-drugogo', /^(ирена|глория|агата|либерти|рута|ника|терен|минерва)[: ]/i, 'решение за персонажа'],
-  ['eticheskiy', /добить|убить|доползти|оставить его и|не спасать|рискуя собой|жизн/i, 'вопрос жизни и цены'],
-  ['proverka', /осмотреть|проверить|пересчитать|сверить|прочитать|сравнить|взвесить|пощупать|запросить|журнал|данные|отметк|поищи|разыск|по лицу|по имени/i, 'проверка / осмотр'],
-  ['pokaz', /показать|протян|дать посмотреть|продемонстрир|посветить/i, 'показать / протянуть'],
-  ['uhod', /уйти|уходим|закончить разговор|отпустить|прощай|покинуть|повернуть|вернёмся позже|разойтись|оставить вопрос/i, 'закончить сцену / уйти'],
-  ['sila', /пробиться|угрож|физически|допросить|выживш|граната|резак|шашк|прикрыть техника|вывести техников|заслон|не отсвечивай|напролом/i, 'сила / силовой приём'],
-  ['taktika', /отключить питание|щиток|подъёмник|под камеру|проём|мебель как укрытие|служебный вход|служебн|техдвор|без свидетелей|пластин в зазоре|оставить пластину/i, 'тактический обход'],
-  ['tayming', /когда сама|когда скажу|пока не|до эскалации|немедленно|отложить|подождать|ждать, пока|ждать пока|сначала техдвор|позже|раньше|раньш/i, 'выбор момента действия'],
-  ['pozitsiya', /несогласие|не даёт права|не обвинять|не вмешиваться|не разрешать|^нам нуж|сначала выясним|ты могла|понять, что означает|дать ему понять|не давать ему понять|не готов отвечать|передать сведения наружу|даже если не сможем|не платить|смысла нет/i, 'заявить принцип / позицию'],
-  ['ultimatum', new RegExp('— и мы|и тогда|бери меня|отпусти(?![\\u0400-\\u04FF])|веди к архиву|чип твой', 'i'), 'ультиматум: условие в лоб'],
-  ['ubezhit', /убедить|уговорить|переговор|отговор/i, 'переубеждение'],
-  ['propusk', /пароль|пропуск|назвать код|предупредить посетител/i, 'проход через контроль / предупреждение'],
-  ['imushchestvo', /взять|забрать|оставить листы|оставить шашку|порвать|сохранить копию|передать копию|передать сведения|отдать|две банки/i, 'распоряжение предметом или копией'],
-  ['dvizhenie', /^(идти|пойти|продолжить|отстать|обернуться|пройти|не идти|двигаться)/i, 'сменить положение: куда/как идём']
-];
+// Словарь живёт одном месте - Tools/vn_choice_semantics.cjs: он же генерирует VNChoiceSemantics.cs
+// для движка и UI, он же кормит сборку акта. Две копии расходятся молча, поэтому копии нет.
+const CS = require('./vn_choice_semantics.cjs');
+const INTENT_RULES = CS.INTENT_RULES;
 const RELATIONSHIP_BY_INTENT = {
   flirt: { contact: 1, trust: 0 }, primirenie: { contact: 1, trust: 1 }, podderzhka: { contact: 1, trust: 1 },
   davlenie: { contact: -1, trust: -1 }, sokrytie: { contact: 0, trust: -1 }, priznanie: { contact: 0, trust: 1 },
@@ -418,41 +386,13 @@ const RELATIONSHIP_BY_INTENT = {
 // правда/ложь - отдельная ось: часть пунктов помечена в самом тексте («Правда: ...», «Сказать, что ...»)
 const TRUTH_RE = /^(правда|чистосердечно|всё как есть)[: ]/i;
 const LIE_RE = /(соврать|солгать|выдумать|ложь)/i;
-// значок пункта в меню: игрок считывает намерение до чтения длинного текста.
-// порядок = приоритет, если в метке несколько намерений.
-const BADGES = [
-  ['heart', ['flirt', 'primirenie', 'podderzhka', 'ubezhit'], 'сближение / починить контакт'],
-  ['door', ['uhod'], 'закрыть разговор / уйти'],
-  ['go', ['soglasie'], 'согласиться: действие / идём дальше'],
-  ['halt', ['otkaz'], 'отказаться: не делать / отложить'],
-  ['fist', ['sila', 'davlenie', 'ultimatum', 'prikaz'], 'давление или сила'],
-  ['mask', ['omolchanie', 'sokrytie'], 'молчание / увод темы'],
-  ['eye', ['skrytnost', 'taktika'], 'скрытность / обход'],
-  ['walk', ['dvizhenie', 'marshrut'], 'куда идём'],
-  ['clock', ['tayming'], 'выбор момента'],
-  ['scale', ['eticheskiy', 'pozitsiya', 'risk'], 'принцип, цена, риск'],
-  ['hand', ['deystvie', 'imushchestvo', 'proverka', 'pokaz', 'popytka'], 'руками: сделать / проверить'],
-  ['coin', ['resurs', 'torg', 'propusk'], 'заплатить / обменять / пройти'],
-  ['user', ['za-drugogo', 'priznanie'], 'за другого / о себе'],
-  ['speech', ['vopros', 'povtor', 'otvet'], 'слово: спросить / ответить']
-];
-function badgeFor(intents) {
-  for (const [b, list] of BADGES) for (const it of intents) if (list.indexOf(it) >= 0) return b;
-  return 'dot';
-}
-// метка-вопрос читается игроком как «спросить», а не «сделать»: значок = speech.
-// Исключение одно — сила/давление: там вопросительная форма только способ подать приказ,
-// и игрок должен видеть угрозу, а не «поговорить». Вторым значком кладём смысловой ход.
-const QUESTION_EXEMPT = ['sila', 'davlenie', 'ultimatum', 'prikaz'];
-function badgeForOption(intents, label) {
-  const isQuestion = /[?]\s*$/.test((label || '').trim());
-  if (isQuestion && !intents.some(i => QUESTION_EXEMPT.indexOf(i) >= 0)) return 'speech';
-  return badgeFor(intents);
-}
-function badgeSecondary(intents, primary) {
-  for (const [b, list] of BADGES) if (b !== primary && list.some(it => intents.indexOf(it) >= 0)) return b;
-  return '';
-}
+// значок пункта в меню: игрок считывает намерение до чтения длинного текста. Тот же словарь, что
+// у сборки акта и у движка (VNChoiceSemantics.cs) - иначе документ и игра разошлись бы значками.
+const BADGES = CS.BADGES;
+const badgeFor = CS.badgeFor;
+const QUESTION_EXEMPT = CS.QUESTION_EXEMPT;
+const badgeForOption = CS.badgeForOption;
+const badgeSecondary = CS.badgeSecondary;
 
 // ─────────────────────────────────────────────────────────────
 // 7. Загрузка
@@ -616,12 +556,7 @@ function sfxFor(text) {
   }
   return out;
 }
-function intentsFor(label) {
-  const out = [];
-  for (const [intent, re, gloss] of INTENT_RULES) if (re.test(label || '')) out.push(intent);
-  if (!out.length) out.push('otochenie'); // «прочее» — явно просим разметить руками
-  return out;
-}
+const intentsFor = CS.intentsFor;
 
 // фокус = с кем говорим: последний говорящий персонаж до реплики игрока / следующий после
 function computeFocus(nodes, idx) {
@@ -707,7 +642,7 @@ function analyzeMenus() {
         const opts = (nd.options || []).map(op => {
           const target = branchById.get(op.targetBranchId);
           ALL_OPTIONS.set(op.id, {
-            optionId: op.id, label: op.label, targetBranchId: op.targetBranchId, sceneId: sc.id,
+            optionId: op.id, label: CS.splitMarker(op.label || '').label, targetBranchId: op.targetBranchId, sceneId: sc.id,
             branchId: br.id, menuNodeId: nd.id, ref: op
           });
           return { op, target };
@@ -748,18 +683,35 @@ function analyzeMenus() {
             if (!other) exclusive++;
           }
           const rel = [];
-          const ints = intentsFor(op.label);
+          // Скобка автора — метаданные, а не текст: её срезаем до классификации, иначе «(продолжить)»
+          // попало бы в намерения и в значок. Тот же порядок, что и в импортёре: маркер, потом правило,
+          // потом молчание; обход графа даёт третью колонку — что произойдёт на самом деле.
+          const cut = CS.splitMarker(op.label || '');
+          const ints = intentsFor(cut.label);
           for (const it of ints) {
             const r = RELATIONSHIP_BY_INTENT[it];
             if (r) rel.push({ intent: it, ...r });
           }
+          const flowAuthor = CS.resolveFlow(cut.marker, cut.label);
+          const flowWalk = cut.marker === 'back' ? 'back'
+            : effEnd === 'menu-reopens' ? 'return'
+              : effEnd === 'next-choice' ? 'submenu' : 'advance';
           op.__analysis = {
-            targetFound: !!target,
+            label: cut.label,
+            marker: cut.marker,
+            markerWord: cut.markerWord,
+            markerUnknown: cut.unknown,
+            flow: flowAuthor,
+            flowSource: cut.marker ? 'author' : (flowAuthor === 'return' && CS.looksLikeQuestion(cut.label) ? 'rule' : 'silence'),
+            flowWalk: flowWalk,
+            flowAgrees: flowAuthor === flowWalk,
+            corner: CS.cornerOf(flowAuthor),
+            targetFound: cut.marker === 'back' ? true : !!target,
             targetTitle: target ? target.title : '',
-            outcome: target ? (w.isHighway ? 'mainline' : effEnd) : 'broken-link',
+            outcome: cut.marker === 'back' ? 'exit' : (target ? (w.isHighway ? 'mainline' : effEnd) : 'broken-link'),
             resumeLeavesScene: resumeLeavesScene,
-            badge: badgeForOption(ints, op.label),
-            badgeSecondary: badgeSecondary(ints, badgeForOption(ints, op.label)),
+            badge: badgeForOption(ints, cut.label),
+            badgeSecondary: badgeSecondary(ints, badgeForOption(ints, cut.label)),
             advances: !!w.isHighway || effEnd === 'scene-advance' || effEnd === 'act-end',
             returnsToMenu: effEnd === 'menu-reopens',
             // «закрывает сцену» = после этого пункта до конца сцены больше нет ни одного выбора:
@@ -1052,8 +1004,13 @@ function buildNode(nd, idx) {
       options: (nd.options || []).map(op => {
         const a = op.__analysis || {};
         return {
-          id: op.id, label: op.label, targetBranchId: op.targetBranchId, targetTitle: a.targetTitle || '',
+          id: op.id, label: a.label || op.label, targetBranchId: op.targetBranchId, targetTitle: a.targetTitle || '',
           outcome: a.outcome || 'broken-link', advances: !!a.advances, returnsToMenu: !!a.returnsToMenu,
+          // маркер автора -> поток движка -> что говорит обход графа. Три колонки держатся раздельно
+          // специально: расхождение между ними и есть список того, что Редактору надо поправить руками.
+          marker: a.marker || '', markerWord: a.markerWord || '', markerUnknown: a.markerUnknown || '',
+          flow: a.flow || 'advance', flowSource: a.flowSource || 'silence',
+          flowWalk: a.flowWalk || 'advance', flowAgrees: a.flowAgrees !== false, corner: a.corner || '',
           badge: a.badge || 'dot', badgeSecondary: a.badgeSecondary || '', badgeNote: 'badge = что игрок считает до чтения; secondary = второй слой смысла, если в метке их два',
           closesScene: !!a.closesScene, lastChoiceOfScene: !!a.lastChoiceOfScene, resumeLeavesScene: !!a.resumeLeavesScene,
           isQuestion: (a.intents || []).some(i => i === 'vopros' || i === 'povtor'),
@@ -1295,14 +1252,14 @@ const document = {
       conditionalInsertsHere: m.conditionalInserts, afterResume: m.afterResume,
       options: m.options.map(op => {
         const a = op.__analysis || {};
-        return { id: op.id, label: op.label, targetBranchId: op.targetBranchId, targetTitle: a.targetTitle, outcome: a.outcome, advances: a.advances, returnsToMenu: a.returnsToMenu, badge: a.badge, badgeSecondary: a.badgeSecondary || '', isQuestion: (a.intents || []).some(i => i === 'vopros' || i === 'povtor'), closesScene: a.closesScene, resumeLeavesScene: !!a.resumeLeavesScene, digressionNodes: a.digressionNodes, exclusiveNodes: a.exclusiveNodes, thin: a.thin, cosmetic: a.cosmetic, intents: a.intents, unlocks: (a.unlocks || []).map(u => u.nodeId) };
+        return { id: op.id, label: a.label || op.label, targetBranchId: op.targetBranchId, targetTitle: a.targetTitle, outcome: a.outcome, advances: a.advances, returnsToMenu: a.returnsToMenu, marker: a.marker || '', flow: a.flow || 'advance', flowWalk: a.flowWalk || 'advance', flowAgrees: a.flowAgrees !== false, corner: a.corner || '', badge: a.badge, badgeSecondary: a.badgeSecondary || '', isQuestion: (a.intents || []).some(i => i === 'vopros' || i === 'povtor'), closesScene: a.closesScene, resumeLeavesScene: !!a.resumeLeavesScene, digressionNodes: a.digressionNodes, exclusiveNodes: a.exclusiveNodes, thin: a.thin, cosmetic: a.cosmetic, intents: a.intents, unlocks: (a.unlocks || []).map(u => u.nodeId) };
       })
     })),
     branchIndex: (function () {
       const idx = [];
       for (const sc of scenes) for (const br of sc.branches || []) {
         const incoming = [];
-        for (const m of MENU_ANALYSIS) for (const op of m.options) if (op.targetBranchId === br.id) incoming.push({ menu: m.nodeId, option: op.id, label: op.label });
+        for (const m of MENU_ANALYSIS) for (const op of m.options) if (op.targetBranchId === br.id) incoming.push({ menu: m.nodeId, option: op.id, label: (op.__analysis || {}).label || op.label });
         idx.push({
           branchId: br.id, sceneId: sc.id, title: br.title, nodes: (br.nodes || []).length,
           isOptionBranch: incoming.length > 0, isHighway: !incoming.length,
@@ -1404,11 +1361,24 @@ const gated = scenes.reduce((a, sc) => a + sc.branches.reduce((x, br) => x + br.
 console.log(' маркеров условия: ' + condMarkers + ' · узлов под условием: ' + gated);
 const intentTally = {};
 const unclassifiedLabels = [];
+const flowTally = {};
+const walkTally = {};
+const bracketVsText = [];
 for (const m of MENU_ANALYSIS) for (const op of m.options) {
   const a = op.__analysis || {};
   for (const it of a.intents || []) intentTally[it] = (intentTally[it] || 0) + 1;
-  if ((a.intents || []).length === 1 && a.intents[0] === 'otochenie') unclassifiedLabels.push(op.label);
+  if ((a.intents || []).length === 1 && a.intents[0] === 'otochenie') unclassifiedLabels.push(a.label || op.label);
+  const src = a.marker ? 'author' : a.flowSource;
+  flowTally[a.flow + '/' + src] = (flowTally[a.flow + '/' + src] || 0) + 1;
+  walkTally[a.flowWalk] = (walkTally[a.flowWalk] || 0) + 1;
+  // Разбор нужен только там, где автор сам сказал, что хочет: без скобки поток — догадка правила,
+  // и расхождение с текстом ветки это не ошибка, а обычный случай (движок возвращает меню pop-стеком).
+  if (a.marker && a.flow !== a.flowWalk) bracketVsText.push(m.nodeId + ' ' + op.id + ' ' + a.flow + '!=' + a.flowWalk);
 }
+console.log(' потоки пунктов (поток/источник):', JSON.stringify(flowTally));
+console.log(' что делает текст ветки сам:', JSON.stringify(walkTally),
+  ' — return у безскобочного пункта держит pop-стек движка, а не текст, который возвращается в это же меню');
+if (bracketVsText.length) console.log(' маркер против текста ветки: ' + bracketVsText.length + ' · ' + bracketVsText.slice(0, 6).join(' | '));
 console.log('меток без класса (otochenie): ' + unclassifiedLabels.length);
 console.log('intents:', JSON.stringify(intentTally));
 if (!DRY) { JSON.parse(text); console.log('JSON.parse: OK'); }

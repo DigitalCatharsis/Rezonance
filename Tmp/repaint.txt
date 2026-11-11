@@ -1,0 +1,3 @@
+windows=8
+repainted Game 1127x757
+player loop stepped

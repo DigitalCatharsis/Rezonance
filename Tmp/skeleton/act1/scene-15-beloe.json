@@ -574,17 +574,23 @@
       {
        "id": "act1.beloe.intro.m001-o1",
        "label": "Осмотреть стойку.",
-       "branch": "act1.beloe.osmotret-stoyku"
+       "branch": "act1.beloe.osmotret-stoyku",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.beloe.intro.m001-o2",
        "label": "Поговорить с подростком.",
-       "branch": "act1.beloe.pogovorit-s-podrostkom"
+       "branch": "act1.beloe.pogovorit-s-podrostkom",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.beloe.intro.m001-o3",
        "label": "Активировать чип.",
-       "branch": "act1.beloe.aktivirovat-chip"
+       "branch": "act1.beloe.aktivirovat-chip",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1572,12 +1578,18 @@
       {
        "id": "act1.beloe.aktivirovat-chip.m001-o1",
        "label": "Открытый канал. Это был ты?",
-       "branch": "act1.beloe.otkrytyy-kanal-eto-byl-ty"
+       "branch": "act1.beloe.otkrytyy-kanal-eto-byl-ty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.aktivirovat-chip.m001-o2",
        "label": "Кто такой посредник?",
-       "branch": "act1.beloe.kto-takoy-posrednik"
+       "branch": "act1.beloe.kto-takoy-posrednik",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -1947,32 +1959,49 @@
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o1",
        "label": "Ты доверяешь Сальватору?",
-       "branch": "act1.beloe.ty-doveryaesh-salvatoru"
+       "branch": "act1.beloe.ty-doveryaesh-salvatoru",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o2",
        "label": "Что может услышать кто-то ещё?",
-       "branch": "act1.beloe.chto-mozhet-uslyshat-kto-to-esche"
+       "branch": "act1.beloe.chto-mozhet-uslyshat-kto-to-esche",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o3",
        "label": "Почему он не сказал, кто нас ждёт?",
-       "branch": "act1.beloe.pochemu-on-ne-skazal-kto-nas-zhdet"
+       "branch": "act1.beloe.pochemu-on-ne-skazal-kto-nas-zhdet",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o4",
        "label": "Ферма. Что это за слово?",
-       "branch": "act1.beloe.ferma-chto-eto-za-slovo"
+       "branch": "act1.beloe.ferma-chto-eto-za-slovo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o5",
        "label": "Может, уйти?",
-       "branch": "act1.beloe.mozhet-uyti"
+       "branch": "act1.beloe.mozhet-uyti",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.beloe.kto-takoy-posrednik.m001-o6",
        "label": "Сказать пароль.",
-       "branch": "act1.beloe.skazat-parol"
+       "branch": "act1.beloe.skazat-parol",
+       "flow": "advance",
+       "badge": "coin"
       }
      ]
     }

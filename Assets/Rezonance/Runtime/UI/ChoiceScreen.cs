@@ -20,30 +20,74 @@ namespace Rezonance.VN.UI
     {
         private const string Area = "choices";
 
+        /// <summary>Tone badge: width of its slot and the gap after the number.</summary>
+        private const float ToneWidth = 34f;
+        private const float ToneInset = 44f;
+
+        /// <summary>Where the caption starts - the badge sits inside this band, its right edge is the caption's left.</summary>
+        private const float ToneRightEdge = ToneInset + ToneWidth;
+
+        /// <summary>Flow mark: width of its slot and the gap before the tile edge.</summary>
+        private const float CornerWidth = 30f;
+        private const float CornerInset = 10f;
+
+        /// <summary>What the caption gives up on the right so the flow mark never sits on a word.</summary>
+        private const float CornerReserve = CornerWidth + CornerInset + 4f;
+
         /// <summary>Router/screen id.</summary>
         public const string Id = "choices";
 
         /// <summary>
         /// Distance from the screen bottom to the lowest choice tile. It has to clear the reading panel
         /// (<see cref="DialogueScreen.PanelBottom"/> + <see cref="DialogueScreen.PanelHeight"/>) and the
-        /// choices hint that lives in the gap above it.
+        /// choices hint that lives in the gap above it. The live value follows the panel, which shrinks while a
+        /// menu is open - see <see cref="SetBandBottom"/>.
         /// </summary>
         public const float ListBottom = DialogueScreen.PanelBottom + DialogueScreen.PanelHeight +
                                       DialogueScreen.HintGap + 56f;
+
+        /// <summary>
+        /// The band a menu may never enter: the HUD chips hang <see cref="DialogueScreen.HudTopInset"/> below the
+        /// top edge, and the key-hint strip lives under them. Eight options used to grow straight through both and
+        /// off the screen, because the list had no ceiling at all.
+        /// </summary>
+        public const float HudReserved = DialogueScreen.HudReservedHeight;
 
         private readonly List<Button> cells = new List<Button>();
         private readonly List<Image> cellImages = new List<Image>();
         private readonly List<TMP_Text> cellLabels = new List<TMP_Text>();
         private readonly List<TextMeshProUGUI> cellNumbers = new List<TextMeshProUGUI>();
+        /// <summary>Tone badge of each row - what the choice feels like, drawn between the number and the words.</summary>
+        private readonly List<Image> cellTones = new List<Image>();
+        /// <summary>Corner mark of each row - what the choice does to the flow, drawn at the right edge.</summary>
+        private readonly List<Image> cellCorners = new List<Image>();
         private readonly List<bool> enabledFlags = new List<bool>();
 
         private RectTransform root;
         private RectTransform list;
+        private RectTransform band;
+        private ScrollRect scroll;
         private TextMeshProUGUI promptLabel;
         private Action<int> chooser;
         private VNNode menu;
         private int focusIndex = -1;
         private bool sendNavigation = true;
+
+        /// <summary>Live bottom edge of the options band; <see cref="ListBottom"/> until a panel says otherwise.</summary>
+        private float bandBottom = ListBottom;
+
+        /// <summary>Live ceiling of the options band: the top edge of the canvas minus the HUD strip.</summary>
+        private float bandTop = UiStyle.ReferenceHeight - HudReserved;
+
+        /// <summary>Height and gap the current list was laid out with.</summary>
+        private float rowHeight = UiStyle.ButtonHeight;
+        private float rowSpacing = 12f;
+
+        /// <summary>
+        /// Fires true when the list opens and false when it closes, so the reading box can give its spare height
+        /// to the options and take it back. Bound by the bootstrap; null means the list stands alone (self-tests).
+        /// </summary>
+        public Action<bool> ModalHook;
 
         /// <summary>True while the list is on screen.</summary>
         public bool IsOpen { get; private set; }
@@ -83,18 +127,22 @@ namespace Rezonance.VN.UI
             promptLabel.alignment = TextAlignmentOptions.Bottom;
             promptLabel.raycastTarget = false;
 
-            list = UIBuilder.CreateRect("Options", root);
-            // Bottom anchored and growing upward: the box below belongs to the dialogue text, so a centred list
-            // landed on top of the reading panel and the HUD strip. ListBottom keeps the lowest tile clear of
-            // the taller reading panel and of the hint that sits in the gap above it.
-            UIBuilder.SetRect(list, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
-                              new Vector2(0f, ListBottom), new Vector2(-48f, 0f));
-            var vlg = UIBuilder.SetLayoutVertical(list, 12f, 0f, true);
-            vlg.childAlignment = TextAnchor.UpperCenter;
+            RectTransform content;
+            // A bounded viewport instead of a free-growing box: the old list had no ceiling, so a menu of eight
+            // answers grew upward past the top of the screen and painted its first rows through the HUD chips.
+            // The band is measured live in Show - the ceiling is the canvas height minus the HUD strip, the floor
+            // is where the reading box leaves off.
+            scroll = UIBuilder.CreateScrollList("OptionsBand", root, out content);
+            band = scroll.transform as RectTransform;
+            list = content;
+            UIBuilder.SetLayoutVertical(list, 12f, 0f, true);
             // A layout group re-anchors every child to the centre, which throws away the stretch a created
             // rect relies on: an axis the group does not control is then left at sizeDelta 0, and the option
             // caption - although correctly filled - is painted inside a zero width cell.
-            vlg.childControlWidth = true;
+            var vlg = list.GetComponent<VerticalLayoutGroup>();
+            if (vlg != null) vlg.childControlWidth = true;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
 
             root.gameObject.SetActive(false);
         }
@@ -105,7 +153,9 @@ namespace Rezonance.VN.UI
 
             var buttonRt = UIBuilder.CreateNineSlicePanel("Option_" + (index + 1), list, UiStyle.PanelRaised);
             var le = buttonRt.gameObject.AddComponent<LayoutElement>();
-            le.minHeight = Mathf.Max(UIBuilder.MinTouchSize, UiStyle.ButtonHeight);
+            le.minHeight = rowHeight;
+            le.preferredHeight = rowHeight;
+            le.flexibleHeight = 0f;
             // Flexible instead of a fixed 1240: the row fills whatever the options list is, so a narrow canvas
             // keeps its choices inside the screen instead of cutting the caption off.
             le.minWidth = 240f;
@@ -117,9 +167,17 @@ namespace Rezonance.VN.UI
             number.alignment = TextAlignmentOptions.Midline;
             number.raycastTarget = false;
 
+            // The badge belongs between the number and the words, never after them: the eye reads "one, arrow,
+            // what it means" left to right, and a mark on the right edge is already taken by the flow.
+            var tone = CreateGlyph(buttonRt.transform, "Tone", ToneWidth, ToneInset, false);
+            var corner = CreateGlyph(buttonRt.transform, "Corner", CornerWidth, CornerInset, true);
+
             var label = UIBuilder.CreateText(buttonRt.transform, "Label", UiStyle.LabelFontSize, UiStyle.Text, true);
-            UIBuilder.SetRect(label.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
-                              new Vector2(32f, 0f), new Vector2(-72f, 0f));
+            // Pivot on the left edge: between stretch anchors a centred pivot moves the middle of the box, so the
+            // inset below would have pushed the caption half a glyph-slot too far right and let it run past the
+            // corner mark. With pivot.x = 0 the offset is the gap after the badge and nothing else.
+            UIBuilder.SetRect(label.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, 0.5f),
+                              new Vector2(ToneRightEdge, 0f), new Vector2(-(ToneRightEdge + CornerReserve), 0f));
             label.alignment = TextAlignmentOptions.MidlineLeft;
             UIBuilder.ShrinkToFit(label);
             label.margin = new Vector4(8f, 6f, 16f, 6f);
@@ -138,7 +196,29 @@ namespace Rezonance.VN.UI
             cellImages.Add(buttonRt);
             cellLabels.Add(label);
             cellNumbers.Add(number);
+            cellTones.Add(tone);
+            cellCorners.Add(corner);
             return button;
+        }
+
+        /// <summary>
+        /// Glyph slot: fixed width, full tile height, the picture kept square inside it. An Image with no sprite
+        /// paints a plain white quad, so a slot without a glyph stays disabled rather than blank.
+        /// </summary>
+        private static Image CreateGlyph(Transform parent, string name, float width, float inset, bool fromRight)
+        {
+            var rt = UIBuilder.CreateRect(name, parent);
+            UIBuilder.SetRect(rt,
+                              fromRight ? new Vector2(1f, 0f) : new Vector2(0f, 0f),
+                              fromRight ? new Vector2(1f, 1f) : new Vector2(0f, 1f),
+                              fromRight ? new Vector2(1f, 0.5f) : new Vector2(0f, 0.5f),
+                              new Vector2(fromRight ? -inset : inset, 0f),
+                              new Vector2(width, 0f));
+            var img = rt.gameObject.AddComponent<Image>();
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            img.enabled = false;
+            return img;
         }
 
         // ---------------------------------------------------------------- public api
@@ -155,6 +235,11 @@ namespace Rezonance.VN.UI
             if (root == null) Build(UIBuilder.GetLayer("ChoiceLayer"));
             menu = menuNode;
 
+            // The reading box hands its spare height to the list only while the question is on screen, so the band
+            // has to be measured after the hook has shrunk it - not before.
+            var hook = ModalHook;
+            if (hook != null) hook(true);
+
             var labels = localizedLabels;
             if ((labels == null || labels.Count == 0) && menuNode != null && menuNode.options != null)
             {
@@ -164,6 +249,7 @@ namespace Rezonance.VN.UI
                 labels = fallback;
             }
             var count = labels != null ? labels.Count : 0;
+            FitBand(count);
 
             enabledFlags.Clear();
             for (var i = 0; i < count; i++)
@@ -172,6 +258,8 @@ namespace Rezonance.VN.UI
                 cell.gameObject.SetActive(true);
                 cellLabels[i].text = labels[i] ?? string.Empty;
                 cellNumbers[i].text = (i + 1).ToString();
+                ApplyGlyphs(i, menuNode != null && menuNode.options != null && i < menuNode.options.Count
+                    ? menuNode.options[i] : null);
                 cell.interactable = enabled == null || i >= enabled.Count || enabled[i];
                 enabledFlags.Add(cell.interactable);
             }
@@ -183,15 +271,125 @@ namespace Rezonance.VN.UI
             promptLabel.text = prompt;
             promptLabel.gameObject.SetActive(false);
 
-            SetFocus(FirstEnabled());
+            // A menu always opens at its first option, so the scroll offset a previous one left behind is cleared
+            // before anything is measured. The rows then have to be laid out before the focus decides which of them
+            // to drag into sight, and a forced rebuild on a deactivated root does nothing - so the screen is
+            // switched on first and the focus is set last.
             root.gameObject.SetActive(true);
+            if (list != null) list.anchoredPosition = Vector2.zero;
+            UIBuilder.Rebuild(list);
+            SetFocus(FirstEnabled());
             IsOpen = true;
             if (EventSystem.current != null)
             {
                 sendNavigation = EventSystem.current.sendNavigationEvents;
                 EventSystem.current.sendNavigationEvents = false;
             }
-            UIBuilder.Rebuild(list);
+        }
+
+        /// <summary>
+        /// Measures the band the options own and picks the row height that fits it. A tile shrinks from a
+        /// comfortable 64 px down to the touch floor of 44; below that the list stops shrinking and scrolls
+        /// instead, because a row nobody can read is worse than a row the player has to nudge.
+        /// </summary>
+        private void FitBand(int count)
+        {
+            var canvasHeight = UIBuilder.CanvasHeightInUnits(root);
+            bandTop = canvasHeight - HudReserved;
+            if (bandTop <= bandBottom) bandTop = bandBottom + 80f;
+            var available = bandTop - bandBottom;
+
+            var fit = RowFit(count, available);
+            rowSpacing = fit.y;
+            rowHeight = fit.x;
+
+            if (band != null)
+                UIBuilder.SetRect(band, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                                  new Vector2(0f, bandBottom), new Vector2(-48f, available));
+            var vlg = list != null ? list.GetComponent<VerticalLayoutGroup>() : null;
+            if (vlg != null) vlg.spacing = rowSpacing;
+            for (var i = 0; i < cells.Count; i++)
+            {
+                if (cells[i] == null) continue;
+                var le = cells[i].GetComponent<LayoutElement>();
+                if (le == null) continue;
+                le.minHeight = rowHeight;
+                le.preferredHeight = rowHeight;
+            }
+        }
+
+        /// <summary>
+        /// The row geometry a band <paramref name="available"/> units tall gives <paramref name="count"/> options:
+        /// height and gap. Rows shrink from the comfortable 64 down to the touch floor of 44; a band that cannot
+        /// hold even that stops shrinking and the list scrolls instead, because a row nobody can read is worse than
+        /// a row the player has to nudge. Pure arithmetic, so a self-test can prove what a real screen holds
+        /// without hanging a canvas off a Game view whose size is not known yet.
+        /// </summary>
+        public static Vector2 RowFit(int count, float available)
+        {
+            if (count <= 0) return new Vector2(UiStyle.ButtonHeight, 12f);
+            var spacing = count > 6 ? 6f : 12f;
+            var fit = (available - (count - 1) * spacing) / count;
+            return new Vector2(Mathf.Clamp(fit, UIBuilder.MinTouchSize, UiStyle.ButtonHeight), spacing);
+        }
+
+        /// <summary>
+        /// Brings the highlighted row back into the band. Without this the arrow keys walk the focus out of sight
+        /// and the player is choosing an option they cannot see.
+        /// </summary>
+        private void ScrollIntoView(int index)
+        {
+            if (scroll == null || list == null || scroll.viewport == null) return;
+            if (index < 0 || index >= cells.Count || cells[index] == null) return;
+            var view = scroll.viewport;
+            if (list.rect.height <= view.rect.height + 0.5f) return;
+            var row = cells[index].transform as RectTransform;
+            if (row == null) return;
+            var local = view.InverseTransformPoint(row.position);
+            var half = row.rect.height * 0.5f;
+            var shift = 0f;
+            if (local.y + half > view.rect.yMax) shift = view.rect.yMax - (local.y + half);
+            else if (local.y - half < view.rect.yMin) shift = view.rect.yMin - (local.y - half);
+            if (Mathf.Abs(shift) < 0.5f) return;
+            var p = list.anchoredPosition;
+            list.anchoredPosition = new Vector2(p.x, p.y + shift);
+        }
+
+        /// <summary>Bottom edge of the options band, pushed by the reading box while a menu is open.</summary>
+        public void SetBandBottom(float y)
+        {
+            if (y > 0f) bandBottom = y;
+        }
+
+        /// <summary>Live geometry of the band, for the self-tests that have to prove the list stays on screen.</summary>
+        public float BandBottom { get { return bandBottom; } }
+        public float BandTop { get { return bandTop; } }
+        public float RowHeight { get { return rowHeight; } }
+        public RectTransform Content { get { return list; } }
+        public RectTransform Band { get { return band; } }
+        public ScrollRect Scroll { get { return scroll; } }
+
+        /// <summary>
+        /// Puts the two marks of one option on its row: the tone the importer read out of the words, and the
+        /// corner mark of the flow the four-tier law decided. An option with nothing authored behind it - an act
+        /// imported before any of this, or a row the caller built by hand - simply carries no marks.
+        /// </summary>
+        private void ApplyGlyphs(int index, VNMenuOption option)
+        {
+            SetGlyph(cellTones, index, option == null ? null : UiIcons.Tone(option.badge));
+            // CornerOf reads the flow key and falls back to the legacy bool, so an act imported before the
+            // marks existed still gets the loop arrow its options promise.
+            SetGlyph(cellCorners, index, option == null ? null
+                     : UiIcons.CornerOf(option.flow, option.returnsToMenu));
+        }
+
+        private static void SetGlyph(List<Image> slots, int index, Sprite sprite)
+        {
+            if (slots == null || index < 0 || index >= slots.Count) return;
+            var img = slots[index];
+            if (img == null) return;
+            img.sprite = sprite;
+            img.enabled = sprite != null;
         }
 
         /// <summary>Hides the list and returns navigation control to the rest of the UI.</summary>
@@ -202,6 +400,10 @@ namespace Rezonance.VN.UI
             focusIndex = -1;
             if (root != null) root.gameObject.SetActive(false);
             if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = sendNavigation;
+            // The reading box takes back the height it lent: this is the only exit a click takes, because Choose
+            // hides the list itself long before the engine reaches the next line.
+            var hook = ModalHook;
+            if (hook != null) hook(false);
         }
 
         /// <summary>Picks an option: hides the list and forwards to the runtime callback.</summary>
@@ -252,15 +454,28 @@ namespace Rezonance.VN.UI
             {
                 if (cellImages[i] == null) continue;
                 var on = i == index;
+                // A row nobody can answer keeps its marks, but paints them dead: an icon that promises a heart
+                // in the accent colour would ask to be clicked from a tile the engine has already refused.
+                var live = i >= enabledFlags.Count || enabledFlags[i];
                 cellImages[i].color = on ? UiStyle.PanelActive : UiStyle.PanelRaised;
-                if (cellLabels[i] != null) cellLabels[i].color = on ? UiStyle.AccentWarm : UiStyle.Text;
-                if (cellNumbers[i] != null) cellNumbers[i].color = on ? UiStyle.AccentWarm : UiStyle.TextDim;
+                if (cellLabels[i] != null) cellLabels[i].color = !live ? UiStyle.TextDim : (on ? UiStyle.AccentWarm : UiStyle.Text);
+                if (cellNumbers[i] != null) cellNumbers[i].color = !live ? UiStyle.Disabled : (on ? UiStyle.AccentWarm : UiStyle.TextDim);
+                Tint(cellTones, i, !live ? UiStyle.Disabled : (on ? UiStyle.AccentWarm : UiStyle.TextDim));
+                Tint(cellCorners, i, !live ? UiStyle.Disabled : (on ? UiStyle.Accent : UiStyle.TextDim));
             }
             if (index >= 0 && index < cells.Count && cells[index] != null && EventSystem.current != null)
             {
                 try { EventSystem.current.SetSelectedGameObject(cells[index].gameObject); }
                 catch (Exception e) { VNLog.Warn(Area, "Focus set failed: " + e.Message); }
             }
+            ScrollIntoView(index);
+        }
+
+        private static void Tint(List<Image> slots, int index, Color color)
+        {
+            if (slots == null || index < 0 || index >= slots.Count) return;
+            var img = slots[index];
+            if (img != null) img.color = color;
         }
 
         /// <summary>Activates the highlighted row (Enter/Space).</summary>
@@ -341,6 +556,8 @@ namespace Rezonance.VN.UI
             cellImages.Clear();
             cellLabels.Clear();
             cellNumbers.Clear();
+            cellTones.Clear();
+            cellCorners.Clear();
             enabledFlags.Clear();
             if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = sendNavigation;
         }

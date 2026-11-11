@@ -556,22 +556,31 @@
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o1",
        "label": "Дай мне поговорить с ним.",
-       "branch": "act1.pochemu-za-agatoy-prishli.day-mne-pogovorit-s-nim"
+       "branch": "act1.pochemu-za-agatoy-prishli.day-mne-pogovorit-s-nim",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o2",
        "label": "Ирена, держи вход. Я помогу Агате.",
-       "branch": "act1.pochemu-za-agatoy-prishli.irena-derzhi-vkhod-ya-pomogu-agate"
+       "branch": "act1.pochemu-za-agatoy-prishli.irena-derzhi-vkhod-ya-pomogu-agate",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o3",
        "label": "Мы уходим. Если хочешь — догоняй.",
-       "branch": "act1.pochemu-za-agatoy-prishli.my-ukhodim-esli-khochesh-dogonyay"
+       "branch": "act1.pochemu-za-agatoy-prishli.my-ukhodim-esli-khochesh-dogonyay",
+       "flow": "advance",
+       "badge": "door"
       },
       {
        "id": "act1.pochemu-za-agatoy-prishli.intro.m001-o4",
        "label": "Настоять: Почему ты в базе как активный специалист?",
-       "branch": "act1.pochemu-za-agatoy-prishli.pochemu-ty-v-baze-kak-aktivnyy-spetsialist"
+       "branch": "act1.pochemu-za-agatoy-prishli.pochemu-ty-v-baze-kak-aktivnyy-spetsialist",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

@@ -290,27 +290,40 @@
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o1",
        "label": "Что мы будем менять?",
-       "branch": "act1.vkhod-ne-dlya-nikh.chto-my-budem-menyat"
+       "branch": "act1.vkhod-ne-dlya-nikh.chto-my-budem-menyat",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o2",
        "label": "Кто ещё может быть внутри?",
-       "branch": "act1.vkhod-ne-dlya-nikh.kto-esche-mozhet-byt-vnutri"
+       "branch": "act1.vkhod-ne-dlya-nikh.kto-esche-mozhet-byt-vnutri",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o3",
        "label": "Что случится с районом, если узел отключится?",
-       "branch": "act1.vkhod-ne-dlya-nikh.chto-sluchitsya-s-rayonom-esli-uzel-otklyuchitsy"
+       "branch": "act1.vkhod-ne-dlya-nikh.chto-sluchitsya-s-rayonom-esli-uzel-otklyuchitsy",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o4",
        "label": "Пройти через служебный вход.",
-       "branch": "act1.vkhod-ne-dlya-nikh.proyti-cherez-sluzhebnyy-vkhod"
+       "branch": "act1.vkhod-ne-dlya-nikh.proyti-cherez-sluzhebnyy-vkhod",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.vkhod-ne-dlya-nikh.razvedka.m001-o5",
        "label": "Найти другой путь.",
-       "branch": "act1.vkhod-ne-dlya-nikh.nayti-drugoy-put"
+       "branch": "act1.vkhod-ne-dlya-nikh.nayti-drugoy-put",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

@@ -185,22 +185,33 @@
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o1",
        "label": "Ты считаешь, что я должен был помочь?",
-       "branch": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch"
+       "branch": "act1.razgovor-na-lestnitse.dolzhen-li-byl-pomoch",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o2",
        "label": "Если сестра не захочет возвращаться, ты оставишь её?",
-       "branch": "act1.razgovor-na-lestnitse.ostavish-li-ee"
+       "branch": "act1.razgovor-na-lestnitse.ostavish-li-ee",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o3",
        "label": "Ты всегда говоришь так, будто споришь сама с собой?",
-       "branch": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy"
+       "branch": "act1.razgovor-na-lestnitse.vsegda-sporish-sama-s-soboy",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.razgovor-na-lestnitse.voprosy-k-liberti-o-tsene.m001-o4",
        "label": "Спуститься и уйти.",
-       "branch": "act1.razgovor-na-lestnitse.spustitsya-i-uyti"
+       "branch": "act1.razgovor-na-lestnitse.spustitsya-i-uyti",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

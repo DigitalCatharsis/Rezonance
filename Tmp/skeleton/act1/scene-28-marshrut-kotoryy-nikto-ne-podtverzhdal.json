@@ -618,17 +618,24 @@
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o1",
        "label": "Идём по журналу маршрута. Запреты — чужие секреты, а нам нужна клиника.",
-       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.idem-po-zhurnalu-marshruta"
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.idem-po-zhurnalu-marshruta",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o2",
        "label": "Сначала техдвор. Проверим, кто следит за входом.",
-       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-tekhdvor"
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-tekhdvor",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.intro.m001-o3",
        "label": "Кто писал этот журнал?",
-       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal"
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -1358,12 +1365,16 @@
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o1",
        "label": "Всё-таки идти по журналу маршрута.",
-       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.vse-taki-idti-po-zhurnalu-marshruta"
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.vse-taki-idti-po-zhurnalu-marshruta",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.kto-pisal-etot-zhurnal.m001-o2",
        "label": "Сначала посмотреть техдвор.",
-       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-posmotret-tekhdvor"
+       "branch": "act1.marshrut-kotoryy-nikto-ne-podtverzhdal.snachala-posmotret-tekhdvor",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }

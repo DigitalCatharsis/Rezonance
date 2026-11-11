@@ -252,21 +252,45 @@ namespace Rezonance.VN.UI
         /// </summary>
         public static float CanvasWidthInUnits(RectTransform relativeTo)
         {
+            var scale = CanvasScale(relativeTo, UiStyle.ReferenceWidth);
+            return scale <= 0.0001f ? UiStyle.ReferenceWidth : Screen.width / scale;
+        }
+
+        /// <summary>
+        /// Height of the same canvas in the same units. The options list needs it: the band a menu may occupy is
+        /// the screen minus the HUD strip at the top and the reading box at the bottom, and on a portrait or a
+        /// 20:9 window that band is not the reference 1080 at all.
+        /// </summary>
+        public static float CanvasHeightInUnits(RectTransform relativeTo)
+        {
+            var scale = CanvasScale(relativeTo, UiStyle.ReferenceHeight);
+            return scale <= 0.0001f ? UiStyle.ReferenceHeight : Screen.height / scale;
+        }
+
+        /// <summary>
+        /// Pixels-per-unit the scaler applies to this canvas, mirroring <c>ScaleWithScreenSize</c>. Computed from
+        /// the scaler settings rather than from <c>rect</c>, because a layout built during Awake has not been laid
+        /// out yet and would report the design width of an unsized parent.
+        /// </summary>
+        private static float CanvasScale(RectTransform relativeTo, float referenceFallback)
+        {
+            if (Screen.width < 1 || Screen.height < 1) return 0f;
             var host = relativeTo != null ? relativeTo.GetComponentInParent<Canvas>() : null;
-            if (host == null) return UiStyle.ReferenceWidth;
+            if (host == null) return Screen.width / referenceFallback;
             var root = host.rootCanvas != null ? host.rootCanvas : host;
             var scaler = root.GetComponent<CanvasScaler>();
             if (scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
             {
                 // No scaler (or a constant-pixel one): the canvas rect is the size the children see.
                 var rootRt = root.transform as RectTransform;
-                return rootRt != null && rootRt.rect.width > 1f ? rootRt.rect.width : UiStyle.ReferenceWidth;
+                if (rootRt != null && rootRt.rect.width > 1f) return rootRt.rect.width / Screen.width;
+                return 1f;
             }
 
             var reference = scaler.referenceResolution;
             if (reference.x < 1f) reference.x = UiStyle.ReferenceWidth;
             if (reference.y < 1f) reference.y = UiStyle.ReferenceHeight;
-            if (Screen.width < 1 || Screen.height < 1) return UiStyle.ReferenceWidth;
+            if (Screen.width < 1 || Screen.height < 1) return 0f;
 
             // Mirror ScaleWithScreenSize. Unity interpolates the two screen ratios in the logarithmic domain
             // (log of width ratio and log of height ratio, lerped by matchWidthOrHeight, then raised back),
@@ -294,8 +318,8 @@ namespace Rezonance.VN.UI
             // changes it would otherwise get a width the layout never sees.
             var ppu = scaler.referencePixelsPerUnit <= 0f ? 100f : scaler.referencePixelsPerUnit;
             scale *= ppu / 100f;
-            if (scale <= 0.0001f) return UiStyle.ReferenceWidth;
-            return Screen.width / scale;
+            if (scale <= 0.0001f) return 0f;
+            return scale;
         }
 
         private static void DontDestroyOnLoadKeep(GameObject go)

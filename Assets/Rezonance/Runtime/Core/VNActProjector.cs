@@ -134,6 +134,9 @@ namespace Rezonance.VN.Core
                     var o = raw.options[i];
                     if (o == null) continue;
                     var target = FullBranchId(sceneId, o.BranchRef);
+                    // The flow of a marked act is the author's word; an unmarked file answers through the
+                    // legacy bool, and a goto.menu is never overridden by a flow that arrived later.
+                    var flow = o.FlowOrLegacy;
                     node.options.Add(new VNMenuOption
                     {
                         id = o.id ?? (branchId + ".opt" + (i + 1).ToString(CultureInfo.InvariantCulture)),
@@ -142,7 +145,11 @@ namespace Rezonance.VN.Core
                         resolved = !string.IsNullOrEmpty(target),
                         matchMode = "v2",
                         // A goto with a "menu" is the question form the format-1 binder marks the same way.
-                        returnsToMenu = o.BackToMenu
+                        returnsToMenu = o.BackToMenu || flow == "return" || flow == "submenu",
+                        flow = flow,
+                        marker = o.marker,
+                        badge = o.badge,
+                        backToParent = o.backToParent || flow == "back"
                     });
                 }
             }

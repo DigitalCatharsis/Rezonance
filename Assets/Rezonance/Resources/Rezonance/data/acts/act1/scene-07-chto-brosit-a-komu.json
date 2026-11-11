@@ -1106,27 +1106,41 @@
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o1",
        "label": "Откуда ты знаешь, куда бросить?",
-       "branch": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit"
+       "branch": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o2",
        "label": "Почему я умею собирать такие вещи?",
-       "branch": "act1.chto-brosit-a-komu.pochemu-ya-umeyu-sobirat-takie-veschi"
+       "branch": "act1.chto-brosit-a-komu.pochemu-ya-umeyu-sobirat-takie-veschi",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o3",
        "label": "Почему мы не можем просто драться?",
-       "branch": "act1.chto-brosit-a-komu.pochemu-my-ne-mozhem-prosto-dratsya"
+       "branch": "act1.chto-brosit-a-komu.pochemu-my-ne-mozhem-prosto-dratsya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o4",
        "label": "Ты доверяешь мне устройство?",
-       "branch": "act1.chto-brosit-a-komu.ty-doveryaesh-mne-ustroystvo"
+       "branch": "act1.chto-brosit-a-komu.ty-doveryaesh-mne-ustroystvo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chto-brosit-a-komu.intro.m001-o5",
        "label": "Занять позиции.",
-       "branch": "act1.chto-brosit-a-komu.zanyat-pozitsii"
+       "branch": "act1.chto-brosit-a-komu.zanyat-pozitsii",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1274,12 +1288,16 @@
       {
        "id": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o1",
        "label": "Остановить её тренировку.",
-       "branch": "act1.chto-brosit-a-komu.ostanovit-ee-trenirovku"
+       "branch": "act1.chto-brosit-a-komu.ostanovit-ee-trenirovku",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.chto-brosit-a-komu.otkuda-ty-znaesh-kuda-brosit.m001-o2",
        "label": "Дать ей три замаха.",
-       "branch": "act1.chto-brosit-a-komu.dat-ey-tri-zamakha"
+       "branch": "act1.chto-brosit-a-komu.dat-ey-tri-zamakha",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }

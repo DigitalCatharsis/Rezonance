@@ -667,22 +667,30 @@
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o1",
        "label": "Идём к точке доноров. Там люди, которых уже списали. С них начнём.",
-       "branch": "act1.pravo-na-sleduyuschiy-shag.k-tochke-donorov"
+       "branch": "act1.pravo-na-sleduyuschiy-shag.k-tochke-donorov",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o2",
        "label": "Ищем исходный журнал К-9. Сначала факты, потом выводы.",
-       "branch": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9"
+       "branch": "act1.pravo-na-sleduyuschiy-shag.iskhodnyy-zhurnal-k-9",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o3",
        "label": "Сохранить копию и исчезнуть. Я не готов отвечать, кем был человек из записи.",
-       "branch": "act1.pravo-na-sleduyuschiy-shag.sokhranit-kopiyu-i-ischeznut"
+       "branch": "act1.pravo-na-sleduyuschiy-shag.sokhranit-kopiyu-i-ischeznut",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.pravo-na-sleduyuschiy-shag.spor.m001-o4",
        "label": "Передать сведения наружу, даже если не сможем контролировать, что с ними сделают.",
-       "branch": "act1.pravo-na-sleduyuschiy-shag.peredat-svedeniya-naruzhu"
+       "branch": "act1.pravo-na-sleduyuschiy-shag.peredat-svedeniya-naruzhu",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }

@@ -143,17 +143,23 @@
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o1",
        "label": "Открыть дверь на цепочке.",
-       "branch": "act1.tri-korotkikh-stuka.otkryt-na-tsepochke"
+       "branch": "act1.tri-korotkikh-stuka.otkryt-na-tsepochke",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o2",
        "label": "Потребовать назвать имя и причину визита.",
-       "branch": "act1.tri-korotkikh-stuka.potrebovat-nazvat-imya-i-prichinu"
+       "branch": "act1.tri-korotkikh-stuka.potrebovat-nazvat-imya-i-prichinu",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.tri-korotkikh-stuka.kak-otvetit-na-stuk.m001-o3",
        "label": "Не открывать; вывести группу через задний проход.",
-       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod"
+       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -829,12 +835,16 @@
       {
        "id": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o1",
        "label": "Открыть папку сейчас.",
-       "branch": "act1.tri-korotkikh-stuka.otkryt-papku-seychas"
+       "branch": "act1.tri-korotkikh-stuka.otkryt-papku-seychas",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.tri-korotkikh-stuka.ne-otkryvat-i-uyti-cherez-zadniy-prokhod.m001-o2",
        "label": "Не открывать, пока не поговорим с Сальватором.",
-       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-poka-ne-pogovorim-s-salvatorom"
+       "branch": "act1.tri-korotkikh-stuka.ne-otkryvat-poka-ne-pogovorim-s-salvatorom",
+       "flow": "advance",
+       "badge": "clock"
       }
      ]
     }

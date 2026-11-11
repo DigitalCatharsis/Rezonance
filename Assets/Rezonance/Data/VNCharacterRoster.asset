@@ -30,7 +30,7 @@ MonoBehaviour:
     role: 1
     slot: 0
     voiceInstrument: 2
-    rootMidi: 55
+    rootMidi: 40
     instrument: 
     art: []
   - id: gloria
@@ -40,7 +40,7 @@ MonoBehaviour:
     role: 1
     slot: 3
     voiceInstrument: 3
-    rootMidi: 200
+    rootMidi: 40
     instrument: 
     art: []
   - id: irena
@@ -49,8 +49,8 @@ MonoBehaviour:
     nameKey: name.irena
     role: 1
     slot: 2
-    voiceInstrument: 1
-    rootMidi: 55
+    voiceInstrument: 6
+    rootMidi: 25
     instrument: 
     art: []
   - id: liberty
@@ -156,6 +156,6 @@ MonoBehaviour:
     role: 2
     slot: 0
     voiceInstrument: 2
-    rootMidi: 57
+    rootMidi: 38
     instrument: 
     art: []

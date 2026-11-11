@@ -906,12 +906,16 @@
       {
        "id": "act1.napadenie-cherez-okno.podemnyy-ranets.m001-o1",
        "label": "Дать ему понять, что заходить смысла нет.",
-       "branch": "act1.napadenie-cherez-okno.dat-emu-ponyat-chto-zakhodit-smysla-net"
+       "branch": "act1.napadenie-cherez-okno.dat-emu-ponyat-chto-zakhodit-smysla-net",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.napadenie-cherez-okno.podemnyy-ranets.m001-o2",
        "label": "Не давать ему понять ничего: граната в проём.",
-       "branch": "act1.napadenie-cherez-okno.ne-davat-emu-ponyat-nichego-granata-v-proem"
+       "branch": "act1.napadenie-cherez-okno.ne-davat-emu-ponyat-nichego-granata-v-proem",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -1234,17 +1238,24 @@
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o1",
        "label": "Допросить выжившего.",
-       "branch": "act1.napadenie-cherez-okno.doprosit-vyzhivshego"
+       "branch": "act1.napadenie-cherez-okno.doprosit-vyzhivshego",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o2",
        "label": "Отпустить его.",
-       "branch": "act1.napadenie-cherez-okno.otpustit-ego"
+       "branch": "act1.napadenie-cherez-okno.otpustit-ego",
+       "flow": "advance",
+       "badge": "door"
       },
       {
        "id": "act1.napadenie-cherez-okno.on-saditsya-u-steny.m001-o3",
        "label": "Ты знал, что здесь пациент?",
-       "branch": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient"
+       "branch": "act1.napadenie-cherez-okno.ty-znal-chto-zdes-patsient",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

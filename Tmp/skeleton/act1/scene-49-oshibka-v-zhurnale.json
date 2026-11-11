@@ -633,22 +633,34 @@
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o1",
        "label": "Кто мог нас выпустить?",
-       "branch": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit"
+       "branch": "act1.oshibka-v-zhurnale.kto-mog-nas-vypustit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o2",
        "label": "Сальватор мог знать?",
-       "branch": "act1.oshibka-v-zhurnale.salvator-mog-znat"
+       "branch": "act1.oshibka-v-zhurnale.salvator-mog-znat",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o3",
        "label": "Почему система ждёт контактов?",
-       "branch": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov"
+       "branch": "act1.oshibka-v-zhurnale.pochemu-sistema-zhdet-kontaktov",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-v-zhurnale.voprosy-o-tom-kto-ikh-vypustil.m001-o4",
        "label": "Что будет, если мы перестанем искать ответы?",
-       "branch": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat"
+       "branch": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -1028,12 +1040,16 @@
       {
        "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o1",
        "label": "Сохранить журнал и искать Сальватора.",
-       "branch": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora"
+       "branch": "act1.oshibka-v-zhurnale.sokhranit-zhurnal-i-iskat-salvatora",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.oshibka-v-zhurnale.chto-budet-esli-perestanem-iskat.m001-o2",
        "label": "Скрыть журнал и двигаться самостоятельно.",
-       "branch": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno"
+       "branch": "act1.oshibka-v-zhurnale.skryt-zhurnal-i-dvigatsya-samostoyatelno",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }

@@ -325,27 +325,41 @@
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o1",
        "label": "Ты не боишься, что снова начнёшь делать то же самое?",
-       "branch": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe"
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-ne-boishsya-chto-snova-nachnesh-delat-to-zhe",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o2",
        "label": "Почему ты не пошла к властям и не рассказала всё?",
-       "branch": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala"
+       "branch": "act1.chelovek-kotoryy-ne-boets.pochemu-ty-ne-poshla-k-vlastyam-i-ne-rasskazala",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o3",
        "label": "Что будет, если ты отключишь имплант человека и он пострадает?",
-       "branch": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka"
+       "branch": "act1.chelovek-kotoryy-ne-boets.chto-budet-esli-ty-otklyuchish-implant-cheloveka",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o4",
        "label": "Ты можешь научить меня отключать импланты?",
-       "branch": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty"
+       "branch": "act1.chelovek-kotoryy-ne-boets.ty-mozhesh-nauchit-menya-otklyuchat-implanty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.chelovek-kotoryy-ne-boets.voprosy-k-agate.m001-o5",
        "label": "Уйти из клиники.",
-       "branch": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki"
+       "branch": "act1.chelovek-kotoryy-ne-boets.uyti-iz-kliniki",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

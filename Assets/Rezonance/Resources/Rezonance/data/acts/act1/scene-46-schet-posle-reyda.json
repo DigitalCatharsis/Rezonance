@@ -489,22 +489,31 @@
       {
        "id": "act1.schet-posle-reyda.intro.m001-o1",
        "label": "Отдать последнюю шашку Ирене.",
-       "branch": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene"
+       "branch": "act1.schet-posle-reyda.otdat-poslednyuyu-shashku-irene",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o2",
        "label": "Оставить шашку группе.",
-       "branch": "act1.schet-posle-reyda.ostavit-shashku-gruppe"
+       "branch": "act1.schet-posle-reyda.ostavit-shashku-gruppe",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o3",
        "label": "Признать, что группа использовала бармена как прикрытие.",
-       "branch": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena"
+       "branch": "act1.schet-posle-reyda.priznat-chto-gruppa-ispolzovala-barmena",
+       "flow": "advance",
+       "badge": "user"
       },
       {
        "id": "act1.schet-posle-reyda.intro.m001-o4",
        "label": "Спросить, что у нас кроме шашек.",
-       "branch": "act1.schet-posle-reyda.chto-u-nas-krome-shashek"
+       "branch": "act1.schet-posle-reyda.chto-u-nas-krome-shashek",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

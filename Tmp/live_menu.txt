@@ -1,0 +1,18 @@
+playing=True frame=28092
+want=10 widest in the act=10 chosen=act1.kvitantsiya-za-vozdukh.vstrecha-s-nikoy.m001 (10)
+canvas units=1920,0x1080,0 screen=1280x720
+open=True count=10 focus=0 band=262,0..924,0 rowH=60,8
+panelH=176,0 promptVisible=15
+contentH=662,0 children=10 anchoredY=0,0 viewportH=662,0
+  Option_1 y=863,2..924,0 h=60,8 inside=True txt=1
+  Option_2 y=796,4..857,2 h=60,8 inside=True txt=2
+  Option_3 y=729,6..790,4 h=60,8 inside=True txt=3
+  Option_4 y=662,8..723,6 h=60,8 inside=True txt=4
+  Option_5 y=596,0..656,8 h=60,8 inside=True txt=5
+  Option_6 y=529,2..590,0 h=60,8 inside=True txt=6
+  Option_7 y=462,4..523,2 h=60,8 inside=True txt=7
+  Option_8 y=395,6..456,4 h=60,8 inside=True txt=8
+  Option_9 y=328,8..389,6 h=60,8 inside=True txt=9
+  Option_10 y=262,0..322,8 h=60,8 inside=True txt=10
+rows outside the band=0
+HUD chips y=992..1056, key hints y=932..980 (constants; the band ceiling is 924,0)

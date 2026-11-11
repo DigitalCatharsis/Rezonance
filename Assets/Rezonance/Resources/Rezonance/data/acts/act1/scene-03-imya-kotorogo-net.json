@@ -494,17 +494,25 @@
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o1",
        "label": "Почему ты всё-таки вернулась за мной?",
-       "branch": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy"
+       "branch": "act1.imya-kotorogo-net.pochemu-ty-vse-taki-vernulas-za-mnoy",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o2",
        "label": "Что означают индикаторы?",
-       "branch": "act1.imya-kotorogo-net.chto-oznachayut-indikatory"
+       "branch": "act1.imya-kotorogo-net.chto-oznachayut-indikatory",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.imya-kotorogo-net.intro.m001-o3",
        "label": "Идти дальше.",
-       "branch": "act1.imya-kotorogo-net.idti-dalshe"
+       "branch": "act1.imya-kotorogo-net.idti-dalshe",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -1003,12 +1011,17 @@
       {
        "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o1",
        "label": "Оставить руку и не спрашивать.",
-       "branch": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat"
+       "branch": "act1.imya-kotorogo-net.ostavit-ruku-i-ne-sprashivat",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.imya-kotorogo-net.chto-oznachayut-indikatory.m001-o2",
        "label": "Спросить, что значит красное.",
-       "branch": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe"
+       "branch": "act1.imya-kotorogo-net.sprosit-chto-znachit-krasnoe",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -1248,12 +1261,16 @@
       {
        "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o1",
        "label": "Идти прямо, под опускающуюся створку.",
-       "branch": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku"
+       "branch": "act1.imya-kotorogo-net.idti-pryamo-pod-opuskayuschuyusya-stvorku",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.imya-kotorogo-net.idti-dalshe.m001-o2",
        "label": "Свернуть в смежный проход.",
-       "branch": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod"
+       "branch": "act1.imya-kotorogo-net.svernut-v-smezhnyy-prokhod",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

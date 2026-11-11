@@ -28,6 +28,9 @@ const crypto = require('crypto');
 
 const P = require('./paths.cjs');
 const D = require('./vn_act_format.cjs');
+// Словарь выборов (потоки, скобки автора, значки) живёт в одном месте: тот же модуль генерирует
+// VNChoiceSemantics.cs, так что проверка файла и проверка движка сверяют одно и то же.
+const CS = require('./vn_choice_semantics.cjs');
 
 // ─────────────────────────────────────────────────────────────
 // 0. CLI
@@ -743,6 +746,32 @@ function checkNode(node, ctx) {
     if (o.branch) resolveBranch(o.branch, ctx.sceneId, o.id + ' · option.branch');
     for (const w of o.writes || []) readWrite(w, o.id + ' · option.writes', 'write');
     scanStrings(o.branch, o.id + ' · option.branch', []);
+    checkChoice(o, id);
+  }
+}
+
+// Поток и значок пункта — закрытые словари (§14 + vn_choice_semantics). Пустое поле значит «файл
+// собран до скобок»: движок тогда берёт legacy-флаг returnsToMenu, и это не нарушение.
+function checkChoice(o, nodeId) {
+  const flow = o.flow;
+  if (flow !== undefined && flow !== null && String(flow) !== '') {
+    if (!CS.FLOWS[String(flow)]) {
+      err('E-CHOICE-FLOW', o.id, 'поток ' + q(String(flow)) + ' вне словаря (' + Object.keys(CS.FLOWS).join(' | ') + ')');
+    }
+  }
+  const marker = o.marker;
+  if (marker !== undefined && marker !== null && String(marker) !== '' && !CS.markerIdOfWord(String(marker))) {
+    err('E-CHOICE-MARKER', o.id, 'авторская скобка ' + q(String(marker)) + ' вне пяти слов (продолжить | вопрос | опционально | подменю | назад)');
+  }
+  const badge = o.badge;
+  if (badge !== undefined && badge !== null && String(badge) !== '' && !CS.TONE_KEYS.includes(String(badge))) {
+    err('E-CHOICE-BADGE', o.id, 'значок ' + q(String(badge)) + ' вне закрытого словаря — в UI он молчит');
+  }
+  if (flow === 'advance' && (o.returnsToMenu === true || o.backToParent === true)) {
+    err('E-CHOICE-FLOW', o.id, 'поток advance против ' + (o.backToParent === true ? 'backToParent' : 'returnsToMenu') + ' — движок прочтёт поток, а файл обещает обратное');
+  }
+  if (flow === 'back' && o.backToParent !== true) {
+    warn('W-CHOICE-BACK', o.id, 'поток back без backToParent: проектор выведет флаг сам, но в файле смысл стоит записывать');
   }
 }
 
@@ -932,6 +961,14 @@ if (stage) {
     }
     if (e.outcome && String(o.option.outcome || '').trim() && String(e.outcome) !== String(o.option.outcome)) {
       stageConflicts.push('choice ' + e.id + ': исход уже записан в акте (' + q(o.option.outcome) + '), сайдкар предлагает ' + q(e.outcome));
+    }
+    // Слово словаря проверяется и здесь: сборка перенесёт значение в акт, но авторскую ошибку надо
+    // видеть на строке сайдкара, а не на безымянном пункте акта.
+    if (e.badge !== undefined && !CS.TONE_KEYS.includes(String(e.badge))) {
+      err('E-CHOICE-BADGE', S, 'choice ' + q(e.id) + ': значок ' + q(String(e.badge)) + ' вне закрытого словаря');
+    }
+    if (e.flow !== undefined && String(e.flow) !== '' && !CS.FLOWS[String(e.flow)]) {
+      err('E-CHOICE-FLOW', S, 'choice ' + q(e.id) + ': поток ' + q(String(e.flow)) + ' вне словаря (' + Object.keys(CS.FLOWS).join(' | ') + ')');
     }
   }
 

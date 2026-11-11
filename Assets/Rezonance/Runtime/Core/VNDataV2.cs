@@ -397,6 +397,18 @@ namespace Rezonance.VN.Core
         /// </summary>
         public VNGotoV2 gotoV2;
         public bool returnsToMenu;
+        /// <summary>
+        /// Flow the option was authored or inferred to: advance, return, submenu, back (Docs/ACT_FORMAT_V2.md
+        /// section 5). Absent on a file written before the marks existed, which the projector reads through the
+        /// legacy bool instead of guessing.
+        /// </summary>
+        public string flow;
+        /// <summary>Author bracket the flow came from: continue, question, optional, submenu, back. Empty when the question rule decided.</summary>
+        public string marker;
+        /// <summary>Tone badge key of the option, out of the closed VNChoiceSemantics set.</summary>
+        public string badge;
+        /// <summary>True on «назад»: the option closes this list and hands back the parent list.</summary>
+        public bool backToParent;
         /// <summary>Declarations of what the engine writes when this option is taken (spec section 9).</summary>
         public List<string> stateWrites;
 
@@ -405,6 +417,11 @@ namespace Rezonance.VN.Core
 
         /// <summary>A "menu" goto is the question form: the branch answers and hands the same menu back.</summary>
         public bool BackToMenu => returnsToMenu || (gotoV2 != null && !string.IsNullOrEmpty(gotoV2.menu));
+
+        /// <summary>
+        /// Flow of the option: what the file says, or the legacy bool when the file predates the author's marks.
+        /// </summary>
+        public string FlowOrLegacy => VNChoiceSemantics.FlowOrDefault(flow, BackToMenu);
     }
 
     // ------------------------------------------------------------------ word-to-enum parsers

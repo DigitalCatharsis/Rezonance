@@ -92,7 +92,11 @@ const FIELDS = {
   type: ['speed', 'instantIfSet'],
   condition: ['expr', 'raw', 'binding'],
   goto: ['branch', 'menu', 'resume'],
-  option: ['id', 'label', 'branch', 'outcome', 'writes'],
+  // Пункт меню: flow - одна из четырёх дорог (advance | return | submenu | back), marker - срезанная
+  // авторская скобка, badge - значок из закрытого словаря vn_choice_semantics. returnsToMenu остаётся
+  // для файлов, собранных до скобок, backToParent - то же для «назад».
+  option: ['id', 'label', 'branch', 'outcome', 'writes', 'flow', 'marker', 'badge', 'returnsToMenu',
+    'backToParent'],
 };
 
 // §17: форма сайдкара. Неизвестная секция или поле = E-STAGE-FORMAT.
@@ -107,7 +111,9 @@ const STAGE_FIELDS = {
   branch: ['id', 'backdrop', 'face', 'fx', 'note'],
   line: ['id', 'from', 'to', 'face', 'backdrop', 'fx', 'sfx', 'markup', 'delivery', 'screenText',
     'stateWrites', 'hold', 'note'],
-  choice: ['id', 'outcome', 'writes', 'note'],
+  // badge/flow перекрывают срез строки: сайдкар - это решение автора, а скобка в тексте только намёк.
+  // marker в сайдкаре не нужен: он живёт в читаемом тексте, и выдумывать его здесь незачем.
+  choice: ['id', 'outcome', 'writes', 'note', 'badge', 'flow'],
   condition: ['id', 'expr', 'why'],
   reveal: ['id', 'before', 'after', 'note'],
   face: ['emotion', 'slot', 'mode', 'portrait'],

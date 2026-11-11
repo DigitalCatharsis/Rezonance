@@ -79,16 +79,32 @@ namespace Rezonance.VN.Import
         public int FuzzyMatchedOptions;
         /// <summary>Options whose target came from VNMenuBindings.json rather than the title ladder.</summary>
         public int ManualMatchedOptions;
-        /// <summary>Options the Menu Binder authoring says are questions (the answer hands the same menu back).</summary>
+        /// <summary>Options that hand the same menu back after the answer, whoever decided it.</summary>
         public int QuestionOptions;
-        /// <summary>Options whose label reads like a question but that nothing authored - report only, no behaviour.</summary>
-        public readonly List<string> QuestionGuesses = new List<string>();
+        /// <summary>Options whose flow the author marked with a trailing bracket in the markdown.</summary>
+        public int MarkedOptions;
+        /// <summary>Options whose flow came from a Menu Binder tick recorded before the brackets existed.</summary>
+        public int InheritedOptions;
+        /// <summary>
+        /// Options the question rule turned into "hand the menu back" - the batch the Editor asked to read over.
+        /// Every one of them is a decision the machine made on the author's behalf.
+        /// </summary>
+        public readonly List<string> RuleReturned = new List<string>();
+        /// <summary>Question-shaped labels the author marked as a step: the rule wanted to return, the bracket won.</summary>
+        public readonly List<string> QuestionButAdvance = new List<string>();
+        /// <summary>Options that only close the list they were opened from (the author wrote «назад»).</summary>
+        public int BackOptions;
+        /// <summary>Bracket words that are not in the marker vocabulary - reported so a typo never passes silently.</summary>
+        public readonly List<string> UnknownMarkerWords = new List<string>();
 
         /// <summary>
         /// Source line of every generated menu option, keyed by option id. VNMenuOption has no line field, so the
         /// report needs this side table to point at the exact "- «…»" line of an unresolved option.
         /// </summary>
         public readonly Dictionary<string, int> OptionLines = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        /// <summary>Label of every generated option by id - the report quotes words, and an id alone is unreadable.</summary>
+        public readonly Dictionary<string, string> OptionTexts = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>Adds one line to the speaker histogram, keeping first-appearance order.</summary>
         public void CountSpeaker(string label)
@@ -148,11 +164,22 @@ namespace Rezonance.VN.Import
         /// </summary>
         public static VNParseResult Parse(string text, string actId, string sourcePath, VNMenuBindingFile menuBindings)
         {
+            return Parse(text, actId, sourcePath, menuBindings, true);
+        }
+
+        /// <summary>
+        /// The full entry. <paramref name="questionsReturnToMenu"/> is the Editor's standing rule - a question asks,
+        /// the answer hands the menu back - and it is the last thing consulted, so switching it off only removes
+        /// guesses the author never confirmed; brackets and Menu Binder ticks keep working.
+        /// </summary>
+        public static VNParseResult Parse(string text, string actId, string sourcePath, VNMenuBindingFile menuBindings,
+                                         bool questionsReturnToMenu)
+        {
             var lines = SplitLines(text);
             var result = new VNParseResult { SourceLines = lines.Length };
             var items = Tokenize(lines, result);
             var data = Build(items, actId ?? "act1", sourcePath ?? string.Empty, result);
-            ResolveMenus(data, result, menuBindings);
+            ResolveMenus(data, result, menuBindings, questionsReturnToMenu);
             result.Data = data;
             result.Registry = VNDataRegistry.Build(data);
             return result;
@@ -803,10 +830,23 @@ namespace Rezonance.VN.Import
                 var optionItem = st.Menu.Options[i];
                 var optionId = node.id + "-o" + (i + 1).ToString(CultureInfo.InvariantCulture);
                 res.OptionLines[optionId] = optionItem.Line;
+                res.OptionTexts[optionId] = optionItem.Text;
+                // The author's trailing bracket is metadata, not text: cut here so the title ladder compares the
+                // words the branch heading actually carries, and so nothing on screen ever shows "(продолжить)".
+                string label, markerId, unknownWord;
+                VNChoiceSemantics.TrySplitMarker(optionItem.Text, out label, out markerId, out unknownWord);
+                if (unknownWord.Length > 0)
+                {
+                    res.UnknownMarkerWords.Add(unknownWord);
+                    res.Issue("CHOICE_MARKER_UNKNOWN", optionItem.Line, node.id,
+                              "Bracket \"" + unknownWord + "\" on option \"" + label + "\" is not a flow marker (" +
+                              VNChoiceSemantics.MarkerWordsHint + "); the words stay on screen and the flow was decided without it");
+                }
                 node.options.Add(new VNMenuOption
                 {
                     id = optionId,
-                    label = optionItem.Text,
+                    label = label,
+                    marker = markerId,
                     resolved = false,
                     matchMode = "pending"
                 });
@@ -818,7 +858,8 @@ namespace Rezonance.VN.Import
 
         // ---------------------------------------------------------------- menu resolution
 
-        static void ResolveMenus(VNScriptData data, VNParseResult res, VNMenuBindingFile menuBindings)
+        static void ResolveMenus(VNScriptData data, VNParseResult res, VNMenuBindingFile menuBindings,
+                                 bool questionsReturnToMenu)
         {
             var registry = VNDataRegistry.Build(data);
             for (var s = 0; s < data.scenes.Count; s++)
@@ -838,6 +879,45 @@ namespace Rezonance.VN.Import
                         for (var o = 0; o < node.options.Count; o++)
                         {
                             var option = node.options[o];
+
+                            // Four voices can answer "what does this option do", and they are strictly ordered: the
+                            // author's bracket, then a decision recorded in the Menu Binder (a flow, or before flows
+                            // existed the question tick), then the question rule, then silence. Silence means a step
+                            // forward - never a guess at a question, because a menu that will not close is worse than
+                            // a scene that moved one beat.
+                            bool byAuthor;
+                            var inherited = menuBindings == null ? null : menuBindings.Find(option.id);
+                            var fromBinder = inherited == null
+                                ? string.Empty : VNChoiceSemantics.FlowOfMarker(inherited.flow);
+                            var marked = !string.IsNullOrEmpty(option.marker);
+                            option.flow = VNChoiceSemantics.ResolveFlowWith(
+                                marked ? option.marker : fromBinder, option.label,
+                                inherited != null && inherited.returnsToMenu, questionsReturnToMenu, out byAuthor);
+                            string secondary;
+                            VNChoiceSemantics.Classify(option.label, out option.badge, out secondary);
+                            option.backToParent = option.flow == "back";
+                            option.returnsToMenu = option.flow == "return" || option.flow == "submenu";
+                            if (option.returnsToMenu) res.QuestionOptions++;
+                            if (option.backToParent) res.BackOptions++;
+                            if (marked)
+                            {
+                                res.MarkedOptions++;
+                                // The one case the Editor asked to see: a question the author wants to be a step.
+                                if (option.flow == "advance" && LooksLikeQuestion(option.label))
+                                    res.QuestionButAdvance.Add(option.id);
+                            }
+                            else if (byAuthor || (inherited != null && inherited.returnsToMenu)) res.InheritedOptions++;
+                            else if (option.flow == "return") res.RuleReturned.Add(option.id);
+
+                            // «назад» is not a route: it closes this list and hands back the one it was opened from,
+                            // so the ladder is skipped rather than sending the player to a branch nobody chose.
+                            if (option.backToParent)
+                            {
+                                option.resolved = true;
+                                option.matchMode = "exit";
+                                continue;
+                            }
+
                             string mode;
                             var target = ManualTarget(registry, option, menuBindings, res, node, out mode);
                             if (target == null)
@@ -846,14 +926,6 @@ namespace Rezonance.VN.Import
                             if (target == null)
                                 target = WordingTarget(registry, scene, option, menuBindings, res, node, out mode, false);
                             option.matchMode = mode;
-
-                            // Authored question flags are read even when the target came from the title ladder: the
-                            // ladder says where the option goes, only the author says whether arriving there is a
-                            // step or a question that hands the menu back.
-                            var authored = menuBindings == null ? null : menuBindings.Find(option.id);
-                            option.returnsToMenu = authored != null && authored.returnsToMenu;
-                            if (option.returnsToMenu) res.QuestionOptions++;
-                            else if (LooksLikeQuestion(option.label)) res.QuestionGuesses.Add(option.id);
 
                             if (target == null)
                             {
@@ -1068,27 +1140,25 @@ namespace Rezonance.VN.Import
         }
 
         /// <summary>
-        /// Report-only reading of an option label: does it ask something rather than do something. The act never
-        /// marks a question, so nothing about the flow is decided here - the importer only counts how many options
-        /// the author still has to tell apart, and the Menu Binder is where the real flag gets written.
+        /// Does the label ask something rather than do something. The rule lives in <see cref="VNChoiceSemantics"/>
+        /// - the same file the planning generator reads - so an option is never a question here and a step there.
+        /// It is a fallback only: an author bracket or a Menu Binder tick always outranks it.
         /// </summary>
         public static bool LooksLikeQuestion(string label)
         {
-            var text = label == null ? string.Empty : label.Trim();
-            if (text.Length == 0) return false;
-            if (text[text.Length - 1] == '?') return true;
-            var normalized = NormalizePhrase(text);
-            for (var i = 0; i < QuestionWords.Length; i++)
-                if (normalized.StartsWith(QuestionWords[i], StringComparison.Ordinal)) return true;
-            return false;
+            return VNChoiceSemantics.LooksLikeQuestion(label);
         }
 
-        static readonly string[] QuestionWords =
+        /// <summary>
+        /// The same cut FlushMenu applies to a menu line, exposed for anything that compares option wording -
+        /// a bindings row quoted by hand may carry its own bracket, and two sides of one comparison must not
+        /// disagree about whether "(Опционально)" is part of the sentence.
+        /// </summary>
+        public static string MarkerlessLabel(string text)
         {
-            "\u0441\u043f\u0440\u043e\u0441\u0438\u0442\u044c",                        // "sprosit'"     = to ask
-            "\u043f\u0435\u0440\u0435\u0441\u043f\u0440\u043e\u0441\u0438\u0442\u044c",   // "peresprosit'" = to ask again
-            "\u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c"                          // "utochnit'"    = to clarify
-        };
+            string label, marker;
+            return VNChoiceSemantics.TrySplitMarker(text, out label, out marker) ? label : text ?? string.Empty;
+        }
 
         /// <summary>Lowercase letters+digits only, single spaces - the fuzzy comparison form.</summary>
         public static string NormalizePhrase(string s)

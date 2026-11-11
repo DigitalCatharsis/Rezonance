@@ -67,7 +67,8 @@ namespace Rezonance.VN.Import
                 };
 
                 var menuBindings = VNMenuBinder.LoadOrCreate(settings.MenuBindingsPath, settings.actId);
-                run.Parse = VNMarkdownParser.Parse(text, settings.actId, settings.sourcePath, menuBindings);
+                run.Parse = VNMarkdownParser.Parse(text, settings.actId, settings.sourcePath, menuBindings,
+                                                   settings.questionsReturnToMenu);
                 run.Parse.Data.sourceSha = sha;
                 run.Parse.Data.importedAtUtc = DateTime.UtcNow;
                 run.MenuAudit = VNMenuBinder.Audit(run.Parse.Data, menuBindings);

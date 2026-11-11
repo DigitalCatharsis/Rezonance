@@ -285,32 +285,48 @@
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o1",
        "label": "Ты хочешь, чтобы мы помогли тебе найти сестру?",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-my-pomogli-tebe-nayti-sestru",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o2",
        "label": "Ты хочешь вернуть прежние чувства, даже если вернётся паника?",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-vernut-prezhnie-chuvstva-dazhe-esli",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o3",
        "label": "Ты хочешь, чтобы Агата ушла?",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.ty-khochesh-chtoby-agata-ushla",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o4",
        "label": "Идёшь с нами?",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.idesh-s-nami",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o5",
        "label": "Позвать Агату.",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.pozvat-agatu",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.chto-otvetit-terenu.m001-o6",
        "label": "Попрощаться и не вмешиваться.",
-       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya"
+       "branch": "act1.patsient-kotoryy-ne-khochet-byt-blagodarnym.poproschatsya-i-ne-vmeshivatsya",
+       "flow": "advance",
+       "badge": "scale"
       }
      ]
     }

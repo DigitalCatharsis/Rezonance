@@ -649,37 +649,55 @@
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o1",
        "label": "Кто ты?",
-       "branch": "act1.dver-za-kotoroy-zhdut.kto-ty"
+       "branch": "act1.dver-za-kotoroy-zhdut.kto-ty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o2",
        "label": "Помоги — и мы расскажем, что знаем.",
-       "branch": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem"
+       "branch": "act1.dver-za-kotoroy-zhdut.pomogi-i-my-rasskazhem-chto-znaem",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o3",
        "label": "Чем ты занималась здесь?",
-       "branch": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes"
+       "branch": "act1.dver-za-kotoroy-zhdut.chem-ty-zanimalas-zdes",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o4",
        "label": "Что ты можешь сделать с нашими имплантами?",
-       "branch": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami"
+       "branch": "act1.dver-za-kotoroy-zhdut.chto-ty-mozhesh-sdelat-s-nashimi-implantami",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o5",
        "label": "Нам прислал тебя Сальватор.",
-       "branch": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator"
+       "branch": "act1.dver-za-kotoroy-zhdut.nam-prislal-tebya-salvator",
+       "flow": "advance",
+       "badge": "user"
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o6",
        "label": "Ты знаешь слово \"ферма\"?",
-       "branch": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma"
+       "branch": "act1.dver-za-kotoroy-zhdut.ty-znaesh-slovo-ferma",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.pervye-voprosy-k-agate.m001-o7",
        "label": "Молча показать запястье.",
-       "branch": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste"
+       "branch": "act1.dver-za-kotoroy-zhdut.molcha-pokazat-zapyaste",
+       "flow": "advance",
+       "badge": "mask"
       }
      ]
     }
@@ -2439,22 +2457,34 @@
       {
        "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o1",
        "label": "Идём дальше. Что в этом здании?",
-       "branch": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii"
+       "branch": "act1.dver-za-kotoroy-zhdut.idem-dalshe-chto-v-etom-zdanii",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o2",
        "label": "Почему ты осталась здесь, если приём окончен?",
-       "branch": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas"
+       "branch": "act1.dver-za-kotoroy-zhdut.pochemu-ty-ostalas",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o3",
        "label": "Что значит \"ручная сверка\"?",
-       "branch": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka"
+       "branch": "act1.dver-za-kotoroy-zhdut.chto-znachit-ruchnaya-sverka",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dver-za-kotoroy-zhdut.dannye-peredatchika.m001-o4",
        "label": "Можно забрать носитель?",
-       "branch": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel"
+       "branch": "act1.dver-za-kotoroy-zhdut.mozhno-zabrat-nositel",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

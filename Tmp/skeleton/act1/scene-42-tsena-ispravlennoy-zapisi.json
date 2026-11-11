@@ -464,27 +464,37 @@
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o1",
        "label": "Обработать рану и дать копию изменённого журнала.",
-       "branch": "act1.tsena-ispravlennoy-zapisi.obrabotat-ranu-i-dat-kopiyu"
+       "branch": "act1.tsena-ispravlennoy-zapisi.obrabotat-ranu-i-dat-kopiyu",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o2",
        "label": "Убедить его отложить отправку на десять минут.",
-       "branch": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku"
+       "branch": "act1.tsena-ispravlennoy-zapisi.ubedit-otlozhit-otpravku",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o3",
        "label": "Забрать терминал силой.",
-       "branch": "act1.tsena-ispravlennoy-zapisi.zabrat-terminal-siloy"
+       "branch": "act1.tsena-ispravlennoy-zapisi.zabrat-terminal-siloy",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o4",
        "label": "Убить техника до отправки журнала.",
-       "branch": "act1.tsena-ispravlennoy-zapisi.ubit-tekhnika-do-otpravki-zhurnala"
+       "branch": "act1.tsena-ispravlennoy-zapisi.ubit-tekhnika-do-otpravki-zhurnala",
+       "flow": "advance",
+       "badge": "scale"
       },
       {
        "id": "act1.tsena-ispravlennoy-zapisi.intro.m001-o5",
        "label": "Уйти и оставить это ему.",
-       "branch": "act1.tsena-ispravlennoy-zapisi.uyti-i-ostavit-eto-emu"
+       "branch": "act1.tsena-ispravlennoy-zapisi.uyti-i-ostavit-eto-emu",
+       "flow": "advance",
+       "badge": "door"
       }
      ]
     }

@@ -462,22 +462,34 @@
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o1",
        "label": "Можно ли подделать время в журнале?",
-       "branch": "act1.proverka-vremeni.mozhno-li-poddelat-vremya"
+       "branch": "act1.proverka-vremeni.mozhno-li-poddelat-vremya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o2",
        "label": "Кто мог подготовить маршрут заранее?",
-       "branch": "act1.proverka-vremeni.kto-mog-podgotovit-marshrut-zaranee"
+       "branch": "act1.proverka-vremeni.kto-mog-podgotovit-marshrut-zaranee",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o3",
        "label": "Почему они не схватили нас сразу?",
-       "branch": "act1.proverka-vremeni.pochemu-ne-skhvatili-srazu"
+       "branch": "act1.proverka-vremeni.pochemu-ne-skhvatili-srazu",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.proverka-vremeni.voprosy-o-vremeni-v-zhurnale.m001-o4",
        "label": "Мог ли Сальватор быть частью этого?",
-       "branch": "act1.proverka-vremeni.mog-li-salvator-byt-chastyu-etogo"
+       "branch": "act1.proverka-vremeni.mog-li-salvator-byt-chastyu-etogo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }

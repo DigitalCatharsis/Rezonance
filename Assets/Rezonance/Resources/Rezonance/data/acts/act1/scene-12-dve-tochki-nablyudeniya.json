@@ -483,22 +483,33 @@
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o1",
        "label": "Что система может узнать через импланты?",
-       "branch": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty"
+       "branch": "act1.dve-tochki-nablyudeniya.chto-sistema-mozhet-uznat-cherez-implanty",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o2",
        "label": "Как люди попадают в такие места?",
-       "branch": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta"
+       "branch": "act1.dve-tochki-nablyudeniya.kak-lyudi-popadayut-v-takie-mesta",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o3",
        "label": "Почему никто на нас не смотрит?",
-       "branch": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit"
+       "branch": "act1.dve-tochki-nablyudeniya.pochemu-nikto-na-nas-ne-smotrit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.dve-tochki-nablyudeniya.intro.m001-o4",
        "label": "Дойти до прачечной.",
-       "branch": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy"
+       "branch": "act1.dve-tochki-nablyudeniya.doyti-do-prachechnoy",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

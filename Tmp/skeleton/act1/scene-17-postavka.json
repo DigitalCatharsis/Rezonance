@@ -252,27 +252,37 @@
       {
        "id": "act1.postavka.intro.m001-o1",
        "label": "Осмотреть накладную.",
-       "branch": "act1.postavka.osmotret-nakladnuyu"
+       "branch": "act1.postavka.osmotret-nakladnuyu",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.postavka.intro.m001-o2",
        "label": "Поговорить с курьером.",
-       "branch": "act1.postavka.pogovorit-s-kurerom"
+       "branch": "act1.postavka.pogovorit-s-kurerom",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.postavka.intro.m001-o3",
        "label": "Помочь Ирене.",
-       "branch": "act1.postavka.pomoch-irene"
+       "branch": "act1.postavka.pomoch-irene",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.postavka.intro.m001-o4",
        "label": "Отстать от группы и пойти за старшим грузчиком.",
-       "branch": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom"
+       "branch": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.postavka.intro.m001-o5",
        "label": "Продолжать носить и не считать.",
-       "branch": "act1.postavka.prodolzhat-nosit-i-ne-schitat"
+       "branch": "act1.postavka.prodolzhat-nosit-i-ne-schitat",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -1063,22 +1073,30 @@
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o1",
        "label": "Согласиться. Промолчать и остаться должником.",
-       "branch": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom"
+       "branch": "act1.postavka.soglasitsya-promolchat-i-ostatsya-dolzhnikom",
+       "flow": "advance",
+       "badge": "go"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o2",
        "label": "Отказаться и сказать бармену про коробку.",
-       "branch": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku"
+       "branch": "act1.postavka.otkazatsya-i-skazat-barmenu-pro-korobku",
+       "flow": "advance",
+       "badge": "halt"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o3",
        "label": "Отказаться и промолчать.",
-       "branch": "act1.postavka.otkazatsya-i-promolchat"
+       "branch": "act1.postavka.otkazatsya-i-promolchat",
+       "flow": "advance",
+       "badge": "halt"
       },
       {
        "id": "act1.postavka.otstat-ot-gruppy-i-poyti-za-starshim-gruzchikom.m001-o4",
        "label": "Ирена: подойти и тихо объяснить ему, где стоит коробка.",
-       "branch": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor"
+       "branch": "act1.postavka.irena-podoyti-i-tikho-obyasnit-emu-gde-stoit-kor",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1816,12 +1834,16 @@
       {
        "id": "act1.postavka.pomoch-irene.m001-o1",
        "label": "Помочь: забрать ящик, не комментируя.",
-       "branch": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya"
+       "branch": "act1.postavka.pomoch-zabrat-yaschik-ne-kommentiruya",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.postavka.pomoch-irene.m001-o2",
        "label": "Дать пространство: отойти, но остаться в поле зрения.",
-       "branch": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni"
+       "branch": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }
@@ -2114,12 +2136,16 @@
       {
        "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o1",
        "label": "Открыть последний ящик.",
-       "branch": "act1.postavka.otkryt-posledniy-yaschik"
+       "branch": "act1.postavka.otkryt-posledniy-yaschik",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.postavka.dat-prostranstvo-otoyti-no-ostatsya-v-pole-zreni.m001-o2",
        "label": "Занести его в кладовку запечатанным.",
-       "branch": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym"
+       "branch": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -2913,12 +2939,17 @@
       {
        "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o1",
        "label": "Подняться в кладовую молча.",
-       "branch": "act1.postavka.podnyatsya-v-kladovuyu-molcha"
+       "branch": "act1.postavka.podnyatsya-v-kladovuyu-molcha",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.postavka.zanesti-ego-v-kladovku-zapechatannym.m001-o2",
        "label": "Спросить, почему на кладовой без товара стоит электронный замок.",
-       "branch": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele"
+       "branch": "act1.postavka.sprosit-pochemu-na-kladovoy-bez-tovara-stoit-ele",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -3504,17 +3535,23 @@
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o1",
        "label": "Починить усилитель.",
-       "branch": "act1.postavka.pochinit-usilitel"
+       "branch": "act1.postavka.pochinit-usilitel",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o2",
        "label": "Нажать через бармена: Открой. Он с тобой расплатится.",
-       "branch": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati"
+       "branch": "act1.postavka.nazhat-cherez-barmena-otkroy-on-s-toboy-rasplati",
+       "flow": "advance",
+       "badge": "fist"
       },
       {
        "id": "act1.postavka.vtoroy-zamok.m001-o3",
        "label": "Ирена: осмотреть картридер самой.",
-       "branch": "act1.postavka.irena-osmotret-kartrider-samoy"
+       "branch": "act1.postavka.irena-osmotret-kartrider-samoy",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }

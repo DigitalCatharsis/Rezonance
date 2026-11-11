@@ -448,17 +448,23 @@
       {
        "id": "act1.signal-bez-otveta.intro.m001-o1",
        "label": "Продолжить без связи.",
-       "branch": "act1.signal-bez-otveta.prodolzhit-bez-svyazi"
+       "branch": "act1.signal-bez-otveta.prodolzhit-bez-svyazi",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.signal-bez-otveta.intro.m001-o2",
        "label": "Дать Агате осмотреть чип.",
-       "branch": "act1.signal-bez-otveta.dat-agate-osmotret-chip"
+       "branch": "act1.signal-bez-otveta.dat-agate-osmotret-chip",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.signal-bez-otveta.intro.m001-o3",
        "label": "Заставить Агату немедленно восстановить канал.",
-       "branch": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal"
+       "branch": "act1.signal-bez-otveta.zastavit-agatu-nemedlenno-vosstanovit-kanal",
+       "flow": "advance",
+       "badge": "fist"
       }
      ]
     }
@@ -1389,12 +1395,16 @@
       {
        "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o1",
        "label": "Забрать пластину.",
-       "branch": "act1.signal-bez-otveta.zabrat-plastinu"
+       "branch": "act1.signal-bez-otveta.zabrat-plastinu",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.signal-bez-otveta.u-vnutrenney-dveri.m001-o2",
        "label": "Оставить пластину в зазоре.",
-       "branch": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore"
+       "branch": "act1.signal-bez-otveta.ostavit-plastinu-v-zazore",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }

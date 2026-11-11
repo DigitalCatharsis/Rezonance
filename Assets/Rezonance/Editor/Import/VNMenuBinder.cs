@@ -42,6 +42,13 @@ namespace Rezonance.VN.Import
         /// on. Authored per option because the act text does not say which of two headings is only a question.
         /// </summary>
         public bool returnsToMenu;
+        /// <summary>
+        /// The author's flow for this option: advance, return, submenu, back; empty lets the source bracket and the
+        /// question rule decide. It is the same decision a bracket in the markdown makes, recorded where the author
+        /// works instead of where the words live - and it outranks the rule exactly like the bracket does.
+        /// <see cref="returnsToMenu"/> stays as the mirror for readers that predate the four flows.
+        /// </summary>
+        public string flow;
         public string note;
 
         /// <summary>True when the row still carries a decision, whatever key it uses.</summary>
@@ -76,14 +83,16 @@ namespace Rezonance.VN.Import
         public VNMenuBinding FindByLabel(string optionLabel, bool? wantOverride)
         {
             if (string.IsNullOrEmpty(optionLabel)) return null;
-            var wanted = VNMarkdownParser.NormalizePhrase(optionLabel);
+            // Both sides lose the flow bracket before comparing: the importer quotes the words, the author may
+            // paste the whole line.
+            var wanted = VNMarkdownParser.NormalizePhrase(VNMarkdownParser.MarkerlessLabel(optionLabel));
             if (wanted.Length == 0) return null;
             for (var i = 0; i < bindings.Count; i++)
             {
                 var binding = bindings[i];
                 if (binding == null || !binding.HasTarget || string.IsNullOrEmpty(binding.optionLabel)) continue;
                 if (wantOverride.HasValue && wantOverride.Value != binding.overrideLadder) continue;
-                if (VNMarkdownParser.NormalizePhrase(binding.optionLabel) == wanted) return binding;
+                if (VNMarkdownParser.NormalizePhrase(VNMarkdownParser.MarkerlessLabel(binding.optionLabel)) == wanted) return binding;
             }
             return null;
         }
@@ -683,26 +692,63 @@ namespace Rezonance.VN.Import
                 binding.targetBranchId = string.Empty;
                 binding.targetTitle = string.Empty;
                 binding.note = string.Empty;
+                binding.flow = string.Empty;
+                binding.returnsToMenu = false;
             }
 
-            // Where the option leads is the ladder's business; whether arriving there is a step or only a question
-            // is the author's. Ticking this makes the answer branch hand the same menu back, so asking a character
-            // something does not silently spend the scene's next beat.
-            var question = EditorGUILayout.ToggleLeft(
-                "Question only (the answer returns to this menu)", row.Option.returnsToMenu);
-            if (question != row.Option.returnsToMenu)
+            // Where the option leads is the ladder's business; whether arriving there is a step, a question, a
+            // sub-list or a way back is the author's. "Auto" is not a fifth answer - it means the source still
+            // speaks for itself, and the bracket in the markdown outranks the question rule exactly like this
+            // popup does.
+            var flowKeys = new[] { string.Empty, "advance", "return", "submenu", "back" };
+            var flowNames = new[]
             {
-                binding.returnsToMenu = question;
-                row.Option.returnsToMenu = question;
+                "Auto - the bracket in the source, else the question rule",
+                "advance - a step: the scene moves on",
+                "return - a question: the answer hands this menu back",
+                "submenu - opens another list, then comes back here",
+                "back - closes this list and hands back the one it opened from"
+            };
+            var wanted = binding.flow ?? string.Empty;
+            var currentFlow = 0;
+            for (var i = 1; i < flowKeys.Length; i++) if (flowKeys[i] == wanted) { currentFlow = i; break; }
+            EditorGUILayout.LabelField("The import reads", DescribeFlow(row.Option, binding),
+                                      EditorStyles.wordWrappedMiniLabel);
+            var pickedFlow = EditorGUILayout.Popup("Flow", currentFlow, flowNames);
+            if (flowKeys[pickedFlow] != wanted)
+            {
+                binding.flow = flowKeys[pickedFlow];
+                // Mirror for everything that still speaks the old bool, including the act files of the last round.
+                binding.returnsToMenu = pickedFlow == 2;
+                row.Option.flow = pickedFlow == 0 ? string.Empty : flowKeys[pickedFlow];
+                row.Option.returnsToMenu = pickedFlow == 2 || pickedFlow == 3;
+                row.Option.backToParent = pickedFlow == 4;
                 GUI.changed = true;
             }
-            if (row.Option.returnsToMenu)
+            if (row.Option.flow == "return" || row.Option.flow == "submenu")
                 EditorGUILayout.HelpBox("The scene only moves on when an option that is not a question is chosen. " +
                                         "Mark the variant answer inside the target branch to change the reply on a repeat ask.",
                                         MessageType.Info);
 
             EditorGUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>
+        /// What the last import made of this option and who told it so - the author should never have to guess
+        /// whether the menu came back because of a bracket, a tick, or the rule reading the wording.
+        /// </summary>
+        static string DescribeFlow(VNMenuOption option, VNMenuBinding binding)
+        {
+            var flow = string.IsNullOrEmpty(option.flow) ? "(no flow stored - reimport)" : option.flow;
+            string by;
+            if (!string.IsNullOrEmpty(option.marker)) by = "the bracket in the source";
+            else if (binding != null && VNChoiceSemantics.FlowOfMarker(binding.flow).Length > 0) by = "this binding";
+            else if (binding != null && binding.returnsToMenu) by = "an older question tick";
+            else if (option.flow == "return") by = "the question rule";
+            else by = "silence - a step forward";
+            return "flow " + flow + "  |  badge " + (string.IsNullOrEmpty(option.badge) ? "(none)" : option.badge) +
+                   "  |  decided by " + by;
         }
 
         void SaveBindings()

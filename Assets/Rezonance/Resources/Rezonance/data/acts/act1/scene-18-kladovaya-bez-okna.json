@@ -1274,37 +1274,57 @@
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o1",
        "label": "Как мы сюда попали?",
-       "branch": "act1.kladovaya-bez-okna.kak-my-syuda-popali"
+       "branch": "act1.kladovaya-bez-okna.kak-my-syuda-popali",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o2",
        "label": "Что с нами делали?",
-       "branch": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali"
+       "branch": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o3",
        "label": "Что мы будем делать дальше?",
-       "branch": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe"
+       "branch": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o4",
        "label": "Можно посмотреть на чип?",
-       "branch": "act1.kladovaya-bez-okna.mozhno-posmotret-na-chip"
+       "branch": "act1.kladovaya-bez-okna.mozhno-posmotret-na-chip",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o5",
        "label": "Зачем ты с нами?",
-       "branch": "act1.kladovaya-bez-okna.zachem-ty-s-nami"
+       "branch": "act1.kladovaya-bez-okna.zachem-ty-s-nami",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o6",
        "label": "Который час?",
-       "branch": "act1.kladovaya-bez-okna.kotoryy-chas"
+       "branch": "act1.kladovaya-bez-okna.kotoryy-chas",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.intro.m001-o7",
        "label": "Попробовать уснуть.",
-       "branch": "act1.kladovaya-bez-okna.poprobovat-usnut"
+       "branch": "act1.kladovaya-bez-okna.poprobovat-usnut",
+       "flow": "advance",
+       "badge": "hand"
       }
      ]
     }
@@ -1744,12 +1764,18 @@
       {
        "id": "act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o1",
        "label": "Что такое стабилизация?",
-       "branch": "act1.kladovaya-bez-okna.chto-takoe-stabilizatsiya"
+       "branch": "act1.kladovaya-bez-okna.chto-takoe-stabilizatsiya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.kak-my-syuda-popali.m001-o2",
        "label": "Вы знали друг друга до учреждения?",
-       "branch": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya"
+       "branch": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -2333,12 +2359,18 @@
       {
        "id": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o1",
        "label": "Спросить о них по отдельности.",
-       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti"
+       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.vy-znali-drug-druga-do-uchrezhdeniya.m001-o2",
        "label": "Что на самом деле делает Сальватор?",
-       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator"
+       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -2600,12 +2632,18 @@
       {
        "id": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o1",
        "label": "Почему память потерял только я?",
-       "branch": "act1.kladovaya-bez-okna.pochemu-pamyat-poteryal-tolko-ya"
+       "branch": "act1.kladovaya-bez-okna.pochemu-pamyat-poteryal-tolko-ya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.chto-imenno-s-nami-delali.m001-o2",
        "label": "Что случилось с тобой во время того рывка?",
-       "branch": "act1.kladovaya-bez-okna.chto-sluchilos-s-toboy-vo-vremya-togo-ryvka"
+       "branch": "act1.kladovaya-bez-okna.chto-sluchilos-s-toboy-vo-vremya-togo-ryvka",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -3694,12 +3732,18 @@
       {
        "id": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o1",
        "label": "Что на самом деле делает Сальватор?",
-       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator"
+       "branch": "act1.kladovaya-bez-okna.chto-na-samom-dele-delaet-salvator",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.chto-my-budem-delat-dalshe.m001-o2",
        "label": "Спросить о них по отдельности.",
-       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti"
+       "branch": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -4027,17 +4071,26 @@
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o1",
        "label": "Ирена, что ты не помнишь?",
-       "branch": "act1.kladovaya-bez-okna.irena-chto-ty-ne-pomnish"
+       "branch": "act1.kladovaya-bez-okna.irena-chto-ty-ne-pomnish",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o2",
        "label": "Глория, что ты рисовала до всего этого?",
-       "branch": "act1.kladovaya-bez-okna.gloriya-chto-ty-risovala-do-vsego-etogo"
+       "branch": "act1.kladovaya-bez-okna.gloriya-chto-ty-risovala-do-vsego-etogo",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.sprosit-o-nikh-po-otdelnosti.m001-o3",
        "label": "А что помню я?",
-       "branch": "act1.kladovaya-bez-okna.a-chto-pomnyu-ya"
+       "branch": "act1.kladovaya-bez-okna.a-chto-pomnyu-ya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       }
      ]
     }
@@ -4632,22 +4685,31 @@
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o1",
        "label": "Соврать: Вы — мой единственный шанс.",
-       "branch": "act1.kladovaya-bez-okna.sovrat-vy-moy-edinstvennyy-shans"
+       "branch": "act1.kladovaya-bez-okna.sovrat-vy-moy-edinstvennyy-shans",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o2",
        "label": "Ответить прямо: Не знаю. Одному хуже.",
-       "branch": "act1.kladovaya-bez-okna.otvetit-pryamo-ne-znayu-odnomu-khuzhe"
+       "branch": "act1.kladovaya-bez-okna.otvetit-pryamo-ne-znayu-odnomu-khuzhe",
+       "flow": "advance",
+       "badge": "speech"
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o3",
        "label": "Уйти от ответа: А ты зачем вернулась?",
-       "branch": "act1.kladovaya-bez-okna.uyti-ot-otveta-a-ty-zachem-vernulas"
+       "branch": "act1.kladovaya-bez-okna.uyti-ot-otveta-a-ty-zachem-vernulas",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.kladovaya-bez-okna.zachem-ty-s-nami.m001-o4",
        "label": "Выйти из кладовой.",
-       "branch": "act1.kladovaya-bez-okna.vyyti-iz-kladovoy"
+       "branch": "act1.kladovaya-bez-okna.vyyti-iz-kladovoy",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }

@@ -254,27 +254,39 @@
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o1",
        "label": "Что происходит?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-proiskhodit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o2",
        "label": "Кто-нибудь меня слышит?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.kto-nibud-menya-slyshit"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.kto-nibud-menya-slyshit",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o3",
        "label": "Рвануть левую руку.",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.rvanut-levuyu-ruku",
+       "flow": "advance",
+       "badge": "hand"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o4",
        "label": "Ждать, пока фиксатор отпустит сам.",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.zhdat-poka-fiksator-otpustit-sam",
+       "flow": "advance",
+       "badge": "clock"
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.intro.m001-o5",
        "label": "Отвлечь наблюдателей.",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.otvlech-nablyudateley"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.otvlech-nablyudateley",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }
@@ -1078,27 +1090,41 @@
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o1",
        "label": "Как тебя зовут?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.kak-tebya-zovut"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.kak-tebya-zovut",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o2",
        "label": "Что со мной делали?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.chto-so-mnoy-delali",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o3",
        "label": "Ты одна?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.ty-odna"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.ty-odna",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o4",
        "label": "Почему у тебя кровь?",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.pochemu-u-tebya-krov"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.pochemu-u-tebya-krov",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.oshibka-pokhozhaya-na-shans.obschiy-final-pobega.m001-o5",
        "label": "Могу. Идём.",
-       "branch": "act1.oshibka-pokhozhaya-na-shans.mogu-idem"
+       "branch": "act1.oshibka-pokhozhaya-na-shans.mogu-idem",
+       "flow": "advance",
+       "badge": "go"
       }
      ]
     }

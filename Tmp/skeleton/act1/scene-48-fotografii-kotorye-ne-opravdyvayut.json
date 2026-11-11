@@ -539,27 +539,40 @@
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o1",
        "label": "Почему ты сохранила этот снимок?",
-       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila"
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pochemu-sokhranila",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o2",
        "label": "Ты хочешь снова показать ей свои работы?",
-       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat"
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.khochesh-snova-pokazat",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o3",
        "label": "Ты злишься на неё или на себя?",
-       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya"
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.zlishsya-na-nee-ili-na-sebya",
+       "flow": "return",
+       "badge": "speech",
+       "returnsToMenu": true
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o4",
        "label": "Не просить объяснять дальше.",
-       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe"
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.ne-prosit-obyasnyat-dalshe",
+       "flow": "advance",
+       "badge": "mask"
       },
       {
        "id": "act1.fotografii-kotorye-ne-opravdyvayut.voprosy-o-fotografiyakh.m001-o5",
        "label": "Помочь Глории убрать фотографии в сухой конверт.",
-       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii"
+       "branch": "act1.fotografii-kotorye-ne-opravdyvayut.pomoch-ubrat-fotografii",
+       "flow": "advance",
+       "badge": "heart"
       }
      ]
     }

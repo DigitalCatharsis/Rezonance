@@ -241,12 +241,16 @@
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o1",
        "label": "Помочь.",
-       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.pomoch"
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.pomoch",
+       "flow": "advance",
+       "badge": "heart"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.intro.m001-o2",
        "label": "Пройти мимо.",
-       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.proyti-mimo"
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.proyti-mimo",
+       "flow": "advance",
+       "badge": "walk"
       }
      ]
     }
@@ -814,17 +818,23 @@
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o1",
        "label": "Проспект. Быстро, даже если нас посчитают.",
-       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.prospekt"
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.prospekt",
+       "flow": "advance",
+       "badge": "walk"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o2",
        "label": "Рынок. Медленно, зато никто не разглядит.",
-       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.rynok"
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.rynok",
+       "flow": "advance",
+       "badge": "eye"
       },
       {
        "id": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.tri-dorogi.m001-o3",
        "label": "Дворы. Воняет, но без свидетелей.",
-       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.dvory"
+       "branch": "act1.chelovek-kotoryy-ne-razgovarivaet-s-ekranom.dvory",
+       "flow": "advance",
+       "badge": "eye"
       }
      ]
     }
