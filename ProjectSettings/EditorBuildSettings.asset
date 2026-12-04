@@ -6,10 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Rezonance/Scenes/VN_Boot.unity
-    guid: 3133c2c805eeb914eb887d816cd94ea3
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Rezonance/Scenes/VN_Demo.unity
+    guid: a459345df73dba94ba13b33b252a2874
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
