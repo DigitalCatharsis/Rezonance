@@ -1023,13 +1023,41 @@ namespace Resonance.Expedition
             return outcome;
         }
 
-        public bool Equip(string actorId, string itemId)
+        /// <summary>§2.3: equipping physically moves the item — out of the shared pack, and the
+        /// displaced piece goes back into it. Returns null on success, otherwise the localized
+        /// reason the equip was refused; a refusal never touches inventory or character state.</summary>
+        public string Equip(string actorId, string itemId)
         {
-            var ch = FindCharacter(actorId); var it = itemId != null && Lib.Items.TryGetValue(itemId, out var d) ? d : null;
-            if (ch == null || it == null) return false;
-            if (it.Category == "weapon") { ch.WeaponId = itemId; OnChanged?.Invoke(); return true; }
-            if (it.Category == "armor") { ch.ArmorId = itemId; OnChanged?.Invoke(); return true; }
-            return false;
+            var ch = FindCharacter(actorId);
+            if (ch == null) return Exp.Loc("Кому надеть — не выбрано.", "No actor selected.");
+            if (!ch.IsAlive) return Exp.Loc(CharName(ch.Id) + " без сознания — снаряжение не надеть.", CharName(ch.Id) + " is down — cannot equip.");
+            if (Stage != ExpStage.Active) return Exp.Loc("Сейчас идёт событие — инвентарь закрыт.", "An event has the floor — the pack is closed.");
+            var stack = Inventory.Find(s => s.ItemId == itemId && s.Count > 0);
+            if (stack?.Def == null) return Exp.Loc("Такой вещи нет в рюкзаке.", "That item is not in the pack.");
+            string slot = stack.Def.Category == "weapon" ? "weapon" : stack.Def.Category == "armor" ? "armor" : null;
+            if (slot == null) return Exp.Loc("Это не надевается.", "This is not wearable.");
+            string curId = slot == "weapon" ? ch.WeaponId : ch.ArmorId;
+            if (curId == itemId) return Exp.Loc("Уже надето: " + stack.Def.NameRu, "Already equipped: " + stack.Def.NameEn);
+            if (!RemoveItem(itemId, 1)) return Exp.Loc("Не удалось достать вещь из рюкзака.", "Could not take it out of the pack.");
+            if (!string.IsNullOrEmpty(curId)) AddItem(curId, 1, true);   // the displaced item returns to the pile
+            if (slot == "weapon") ch.WeaponId = itemId; else ch.ArmorId = itemId;
+            JournalAdd("gear", Exp.Loc("Снаряжение", "Gear"), CharName(ch.Id) + ": " + Exp.Loc(stack.Def.NameRu, stack.Def.NameEn));
+            OnChanged?.Invoke();
+            return null;
+        }
+
+        /// <summary>Take the slot's item back into the pack (spec §2.3 replacement rules, manual part).</summary>
+        public string Unequip(string actorId, string slot)
+        {
+            var ch = FindCharacter(actorId);
+            if (ch == null) return Exp.Loc("Кто снимает — не выбрано.", "No actor selected.");
+            if (Stage != ExpStage.Active) return Exp.Loc("Сейчас идёт событие — инвентарь закрыт.", "An event has the floor — the pack is closed.");
+            string curId = slot == "weapon" ? ch.WeaponId : slot == "armor" ? ch.ArmorId : null;
+            if (string.IsNullOrEmpty(curId)) return Exp.Loc("Слот пуст.", "Slot is empty.");
+            if (slot == "weapon") ch.WeaponId = null; else ch.ArmorId = null;
+            AddItem(curId, 1, true);
+            OnChanged?.Invoke();
+            return null;
         }
 
         // ================= party helpers =================

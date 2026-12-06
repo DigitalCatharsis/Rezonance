@@ -33,10 +33,14 @@ namespace Resonance.Expedition
         TMP_FontAsset _font;
         ExpeditionRuntime _rt;
         VnRuntime _novel;
-        string _screen = "room";            // room | map | journal | inventory | party | combat | end
+        string _screen = "map";             // §3.1: map is the main screen; room is a window state
         string _selectedObject;
         string _pendingActor;               // for item use / attack
+        string _equipPick;                  // item id whose "НАДЕТЬ" actor picker is open (§2.3)
         string _attackMode;                 // itemId/unit targeted
+        bool _arrivePrompt;                 // §3.4: on arrival offer to inspect the room
+        UnityEngine.CanvasGroup _fade;      // §3.3: fade between nodes
+        bool _inTransition;
         readonly List<string> _log = new List<string>();
         Outcome _result;                    // last check outcome panel
         bool _resultShown;
@@ -105,7 +109,8 @@ namespace Resonance.Expedition
         void Attach(ExpeditionRuntime rt)
         {
             _rt = rt;
-            _screen = "room";
+            _screen = "map";
+            _arrivePrompt = true;   // §3.4: arrival offers to inspect the room
             _selectedObject = null;
             _result = null;
             _log.Clear();
@@ -122,9 +127,16 @@ namespace Resonance.Expedition
             if (kb == null) return;
             if (kb.escapeKey.wasPressedThisFrame)
             {
-                if (_screen != "room" && _rt.Stage != ExpStage.Completed && _rt.Stage != ExpStage.Failed) { _screen = "room"; Rebuild(); }
+                // §3.7: during an event/encounter Esc neither navigates nor skips the popup;
+                // a plain result panel closes with Esc, otherwise Esc returns to the map.
+                if (_inTransition) { }
+                else if (_resultShown) { _resultShown = false; _result = null; Rebuild(); }
+                else if (_rt.Stage == ExpStage.Event || _rt.Stage == ExpStage.Encounter) { }
+                else if (_screen == "room" || _screen == "journal" || _screen == "inventory" || _screen == "party")
+                { _screen = "map"; Rebuild(); }
             }
-            if (kb.mKey.wasPressedThisFrame && !_resultShown && IsBoard()) { _screen = _screen == "map" ? "room" : "map"; Rebuild(); }
+            if (kb.mKey.wasPressedThisFrame && !NavLocked() && _rt.Stage == ExpStage.Active)
+            { _screen = _screen == "map" ? "room" : "map"; Rebuild(); }
             if (!_resultShown && _rt.Stage == ExpStage.Event)
                 for (int d = 1; d <= 9; d++)
                     if (DigitPressed(kb, d))
@@ -163,6 +175,41 @@ namespace Resonance.Expedition
             return _rt.Stage == ExpStage.Active || _rt.Stage == ExpStage.Event || _rt.Stage == ExpStage.Encounter;
         }
 
+        // §3.7: while an event/encounter popup or a result panel is on screen, or a node
+        // transition is running, every navigation control must be inert.
+        bool NavLocked()
+        {
+            return _rt == null || _inTransition || _resultShown ||
+                _rt.Stage == ExpStage.Event || _rt.Stage == ExpStage.Encounter ||
+                _rt.Stage == ExpStage.Completed || _rt.Stage == ExpStage.Failed;
+        }
+
+        // §3.3: fade the whole layer out, swap the screen, fade back in.
+        void TransitionThen(Action after)
+        {
+            var grp = gameObject.GetComponent<CanvasGroup>();
+            if (grp == null) grp = gameObject.AddComponent<CanvasGroup>();
+            _fade = grp;
+            _inTransition = true;
+            StopAllCoroutines();
+            StartCoroutine(FadeInOut(after));
+        }
+
+        System.Collections.IEnumerator FadeInOut(Action after)
+        {
+            _fade.interactable = false;
+            float t = 0f;
+            while (t < 0.18f) { t += Time.unscaledDeltaTime; _fade.alpha = Mathf.Clamp01(1f - t / 0.18f); yield return null; }
+            _fade.alpha = 0f;
+            after?.Invoke();
+            Rebuild();
+            t = 0f;
+            while (t < 0.22f) { t += Time.unscaledDeltaTime; _fade.alpha = Mathf.Clamp01(t / 0.22f); yield return null; }
+            _fade.alpha = 1f;
+            _fade.interactable = true;
+            _inTransition = false;
+        }
+
         void Rebuild()
         {
             for (int i = _root.childCount - 1; i >= 0; i--)
@@ -173,21 +220,23 @@ namespace Resonance.Expedition
             if (_rt == null) return;
             if (_rt.Stage == ExpStage.Completed || _rt.Stage == ExpStage.Failed) { _screen = "end"; }
             else if (_rt.Stage == ExpStage.Combat && _screen != "combat" && _screen != "inventory") _screen = "combat";
-            else if (_screen == "combat" && _rt.Stage != ExpStage.Combat) _screen = "room";
-            // Encounter/Event overlays are built inside BuildRoom; a move can happen while
-            // the user is on the map screen, so force the room screen when they are active.
-            else if ((_rt.Stage == ExpStage.Encounter || _rt.Stage == ExpStage.Event) && _screen != "combat" && _screen != "inventory") _screen = "room";
+            else if (_screen == "combat" && _rt.Stage != ExpStage.Combat) _screen = "map";
             switch (_screen)
             {
+                case "room": BuildRoom(); break;
                 case "map": BuildMap(); break;
                 case "journal": BuildJournal(); break;
                 case "inventory": BuildInventory(); break;
                 case "party": BuildParty(); break;
                 case "combat": BuildCombat(); break;
                 case "end": BuildEnd(); break;
-                default: BuildRoom(); break;
+                default: BuildMap(); break;
             }
             BuildTopBar();
+            // §3.1/§3.7: event/encounter overlays are built after the top bar (and after
+            // whatever screen was underneath) so their dim covers the entire UI.
+            if (_rt.Stage == ExpStage.Event) BuildEventOverlay();
+            else if (_rt.Stage == ExpStage.Encounter) BuildEncounterOverlay();
             if (_resultShown && _result != null) BuildResultPanel();
         }
 
@@ -209,26 +258,29 @@ namespace Resonance.Expedition
                 st.text += " / " + _rt.Cfg.TimeBudgetUnits;
 
             float x = 0.63f;
-            NavBtn(ref x, T("КОМНАТА", "ROOM"), "room");
-            NavBtn(ref x, T("КАРТА", "MAP"), "map");
+            // §3.1: no КОМНАТА/КАРТА tabs — the map is the main screen and the room is opened
+            // from the map (arrival prompt or click on the current node).
             NavBtn(ref x, T("ЖУРНАЛ", "JOURNAL"), "journal");
             NavBtn(ref x, T("ВЕЩИ", "ITEMS"), "inventory");
             NavBtn(ref x, T("ГРУППА", "PARTY"), "party");
             if (_rt.Stage == ExpStage.Active)
-                ActionBtn(bar, ref x, T("СОХРАНИТЬ", "SAVE"), true, () =>
+                ActionBtn(bar, ref x, T("СОХРАНИТЬ", "SAVE"), !NavLocked(), () =>
                 {
                     ExpeditionSession.Autosave();
                     LogLine(T("Экспедиция сохранена (автослот).", "Expedition saved (autoslot)."));
                     Rebuild();
                 });
-            if (_rt.Stage != ExpStage.Completed && _rt.Stage != ExpStage.Failed && _rt.Stage != ExpStage.Combat)
-                ActionBtn(bar, ref x, T("УЙТИ", "LEAVE"), true, () => { _rt.RequestEvacuate(); Rebuild(); });
+            // §3.8: «УЙТИ» removed — the run completes only at the final node
+            // (RequestEvacuate stays on the runtime for tests/dev, not as a player button).
         }
 
         void NavBtn(ref float x, string label, string screen)
         {
-            var b = ButtonIn(_root, label, 16, V(x, 0.935f), V(x + 0.05f, 0.985f), _screen == screen, null);
-            b.onClick.AddListener(() => { if (IsBoard() || screen == "room") { _screen = screen; Rebuild(); } });
+            bool locked = NavLocked() || _rt.Stage == ExpStage.Combat;
+            var b = ButtonIn(_root, label, 16, V(x, 0.935f), V(x + 0.05f, 0.985f), _screen == screen, locked ? new Color(1, 1, 1, 0.35f) : null);
+            b.interactable = !locked;
+            string target = screen;
+            b.onClick.AddListener(() => { _screen = target; Rebuild(); });
             x += 0.0525f;
         }
 
@@ -278,111 +330,91 @@ namespace Resonance.Expedition
                 foreach (var o in node.Room.Objects)
                 {
                     if (!_rt.ObjectVisible(o)) continue;
+                    // §3.6: a one-shot object whose interactions are all spent no longer looks interactive
+                    bool spent = SpentObject(o);
                     float x0 = 0.01f + o.X * 0.65f, y0 = 0.30f + o.Y * 0.615f;
                     float x1 = x0 + Math.Max(0.05f, o.W) * 0.65f, y1 = Math.Min(0.915f, y0 + Math.Max(0.06f, o.H) * 0.615f);
-                    var marker = Img(_root, "Mark_" + o.InstanceId, new Color32(127, 209, 255, 60));
+                    var marker = Img(_root, "Mark_" + o.InstanceId, spent ? new Color32(110, 118, 130, 26) : new Color32(127, 209, 255, 60));
                     Place((RectTransform)marker.transform, V(x0, y0), V(x1, y1));
                     var hit = marker.gameObject.AddComponent<Button>();
                     string iid = o.InstanceId;
                     hit.onClick.AddListener(() => { _selectedObject = iid; Rebuild(); });
                     var lbl = Txt(marker.gameObject, 15, TextAnchor.MiddleCenter,
-                        _selectedObject == iid ? Accent : new Color(1, 1, 1, 0.75f));
+                        spent ? new Color(0.55f, 0.58f, 0.62f, 0.85f) : _selectedObject == iid ? Accent : new Color(1, 1, 1, 0.75f));
                     FullRect(lbl.rectTransform);
                     lbl.text = o.Def != null ? (o.Def.IconLetter ?? o.Def.NameRu) : iid;
                 }
 
-            // right column: interactions of selected object / exits
+            // right column: shown only for the object the player actually selected (§3.5)
             var side = PanelArea(0.675f, 0.30f, 0.99f, 0.915f, "Side");
             var sideTitle = Txt(side, 22, TextAnchor.UpperLeft, TextColor);
             Place(sideTitle.rectTransform, V(0.03f, 0.88f), V(0.97f, 0.98f));
             sideTitle.fontStyle = FontStyles.Bold;
 
             var obj = node.Room?.Find(_selectedObject);
-            if (obj == null && node.Room != null && node.Room.Objects.Count > 0)
-            {
-                foreach (var o in node.Room.Objects) if (_rt.ObjectVisible(o)) { obj = o; break; }
-            }
+            if (obj != null && !_rt.ObjectVisible(obj)) obj = null;
             if (obj?.Def != null)
             {
                 sideTitle.text = obj.Def.Name;
-                float y = 0.645f;
                 var od = Txt(side, 17, TextAnchor.UpperLeft, Muted);
                 Place(od.rectTransform, V(0.03f, 0.66f), V(0.97f, 0.775f));
                 od.text = Exp.Loc(obj.Def.DescRu, obj.Def.DescEn);
                 od.textWrappingMode = TMPro.TextWrappingModes.Normal;
+                float y = 0.645f;
                 foreach (var info in _rt.Interactions(obj.InstanceId, _pendingActor))
                 {
-                    if (y < 0.34f) break;
+                    if (y < 0.415f) break;
                     string label = info.Def.Name + (info.Preview != null ? "  [" + info.Preview + "]" : "");
                     var b = ListBtn(side, label, info.Enabled, V(0.03f, y - 0.055f), V(0.97f, y));
                     string oid = obj.InstanceId, iid = info.Def.Id;
                     if (!info.Enabled)
                     {
-                        var r = Txt(b.gameObject, 14, TextAnchor.MiddleRight, Muted);
-                        r.text = "🔒";
-                        Place(r.rectTransform, V(0.85f, 0f), V(0.99f, 1f));
+                        // §3.5: the real reason, not just a lock icon
+                        var r = Txt(b.gameObject, 12, TextAnchor.MiddleRight, Muted);
+                        r.text = "🔒 " + (info.DisabledReason ?? "");
+                        r.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+                        Place(r.rectTransform, V(0.45f, 0f), V(0.98f, 1f));
                     }
-                    b.onClick.AddListener(() => ShowResult(_rt.DoInteraction(oid, iid, _pendingActor)));
+                    b.onClick.AddListener(() => { ShowResult(_rt.DoInteraction(oid, iid, _pendingActor)); Rebuild(); });
                     y -= 0.062f;
-                }
-                if (y >= 0.30f)
-                {
-                    var b = ListBtn(side, T("Осмотреть помещение", "Search the room"), true, V(0.03f, y - 0.055f), V(0.97f, y));
-                    b.onClick.AddListener(() => ShowResult(_rt.SearchRoom(_pendingActor)));
-                    y -= 0.062f;
-                }
-                // actor selector
-                var actorLbl = Txt(side, 16, TextAnchor.UpperLeft, Muted);
-                Place(actorLbl.rectTransform, V(0.03f, 0.02f), V(0.3f, 0.08f));
-                actorLbl.text = T("Действует:", "Actor:");
-                float ax = 0.30f;
-                foreach (var ch in _rt.Party)
-                {
-                    if (!ch.IsAlive || !ch.InParty) continue;
-                    string cid = ch.Id;
-                    var b = MiniBtn(side, ch.Def != null ? T(ch.Def.NameRu, ch.Def.NameEn) : cid, V(ax, 0.02f), V(ax + 0.16f, 0.08f),
-                        _pendingActor == cid || (_pendingActor == null && _rt.BestActor() == ch));
-                    b.onClick.AddListener(() => { _pendingActor = cid; Rebuild(); });
-                    ax += 0.175f;
-                    if (ax > 0.9f) break;
                 }
             }
             else
             {
-                sideTitle.text = T("Здесь пусто", "Nothing here");
+                sideTitle.text = T("Объект не выбран", "No object selected");
+                var hint = Txt(side, 17, TextAnchor.UpperLeft, Muted);
+                Place(hint.rectTransform, V(0.03f, 0.40f), V(0.97f, 0.775f));
+                hint.text = T("Кликните подсвеченный объект на изображении — его действия появятся здесь.\n\n" +
+                              "Героя, который действует, можно выбрать до или после выбора действия — в любой последовательности.",
+                              "Click a highlighted object in the picture — its actions appear here.\n\n" +
+                              "The acting character can be picked before or after the action — in any order.");
+                hint.textWrappingMode = TMPro.TextWrappingModes.Normal;
             }
 
-            // exits along the bottom
-            var exits = PanelArea(0.01f, 0.02f, 0.99f, 0.285f, "Exits");
-            var exTitle = Txt(exits, 20, TextAnchor.UpperLeft, TextColor);
-            Place(exTitle.rectTransform, V(0.015f, 0.72f), V(0.4f, 0.98f));
-            exTitle.fontStyle = FontStyles.Bold;
-            exTitle.text = T("МАРШРУТ", "ROUTES");
-            float x = 0.015f;
-            foreach (var e in _rt.MovableEdges())
+            // room-wide action + actor selector: available without selecting an object (§3.5)
             {
-                var to = _rt.Find(e.Def.Id.Substring(5));
-                string mark = to != null ? NodeTypes.LabelRu(to.Type) : "";
-                string label = e.Def.Name + "\n<size=70%>" + mark + " · " + (e.Preview ?? "") + "</size>";
-                var b = ListBtn(exits, label, e.Enabled, V(x, 0.06f), V(x + 0.235f, 0.66f), false);
-                string nid = e.Def.Id;
-                b.onClick.AddListener(() =>
-                {
-                    var n2 = _rt.Find(nid.Substring(5));
-                    if (n2 != null && _rt.TryMove(n2.Id, out Outcome oc))
-                    {
-                        LogLine(T("Переход: ", "Moved to: ") + (n2.Room?.Def?.Name ?? n2.Id));
-                        ExpeditionSession.Autosave();
-                        ShowResult(oc);
-                        _selectedObject = null;
-                    }
-                });
-                x += 0.245f;
-                if (x > 0.74f) break;
+                var b = ListBtn(side, T("Осмотреть помещение", "Search the room"), _rt.Stage == ExpStage.Active, V(0.03f, 0.285f), V(0.97f, 0.34f));
+                b.onClick.AddListener(() => { ShowResult(_rt.SearchRoom(_pendingActor)); Rebuild(); });
+            }
+            var actorLbl = Txt(side, 16, TextAnchor.UpperLeft, Muted);
+            Place(actorLbl.rectTransform, V(0.03f, 0.02f), V(0.3f, 0.08f));
+            actorLbl.text = T("Действует:", "Actor:");
+            float ax = 0.30f;
+            foreach (var ch in _rt.Party)
+            {
+                if (!ch.IsAlive || !ch.InParty) continue;
+                string cid = ch.Id;
+                var b = MiniBtn(side, ch.Def != null ? T(ch.Def.NameRu, ch.Def.NameEn) : cid, V(ax, 0.02f), V(ax + 0.16f, 0.08f),
+                    _pendingActor == cid || (_pendingActor == null && _rt.BestActor() == ch));
+                b.onClick.AddListener(() => { _pendingActor = cid; Rebuild(); });
+                ax += 0.175f;
+                if (ax > 0.9f) break;
             }
 
-            if (_rt.Stage == ExpStage.Event) BuildEventOverlay();
-            else if (_rt.Stage == ExpStage.Encounter) BuildEncounterOverlay();
+            // §3.1: the old bottom «МАРШРУТ» exits panel is gone — the map is the only move UI.
+            // §3.4: the room is a separate window state; this closes it back to the map.
+            var leave = ListBtn(_root, T("Выйти из комнаты", "Leave the room"), true, V(0.01f, 0.05f), V(0.24f, 0.20f));
+            leave.onClick.AddListener(() => { _screen = "map"; _arrivePrompt = false; Rebuild(); });
 
             if (_log.Count > 0)
             {
@@ -393,6 +425,22 @@ namespace Resonance.Expedition
                 for (int i = _log.Count - n; i < _log.Count; i++) sb.Append(_log[i]).Append('\n');
                 lg.text = sb.ToString();
             }
+        }
+
+        // §3.6: object is visually spent when every interaction on it is one-shot and already done,
+        // or its use budget is exhausted — the marker then stops glowing.
+        bool SpentObject(ExpObjectInstance o)
+        {
+            var def = o?.Def;
+            if (def == null || def.Interactions == null || def.Interactions.Count == 0) return false;
+            foreach (var i in def.Interactions)
+            {
+                bool done = !i.Repeatable && o.InteractionsDone != null && o.InteractionsDone.Contains(i.Id);
+                int u = 0;
+                bool usedUp = i.MaxUses > 0 && o.Counter != null && o.Counter.TryGetValue(i.Id, out u) && u >= i.MaxUses;
+                if (!(done || usedUp)) return false;
+            }
+            return true;
         }
 
         string RoomDescription(ExpNode node)
@@ -460,7 +508,9 @@ namespace Resonance.Expedition
 
         void PickEventChoice(string cid)
         {
+            // §3.7 handled by Rebuild: the overlay stays until the choice resolves the event.
             ShowResult(_rt.ChooseEventOption(cid, _pendingActor));
+            Rebuild();
         }
 
         void BuildEncounterOverlay()
@@ -469,6 +519,8 @@ namespace Resonance.Expedition
             if (enc == null) return;
             var dim = Img(_root, "EncDim", new Color32(6, 8, 12, 210));
             FullRect((RectTransform)dim.transform);
+            // §3.7: the dim swallows background clicks — the map under the popup is inert
+            dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { });
             var page = PanelArea(0.16f, 0.12f, 0.84f, 0.86f, "Encounter");
             var title = Txt(page, 30, TextAnchor.UpperCenter, Danger);
             Place(title.rectTransform, V(0.03f, 0.87f), V(0.97f, 0.98f));
@@ -496,7 +548,8 @@ namespace Resonance.Expedition
         {
             var oc = _rt.ChooseEncounterOption(kind, _pendingActor);
             ShowResult(oc);
-            if (oc.StartedCombat) { _screen = "combat"; Rebuild(); }
+            if (oc.StartedCombat) { _screen = "combat"; }
+            Rebuild();
         }
 
         // ================= combat =================
@@ -742,7 +795,7 @@ namespace Resonance.Expedition
             t.fontStyle = FontStyles.Bold;
             t.text = T("КАРТА МАРШРУТА", "ROUTE MAP");
 
-            // edges
+            // edges — §3.3: the route is directed, so every edge gets a chevron pointing at its target
             foreach (var n in _rt.Nodes)
                 foreach (var e in n.Edges)
                 {
@@ -750,9 +803,11 @@ namespace Resonance.Expedition
                     if (to == null) continue;
                     // only draw edges between two visible nodes, otherwise the line dangles into empty space
                     if (n.State == NodeState.Locked || to.State == NodeState.Locked) continue;
-                    Line(page, "edge_" + n.Id + "_" + to.Id,
-                        NodePos(n), NodePos(to), e.Blocked ? new Color32(232, 120, 110, 160) :
-                        n.State == NodeState.Completed || n.State == NodeState.Visited ? new Color32(127, 209, 255, 200) : new Color32(127, 209, 255, 70));
+                    var pa = NodePos(n); var pb = NodePos(to);
+                    Color32 ec = e.Blocked ? new Color32(232, 120, 110, 160) :
+                        n.State == NodeState.Completed || n.State == NodeState.Visited ? new Color32(127, 209, 255, 200) : new Color32(127, 209, 255, 70);
+                    Line(page, "edge_" + n.Id + "_" + to.Id, pa, pb, ec);
+                    Chevron(page, pa, pb, ec);
                 }
 
             foreach (var n in _rt.Nodes)
@@ -775,15 +830,76 @@ namespace Resonance.Expedition
                 string nid = n.Id;
                 btn.onClick.AddListener(() =>
                 {
-                    if (nid == _rt.CurrentNodeId) { _screen = "room"; Rebuild(); return; }
+                    if (NavLocked()) return;
+                    if (nid == _rt.CurrentNodeId) { _screen = "room"; _arrivePrompt = false; Rebuild(); return; }
                     var cur = _rt.Current;
                     var edge = cur != null ? cur.EdgeTo(nid) : null;
-                    if (edge != null)
+                    if (edge == null)
                     {
-                        if (_rt.TryMove(nid, out Outcome oc)) { LogLine(T("Переход", "Move") + ": " + nm); ExpeditionSession.Autosave(); ShowResult(oc); _screen = "room"; Rebuild(); }
+                        // §3.2/§3.3: no direct edge — say so instead of silently ignoring the click
+                        var oc0 = new Outcome();
+                        oc0.Toasts.Add(T("Прямого перехода нет: идите по стрелкам маршрута. Обратно можно только по разрешённым автором дорогам.",
+                                         "No direct edge: follow the route arrows. Backtracking exists only where the author allowed it."));
+                        ShowResult(oc0); Rebuild(); return;
                     }
+                    Outcome oc;
+                    if (!_rt.TryMove(nid, out oc)) { ShowResult(oc); Rebuild(); return; }
+                    LogLine(T("Переход", "Move") + ": " + nm);
+                    ExpeditionSession.Autosave();
+                    _selectedObject = null;
+                    _arrivePrompt = true;   // §3.4: offer inspection after the transition
+                    Outcome moved = oc;
+                    TransitionThen(() => { _screen = "map"; ShowResult(moved); });   // §3.3: animation, then the new node content
                 });
             }
+
+            // §3.4: arrival offers to inspect the room; declining keeps the player on the map
+            if (_arrivePrompt && _rt.Stage == ExpStage.Active && !_resultShown)
+            {
+                var cur2 = _rt.Current;
+                if (cur2?.Room?.Def != null)
+                {
+                    var dim = Img(_root, "ArriveDim", new Color32(6, 8, 12, 150));
+                    FullRect((RectTransform)dim.transform);
+                    dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { });
+                    var pg = PanelArea(0.30f, 0.34f, 0.70f, 0.62f, "Arrive");
+                    var tt = Txt(pg, 24, TextAnchor.UpperCenter, Accent);
+                    Place(tt.rectTransform, V(0.04f, 0.78f), V(0.96f, 0.96f));
+                    tt.fontStyle = FontStyles.Bold;
+                    tt.text = T("Прибытие: ", "Arrived: ") + cur2.Room.Def.Name;
+                    var bd = Txt(pg, 17, TextAnchor.UpperLeft, TextColor);
+                    Place(bd.rectTransform, V(0.05f, 0.30f), V(0.95f, 0.76f));
+                    bd.text = RoomDescription(cur2);
+                    bd.textWrappingMode = TMPro.TextWrappingModes.Normal;
+                    var inBtn = ListBtn(pg, T("Осмотреть", "Inspect"), true, V(0.06f, 0.05f), V(0.50f, 0.24f));
+                    inBtn.onClick.AddListener(() => { _arrivePrompt = false; _screen = "room"; Rebuild(); });
+                    var skip = ListBtn(pg, T("Остаться на карте", "Stay on the map"), true, V(0.54f, 0.05f), V(0.94f, 0.24f));
+                    skip.onClick.AddListener(() => { _arrivePrompt = false; Rebuild(); });
+                }
+                else _arrivePrompt = false;
+            }
+        }
+
+        // small two-stroke arrowhead at 62 % along the edge — no font glyph needed
+        void Chevron(GameObject page, Vector2 a, Vector2 b, Color32 col)
+        {
+            Vector2 size = ((RectTransform)page.transform).rect.size;
+            Vector2 pa = new Vector2(a.x * size.x, a.y * size.y);
+            Vector2 pb = new Vector2(b.x * size.x, b.y * size.y);
+            Vector2 dir = pb - pa;
+            float len = dir.magnitude;
+            if (len < 6f) return;
+            dir /= len;
+            Vector2 tip = pa + dir * (len * 0.62f);
+            Vector2 back = tip - dir * (len * 0.05f);
+            Vector2 perp = new Vector2(-dir.y, dir.x) * (len * 0.05f);
+            Line(page, "chev_a", ToAnchored(back + perp, size), ToAnchored(tip, size), col);
+            Line(page, "chev_b", ToAnchored(back - perp, size), ToAnchored(tip, size), col);
+        }
+
+        static Vector2 ToAnchored(Vector2 px, Vector2 size)
+        {
+            return new Vector2(px.x / size.x, px.y / size.y);
         }
 
         Vector2 NodePos(ExpNode n)
@@ -868,33 +984,109 @@ namespace Resonance.Expedition
                 if (s.Def == null) continue;
                 var row = new GameObject("inv_" + s.ItemId, typeof(RectTransform));
                 row.transform.SetParent(content, false);
-                var rt = (RectTransform)row.transform;
-                Place(rt, V(0.01f, y - 0.075f), V(0.99f, y));
+                var rtr = (RectTransform)row.transform;
+                Place(rtr, V(0.01f, y - 0.105f), V(0.99f, y));
                 var ic = Img(row, "ic", Hex(s.Def.IconColor));
-                Place((RectTransform)ic.transform, V(0.01f, 0.15f), V(0.06f, 0.85f));
+                Place((RectTransform)ic.transform, V(0.01f, 0.08f), V(0.06f, 0.92f));
                 var icl = Txt(ic.gameObject, 20, TextAnchor.MiddleCenter, Bg);
                 FullRect(icl.rectTransform);
                 icl.text = s.Def.NameRu != null && s.Def.NameRu.Length > 0 ? FirstGlyph(s.Def.NameRu) : "?";
-                var nm = Txt(row, 18, TextAnchor.MiddleLeft, TextColor);
-                Place(nm.rectTransform, V(0.075f, 0.05f), V(0.55f, 0.95f));
-                nm.text = s.Def.Name + " x" + s.Count + (s.UsesLeft > 0 ? " (" + s.UsesLeft + ")" : "");
-                var ds = Txt(row, 14, TextAnchor.UpperLeft, Muted);
-                Place(ds.rectTransform, V(0.56f, 0.05f), V(0.82f, 0.95f));
-                ds.text = Exp.Loc(s.Def.DescRu, s.Def.DescEn);
+                var nm = Txt(row, 18, TextAnchor.UpperLeft, TextColor);
+                Place(nm.rectTransform, V(0.075f, 0.72f), V(0.82f, 0.99f));
+                nm.text = s.Def.Name + " ×" + s.Count + (s.UsesLeft > 0 ? " (" + s.UsesLeft + ")" : "");
+                // §2.1: the row shows the item's REAL numbers from the definitions —
+                // effect magnitudes, targets, limits — instead of flavor prose.
+                var info = ItemInfo.Lines(s.Def, sid =>
+                {
+                    StatusDef sd; _rt.Lib.Statuses.TryGetValue(sid, out sd);
+                    return sd != null ? Exp.Loc(sd.NameRu, sd.NameEn ?? sid) : sid;
+                });
+                var ds = Txt(row, 13, TextAnchor.UpperLeft, info.Count > 0 ? Good : Muted);
+                Place(ds.rectTransform, V(0.075f, 0.40f), V(0.82f, 0.72f));
+                ds.text = info.Count > 0 ? string.Join(" · ", info.ToArray())
+                                         : T("применяется через навык, не вручную", "used through a skill, not by hand");
+                string wornBy = WornBy(s.ItemId);
+                var lim = Txt(row, 12, TextAnchor.UpperLeft, Muted);
+                Place(lim.rectTransform, V(0.075f, 0.04f), V(0.99f, 0.40f));
+                lim.text = ItemInfo.Limits(s.Def, s.Def.UseTime)
+                         + (wornBy != null ? "  ·  " + T("надето: ", "worn: ") + wornBy : "");
                 string iid = s.ItemId;
-                if (s.Def.Category == "weapon" || s.Def.Category == "armor")
+                bool wearable = s.Def.Category == "weapon" || s.Def.Category == "armor";
+                if (wearable)
                 {
-                    var eq = ListBtn(row, T("НАДЕТЬ", "EQUIP"), true, V(0.83f, 0.1f), V(0.99f, 0.9f));
-                    eq.onClick.AddListener(() => { _rt.Equip(_pendingActor ?? (_rt.BestActor()?.Id), iid); Rebuild(); });
+                    // §2.3: НАДЕТЬ opens a real actor picker with slot + before/after numbers,
+                    // and the equip goes through the guarded runtime call (pile in/out).
+                    var eq = ListBtn(row, T("НАДЕТЬ ▸", "EQUIP ▸"), _equipPick != iid, V(0.83f, 0.5f), V(0.99f, 0.95f));
+                    eq.onClick.AddListener(() => { _equipPick = _equipPick == iid ? null : iid; Rebuild(); });
+                    if (_equipPick == iid)
+                    {
+                        y -= 0.115f;
+                        foreach (var ch in _rt.Party)
+                        {
+                            var arow = new GameObject("eq_" + s.ItemId + "_" + ch.Id, typeof(RectTransform));
+                            arow.transform.SetParent(content, false);
+                            Place((RectTransform)arow.transform, V(0.06f, y - 0.075f), V(0.99f, y));
+                            string slot = s.Def.Category;
+                            string curId = slot == "weapon" ? ch.WeaponId : ch.ArmorId;
+                            ItemDef curDef; _rt.Lib.Items.TryGetValue(curId ?? "", out curDef);
+                            string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
+                                + " · " + T("сейчас: ", "now: ") + GearText(curDef) + "  →  " + GearText(s.Def)
+                                + (ch.IsAlive ? "" : "  ·  " + T("без сознания", "down"));
+                            var pick = ListBtn(arow, label, ch.IsAlive && _rt.Stage == ExpStage.Active, V(0.01f, 0.06f), V(0.99f, 0.94f));
+                            string cid = ch.Id;
+                            pick.onClick.AddListener(() =>
+                            {
+                                _equipPick = null;
+                                string err = _rt.Equip(cid, iid);
+                                if (err != null) { var oc = new Outcome(); oc.Toasts.Add(err); ShowResult(oc); }
+                                Rebuild();
+                            });
+                            y -= 0.082f;
+                        }
+                        var cancel = ListBtn(content, T("ОТМЕНА", "CANCEL"), true, V(0.06f, y - 0.06f), V(0.40f, y));
+                        cancel.onClick.AddListener(() => { _equipPick = null; Rebuild(); });
+                        y -= 0.07f;
+                    }
                 }
-                else if (s.Def.UsableInExpedition && s.Def.UseEffects.Count > 0)
+                else if (s.Def.UseEffects.Count > 0)
                 {
-                    var us = ListBtn(row, T("ИСПОЛЬЗ.", "USE"), _rt.Stage == ExpStage.Active, V(0.83f, 0.1f), V(0.99f, 0.9f));
+                    // §2.2: the button is real; when it can't fire the row says why (stage/no live actor)
+                    bool live = _rt.BestActor() != null;
+                    bool here = s.Def.UsableInExpedition && _rt.Stage == ExpStage.Active && live;
+                    var us = ListBtn(row, T("ИСПОЛЬЗ.", "USE"), here, V(0.83f, 0.1f), V(0.99f, 0.9f));
                     us.onClick.AddListener(() => { ShowResult(_rt.UseItem(iid, _pendingActor, _selectedObject)); Rebuild(); });
+                    if (!here)
+                    {
+                        var why = Txt(row, 11, TextAnchor.UpperCenter, Danger);
+                        Place(why.rectTransform, V(0.80f, 0.0f), V(0.99f, 0.12f));
+                        why.text = !live ? T("нет живых", "none standing")
+                               : !s.Def.UsableInExpedition ? T("здесь бесполезно", "useless here")
+                               : T("идёт событие", "event in progress");
+                    }
                 }
-                y -= 0.082f;
+                y -= 0.115f;
             }
             FitContent(content, y);
+        }
+
+        string WornBy(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return null;
+            foreach (var ch in _rt.Party)
+                if (ch.WeaponId == itemId || ch.ArmorId == itemId)
+                    return ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id;
+            return null;
+        }
+
+        string GearText(ItemDef d)
+        {
+            if (d == null) return T("пусто", "empty");
+            if (d.Category == "weapon" && d.Weapon != null)
+                return d.Name + " (+" + d.Weapon.Attack + " " + T("атк", "atk") + ", +" + d.Weapon.Accuracy + " " + T("точ", "hit")
+                     + (d.Weapon.Range > 1 ? ", " + T("дист", "rng") + " " + d.Weapon.Range : "") + ")";
+            if (d.Category == "armor" && d.Armor != null)
+                return d.Name + " (+" + d.Armor.Defense + " " + T("защ", "def") + ")";
+            return d.Name;
         }
 
         static string FirstGlyph(string s)
@@ -943,12 +1135,22 @@ namespace Resonance.Expedition
                     sb3.Append(T(s.Def?.NameRu, s.Def?.NameEn ?? s.StatusId)).Append(s.RemainingUnits > 0 ? "(" + s.RemainingUnits + ")" : "").Append(", ");
                 if (ch.WoundLevel != "none") sb3.Append(T("ранение: ", "wound: ")).Append(ch.WoundLevel);
                 statuses.text = sb3.ToString();
-                var w = Txt(card, 15, TextAnchor.UpperRight, Accent);
-                Place(w.rectTransform, V(0.62f, 0.30f), V(0.98f, 0.64f));
-                string wep = ch.WeaponId != null && _rt.Lib.Items.TryGetValue(ch.WeaponId, out var wi) ? wi.Name : T("без оружия", "unarmed");
-                string ar = ch.ArmorId != null && _rt.Lib.Items.TryGetValue(ch.ArmorId, out var ai) ? ai.Name : "—";
-                w.text = wep + "\n" + ar;
+                var w = Txt(card, 14, TextAnchor.UpperRight, Accent);
+                Place(w.rectTransform, V(0.62f, 0.44f), V(0.98f, 0.64f));
+                _rt.Lib.Items.TryGetValue(ch.WeaponId ?? "", out var wi);
+                _rt.Lib.Items.TryGetValue(ch.ArmorId ?? "", out var ai);
+                w.text = GearText(wi != null && wi.Category == "weapon" ? wi : null) + "\n"
+                       + GearText(ai != null && ai.Category == "armor" ? ai : null);
                 w.alignment = TMPro.TextAlignmentOptions.MidlineRight;
+                bool canTake = ch.IsAlive && _rt.Stage == ExpStage.Active;
+                var uw = MiniBtn(card, T("снять оружие", "unequip w"), V(0.62f, 0.29f), V(0.795f, 0.43f), false);
+                uw.interactable = canTake && wi != null;
+                string uidw = ch.Id;
+                uw.onClick.AddListener(() => { string e = _rt.Unequip(uidw, "weapon"); if (e != null) { var o2 = new Outcome(); o2.Toasts.Add(e); ShowResult(o2); } Rebuild(); });
+                var ua = MiniBtn(card, T("снять броню", "unequip a"), V(0.805f, 0.29f), V(0.98f, 0.43f), false);
+                ua.interactable = canTake && ai != null;
+                string uida = ch.Id;
+                ua.onClick.AddListener(() => { string e = _rt.Unequip(uida, "armor"); if (e != null) { var o3 = new Outcome(); o3.Toasts.Add(e); ShowResult(o3); } Rebuild(); });
                 y -= 0.2f;
             }
             FitContent(content, y);

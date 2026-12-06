@@ -288,6 +288,10 @@ namespace Resonance.Combat
                     ItemDef it;
                     if (wid != null && elib != null && elib.Items.TryGetValue(wid, out it) && it.Weapon != null)
                     { u.Weapon = it; u.Atk += it.Weapon.Attack; u.Accuracy += it.Weapon.Accuracy; }
+                    // §2.3: worn armor really enters the fight — Def is subtracted from incoming hits
+                    ItemDef ar;
+                    if (ch.ArmorId != null && elib != null && elib.Items.TryGetValue(ch.ArmorId, out ar) && ar.Armor != null)
+                        u.Def += ar.Armor.Defense;
                     // skills: explicit spawn list wins; else the persisted (or default) loadout; + scenario extras
                     foreach (var sk in s.Skills) if (!u.Loadout.Contains(sk)) u.Loadout.Add(sk);
                     if (u.Loadout.Count == 0 && ch.Def != null)
@@ -350,6 +354,11 @@ namespace Resonance.Combat
                     Units.Add(u);
                 }
             }
+
+            // §3.1/§10.9: a configured line with holes (e.g. two enemies at III/IV) is
+            // illegal — compact both sides into consecutive ranks from I.
+            CompactSide("party");
+            CompactSide("enemy");
         }
 
         void LoadError(string msg) { UnityEngine.Debug.LogWarning("[Battle] " + msg); }
@@ -359,6 +368,26 @@ namespace Resonance.Combat
             if (Occupied(u.Side, u.Rank) == null) return;
             for (int r = 1; r <= Sc.Ranks; r++) if (Occupied(u.Side, r) == null) { u.Rank = r; return; }
             u.Rank = Sc.Ranks;   // over-cap edge case: stack on the back rank
+        }
+
+        /// <summary>§3.2/§3.1: living members of a side always occupy consecutive ranks from I.
+        /// Runs after construction, reinforcements and every departure (down/escape/yield), and
+        /// on load defensively. Relative order inside the side is preserved.</summary>
+        public void CompactSide(string side)
+        {
+            var live = new List<BattleUnit>();
+            foreach (var u in Units) if (u.Side == side && u.Alive) live.Add(u);
+            live.Sort((a, b) => a.Rank != b.Rank ? a.Rank.CompareTo(b.Rank) : string.CompareOrdinal(a.Id, b.Id));
+            for (int i = 0; i < live.Count; i++) live[i].Rank = Math.Min(Sc.Ranks, i + 1);
+        }
+
+        /// <summary>Alive members of a side; with the gapless invariant (§3.2) this equals the
+        /// deepest occupied rank.</summary>
+        public int LiveOnSide(string side)
+        {
+            int n = 0;
+            foreach (var u in Units) if (u.Side == side && u.Alive) n++;
+            return n;
         }
 
         BattleUnit Occupied(string side, int rank)
@@ -556,6 +585,8 @@ namespace Resonance.Combat
                 EmitFx("move", u.Id, null, "shift", "FFD166", "sfx_reinforce", null);
                 Log.Add(Exp.Loc("Подкрепление: " + u.Name + ".", "Reinforcement: " + u.Name + "."));
             }
+            CompactSide("party");
+            CompactSide("enemy");
         }
 
         // ---------------- status & stress helpers ----------------
@@ -692,6 +723,7 @@ namespace Resonance.Combat
             EmitFx("death", u.Id, null, "darken", "C05050", "sfx_down", null);
             Log.Add(Exp.Loc(u.Name + " выбыл из боя.", u.Name + " is down."));
             foreach (var a in Units) if (a != u && a.Side == u.Side && a.Alive) AddStress(a, Sc.Stress.OnAllyDown);
+            CompactSide(u.Side);   // §3.2: the line closes ranks the moment a member falls
         }
 
         // ---------------- validation (shared by UI and AI) ----------------
@@ -1031,8 +1063,12 @@ namespace Resonance.Combat
                 EmitFx("move", occ.Id, null, "shift", "8FA1B3", "sfx_move", null);
             }
             u.Rank = dest;
+            // §3.2: the line is gapless after EVERY rank change. A voluntary step into an empty
+            // rank beyond the last live member collapses straight back (CompactSide is identity
+            // when the set is already {1..n}), so save/load never has to invent a reshuffle.
+            CompactSide(u.Side);
             EmitFx("move", u.Id, null, "shift", null, "sfx_move", null);
-            Log.Add(Exp.Loc(u.Name + ": " + Roman(from) + "→" + Roman(dest), u.Name + ": " + Roman(from) + "→" + Roman(dest)));
+            Log.Add(Exp.Loc(u.Name + ": " + Roman(from) + "→" + Roman(u.Rank), u.Name + ": " + Roman(from) + "→" + Roman(u.Rank)));
         }
 
         bool ConsumeItem(BattleUnit u, SkillDef sk)
@@ -1296,9 +1332,90 @@ namespace Resonance.Combat
             if (u.HasBlock("move")) { Log.Add(Exp.Loc(u.Name + " прижат — смещаться нельзя", u.Name + " is pinned — cannot shift")); return false; }
             int dest = u.Rank + delta;
             if (dest < 1 || dest > Sc.Ranks) { Log.Add(Exp.Loc("За пределами строя", "Outside the line")); return false; }
-            if (Occupied("party", dest) != null) { Log.Add(Exp.Loc("Позиция " + Roman(dest) + " занята", "Position " + Roman(dest) + " is occupied")); return false; }
+            var occ = Occupied("party", dest);
+            if (occ == null && dest > LiveOnSide("party"))
+            {
+                Log.Add(Exp.Loc("Дальше конца уплотнённого строя некуда", "No room beyond the dense line end"));
+                return false;
+            }
+            if (occ != null)
+            {
+                // §3.7/§10.6: an adjacent ally can be traded places with — same 1 ОД,
+                // only a pinned ally blocks the exchange.
+                if (occ.HasBlock("move")) { Log.Add(Exp.Loc("Союзник на " + Roman(dest) + " прижат — обмен невозможен", "Ally at " + Roman(dest) + " is pinned — cannot swap")); return false; }
+                u.Ap -= Sc.MoveOd;
+                ApplyRankMove(u, dest, true);
+                _token++; UiPhase = "idle"; UiSkillId = null; UiTargets.Clear();
+                return true;
+            }
             u.Ap -= Sc.MoveOd;
             ApplyRankMove(u, dest, false);
+            _token++; UiPhase = "idle"; UiSkillId = null; UiTargets.Clear();
+            return true;
+        }
+
+        // ---- §1.3 (UI-спека 07.12): «Позиция» = выбор союзника, а не слепой сдвиг ----
+
+        /// <summary>One swap candidate for the move picker: an adjacent party member and
+        /// whether the exchange is currently legal. Blocked neighbours stay in the list with
+        /// a human reason — the UI must explain, not silently grey them out.</summary>
+        public sealed class MoveOption
+        {
+            public BattleUnit Ally;
+            public bool Ok;
+            public string Reason;       // null when Ok
+        }
+
+        /// <summary>Adjacent allies offered for a position swap. whyNone explains the case
+        /// where there is nothing to offer at all (pinned self, no ОД, lonely line).</summary>
+        public List<MoveOption> MoveOptions(string unitId, out string whyNone)
+        {
+            whyNone = null;
+            var list = new List<MoveOption>();
+            var u = Find(unitId);
+            if (u == null || IsFinished || ActiveUnitId != u.Id || u.Side != "party" || !u.Alive)
+            { whyNone = Exp.Loc("Сейчас не ваш ход", "Not your activation"); return list; }
+            if (u.Ap < Sc.MoveOd)
+            { whyNone = Exp.Loc("Нужно " + Sc.MoveOd + " ОД на перестроение", "Needs " + Sc.MoveOd + " ОД to reposition"); return list; }
+            if (u.HasBlock("move"))
+            { whyNone = Exp.Loc(u.Name + " прижат — смещаться нельзя", u.Name + " is pinned — cannot move"); return list; }
+            foreach (int r in new[] { u.Rank - 1, u.Rank + 1 })
+            {
+                if (r < 1 || r > Sc.Ranks) continue;
+                var a = Occupied("party", r);
+                if (a == null || !a.Alive) continue;     // dense line (§3.2): no empty neighbours to offer
+                var opt = new MoveOption { Ally = a };
+                if (a.HasBlock("move"))
+                { opt.Reason = Exp.Loc("Союзник на " + Roman(r) + " прижат — обмен невозможен", "Ally at " + Roman(r) + " is pinned — cannot swap"); }
+                else opt.Ok = true;
+                list.Add(opt);
+            }
+            if (list.Count == 0)
+                whyNone = Exp.Loc("Рядом нет союзника, с которым можно поменяться", "No adjacent ally to trade places with");
+            return list;
+        }
+
+        /// <summary>Swap ranks with a chosen adjacent ally. ОД is spent only on success;
+        /// a refused exchange leaves Ap, ranks and logs an explanation (§1.3.7/1.3.8).</summary>
+        public bool CommitMoveWith(string unitId, string allyId)
+        {
+            var u = Find(unitId); var a = Find(allyId);
+            if (u == null || a == null || u.Side != "party" || a.Side != "party") return false;
+            var opts = MoveOptions(unitId, out string whyNone);
+            MoveOption pick = null;
+            foreach (var o in opts) if (o.Ally.Id == a.Id) { pick = o; break; }
+            if (pick == null)
+            {
+                Log.Add(whyNone ?? Exp.Loc("Обмен невозможен", "Cannot swap"));
+                return false;
+            }
+            if (!pick.Ok)
+            {
+                Log.Add(pick.Reason);
+                return false;
+            }
+            u.Ap -= Sc.MoveOd;
+            ApplyRankMove(u, a.Rank, true);   // occupied destination → the two trade places
             _token++; UiPhase = "idle"; UiSkillId = null; UiTargets.Clear();
             return true;
         }
@@ -1491,13 +1608,24 @@ namespace Resonance.Combat
             bool lowFlee = u.Ed != null && u.Ed.CanFlee && u.Ai != null && u.Ai.FleeHpFrac > 0 && u.HpFrac <= u.Ai.FleeHpFrac;
             if (forcedFlee || lowFlee)
             {
-                if (u.Rank < Sc.Ranks && !u.HasBlock("move")) { u.Rank++; EmitFx("move", u.Id, null, "shift", null, "sfx_move", null); Log.Add(Exp.Loc(u.Name + " отбегает назад.", u.Name + " breaks for the rear.")); return; }
+                // §3.2: the rear of the line is the last OCCUPIED rank, not the nominal IV —
+                // a fleeing unit swaps forward-compressing allies aside, so the line never gaps.
+                int liveCount = 0;
+                foreach (var v in Units) if (v.Side == u.Side && v.Alive) liveCount++;
+                int back = Math.Min(Sc.Ranks, Math.Max(1, liveCount));
+                if (u.Rank < back && !u.HasBlock("move"))
+                {
+                    ApplyRankMove(u, u.Rank + 1, true);
+                    Log.Add(Exp.Loc(u.Name + " отбегает назад.", u.Name + " breaks for the rear."));
+                    return;
+                }
                 u.FleeProgress++;
                 u.Ap = 0;
                 if (u.FleeProgress >= 2)
                 {
                     u.Escaped = true;
                     Log.Add(Exp.Loc(u.Name + " покидает бой.", u.Name + " leaves the fight."));
+                    CompactSide(u.Side);
                     CheckEnd();
                 }
                 return;
@@ -1508,6 +1636,7 @@ namespace Resonance.Combat
                 {
                     u.Yielded = true; u.Ap = 0;
                     Log.Add(Exp.Loc(u.Name + " сдаётся.", u.Name + " yields."));
+                    CompactSide(u.Side);
                     CheckEnd();
                     return;
                 }
@@ -1926,7 +2055,11 @@ namespace Resonance.Combat
                     b.RefreshBlocks(u);
                 }
                 foreach (var l in root.GetArray("log") ?? new List<JsonValue>()) if (l.Str != null) b.Log.Add(l.Str);
-                // §17: initiative is NOT re-rolled, ranks unchanged, items not restored, cooldowns kept.
+                // §17: initiative is NOT re-rolled, items not restored, cooldowns kept.
+                // Defensive §3.1 recompact: saves from the pre-invariant builds could hold
+                // gapped lines; a fresh compact of a valid save is the identity.
+                b.CompactSide("party");
+                b.CompactSide("enemy");
                 return b;
             }
             catch (Exception e)

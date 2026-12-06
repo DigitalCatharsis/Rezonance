@@ -344,6 +344,183 @@ namespace Resonance.Verify
                 Expect(p.Ap == apNow, "refused move spent ОД");
             });
 
+            // ---------- 7a. spec-UI §1.3: position picker — MoveOptions / CommitMoveWith ----------
+            Case("move_with_options", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_PICK") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2},{""id"":""CHAR_rem_4f446d"",""rank"":3}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                var b = new BattleState(blib, sc, rt, 555UL);
+                Tank(b, "party"); Tank(b, "enemy");
+                var front = AtRank(b, "party", 1);
+                var mate = AtRank(b, "party", 2);
+                Expect(WaitFor(b, front), "vy never got an activation");
+                var u = b.ActiveUnit;
+                u.Ap = 5;
+                // not-the-actor guard
+                string whyX;
+                Expect(b.MoveOptions(EnemyId(b), out whyX).Count == 0 && !string.IsNullOrEmpty(whyX),
+                    "MoveOptions answered for an enemy / without a reason");
+                // happy path: swap with the adjacent ally, exactly MoveOd spent, ranks exchanged
+                int ur = u.Rank, mr = mate.Rank;
+                double ap0 = u.Ap;
+                string whyNone;
+                var opts = b.MoveOptions(u.Id, out whyNone);
+                bool offered = false;
+                foreach (var o in opts) if (o.Ally.Id == mate.Id && o.Ok) offered = true;
+                Expect(offered, "adjacent ally not offered: opts=" + opts.Count + " why=" + whyNone);
+                Expect(b.CommitMoveWith(u.Id, mate.Id), "legal swap was refused");
+                Expect(u.Rank == mr && mate.Rank == ur, "ranks not exchanged: " + u.Rank + "/" + mate.Rank);
+                Expect(u.Ap == ap0 - sc.MoveOd, "swap must cost exactly MoveOd=" + sc.MoveOd + ", left " + u.Ap);
+                Expect(b.UiPhase == "idle", "picker left UiPhase=" + b.UiPhase);
+                // pinned ally: listed with a reason, swap refused, ОД intact (§1.3.7)
+                int log0 = b.Log.Count;
+                Pin(b, mate);
+                var opts2 = b.MoveOptions(u.Id, out whyNone);
+                string reason = null; bool found = false;
+                foreach (var o in opts2) if (o.Ally.Id == mate.Id) { found = true; reason = o.Reason; }
+                Expect(found && !string.IsNullOrEmpty(reason), "pinned ally offered without explanation (found=" + found + ")");
+                double ap1 = u.Ap; int ur1 = u.Rank, mr1 = mate.Rank;
+                Expect(!b.CommitMoveWith(u.Id, mate.Id), "CommitMoveWith swapped with a pinned ally");
+                Expect(u.Ap == ap1 && u.Rank == ur1 && mate.Rank == mr1, "refused swap changed ОД or ranks");
+                Expect(b.Log.Count > log0, "refusal added no explanation to the log");
+                Unpin(b, mate);
+                // pinned actor: no options at all, reason given, refusal costs nothing
+                Pin(b, u);
+                var opts3 = b.MoveOptions(u.Id, out whyNone);
+                bool anyOk3 = false; foreach (var o in opts3) anyOk3 |= o.Ok;
+                Expect(!anyOk3 && !string.IsNullOrEmpty(whyNone), "pinned actor still got a path: why=" + whyNone);
+                double ap2 = u.Ap;
+                Expect(!b.CommitMoveWith(u.Id, mate.Id), "pinned actor swapped");
+                Expect(u.Ap == ap2, "pinned actor's refusal spent ОД");
+                Unpin(b, u);
+                // not enough ОД: options empty with a numeric reason, refusal still logs
+                u.Ap = sc.MoveOd - 1;
+                var opts4 = b.MoveOptions(u.Id, out whyNone);
+                Expect(opts4.Count == 0 && !string.IsNullOrEmpty(whyNone), "low-ОД case not explained: " + whyNone);
+                Expect(!b.CommitMoveWith(u.Id, mate.Id), "low-ОД swap went through");
+                Expect(b.Log.Count > log0 + 1, "low-ОД refusal did not log");
+                u.Ap = 5;
+
+                // dense line (§3.2) means only rank±1 can ever be adjacent: a third-row ally
+                // is never offered, and a manual CommitMoveWith to them is refused for free (§1.3.4)
+                var sc2 = Syn(blib, SynHead("T_FAR") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2},{""id"":""CHAR_rem_4f446d"",""rank"":3}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                var b2 = new BattleState(blib, sc2, rt, 556UL);
+                Tank(b2, "party"); Tank(b2, "enemy");
+                var f2 = AtRank(b2, "party", 1);
+                var far = AtRank(b2, "party", 3);
+                Expect(WaitFor(b2, f2), "vy never activated (far)");
+                f2.Ap = 5;
+                string why2;
+                var o2 = b2.MoveOptions(f2.Id, out why2);
+                bool farOffered = false; foreach (var o in o2) if (o.Ally.Id == far.Id) farOffered = true;
+                Expect(!farOffered, "rank-3 ally offered to a rank-1 actor");
+                double apL = f2.Ap; int rL = f2.Rank;
+                Expect(!b2.CommitMoveWith(f2.Id, far.Id), "non-adjacent CommitMoveWith went through");
+                Expect(f2.Ap == apL && f2.Rank == rL, "refused non-adjacent swap changed state");
+
+                // single unit on the field: no partners — the engine must SAY so (§1.3.6)
+                var sc3 = Syn(blib, SynHead("T_SOLO") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                var b3 = new BattleState(blib, sc3, rt, 557UL);
+                Tank(b3, "party"); Tank(b3, "enemy");
+                var s1 = AtRank(b3, "party", 1);
+                Expect(WaitFor(b3, s1), "vy never activated (solo)");
+                s1.Ap = 5;
+                string why3;
+                var o3 = b3.MoveOptions(s1.Id, out why3);
+                Expect(o3.Count == 0 && !string.IsNullOrEmpty(why3),
+                    "solo unit: opts=" + o3.Count + " why='" + why3 + "'");
+            });
+
+            // ---------- 7a''. spec-UI §2.3: equipped weapon numbers really enter the battle ----------
+            Case("equip_counts_in_battle", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                var ch = rt.FindCharacter("CHAR_vy_adb403");
+                Expect(ch != null, "vy absent from the farm party");
+                if (!string.IsNullOrEmpty(ch.WeaponId)) Expect(rt.Unequip(ch.Id, "weapon") == null, "unequip of default refused");
+                var sc = Syn(blib, SynHead("T_EQUIP") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                var b0 = new BattleState(blib, sc, rt, 31UL);
+                var u0 = AtRank(b0, "party", 1);
+                Expect(u0 != null, "no party unit at rank 1");
+                double acc0 = u0.Accuracy, atk0 = u0.Atk;
+                rt.AddItem("ITEM_KNIFE", 1, true);
+                Expect(rt.Equip(ch.Id, "ITEM_KNIFE") == null, "legal equip refused");
+                Expect(u0.Ch.WeaponId == "ITEM_KNIFE", "slot not written");
+                var b1 = new BattleState(blib, sc, rt, 31UL);
+                var u1 = AtRank(b1, "party", 1);
+                ItemDef knife; lib.Items.TryGetValue("ITEM_KNIFE", out knife);
+                Expect(knife != null && knife.Weapon != null, "knife def/weapon stats missing");
+                Expect(Math.Abs((u1.Atk - atk0) - knife.Weapon.Attack) < 1e-9,
+                    "battle Atk delta " + (u1.Atk - atk0) + " != weapon attack " + knife.Weapon.Attack);
+                Expect(Math.Abs((u1.Accuracy - acc0) - knife.Weapon.Accuracy) < 1e-9,
+                    "battle Accuracy delta " + (u1.Accuracy - acc0) + " != weapon accuracy " + knife.Weapon.Accuracy);
+            });
+
+            // ---------- 7b. compact line (§3.2/§10.9) + partial multi-target cast (§3.6/§10.2) ----------
+            Case("compact_line_and_partial_multi", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                GloriyaInto(lib, rt);
+                var sc = Syn(blib, SynHead("T_COMPACT") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2},{""id"":""CHAR_gloriya_c3f3f7"",""rank"":4}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":2,""archetype"":""brute""},{""id"":""ENEMY_WATCHDOG"",""rank"":4,""archetype"":""sniper""}]}");
+                var b = new BattleState(blib, sc, rt, 5150UL);
+
+                // constructor compaction: gapless {1..n} on BOTH sides despite 2/4 + 1/2/4 data
+                Expect(AtRank(b, "enemy", 1) != null && AtRank(b, "enemy", 2) != null && AtRank(b, "enemy", 3) == null,
+                    "enemy line not compact after spawn");
+                var glo = ByRef(b, "CHAR_gloriya_c3f3f7");
+                Expect(glo != null && glo.Rank == 3, "party not compact: gloria rank " + (glo == null ? -1 : glo.Rank));
+
+                // no room behind a dense line: rank 4 with only 3 live members is refused, ОД intact
+                var g1 = ByRef(b, "CHAR_vy_adb403");
+                Pump(g1); Pump(glo); Pump(ByRef(b, "CHAR_irena_558e72"));
+                foreach (var u2 in b.Enemies) { u2.HpMax = 999; u2.Hp = 999; u2.Atk = 0; }
+                int guard = 0;
+                while (b.Status == "active" && !ReferenceEquals(b.ActiveUnit, glo) && guard++ < 40)
+                {
+                    if (b.ActiveUnitId != null) b.EndActivation(b.ActiveUnitId); else break;
+                }
+                Expect(b.ActiveUnitId == glo.Id, "never became active");
+                glo.Ap = 5;
+                int rankBefore = glo.Rank; int apBefore = glo.Ap;
+                Expect(!b.CommitMoveRank(glo.Id, +1) && glo.Rank == rankBefore && glo.Ap == apBefore,
+                    "step into the empty rank behind a dense line was accepted (or cost ОД)");
+
+                // §3.6: SK_GLO_DISTRACT has MaxTargets=2 but ONE chosen target must cast
+                glo.Loadout = new List<string> { "SK_GLO_DISTRACT" };
+                glo.Ap = 5;
+                b.SelectSkill(glo.Id, "SK_GLO_DISTRACT");
+                Expect(b.UiPhase == "target" && b.UiSkillId == "SK_GLO_DISTRACT",
+                    "select did not arm distract: phase=" + b.UiPhase + " skill=" + b.UiSkillId);
+                var legal = new List<string>(b.CurrentLegalTargets());
+                Expect(legal.Count >= 1, "no legal targets for distract");
+                b.ToggleTarget(glo.Id, legal[0]);
+                Expect(b.UiTargets.Count == 1 && b.UiPhase == "confirm", "targets=" + b.UiTargets.Count + " phase=" + b.UiPhase);
+                Expect(b.Preview(glo.Id, "SK_GLO_DISTRACT", b.UiTargets).Ok, "preview of 1-of-2 cast failed");
+                int apPre = glo.Ap;
+                Expect(b.ConfirmSelection(glo.Id), "confirm 1-of-2 multitarget failed");
+                Expect(glo.Ap < apPre, "ОД not spent on committed cast");
+
+                // death closes the ranks (§3.2): kill enemy I → survivor slides to I
+                var eAlive = new List<BattleUnit>(b.Enemies);
+                BattleUnit victim = null, witness = null;
+                foreach (var u2 in eAlive) if (u2.Alive) { if (victim == null) victim = u2; else witness = u2; }
+                Expect(victim != null && witness != null, "need two live enemies");
+                int wr = witness.Rank;
+                victim.Down = true;
+                b.CompactSide("enemy");
+                Expect(witness.Rank == 1 && wr != 1, "line did not close after death (witness was " + wr + ", now " + witness.Rank + ")");
+            });
+
             // ---------- 8. control states & anti-infinite-lock (spec §10) ----------
             Case("stun_skip_and_control_resist", () =>
             {
@@ -394,13 +571,26 @@ namespace Resonance.Verify
                     int hits = 0;
                     for (int s = 0; s < 5; s++)
                     {
+                        // §3.2: the line is always compact from I, so a rear-band archetype needs
+                        // a front-line partner — otherwise the lone unit auto-compacts to rank I
+                        // and the band question is moot. Brute (band [1,1]) stays solo.
+                        bool wall = combo[0] != "brute";
                         var sc = Syn(blib, SynHead("T_BAND_" + combo[0] + s) +
                             @"""party"":[{""id"":""CHAR_rem_4f446d"",""rank"":1}]," +
-                            @"""enemies"":[{""id"":""" + combo[1] + @""",""rank"":2,""archetype"":""" + combo[0] + @"""}]}");
+                            @"""enemies"":[" +
+                            (wall ? @"{""id"":""ENEMY_ORDERLY_BRUTE"",""rank"":1,""archetype"":""brute""}," : "") +
+                            @"{""id"":""" + combo[1] + @""",""rank"":" + (wall ? "\"2\"" : "\"1\"") +
+                            @",""archetype"":""" + combo[0] + @"""}]}");
                         var b = new BattleState(blib, sc, FarmRt(lib, 7000UL + (ulong)s), 8800UL + (ulong)s);
                         var ch = b.Rt.FindCharacter("CHAR_rem_4f446d"); ch.HpMax = 600; ch.Hp = 600;
                         var pu = ByRef(b, "CHAR_rem_4f446d"); if (pu != null) { pu.HpMax = 600; pu.Hp = 600; }
-                        var e2 = One(b, "enemy"); e2.HpMax = 600; e2.Hp = 600;
+                        BattleUnit e2 = null;
+                        foreach (var u2 in b.Enemies)
+                        {
+                            u2.HpMax = 600; u2.Hp = 600;   // nobody dies: 10 passive rounds test band holding only
+                            if (e2 == null && u2.Id.Contains(combo[1])) e2 = u2;
+                        }
+                        Expect(e2 != null, combo[1] + " instance missing");
                         PassivesOnly(b, 10);
                         if (int.Parse(combo[2]) <= 1 ? e2.Rank <= 2 : e2.Rank >= 2) hits++;
                     }
@@ -871,6 +1061,36 @@ namespace Resonance.Verify
         {
             foreach (var u in b.Party) if (u != except && u.Alive) return u;
             return except;
+        }
+        static BattleUnit AtRank(BattleState b, string side, int rank)
+        {
+            foreach (var u in b.Units) if (u.Side == side && u.Rank == rank && u.Alive) return u;
+            return null;
+        }
+        static void Pump(BattleUnit u)
+        { if (u != null) { u.HpMax = 999; u.Hp = 999; if (u.Ch != null) { u.Ch.HpMax = 999; u.Ch.Hp = 999; } } }
+
+        // §1.3 tests: pin/unpin a unit the honest way — a real STATUS_SUPPRESSED instance
+        // plus the engine's own block rebuild (private RefreshBlocks, via reflection, since
+        // _blockTags is not writable from the editor assembly).
+        static void Pin(BattleState b, BattleUnit u)
+        {
+            u.Statuses.Add(new BattleStatusInstance { StatusId = "STATUS_SUPPRESSED", ActivationsLeft = 9 });
+            Rebuild(b, u, true);
+        }
+        static void Unpin(BattleState b, BattleUnit u)
+        {
+            u.Statuses.RemoveAll(s => s.StatusId == "STATUS_SUPPRESSED");
+            Rebuild(b, u, false);
+        }
+        static void Rebuild(BattleState b, BattleUnit u, bool expectPinned)
+        {
+            var m = typeof(BattleState).GetMethod("RefreshBlocks",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Expect(m != null, "BattleState.RefreshBlocks vanished — pin helper cannot work");
+            m.Invoke(b, new object[] { u });
+            Expect(u.HasBlock("move") == expectPinned,
+                (expectPinned ? "pin did not take" : "unpin did not clear") + " on " + u.Id);
         }
 
         /// <summary>The unit the human is currently allowed to command (null when none / finished).</summary>

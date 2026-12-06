@@ -247,9 +247,9 @@ namespace Resonance.Verify
                 ExpeditionSaves.Delete(5);
             });
 
-            // ---------------- stage 3: bidirectional movement (spec §1.2) ----------------
+            // ---------------- stage 3: directed routes (spec §3.2, 07-12) ----------------
 
-            Case("routes_bidirectional_100_seeds", () =>
+            Case("routes_directed_no_dead_ends_100_seeds", () =>
             {
                 var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
                 for (int s = 0; s < 100; s++)
@@ -262,14 +262,35 @@ namespace Resonance.Verify
                         {
                             ExpNode other;
                             Expect(byId.TryGetValue(e.To, out other), "seed " + s + " dangling edge " + n.Id + "->" + e.To);
+                            Expect(!string.IsNullOrEmpty(e.LinkId), "seed " + s + " edge without LinkId " + n.Id + "->" + e.To);
+                            Expect(!e.IsBack, "seed " + s + " auto-mirrored back edge " + n.Id + "->" + e.To +
+                                " (spec §3.2: back edges only where the author drew them)");
                             var back = other.EdgeTo(n.Id);
-                            Expect(back != null, "seed " + s + " no reverse edge for " + n.Id + "->" + e.To);
-                            Expect(!string.IsNullOrEmpty(e.LinkId) && back.LinkId == e.LinkId, "seed " + s + " LinkId mismatch");
+                            if (back != null)
+                                Expect(back.LinkId == e.LinkId, "seed " + s + " author pair LinkId mismatch " + n.Id + "<->" + e.To);
                         }
+                    // no dead ends: every non-final node has an outgoing edge, and the end is
+                    // reachable forward from the start (generator: start == Nodes[0])
+                    var start = rt.Nodes[0];
+                    var end = rt.Nodes.Find(n => n.Id == rt.EndNodeId);
+                    Expect(start != null && end != null, "seed " + s + " missing start/end");
+                    foreach (var n in rt.Nodes)
+                        if (n.Id != rt.EndNodeId)
+                            Expect(n.Edges.Count > 0, "seed " + s + " dead end at " + n.Id);
+                    var seen = new HashSet<string>();
+                    var q = new Queue<string>();
+                    q.Enqueue(start.Id);
+                    while (q.Count > 0)
+                    {
+                        string id = q.Dequeue();
+                        if (!seen.Add(id)) continue;
+                        foreach (var e in byId[id].Edges) q.Enqueue(e.To);
+                    }
+                    Expect(seen.Contains(end.Id), "seed " + s + " final node unreachable forward");
                 }
             });
 
-            Case("backtrack_and_block_both_directions", () =>
+            Case("no_unauthoured_backtrack_block_unlock", () =>
             {
                 var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4242UL, new Dictionary<string, object>());
                 string a = rt.CurrentNodeId;
@@ -279,47 +300,57 @@ namespace Resonance.Verify
                 Outcome oc;
                 Expect(rt.TryMove(b, out oc), "move a->b");
                 Expect(rt.CurrentNodeId == b, "not at b, at " + rt.CurrentNodeId);
-                // a node event may open on entry — resolve it the same way the player does
                 if (rt.Stage == ExpStage.Event)
                 {
                     var ch = rt.EventChoices();
                     Expect(ch != null && ch.Count > 0, "event stage with no choices");
                     rt.ChooseEventOption(ch[0].Def.Id, rt.Party[0].Id);
                 }
-                Expect(rt.TryMove(a, out oc), "backtrack b->a failed (spec §1.2): stage=" + rt.Stage +
-                    " edge=" + (rt.Nodes.Find(n => n.Id == b).EdgeTo(a) != null) +
-                    " blocked=" + (rt.Nodes.Find(n => n.Id == b).EdgeTo(a) != null && rt.Nodes.Find(n => n.Id == b).EdgeTo(a).Blocked) +
-                    " toState=" + rt.Nodes.Find(n => n.Id == a).State);
-                Expect(rt.CurrentNodeId == a, "not back at a");
-                Expect(rt.TryMove(b, out oc), "re-enter b after backtrack failed");
-                // room state persists on revisit: node keeps Visited semantics, room Entered
                 var nodeB = rt.Nodes.Find(n => n.Id == b);
+                Expect(nodeB != null, "node b vanished");
+                var backEdge = nodeB.EdgeTo(a);
+                // spec §3.2: without an authored return edge the way back is simply refused
+                bool movedBack = rt.TryMove(a, out oc);
+                Expect(movedBack == (backEdge != null),
+                    "backtrack b->a result contradicts edge authoring: backEdge=" + (backEdge != null) + " nowAt=" + rt.CurrentNodeId);
+                if (backEdge != null)
+                {
+                    Expect(rt.CurrentNodeId == a, "authored backtrack did not land at a");
+                    Expect(rt.TryMove(b, out oc), "re-enter b after authored backtrack failed");
+                }
+                Expect(rt.CurrentNodeId == b, "not parked at b, at " + rt.CurrentNodeId);
+                nodeB = rt.Nodes.Find(n => n.Id == b);
                 Expect(nodeB.Room != null && nodeB.Room.Entered, "room state lost on revisit");
-                // route_block must seal the route in BOTH directions
+                // route_block seals the physical road in both directions when both halves exist
                 rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_block", Target = a + ">" + b, TextRu = "тест", TextEn = "test" } },
                     new Outcome(), null, null, nodeB);
                 Expect(start.EdgeTo(b).Blocked, "forward edge not blocked");
-                Expect(nodeB.EdgeTo(a).Blocked, "reverse edge not blocked");
-                Expect(rt.TryMove(a, out oc) == false, "move over blocked route allowed");
-                // route_unlock restores both
+                if (backEdge != null) Expect(nodeB.EdgeTo(a).Blocked, "authored reverse half not blocked");
+                Expect(rt.TryMove(a, out oc) == false, "move over blocked/absent route allowed");
+                // route_unlock restores the road both ways
                 rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_unlock", Target = a + ">" + b } },
                     new Outcome(), null, null, nodeB);
-                Expect(!nodeB.EdgeTo(a).Blocked && !start.EdgeTo(b).Blocked, "unlock left a blocked half");
-                Expect(rt.TryMove(a, out oc), "move after unlock failed");
+                Expect(!start.EdgeTo(b).Blocked, "unlock left the forward half blocked");
+                Expect(nodeB.EdgeTo(a) == null || !nodeB.EdgeTo(a).Blocked, "unlock left the reverse half blocked");
+                if (nodeB.EdgeTo(a) != null) Expect(rt.TryMove(a, out oc), "authored move after unlock failed");
             });
 
-            Case("backtrack_survives_save", () =>
+            Case("route_graph_survives_save", () =>
             {
                 var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4243UL, null);
                 string a = rt.CurrentNodeId;
                 string b = rt.Nodes.Find(n => n.Id == a).Edges[0].To;
+                string linkId = rt.Nodes.Find(n => n.Id == a).Edges[0].LinkId;
+                bool hadBack = rt.Nodes.Find(n => n.Id == b) != null && rt.Nodes.Find(n => n.Id == b).EdgeTo(a) != null;
                 Outcome oc;
                 rt.TryMove(b, out oc);
                 var rt2 = ExpeditionRuntime.ImportState(lib, rt.ExportState());
                 Expect(rt2 != null, "import null");
-                var nb = rt2.Nodes.Find(n => n.Id == b);
-                Expect(nb != null && nb.EdgeTo(a) != null && !string.IsNullOrEmpty(nb.EdgeTo(a).LinkId),
-                    "reverse edge/LinkId lost through save roundtrip");
+                var a2 = rt2.Nodes.Find(n => n.Id == a);
+                var b2 = rt2.Nodes.Find(n => n.Id == b);
+                Expect(a2 != null && b2 != null, "nodes lost through save roundtrip");
+                Expect(a2.EdgeTo(b) != null && a2.EdgeTo(b).LinkId == linkId, "forward edge/LinkId lost through save roundtrip");
+                Expect((b2.EdgeTo(a) != null) == hadBack, "directedness changed through save roundtrip");
             });
 
             Case("one_shot_interaction_no_reward_duplication", () =>
@@ -453,6 +484,10 @@ namespace Resonance.Verify
                         if (chs != null && chs.Count > 0) rt.ChooseEventOption(chs[0].Def.Id, rt.Party[0].Id);
                         else rt.Stage = ExpStage.Active;
                     }
+                    // spec §3.2: going back is not free — the probe opens the return road
+                    // exactly the way an author event would (route_unlock).
+                    rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_unlock", Target = b + ">" + nA.Id } },
+                        new Outcome(), null, null, rt.Current);
                     if (!rt.TryMove(nA.Id, out oc)) break;
                     object tok;
                     if (rt.Flags.TryGetValue("rep_token", out tok)) rearmed = true;
@@ -479,7 +514,7 @@ namespace Resonance.Verify
                 Expect(rt.Stage == ExpStage.Failed, "stranded run still going, stage=" + rt.Stage);
             });
 
-            Case("generator_1000_seeds_symmetric", () =>
+            Case("generator_1000_seeds_directed_sound", () =>
             {
                 var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
                 for (int s = 0; s < 1000; s++)
@@ -490,7 +525,9 @@ namespace Resonance.Verify
                         foreach (var e in n.Edges)
                         {
                             var o = rt.Nodes.Find(x => x.Id == e.To);
-                            Expect(o != null && o.EdgeTo(n.Id) != null, "seed " + s + " asymmetric " + n.Id + "->" + e.To);
+                            Expect(o != null, "seed " + s + " dangling edge " + n.Id + "->" + e.To);
+                            Expect(!e.IsBack, "seed " + s + " generator auto-created a back edge " + n.Id + "->" + e.To);
+                            Expect(!string.IsNullOrEmpty(e.LinkId), "seed " + s + " edge without LinkId " + n.Id + "->" + e.To);
                         }
                 }
             });
@@ -507,6 +544,9 @@ namespace Resonance.Verify
                     rt.Alert = 10; rt.Noise = 0;
                     runs++;
                     string a = rt.CurrentNodeId, b = rt.Current.Edges[0].To;
+                    // §3.2: routes are directed now — open the return road author-style for the ping-pong probe
+                    rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_unlock", Target = b + ">" + a } },
+                        new Outcome(), null, null, rt.Current);
                     for (int i = 0; i < 6; i++)
                     {
                         Outcome oc;
@@ -523,6 +563,9 @@ namespace Resonance.Verify
                 {
                     var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 500UL + (ulong)s, null);
                     string a = rt.CurrentNodeId, b = rt.Current.Edges[0].To;
+                    // §3.2: routes are directed now — open the return road author-style for the ping-pong probe
+                    rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_unlock", Target = b + ">" + a } },
+                        new Outcome(), null, null, rt.Current);
                     for (int i = 0; i < 6; i++)
                     {
                         Outcome oc;
@@ -533,6 +576,104 @@ namespace Resonance.Verify
                     }
                 }
                 Expect(calm == 0, "calm zone auto-ambushed " + calm + "/10 runs");
+            });
+
+            // ---------- spec-UI §2.3: equip is a physical move between pack and slot ----------
+            Case("equip_moves_items", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, null);
+                var a = rt.Party[0]; var b = rt.Party.Count > 1 ? rt.Party[1] : rt.Party[0];
+                ItemDef pipe, knife;
+                lib.Items.TryGetValue("ITEM_PIPE", out pipe);
+                lib.Items.TryGetValue("ITEM_KNIFE", out knife);
+                Expect(pipe != null && knife != null, "test weapons absent from the library");
+                System.Func<string, int> Of = id =>
+                {
+                    int n = 0; foreach (var s in rt.Inventory) if (s.ItemId == id) n += s.Count; return n;
+                };
+                if (a.WeaponId != null) Expect(rt.Unequip(a.Id, "weapon") == null, "unequip default (a) refused");
+                if (b.WeaponId != null) Expect(rt.Unequip(b.Id, "weapon") == null, "unequip default (b) refused");
+                // normalize: starting loot may already carry these items
+                foreach (var id in new[] { "ITEM_PIPE", "ITEM_KNIFE", "ITEM_BANDAGE" })
+                    while (Of(id) > 0) rt.RemoveItem(id, Of(id));
+                rt.AddItem("ITEM_PIPE", 1, true);
+                rt.AddItem("ITEM_KNIFE", 1, true);
+                rt.AddItem("ITEM_BANDAGE", 1, true);
+                Expect(Of("ITEM_PIPE") == 1 && Of("ITEM_KNIFE") == 1 && Of("ITEM_BANDAGE") == 1,
+                    "pack seeding failed: pipe=" + Of("ITEM_PIPE") + " knife=" + Of("ITEM_KNIFE") + " bandage=" + Of("ITEM_BANDAGE"));
+                // non-wearable: refused, nothing moved
+                Expect(rt.Equip(a.Id, "ITEM_BANDAGE") != null, "bandage accepted as wearable");
+                Expect(Of("ITEM_BANDAGE") == 1 && a.WeaponId != "ITEM_BANDAGE", "refused equip touched state");
+                // legal equip: the item leaves the pack and occupies the slot
+                Expect(rt.Equip(a.Id, "ITEM_PIPE") == null, "legal equip refused");
+                Expect(a.WeaponId == "ITEM_PIPE" && Of("ITEM_PIPE") == 0, "pipe did not leave the pack");
+                // conservation: one physical pipe cannot stand on two characters
+                Expect(rt.Equip(b.Id, "ITEM_PIPE") != null, "the same pipe equipped twice");
+                Expect(b.WeaponId != "ITEM_PIPE", "double equip wrote the slot");
+                // knife to b and back: unequip returns it to the pile
+                Expect(rt.Equip(b.Id, "ITEM_KNIFE") == null, "knife equip refused");
+                Expect(Of("ITEM_KNIFE") == 0 && b.WeaponId == "ITEM_KNIFE", "knife did not leave the pack");
+                Expect(rt.Unequip(b.Id, "weapon") == null, "unequip knife refused");
+                Expect(Of("ITEM_KNIFE") == 1 && b.WeaponId == null, "unequipped knife did not return to the pack");
+                // downed characters cannot equip or unequip
+                a.Hp = 0;
+                Expect(rt.Equip(a.Id, "ITEM_KNIFE") != null, "downed character equipped");
+                a.Hp = a.HpMax;
+                // empty-slot unequip is refused with a reason
+                Expect(rt.Unequip(b.Id, "armor") != null, "unequip of an empty slot succeeded");
+            });
+
+            // spec 07.12 §2.1: the item card must show the real numbers from the data, not prose
+            Case("item_info_real_numbers", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var l = ExpeditionSession.Library;
+                var band = l.Items["ITEM_BANDAGE"];
+                var lines = ItemInfo.Lines(band, sid => sid);
+                Expect(lines.Count >= 2, "bandage lines=" + lines.Count);
+                bool hp = false, bleed = false;
+                foreach (var s in lines)
+                {
+                    if (s.Contains("+5")) hp = true;
+                    if (s.Contains("STATUS_BLEED")) bleed = true;   // statusName passed through as the raw id
+                }
+                Expect(hp, "no +5 HP in bandage lines: " + string.Join(" | ", lines.ToArray()));
+                Expect(bleed, "no bleed-removal line: " + string.Join(" | ", lines.ToArray()));
+                var lim = ItemInfo.Limits(band, band.UseTime);
+                Expect(lim.Contains("расход") || lim.Contains("consum"), "limits missing consumption: " + lim);
+                var knife = l.Items["ITEM_KNIFE"];
+                bool atk = false;
+                foreach (var s in ItemInfo.Lines(knife, sid => sid))
+                    if (s.Contains("+2") && s.Contains("+1")) atk = true;
+                Expect(atk, "knife atk/acc numbers missing");
+                Expect(!knife.UsableInExpedition, "knife usable_in_expedition=true in data?");
+                var pipe = l.Items["ITEM_PIPE"];
+                bool pipeAtk = false;
+                foreach (var s in ItemInfo.Lines(pipe, sid => sid)) if (s.Contains("+4")) pipeAtk = true;
+                Expect(pipeAtk, "pipe +4 attack missing");
+            });
+
+            // spec 07.12 §2.3: equipment is persistent world state — slot and pack must survive save/load
+            Case("equip_survives_save", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var l = ExpeditionSession.Library;
+                var rt = new ExpeditionRuntime(l, l.Expeditions["EXP_FARM_SWEEP"], 4244UL, null);
+                var a = rt.Party[0];
+                if (!string.IsNullOrEmpty(a.WeaponId)) rt.Unequip(a.Id, "weapon");
+                foreach (var id in new[] { "ITEM_KNIFE", "ITEM_PIPE" })
+                    while (rt.CountItem(id) > 0) rt.RemoveItem(id, rt.CountItem(id));
+                rt.AddItem("ITEM_KNIFE", 1, true);
+                Expect(rt.Equip(a.Id, "ITEM_KNIFE") == null, "equip refused");
+                Expect(rt.CountItem("ITEM_KNIFE") == 0, "knife stayed in pack");
+                var rt2 = ExpeditionRuntime.ImportState(l, rt.ExportState());
+                Expect(rt2 != null, "import null");
+                var a2 = rt2.Party.Find(c => c.Id == a.Id);
+                Expect(a2 != null && a2.WeaponId == "ITEM_KNIFE",
+                    "weapon slot lost through save: " + (a2 != null ? a2.WeaponId : "no char"));
+                Expect(rt2.CountItem("ITEM_KNIFE") == 0, "knife duplicated from pack through save");
+                Expect(rt2.Unequip(a.Id, "weapon") == null, "unequip after load refused");
+                Expect(rt2.CountItem("ITEM_KNIFE") == 1, "unequipped knife not returned: " + rt2.CountItem("ITEM_KNIFE"));
             });
 
             Resonance.Verify.CombatTestHarness.RunAll();

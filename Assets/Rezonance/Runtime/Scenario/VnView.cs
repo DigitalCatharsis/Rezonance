@@ -101,6 +101,7 @@ namespace Resonance.Scenario
         string _currentBackdropId;
         bool _devMode;
         bool _rollbackMode;
+        bool _devJump;            // true while a dev checkpoint replay is fast-forwarding (suppresses GP starts)
         GameObject _rollbackButton;
         float _typeCps = 42f;
         AudioClip _blipClip;
@@ -1096,6 +1097,9 @@ namespace Resonance.Scenario
 
         void ShowGameplayModal(Stmt s)
         {
+            // §10.1 dev checkpoint replay: the runtime is walking through GP nodes to rebuild
+            // real scenario state — sessions must NOT launch; the jump loop rewinds past them.
+            if (_devJump) return;
             // COMBAT mode intercept (Stage G2): author-declared «бой» hooks whose система maps
             // to a configured combat launch the real tactical battle via CombatSession
             // (host = novel). A failed start is shown explicitly — never a silent skip.
@@ -1178,7 +1182,9 @@ namespace Resonance.Scenario
             if (!_devMode) _rollbackMode = false;
             if (_rollbackButton != null) _rollbackButton.SetActive(_devMode);
             ApplyLanguage();
-            ShowToast(_devMode ? "Dev mode ON" : "Dev mode OFF");
+            ShowToast(_devMode ? ScenarioSettings.T("Dev mode ON · F2 — перед первым боем · F3 — перед первой экспедицией",
+                                                   "Dev mode ON · F2 — before first combat · F3 — before first expedition")
+                               : "Dev mode OFF");
             UpdateStatus();
         }
 
@@ -1194,6 +1200,121 @@ namespace Resonance.Scenario
             ApplyLanguage();
             ShowToast(_rollbackMode ? ScenarioSettings.T("Колесо мыши: шаг назад по истории", "Mouse wheel: step back through history")
                                     : ScenarioSettings.T("Откат колесом выключен", "Wheel rewind off"));
+        }
+
+        // ---------------- §10.1 dev checkpoints ----------------
+        // F2/F3 (only in F1 dev mode) replay the WHOLE prologue on the live runtime — every real
+        // SetFlag/Branch/Menu/Cast statement executes, so flags, choices, cast and history are the
+        // genuine pre-scene state, not a text-only fast-forward. Menus auto-answer with the most
+        // forward-reaching visible choice; intermediate gameplay nodes are skipped (their outcome
+        // flags stay unset — the toast says so). The run stops ON the target GP node and then
+        // rewinds one snapshot, so the screen shows the last dialog line before the scene and the
+        // player triggers the combat/expedition themselves.
+
+        int FindFirstGpStmt(bool combat)
+        {
+            return _runtime != null ? FindFirstGpStmtIn(_runtime, combat) : -1;
+        }
+
+        /// <summary>Index of the first GameplayEnter statement of the requested kind, using the
+        /// same classification as ShowGameplayModal («бой» → combat; otherwise a resolved novel
+        /// hook → expedition). -1 when absent. Static so the verify harness can assert that the
+        /// shipped scenario actually has reachable checkpoints (§10.1).</summary>
+        public static int FindFirstGpStmtIn(VnRuntime rt, bool combat)
+        {
+            var code = rt != null && rt.Program != null ? rt.Program.Code : null;
+            if (code == null) return -1;
+            for (int i = 0; i < code.Count; i++)
+            {
+                var st = code[i];
+                if (st.Kind != StmtKind.GameplayEnter) continue;
+                if (combat) { if (st.GameMode == "бой") return i; }
+                else if (st.GameMode != "бой"
+                         && Resonance.Expedition.ExpeditionSession.TryResolveNovelHook(st, out _)) return i;
+            }
+            return -1;
+        }
+
+        void DevJumpToFirstGp(bool combat)
+        {
+            string what = combat ? ScenarioSettings.T("первого боя", "the first combat")
+                                 : ScenarioSettings.T("первой экспедиции", "the first expedition");
+            if (!_devMode || _runtime == null) return;
+            if (_battle != null || Resonance.Expedition.ExpeditionSession.Active != null)
+            {
+                ShowToast(ScenarioSettings.T("Сначала завершите активный бой/экспедицию",
+                                            "Finish the active combat/expedition first"));
+                return;
+            }
+            int target = FindFirstGpStmt(combat);
+            if (target < 0)
+            {
+                ShowToast(ScenarioSettings.T("Такой GP-узел не найден в сценарии",
+                                            "No such gameplay node in the script"));
+                return;
+            }
+
+            _devJump = true;
+            bool reached, skippedGp;
+            try { reached = DevReplayToGp(_runtime, target, out skippedGp); }
+            finally { _devJump = false; }
+
+            if (!reached)
+            {
+                ShowToast(ScenarioSettings.T("Чекпойнт «" + what + "» недостижим автовыбором",
+                                            "Checkpoint (" + what + ") unreachable by auto-choices"));
+                UpdateStatus();
+                return;
+            }
+            if (_runtime.CanRewind) _runtime.Rewind(1);   // back onto the last line before the GP node
+            UpdateStatus();
+            ShowToast(ScenarioSettings.T("Чекпойнт: прямо перед " + what + " (строка "
+                + (_runtime.Current != null ? _runtime.Current.SourceLine : 0) + ")"
+                + (skippedGp ? " · промежуточные GP пропущены, их флаги не выставлены" : ""),
+                "Checkpoint: just before " + what
+                + (skippedGp ? " · intermediate gameplay skipped, flags unset" : "")));
+        }
+
+        /// <summary>Replays the program from entry on a live runtime until the GP statement at
+        /// index `target` is reached (Stage=AwaitingGameplay, Pc==target). Menus are answered with
+        /// the most forward-reaching visible choice; intermediate gameplay nodes are completed
+        /// without launching sessions (skippedGp=true). Real statements execute, so flags/cast/
+        /// history are genuine — §10.1 forbids a text-only fast-forward. Static and event-free so
+        /// the harness can run it headless.</summary>
+        public static bool DevReplayToGp(VnRuntime rt, int target, out bool skippedGp)
+        {
+            rt.Start(0);
+            skippedGp = false;
+            int guard = 0;
+            while (guard++ < 20000)
+            {
+                var stage = rt.Stage;
+                if (stage == VnStage.Finished) return false;
+                if (stage == VnStage.AwaitingGameplay)
+                {
+                    if (rt.Pc == target) return true;
+                    skippedGp = true;
+                    rt.CompleteGameplay();
+                    continue;
+                }
+                if (stage == VnStage.AwaitingChoice)
+                {
+                    var menu = rt.Current;
+                    ChoiceDef best = null;
+                    if (menu != null && menu.Choices != null)
+                        foreach (var ch in menu.Choices)
+                        {
+                            if (ch.Guard != null && ch.Guard.Count > 0 && !rt.Evaluate(ch.Guard)) continue;
+                            if (ch.Repeat == "один_раз" && rt.IsChoiceUsed(ch.Id)) continue;
+                            if (best == null || ch.TargetIndex > best.TargetIndex) best = ch;
+                        }
+                    if (best == null) return false;
+                    rt.SelectChoice(best);
+                    continue;
+                }
+                rt.Advance();
+            }
+            return false;
         }
 
         void UpdateStatus()
@@ -1260,6 +1381,9 @@ namespace Resonance.Scenario
             if (kb == null || _runtime == null) return;
 
             if (kb.f1Key.wasPressedThisFrame) ToggleDevMode();
+            // §10.1 dev checkpoints (only active while F1 dev mode is on)
+            if (_devMode && !_devJump && kb.f2Key.wasPressedThisFrame) DevJumpToFirstGp(true);
+            if (_devMode && !_devJump && kb.f3Key.wasPressedThisFrame) DevJumpToFirstGp(false);
 
             bool modal = _ui != null && _ui.IsOpen;
             if (modal)

@@ -526,8 +526,10 @@
         { "id": "CHAR_rem_4f446d", "rank": 3 }
       ],
       "enemies": [
-        { "id": "ENEMY_WATCHDOG", "rank": 4, "archetype": "sniper" },
-        { "id": "ENEMY_GATE_GUARD", "rank": 3, "archetype": "support" }
+        { "id": "ENEMY_ORDERLY_BRUTE", "rank": 1, "archetype": "brute" },
+        { "id": "ENEMY_ORDERLY_BRUTE", "rank": 2, "archetype": "skirmisher" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 3, "archetype": "support" },
+        { "id": "ENEMY_WATCHDOG", "rank": 4, "archetype": "sniper" }
       ],
       "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Стрелка достали.", "text_en": "The shooter is down." } ]
     },

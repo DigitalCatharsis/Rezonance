@@ -196,7 +196,7 @@ namespace Resonance.Expedition
             // ---- 9. reachability + guarantee repair ----
             RepairReachability(g, lib, cfg, balance);
 
-            // ---- 10. bidirectional routes (spec §1.2: the party must be able to retrace) ----
+            // ---- 10. shared LinkKey pairing (spec §3.2: routes stay directed, no auto mirror) ----
             MirrorBackEdges(g, balance);
 
             // start available, neighbours of start unlocked
@@ -439,12 +439,12 @@ namespace Resonance.Expedition
         public static string LinkKey(string a, string b)
             => string.CompareOrdinal(a, b) <= 0 ? a + "|" + b : b + "|" + a;
 
-        /// <summary>Spec §1.2 + Этап 4 constraint #1: a traversal edge normally gets its reverse half
-        /// sharing one LinkId, so route_block/route_unlock act on the route in both directions.
-        /// The mirror is NOT a blanket rule: one_way authored links have no return at all, and the
-        /// back half inherits the forward edge's condition — a collapsed or gated passage behaves
-        /// the same both ways. Anti-softlock is the runtime's job (EnsureNotStranded), authored
-        /// route logic stays intact.</summary>
+        /// <summary>Spec §3.2 (directed routes): the generator never invents a reverse half —
+        /// A→B does not imply B→A. This pass only assigns the shared LinkKey, so an
+        /// author-declared return link (links_from written both ways) or a route_unlock pair
+        /// still behaves as one physical road. Back travel exists only where the author drew it.
+        /// Anti-softlock stays the runtime's job (EnsureNotStranded); the spine itself is
+        /// one-way forward and always leads to the final node.</summary>
         static void MirrorBackEdges(GeneratedExpedition g, BalanceProfile balance)
         {
             foreach (var a in g.Nodes)
@@ -456,20 +456,7 @@ namespace Resonance.Expedition
                     var b = g.Find(e.To);
                     if (b == null) continue;
                     var back = b.EdgeTo(a.Id);
-                    if (back == null)
-                    {
-                        if (e.OneWay) continue;         // authored: there is no way back
-                        b.Edges.Add(new ExpEdge
-                        {
-                            To = a.Id,
-                            LinkId = e.LinkId,
-                            IsBack = true,
-                            Condition = e.Condition,    // same world state both directions
-                            TimeCost = Math.Max(1, balance?.MoveTimeCost ?? 1),
-                            NoiseCost = e.NoiseCost / 2,
-                        });
-                    }
-                    else back.LinkId = e.LinkId;
+                    if (back != null) back.LinkId = e.LinkId;   // authored reverse half shares the road
                 }
             }
         }

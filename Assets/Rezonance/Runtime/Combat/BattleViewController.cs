@@ -42,12 +42,17 @@ namespace Resonance.Combat
         string _modal;                          // null | items | loadout | journal  (always blocking)
         string _loadoutChar;
         string _pendingItem;                    // items modal: chosen item, awaiting target
+        string _moveSel;                        // §1.3 (07.12 UI spec): unit id while the swap picker is open
+        List<BattleState.MoveOption> _moveOpts; // candidates of the open picker (adjacent allies)
+        string _moveWhyNone;                    // why the picker could not open / nothing is swappable
         readonly List<BattleFx> _fx = new List<BattleFx>();   // temp vfx feed drained from the engine
         KeyWatcher _keys;
         bool _open;
         int _cycle = -1;                        // keyboard/gamepad cursor into the legal-target list
         string _hover;                          // unit under the mouse while a skill is armed
         TMPro.TMP_Text _info;                   // live info line (hover updates it without rebuild)
+        GameObject _tip;                        // cursor-following skill tooltip (§5.2)
+        TMPro.TMP_Text _tipText;
 
         public bool IsOpen => _open;
         /// <summary>Expedition host hook: fired on every rebuild so the host autosaves mid-battle
@@ -72,7 +77,9 @@ namespace Resonance.Combat
             _keys.OnLeft = () => Nav(-1);
             _keys.OnRight = () => Nav(+1);
             _keys.OnActivate = Activate;
+            _keys.OnPointerMove = pos => MoveTip(pos, PointerCam());
             _modal = null; _pendingItem = null; _fx.Clear();
+            _moveSel = null; _moveOpts = null; _moveWhyNone = null;
             _cycle = -1; _hover = null; _info = null;
             _open = true;
             Rebuild();
@@ -93,6 +100,7 @@ namespace Resonance.Combat
             if (!_open) return;
             var b = B;
             if (_modal != null) { _modal = null; _pendingItem = null; Rebuild(); return; }
+            if (_moveSel != null) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; Rebuild(); return; }   // §1.3.8: cancel costs nothing
             if (b != null && b.UiPhase != "idle") { b.CancelSelection(); _cycle = -1; _hover = null; Rebuild(); return; }
         }
 
@@ -116,7 +124,7 @@ namespace Resonance.Combat
         string MarkId(BattleState b)
         {
             if (_hover != null) return _hover;
-            if (b == null || b.UiPhase != "target") return null;
+            if (b == null || b.UiPhase == "idle") return null;
             var ord = OrderedLegal(b);
             if (ord.Count == 0) return null;
             int i = _cycle < 0 ? 0 : ((_cycle % ord.Count) + ord.Count) % ord.Count;
@@ -127,7 +135,7 @@ namespace Resonance.Combat
         {
             var b = B;
             if (!_open || _modal != null || b == null) return;
-            if (b.UiPhase != "target") return;
+            if (b.UiPhase == "idle") return;
             var ord = OrderedLegal(b);
             if (ord.Count == 0) return;
             _cycle = (((_cycle < 0 ? (dir > 0 ? 0 : -1) : _cycle) + dir) % ord.Count + ord.Count) % ord.Count;
@@ -141,6 +149,18 @@ namespace Resonance.Combat
             if (!_open || _modal != null || b == null) return;
             var au = b.ActiveUnit;
             if (au == null || au.Side != "party" || b.Status != "active") return;
+            if (_moveSel != null)
+            {
+                // Enter/A on the picker: swap with the first legal ally, otherwise explain
+                if (_moveOpts != null) foreach (var o in _moveOpts) if (o.Ok) { b.CommitMoveWith(_moveSel, o.Ally.Id); break; }
+                _moveSel = null; _moveOpts = null; _cycle = -1; _hover = null; Rebuild(); return;
+            }
+            if (b.UiPhase == "confirm")
+            {
+                if (b.UiSkillId != null && b.Preview(au.Id, b.UiSkillId, b.UiTargets).Ok && b.ConfirmSelection(au.Id)) _cycle = -1;
+                Rebuild();
+                return;
+            }
             if (b.UiPhase == "target")
             {
                 var ord = OrderedLegal(b);
@@ -151,16 +171,28 @@ namespace Resonance.Combat
         }
 
         // click on a lit unit: select (multi-target skills accumulate) and, once the
-        // selection is complete, commit straight away — this click IS the confirmation
+        // selection is usable, commit straight away — this click IS the confirmation.
+        // §3.6/§10.2: the maximum is never demanded — re-clicking an already picked target
+        // means "apply with these now", and a skill is auto-committed when no other
+        // legal target remains to add.
         void ApplyTarget(BattleState b, BattleUnit au, string targetId)
         {
-            if (b.UiPhase != "target") return;
+            if (b == null || au == null || b.Status != "active" || b.UiPhase == "idle") return;
+            var sk = b.Lib.Skill(b.UiSkillId);
+            if (sk == null) return;
+            if (sk.MaxTargets > 1 && b.UiPhase == "confirm" && b.UiTargets.Contains(targetId))
+            {
+                if (b.Preview(au.Id, b.UiSkillId, b.UiTargets).Ok && b.ConfirmSelection(au.Id)) _cycle = -1;
+                Rebuild();
+                return;
+            }
+            if (sk.MaxTargets <= 1 && b.UiPhase != "target") return;   // single picks always closed the step
             b.ToggleTarget(au.Id, targetId);
             if (b.UiPhase == "confirm" && TryAutoCommit(b, au)) _cycle = -1;
             Rebuild();
         }
 
-        // commit as soon as the engine has a full, legal selection; ОД spends here, never before
+        // commit as soon as the engine has a complete, legal selection; ОД spends here, never before
         bool TryAutoCommit(BattleState b, BattleUnit au)
         {
             if (b == null || au == null || b.UiSkillId == null) return false;
@@ -168,7 +200,9 @@ namespace Resonance.Combat
             if (sk == null) return false;
             bool autoSide = sk.TargetSide == "self" || sk.TargetSide == "ally_all" || sk.TargetSide == "enemy_all";
             bool full = b.UiTargets.Count >= Math.Max(1, sk.MaxTargets);
-            if (!autoSide && !full) return false;
+            bool noMore = true;
+            foreach (var tid in b.CurrentLegalTargets()) if (!b.UiTargets.Contains(tid)) { noMore = false; break; }
+            if (!autoSide && !full && !noMore) return false;
             var pv = b.Preview(au.Id, b.UiSkillId, b.UiTargets);
             if (!pv.Ok) return false;
             return b.ConfirmSelection(au.Id);
@@ -176,6 +210,7 @@ namespace Resonance.Combat
 
         void OnSkillClick(BattleState b, BattleUnit au, string sid)
         {
+            _moveSel = null; _moveOpts = null; _moveWhyNone = null;   // arming a skill closes the swap picker
             if (b.UiPhase != "idle")
             {
                 bool same = b.UiSkillId == sid;
@@ -195,6 +230,7 @@ namespace Resonance.Combat
         {
             if (!_open) return;
             for (int i = _layer.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(_layer.GetChild(i).gameObject);
+            _tip = null; _tipText = null;   // children die with the rebuild; tooltips recreate on demand
             var b = B; var rt = Rt;
             if (b == null || rt == null) { Finish(); return; }
             if (_rtOverride == null) CombatSession.SaveBattleSidecar();   // every visible action is durable
@@ -203,6 +239,8 @@ namespace Resonance.Combat
             var sc = b.Sc;
             var au = b.ActiveUnit;
             bool mine = au != null && au.Side == "party" && b.Status == "active";
+            // the swap picker belongs to one activation only — a new actor disarms it (ОД untouched on refusal)
+            if (_moveSel != null && (!mine || au == null || au.Id != _moveSel)) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; }
 
             // ---- top panel: name, round, objective, initiative queue, active ----
             var title = Text("title", 24, TextAlignmentOptions.TopLeft, Danger);
@@ -232,11 +270,13 @@ namespace Resonance.Combat
             if (au != null) qs.Append("   ·  " + Exp.Loc("сейчас", "now") + ": <b>" + au.Name + "</b>");
             queue.text = qs.ToString();
 
-            // ---- DD boards: two horizontal bands, front ranks meet at the centre line ----
+            // ---- DD boards: ONE horizontal line (§1.4 07.12 spec) — both sides share the same
+            // vertical band; party ranks IV..I walk into the centre, enemy ranks I..IV mirror it.
             var divider = Panel("divider", V(0.4975f, 0.455f), V(0.5025f, 0.905f));
             divider.GetComponent<Image>().color = new Color(0.30f, 0.32f, 0.38f, 150);
-            DrawRow(b, "party", 0.03f, 0.49f, 0.455f, 0.655f, Good, au, mine);
-            DrawRow(b, "enemy", 0.51f, 0.97f, 0.70f, 0.90f, Danger, au, mine);
+            const float rowY0 = 0.455f, rowY1 = 0.893f;     // one system of positioning, not per-avatar nudges
+            DrawRow(b, "party", 0.03f, 0.49f, rowY0, rowY1, Good, au, mine);
+            DrawRow(b, "enemy", 0.51f, 0.97f, rowY0, rowY1, Danger, au, mine);
 
             // ---- skill strip (5 slots, one horizontal bar) ----
             BuildSkillStrip(b, au, mine);
@@ -258,10 +298,18 @@ namespace Resonance.Combat
 
             // ---- actions strip ----
             float ax = 0.025f;
-            ActBtn(ref ax, Exp.Loc("ПОЗИЦИЯ ▲", "SHIFT ▲"), mine && au.Ap >= sc.MoveOd && au.Rank > 1,
-                () => b.CommitMoveRank(au.Id, -1));
-            ActBtn(ref ax, Exp.Loc("ПОЗИЦИЯ ▼", "SHIFT ▼"), mine && au.Ap >= sc.MoveOd && au.Rank < sc.Ranks,
-                () => b.CommitMoveRank(au.Id, +1));
+            // §1.3 (07.12): «Позиция» opens a swap picker instead of shifting blindly —
+            // the engine already supports the exchange, the player must choose the ally.
+            ActBtn(ref ax, Exp.Loc("ПОЗИЦИЯ ⇄", "POSITION ⇄"), mine && au.Ap >= sc.MoveOd && au.Alive && !au.HasBlock("move"),
+                () =>
+                {
+                    if (_moveSel != null) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; return; }
+                    _moveOpts = b.MoveOptions(au.Id, out _moveWhyNone);
+                    if (_moveOpts.Count == 0) { _moveOpts = null; return; }   // whyNone renders in the info line
+                    _moveSel = au.Id; _cycle = -1; _hover = null;
+                });
+            if (_moveSel != null)
+                ActBtn(ref ax, Exp.Loc("ОТМЕНА Позиции", "CANCEL MOVE"), true, () => { _moveSel = null; _moveOpts = null; _moveWhyNone = null; });
             ActBtn(ref ax, Exp.Loc("ВЕЩИ", "ITEMS"), mine, () => { _modal = "items"; _pendingItem = null; });
             ActBtn(ref ax, Exp.Loc("ПОДГОТОВКА", "PREP"), mine, () => { _modal = "loadout"; if (_loadoutChar == null) _loadoutChar = au.RefId; });
             ActBtn(ref ax, Exp.Loc("ЖУРНАЛ", "JOURNAL"), true, () => { _modal = "journal"; });
@@ -281,9 +329,11 @@ namespace Resonance.Combat
             }
 
             // ---- BLOCKING modals on top of everything ----
-            if (_modal == "items") BuildItemsModal(b, rt, au, mine);
-            else if (_modal == "loadout") BuildLoadoutModal(b, rt, au);
-            else if (_modal == "journal") BuildJournalModal(b, rt);
+            // §1.1.8: chrome (backdrop + ✕) is created BEFORE the body and the body runs in
+            // try/catch — a broken builder must never leave an uncloseable grey screen.
+            if (_modal == "items") OpenModal("Предметы", "Items", p => BuildItemsBody(b, rt, au, mine, p));
+            else if (_modal == "loadout") OpenModal("Подготовка навыков", "Skill preparation", p => BuildLoadoutBody(b, rt, au, p));
+            else if (_modal == "journal") OpenModal("Журнал", "Journal", p => BuildJournalBody(b, rt, p));
         }
 
         bool IsMisreading(BattleState b, BattleUnit u)
@@ -299,7 +349,12 @@ namespace Resonance.Combat
                 ? Exp.Loc("ГРУППА · I у центра ▸", "PARTY · I to the centre ▸")
                 : Exp.Loc("◂ ПРОТИВНИК · I у центра", "◂ ENEMY · I to the centre");
 
-            var legal = mine && b.UiPhase == "target" ? new HashSet<string>(b.CurrentLegalTargets()) : null;
+            var legal = mine && b.UiPhase != "idle" ? new HashSet<string>(b.CurrentLegalTargets()) : null;
+            // already-picked units stay clickable: for multi-target skills a second click on
+            // a picked unit means "apply with these now" (§3.6 — the maximum is never forced)
+            if (legal != null) foreach (var sid in b.UiTargets) legal.Add(sid);
+            // §1.3: while the swap picker is open, adjacent allies of the active unit are the picks
+            List<BattleState.MoveOption> mopts = _moveSel != null && side == "party" && b.ActiveUnitId == _moveSel ? _moveOpts : null;
             string markId = MarkId(b);
             // real units per rank (over-capped edge cases stack inside one slot)
             var byRank = new Dictionary<int, List<BattleUnit>>();
@@ -339,10 +394,15 @@ namespace Resonance.Combat
                     float ky0 = y0 + k * kh;
                     bool active = b.ActiveUnitId == u.Id;
                     bool targetable = legal != null && legal.Contains(u.Id);
+                    BattleState.MoveOption mov = null;
+                    if (mopts != null) foreach (var o in mopts) if (o.Ally.Id == u.Id) { mov = o; break; }
+                    if (mov != null) targetable = true;      // swap candidates are clickable
                     bool selected = b.UiTargets.Contains(u.Id);
                     bool marked = targetable && markId == u.Id;        // hovered or keyboard-cycled
                     Color col;
                     if (!u.Alive) col = new Color(0.16f, 0.12f, 0.13f);
+                    else if (mov != null && mov.Ok) col = new Color(0.16f, 0.52f, 0.66f);         // swappable ally — teal, not a target green
+                    else if (mov != null) col = new Color(0.30f, 0.26f, 0.18f);                   // blocked ally — dim amber, explained on the card
                     else if (targetable && selected) col = new Color(0.20f, 0.45f, 0.62f);
                     else if (targetable) col = new Color(0.16f, 0.60f, 0.30f);
                     else if (active) col = new Color(0.42f, 0.33f, 0.14f);
@@ -381,7 +441,29 @@ namespace Resonance.Combat
                     sb.Append("</size>");
                     t.text = sb.ToString();
 
-                    if (targetable)
+                    if (mov != null)
+                    {
+                        // §1.3: this click IS the ally choice — swap on the legal one,
+                        // an impossible one answers with a reason and spends nothing.
+                        string aid = u.Id;
+                        cell.onClick.AddListener(() =>
+                        {
+                            var bb = B; var sel = _moveSel;
+                            if (bb == null || sel == null) return;
+                            if (!bb.CommitMoveWith(sel, aid)) _moveWhyNone = mov.Reason ?? _moveWhyNone;
+                            _moveSel = null; _moveOpts = null; _cycle = -1; _hover = null;
+                            Rebuild();
+                        });
+                        if (!mov.Ok)
+                        {
+                            var lockT = TextIn(null, "why", 10, TextAlignmentOptions.Bottom, new Color(1f, 0.78f, 0.42f));
+                            lockT.transform.SetParent(cell.transform, false);
+                            var lrt = lockT.rectTransform; lrt.anchorMin = V(0.02f, 0f); lrt.anchorMax = V(0.98f, 0.30f);
+                            lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+                            lockT.text = Exp.Loc("прижат", "pinned");
+                        }
+                    }
+                    else if (targetable)
                     {
                         string uid = u.Id;
                         cell.onClick.AddListener(() => { if (B != null) ApplyTarget(B, B.ActiveUnit, uid); });
@@ -409,6 +491,139 @@ namespace Resonance.Combat
             e.eventID = type;
             e.callback.AddListener(x => act());
             et.triggers.Add(e);
+        }
+
+        static void AddTripData(EventTrigger et, EventTriggerType type, Action<BaseEventData> act)
+        {
+            var e = new EventTrigger.Entry();
+            e.eventID = type;
+            e.callback.AddListener(x => act(x));
+            et.triggers.Add(e);
+        }
+
+        // ---- cursor-following skill tooltip (§5.2/§10.8) ----
+
+        Vector2 PointerPos(BaseEventData ev)
+        {
+            var ped = ev as PointerEventData;
+            if (ped != null) return ped.position;
+            var m = UnityEngine.InputSystem.Mouse.current;
+            return m != null ? m.position.ReadValue() : Vector2.zero;
+        }
+
+        Camera PointerCam()
+        {
+            var canvas = _layer != null ? _layer.GetComponentInParent<Canvas>() : null;
+            return canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        }
+
+        void ShowTip(BattleState b, BattleUnit au, SkillAvailability a, BaseEventData ev)
+        {
+            if (_tip == null)
+            {
+                _tip = new GameObject("skill_tip", typeof(RectTransform));
+                _tip.transform.SetParent(_layer, false);
+                _tip.AddComponent<Image>().color = new Color(0.055f, 0.07f, 0.095f, 0.97f);
+                _tipText = TextIn(_tip, "tt", 12, TextAlignmentOptions.TopLeft, TextColor);
+                _tipText.richText = true;
+            }
+            _tipText.text = SkillTipHtml(b, au, a);
+            _tip.transform.SetAsLastSibling();
+            MoveTip(PointerPos(ev), PointerCam());
+            _tip.SetActive(true);
+        }
+
+        void MoveTip(Vector2 screenPos, Camera cam)
+        {
+            if (_tip == null) return;
+            Vector2 lp;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_layer, screenPos, cam, out lp)) return;
+            Rect r = _layer.rect;
+            if (r.width < 1f || r.height < 1f) return;
+            const float w = 0.30f, h = 0.30f;
+            float px = (lp.x - r.x) / r.width, py = (lp.y - r.y) / r.height;
+            float fx = px + 0.016f, fy = py + 0.012f;
+            if (fx + w > 0.99f) fx = px - w - 0.016f;
+            if (fy + h > 0.99f) fy = py - h - 0.012f;
+            fx = Mathf.Clamp(fx, 0.005f, 0.995f - w);
+            fy = Mathf.Clamp(fy, 0.005f, 0.995f - h);
+            var tr = _tip.GetComponent<RectTransform>();
+            if (tr == null) return;
+            Place(tr, V(fx, fy), V(fx + w, fy + h));
+        }
+
+        void HideTip() { if (_tip != null) _tip.SetActive(false); }
+
+        string SkillTipHtml(BattleState b, BattleUnit au, SkillAvailability a)
+        {
+            var sk = a.Skill;
+            if (sk == null) return EscRich(a.SkillId);
+            var sb = new StringBuilder();
+            sb.Append("<b>").Append(EscRich(Exp.Loc(sk.NameRu, sk.NameEn))).Append("</b>  <color=#FFD166>").Append(sk.Od).Append(" ОД</color>\n");
+            sb.Append("<size>86%\">").Append(EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")).Replace("\n", " ")).Append("</size>\n");
+            sb.Append("<color=#7FD1FF>").Append(Exp.Loc("исполнитель", "caster")).Append("</color> ");
+            sb.Append(sk.CasterRanks.Count == 0 ? "I–IV" : RanksCsv(sk.CasterRanks));
+            if (sk.Cooldown > 0)
+            {
+                int left = 0;
+                if (au != null) au.Cooldowns.TryGetValue(sk.Id, out left);
+                sb.Append(" · <color=#B0B4C0>").Append(Exp.Loc("перезарядка", "cooldown")).Append("</color> ").Append(sk.Cooldown);
+                if (left > 0) sb.Append(" (<color=#E0736B>+" + left + "</color>)");
+            }
+            sb.Append('\n');
+            sb.Append("<color=#7FD1FF>").Append(Exp.Loc("цели", "targets")).Append("</color> ").Append(TargetSideWord(sk.TargetSide));
+            if (sk.TargetRanks.Count > 0) sb.Append(" · ").Append(Exp.Loc("ранги", "ranks")).Append(' ').Append(RanksCsv(sk.TargetRanks));
+            sb.Append(" · ×").Append(sk.MaxTargets);
+            if (sk.RadiusRanks > 0) sb.Append(" (+").Append(sk.RadiusRanks).Append(")");
+            if (sk.MaxTargets > 1)
+                sb.Append("  <size>80%\">" + Exp.Loc("достаточно одной цели; повторный клик по выбранному = применить", "one target suffices; re-click a pick to apply") + "</size>");
+            sb.Append('\n');
+            if (sk.Effects.Count > 0)
+            {
+                var eff = new List<string>();
+                foreach (var e in sk.Effects)
+                {
+                    var d = b.Def(e.Status);
+                    eff.Add((d != null ? Exp.Loc(d.NameRu, d.NameEn) : e.Status) + " " + (int)Math.Round(e.Chance * 100) + "%·" + e.Rounds + (e.On == "crit" ? "!" : ""));
+                }
+                sb.Append("<color=#8FD694>").Append(Exp.Loc("эффекты", "effects")).Append("</color> ").Append(string.Join(", ", eff.ToArray())).Append('\n');
+            }
+            if (!string.IsNullOrEmpty(sk.RequiresItem))
+            {
+                ItemDef idef = null;
+                if (Rt != null && Rt.Lib != null) Rt.Lib.Items.TryGetValue(sk.RequiresItem, out idef);
+                int have = 0;
+                if (sk.FromStock && au != null) au.Stocks.TryGetValue(sk.RequiresItem, out have);
+                else if (Rt != null && Rt.Inventory != null)
+                    foreach (var s in Rt.Inventory) if (s.ItemId == sk.RequiresItem) { have = s.Count; break; }
+                sb.Append("<color=#E8B84B>").Append(sk.FromStock ? Exp.Loc("личный запас", "personal stock") : Exp.Loc("предмет", "item")).Append("</color> ")
+                  .Append(idef != null ? Exp.Loc(idef.NameRu, idef.NameEn) : sk.RequiresItem)
+                  .Append(sk.Consumes ? " ×" + sk.ConsumeCount : " · " + Exp.Loc("не расходуется", "not consumed"))
+                  .Append(" · ").Append(Exp.Loc("есть", "have")).Append(' ').Append(have).Append('\n');
+            }
+            if (!a.Usable)
+                sb.Append("<color=#E0736B>⛔ ").Append(EscRich(a.Reason ?? "")).Append("</color>");
+            return sb.ToString();
+        }
+
+        static string RanksCsv(List<int> ranks)
+        {
+            var p = new List<string>();
+            foreach (var r in ranks) p.Add(BattleState.Roman(r));
+            return string.Join(",", p.ToArray());
+        }
+
+        static string TargetSideWord(string side)
+        {
+            switch (side)
+            {
+                case "self": return Exp.Loc("сам", "self");
+                case "ally": return Exp.Loc("союзник", "ally");
+                case "ally_all": return Exp.Loc("все союзники", "all allies");
+                case "enemy": return Exp.Loc("противник", "enemy");
+                case "enemy_all": return Exp.Loc("все противники", "all enemies");
+                default: return Exp.Loc("любой", "any");
+            }
         }
 
         string StatusTags(BattleUnit u)
@@ -469,6 +684,19 @@ namespace Resonance.Combat
                 return Exp.Loc("Ходит противник…  ", "Enemy acting…  ") + EscRich(last);
             }
             if (_modal != null) return Exp.Loc("Модальное окно — поле заблокировано.", "Modal open — board is blocked.");
+            if (_moveSel != null)
+            {
+                var ms = new StringBuilder();
+                ms.Append(Exp.Loc("Перестроение: клик по подсвеченному союзнику — обмен позициями (",
+                                  "Reposition: click a lit ally to trade places ("))
+                  .Append(b.Sc.MoveOd).Append(" ")
+                  .Append(Exp.Loc("ОД)", " ОД)"))
+                  .Append(" · ").Append(Exp.Loc("Esc — отмена без потерь", "Esc cancels, no ОД spent"));
+                if (_moveOpts != null) foreach (var o in _moveOpts)
+                    if (!o.Ok) ms.Append("\n· ").Append(EscRich(o.Ally.Name)).Append(": ").Append(EscRich(o.Reason ?? ""));
+                if (!string.IsNullOrEmpty(_moveWhyNone)) ms.Append("\n· ").Append(EscRich(_moveWhyNone));
+                return ms.ToString();
+            }
             if (b.UiPhase == "idle")
             {
                 var pre = new StringBuilder();
@@ -481,8 +709,8 @@ namespace Resonance.Combat
             var sk = b.Lib.Skill(b.UiSkillId);
             string nm = sk != null ? Exp.Loc(sk.NameRu, sk.NameEn) : b.UiSkillId;
             if (uid == null || au == null)
-                return nm + " — " + Exp.Loc("цель: подсвеченные · клик = применить · ←→/DPAD выбор · Enter/A = применить · Esc = отмена",
-                    "target: lit units · click applies · ←→/DPAD to move · Enter/A applies · Esc cancels");
+                return nm + " — " + Exp.Loc("цель: подсвеченные · клик = применить · повторный клик по выбранному = применить с выбранными · ←→/DPAD выбор · Enter/A = применить · Esc = отмена",
+                    "target: lit units · click applies · re-click a picked one = apply with current picks · ←→/DPAD move · Enter/A applies · Esc cancels");
             var one = new List<string> { uid };
             var pv = b.Preview(au.Id, b.UiSkillId, one);
             var tu = b.Find(uid);
@@ -503,7 +731,10 @@ namespace Resonance.Combat
             }
             sb.Append(" · <color=#FFD166>").Append(pv.Cost).Append(" ОД</color>");
             if (sk != null && sk.MaxTargets > 1)
+            {
                 sb.Append("  ·  " + Exp.Loc("выбрано", "picked") + " " + b.UiTargets.Count + "/" + sk.MaxTargets);
+                if (b.UiTargets.Count >= 1) sb.Append("  ·  " + Exp.Loc("клик по выбранному = применить", "re-click a pick = apply"));
+            }
             if (pv.Hits.Count > one.Count)
                 sb.Append("  ·  " + Exp.Loc("заодно заденет", "also catches") + " " + (pv.Hits.Count - one.Count));
             return sb.ToString();
@@ -593,7 +824,11 @@ namespace Resonance.Combat
                     btn.interactable = false;
                 }
                 string sid = a.SkillId;
-                btn.onClick.AddListener(() => { var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) OnSkillClick(bb, aa, sid); });
+                btn.onClick.AddListener(() => { HideTip(); var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) OnSkillClick(bb, aa, sid); });
+                var et = btn.gameObject.AddComponent<EventTrigger>();
+                SkillAvailability snap = a;
+                AddTripData(et, EventTriggerType.PointerEnter, ev => { var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) ShowTip(bb, aa, snap, ev); });
+                AddTripData(et, EventTriggerType.PointerExit, ev => HideTip());
             }
             if (avail.Count == 0)
             {
@@ -623,35 +858,65 @@ namespace Resonance.Combat
             if (onClose != null) { }   // X handled above; Escape handled in OnEscape
         }
 
-        void BuildItemsModal(BattleState b, ExpeditionRuntime rt, BattleUnit au, bool mine)
+        /// <summary>§1.1.8: chrome first (close controls exist no matter what the body does),
+        /// body second inside try/catch; on failure the page shows the reason and stays closeable.</summary>
+        void OpenModal(string titleRu, string titleEn, Action<GameObject> body)
         {
             GameObject page;
-            ModalChrome("Предметы", "Items", null, out page);
+            ModalChrome(titleRu, titleEn, null, out page);
+            try { body(page); }
+            catch (Exception e)
+            {
+                var err = TextIn(page, "build_err", 14, TextAlignmentOptions.Center, Danger);
+                err.text = Exp.Loc("Окно не достроено: ", "Window failed to build: ") + (e.Message ?? "?")
+                         + "\n" + Exp.Loc("Закройте крестиком или Esc — бой продолжится.", "Close with the ✕ or Esc — the battle continues.");
+            }
+        }
+
+        void BuildItemsBody(BattleState b, ExpeditionRuntime rt, BattleUnit au, bool mine, GameObject page)
+        {
             var body = new GameObject("body", typeof(RectTransform));
             body.transform.SetParent(page.transform, false);
             var brt = (RectTransform)body.transform;
             brt.anchorMin = V(0.02f, 0.06f); brt.anchorMax = V(0.98f, 0.885f); brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
 
-            if (!mine)
+            if (!mine || au == null || !au.Alive)
             {
                 var wait = TextIn(body, "wait", 15, TextAlignmentOptions.Center, Muted);
-                wait.text = Exp.Loc("Сейчас ходит не ваш персонаж — вернитесь к выбору.", "It is not your character's activation — back to the board.");
+                wait.text = Exp.Loc("Сейчас не ваш ход — вернитесь к выбору.", "It is not your character's activation — back to the board.");
                 return;
             }
             float y = 0.95f;
             if (_pendingItem == null)
             {
                 var hint = TextIn(body, "hint", 13, TextAlignmentOptions.TopLeft, Muted);
-                hint.text = Exp.Loc("Применение стоит " + b.Sc.ItemOd + " ОД; списание — после выбора цели.",
-                                    "Using costs " + b.Sc.ItemOd + " ОД; spent only after the target is picked.");
+                hint.text = Exp.Loc("Применение стоит " + b.Sc.ItemOd + " ОД; списание — только после выбора цели.",
+                                    "Using costs " + b.Sc.ItemOd + " ОД; the item is spent only after the target is picked.");
                 hint.rectTransform.anchorMin = V(0.0f, 0.86f); hint.rectTransform.anchorMax = V(1.0f, 1.0f);
                 hint.rectTransform.offsetMin = new Vector2(4, 0); hint.rectTransform.offsetMax = new Vector2(-4, -2);
                 y = 0.84f;
                 foreach (var s in rt.Inventory)
                 {
-                    if (s.Def == null || !s.Def.UsableInCombat || s.Count <= 0 || y < 0.06f) continue;
-                    var btn = BtnIn(body, Exp.Loc(s.Def.NameRu, s.Def.NameEn) + " ×" + s.Count + "  —  " + b.Sc.ItemOd + " ОД", V(0.02f, y - 0.13f), V(0.98f, y));
-                    y -= 0.15f;
+                    if (s.Def == null || !s.Def.UsableInCombat || s.Count <= 0 || y < 0.08f) continue;
+                    // §2.1/§2.2: the row carries the REAL effect numbers from the item definition;
+                    // a combat item with no direct effects (grenades live in skills) says so
+                    // instead of offering a button that spends ОД for nothing.
+                    var lines = ItemInfo.Lines(s.Def, sid =>
+                    {
+                        var sd = b.Def(sid);
+                        return sd != null ? Exp.Loc(sd.NameRu, sd.NameEn ?? sid) : sid;
+                    });
+                    bool direct = lines.Count > 0;
+                    bool afford = au.Ap >= b.Sc.ItemOd;
+                    string label = Exp.Loc(s.Def.NameRu, s.Def.NameEn) + " ×" + s.Count
+                        + "\n<size=75%>" + (direct ? string.Join(" · ", lines.ToArray())
+                                                     : Exp.Loc("применяется через навык, не вручную", "used through a skill, not by hand"))
+                                 + "  ·  " + (afford ? b.Sc.ItemOd + " ОД" : Exp.Loc("нужно ещё " + (b.Sc.ItemOd - au.Ap) + " ОД", "needs " + (b.Sc.ItemOd - au.Ap) + " more ОД"))
+                                 + "</size>";
+                    var btn = BtnIn(body, label, V(0.02f, y - 0.17f), V(0.98f, y));
+                    y -= 0.19f;
+                    btn.interactable = direct && afford;
+                    if (!direct) btn.GetComponent<Image>().color = new Color32(34, 38, 48, 255);
                     string iid = s.ItemId;
                     btn.onClick.AddListener(() => { _pendingItem = iid; Rebuild(); });
                 }
@@ -674,27 +939,31 @@ namespace Resonance.Combat
                     var btn = BtnIn(body, u.Name + "  " + (int)Math.Round(u.Hp) + "/" + (int)Math.Round(u.HpMax), V(0.02f, y - 0.14f), V(0.98f, y));
                     y -= 0.16f;
                     string uid = u.Id; string iid = _pendingItem;
-                    btn.onClick.AddListener(() => { _modal = null; _pendingItem = null; b.CommitUseItem(au.Id, iid, uid); Rebuild(); });
+                    btn.onClick.AddListener(() =>
+                    {
+                        var bb = B; var actor = bb != null ? bb.ActiveUnit : null;   // live actor — never a stale capture (§1.1)
+                        _modal = null; _pendingItem = null;
+                        if (bb != null && actor != null && actor.Side == "party") bb.CommitUseItem(actor.Id, iid, uid);
+                        Rebuild();
+                    });
                 }
                 var back = BtnIn(body, Exp.Loc("← назад к списку", "← back to list"), V(0.02f, 0.01f), V(0.45f, 0.11f));
                 back.onClick.AddListener(() => { _pendingItem = null; Rebuild(); });
             }
         }
 
-        void BuildLoadoutModal(BattleState b, ExpeditionRuntime rt, BattleUnit au)
+        void BuildLoadoutBody(BattleState b, ExpeditionRuntime rt, BattleUnit au, GameObject page)
         {
-            GameObject page;
-            ModalChrome("Подготовка навыков", "Skill preparation", null, out page);
             var body = new GameObject("body", typeof(RectTransform));
             body.transform.SetParent(page.transform, false);
             var brt = (RectTransform)body.transform;
             brt.anchorMin = V(0.02f, 0.03f); brt.anchorMax = V(0.98f, 0.885f); brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
 
-            // character chips
+            // character chips — §1.1: a unit without a character record must not kill the page
             float cx = 0.0f;
             foreach (var u in b.Party)
             {
-                if (u.Ch == null || u.Cd == null) continue;
+                if (u.Ch == null) continue;
                 bool sel = u.Ch.Id == _loadoutChar;
                 var chip = BtnIn(body, u.Name, V(cx, 0.86f), V(cx + 0.24f, 0.99f));
                 chip.GetComponent<Image>().color = sel ? new Color(Accent.r, Accent.g, Accent.b, 0.35f) : new Color(0.16f, 0.19f, 0.26f);
@@ -717,31 +986,64 @@ namespace Resonance.Combat
             note.text = Exp.Loc("до 5 активных навыков, только изученные, без повторов; пассив — отдельно. Сохраняется между боями.",
                                 "up to 5 actives, unlocked only, no duplicates; the passive is separate. Persists between battles.");
 
-            float y = 0.78f;
-            var pool = cur.Cd.SkillPool ?? new List<string>();
+            float y = 0.79f;
+            var pool = cur.Cd != null && cur.Cd.SkillPool != null ? cur.Cd.SkillPool : new List<string>();
             foreach (var sid in pool)
             {
-                if (y < 0.05f) break;
+                if (y < 0.315f) break;
                 var sk = b.Lib.Skill(sid);
                 if (sk == null || sk.Passive) continue;
-                bool on = cur.Loadout.Contains(sid);
-                var btn = BtnIn(body, "", V(0.01f, y - 0.13f), V(0.99f, y));
-                y -= 0.15f;
+                bool on = cur.Loadout != null && cur.Loadout.Contains(sid);
+                var btn = BtnIn(body, "", V(0.01f, y - 0.10f), V(0.99f, y));
+                y -= 0.115f;
                 var lbl = btn.GetComponentInChildren<TextMeshProUGUI>();
                 lbl.richText = true;
                 lbl.text = (on ? "<color=#8FD694>✓ </color>" : "<color=#5A5F6A>○ </color>")
-                         + Exp.Loc(sk.NameRu, sk.NameEn) + "  <size>78%\">" + sk.Od + " ОД · " + EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")) + "</size>";
+                         + Exp.Loc(sk.NameRu, sk.NameEn) + "  <size=78%>" + sk.Od + " ОД · " + EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")) + "</size>";
                 btn.GetComponent<Image>().color = on ? new Color(0.14f, 0.30f, 0.20f, 255) : new Color(0.14f, 0.16f, 0.22f, 255);
                 btn.onClick.AddListener(() => { ToggleLoadout(b, cur, sid); });
             }
             if (!string.IsNullOrEmpty(cur.Passive))
             {
                 var ps = b.Lib.Skill(cur.Passive);
-                var pt = TextIn(body, "passive", 12, TextAlignmentOptions.BottomLeft, Accent);
-                pt.rectTransform.anchorMin = V(0, 0); pt.rectTransform.anchorMax = V(1, 0.07f);
-                pt.rectTransform.offsetMin = new Vector2(6, 2); pt.rectTransform.offsetMax = new Vector2(-4, -2);
-                pt.text = "◆ " + Exp.Loc(ps.NameRu, ps.NameEn) + " — " + Exp.Loc(ps.DescRu, ps.DescEn ?? "");
+                if (ps != null)
+                {
+                    var pt = TextIn(body, "passive", 12, TextAlignmentOptions.BottomLeft, Accent);
+                    pt.rectTransform.anchorMin = V(0, 0.25f); pt.rectTransform.anchorMax = V(1, 0.315f);
+                    pt.rectTransform.offsetMin = new Vector2(6, 2); pt.rectTransform.offsetMax = new Vector2(-4, -2);
+                    pt.text = "◆ " + Exp.Loc(ps.NameRu, ps.NameEn) + " — " + Exp.Loc(ps.DescRu, ps.DescEn ?? "");
+                }
             }
+
+            // §2.3 gear readout — what each character actually carries, with the numbers taken
+            // from the item definitions. Changing gear happens between battles in the expedition.
+            var gh = TextIn(body, "gear_h", 12, TextAlignmentOptions.BottomLeft, Accent);
+            gh.rectTransform.anchorMin = V(0, 0.20f); gh.rectTransform.anchorMax = V(1, 0.25f);
+            gh.rectTransform.offsetMin = new Vector2(6, 0); gh.rectTransform.offsetMax = new Vector2(-4, -2);
+            gh.text = Exp.Loc("СНАРЯЖЕНИЕ · менять между боями (ВЕЩИ в экспедиции)", "GEAR · change between battles (ITEMS in the expedition)");
+            var gt = TextIn(body, "gear", 11, TextAlignmentOptions.TopLeft, Muted);
+            gt.richText = true;
+            gt.rectTransform.anchorMin = V(0, 0.0f); gt.rectTransform.anchorMax = V(1, 0.20f);
+            gt.rectTransform.offsetMin = new Vector2(6, 2); gt.rectTransform.offsetMax = new Vector2(-4, -2);
+            var gs = new StringBuilder();
+            foreach (var u in b.Party)
+            {
+                if (u.Ch == null) continue;
+                gs.Append("<color=#B8C4D8>").Append(EscRich(u.Name)).Append(":</color> ");
+                ItemDef wp; ItemDef ar;
+                rt.Lib.Items.TryGetValue(u.Ch.WeaponId ?? "", out wp);
+                rt.Lib.Items.TryGetValue(u.Ch.ArmorId ?? "", out ar);
+                gs.Append(wp != null && wp.Weapon != null
+                    ? EscRich(Exp.Loc(wp.NameRu, wp.NameEn)) + " (+" + wp.Weapon.Attack + " атк, +" + wp.Weapon.Accuracy + " точ"
+                        + (wp.Weapon.Range > 1 ? ", дистанция " + wp.Weapon.Range : "") + ")"
+                    : Exp.Loc("без оружия", "unarmed"));
+                gs.Append(" · ");
+                gs.Append(ar != null && ar.Armor != null
+                    ? EscRich(Exp.Loc(ar.NameRu, ar.NameEn)) + " (+" + ar.Armor.Defense + " защ)"
+                    : Exp.Loc("без брони", "no armor"));
+                gs.Append('\n');
+            }
+            gt.text = gs.ToString();
         }
 
         void ToggleLoadout(BattleState b, BattleUnit u, string sid)
@@ -762,10 +1064,8 @@ namespace Resonance.Combat
             Rebuild();
         }
 
-        void BuildJournalModal(BattleState b, ExpeditionRuntime rt)
+        void BuildJournalBody(BattleState b, ExpeditionRuntime rt, GameObject page)
         {
-            GameObject page;
-            ModalChrome("Журнал", "Journal", null, out page);
             var jt = TextIn(page, "jt", 14, TextAlignmentOptions.TopLeft, TextColor);
             jt.richText = true;
             Place(jt.rectTransform, V(0.03f, 0.02f), V(0.97f, 0.89f));
@@ -780,7 +1080,7 @@ namespace Resonance.Combat
                 for (int i = jf; i < rt.Journal.Count; i++)
                 {
                     var e = rt.Journal[i];
-                    sb.Append("<size>88%\">[").Append(e.Turn).Append("] ").Append(EscRich(e.Title)).Append(" — ").Append(EscRich(e.Text ?? "")).Append("</size>\n");
+                    sb.Append("<size=88%>[").Append(e.Turn).Append("] ").Append(EscRich(e.Title)).Append(" — ").Append(EscRich(e.Text ?? "")).Append("</size>\n");
                 }
             }
             jt.text = sb.ToString();
@@ -890,9 +1190,17 @@ namespace Resonance.Combat
         sealed class KeyWatcher : MonoBehaviour
         {
             public Action OnEscape, OnLeft, OnRight, OnActivate;
+            public Action<Vector2> OnPointerMove;   // EventTrigger has no PointerMove — poll the mouse instead
+            Vector2 _lastMouse;
             bool _stickLatch;
             void Update()
             {
+                var ms = UnityEngine.InputSystem.Mouse.current;
+                if (ms != null && OnPointerMove != null)
+                {
+                    Vector2 p = ms.position.ReadValue();
+                    if ((p - _lastMouse).sqrMagnitude > 0.25f) { _lastMouse = p; OnPointerMove(p); }
+                }
                 var kb = UnityEngine.InputSystem.Keyboard.current;
                 if (kb != null)
                 {

@@ -77,6 +77,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionModel.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionSerialization.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionGenerator.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Expedition\ItemInfo.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\GameStateMeta.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Combat\CombatSession.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\ScenarioProgram.cs" />
