@@ -219,6 +219,36 @@
       "category": "info", "rarity": "uncommon", "tags": [],
       "stack_limit": 1, "is_quest_item": true,
       "icon_color": "A8B2C2"
+    },
+    {
+      "id": "ITEM_SHRAPNEL_GRENADE", "name_ru": "Шрапнельная граната", "name_en": "Shrapnel grenade",
+      "desc_ru": "Банка с гвоздями и порохом. Глория делает их сама и не делится.",
+      "desc_en": "A jar of nails and powder. Gloriya makes them herself and does not share.",
+      "category": "consumable", "rarity": "uncommon", "tags": ["device", "loud", "grenade"],
+      "stack_limit": 4, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true, "usable_in_expedition": false,
+      "effects": [],
+      "consumption_rule": "always", "icon_color": "D8A05A"
+    },
+    {
+      "id": "ITEM_SMOKE_BOMB", "name_ru": "Дымовая шашка", "name_en": "Smoke bomb",
+      "desc_ru": "Вонючий дым. Видно стало хуже всем, кроме тех, кто ждал.",
+      "desc_en": "Stinking smoke. Worse visibility for everyone — except those who were waiting.",
+      "category": "consumable", "rarity": "uncommon", "tags": ["device", "quiet", "smoke"],
+      "stack_limit": 3, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true, "usable_in_expedition": false,
+      "effects": [],
+      "consumption_rule": "always", "icon_color": "8A93A8"
+    },
+    {
+      "id": "ITEM_CRUDE_TRAP", "name_ru": "Самодельная ловушка", "name_en": "Crude trap",
+      "desc_ru": "Пружина, верёвка, узел. Кто наступит — тот сам виноват.",
+      "desc_en": "A spring, a rope, a knot. Whoever steps on it has only themselves to blame.",
+      "category": "consumable", "rarity": "uncommon", "tags": ["device", "trap"],
+      "stack_limit": 2, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true, "usable_in_expedition": false,
+      "effects": [],
+      "consumption_rule": "always", "icon_color": "B0705A"
     }
   ],
   "loot_tables": [

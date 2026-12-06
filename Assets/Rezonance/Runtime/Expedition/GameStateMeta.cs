@@ -20,6 +20,10 @@ namespace Resonance.State
         public bool Down;
         public string WeaponId;
         public string ArmorId;
+        // v3 (combat): equipped active skills, personal consumables, residual stress (надлом)
+        public List<string> Loadout;
+        public Dictionary<string, int> Stocks;
+        public double Stress = -1;
         public readonly List<MetaStatus> Statuses = new List<MetaStatus>();
     }
 
@@ -37,7 +41,7 @@ namespace Resonance.State
     /// </summary>
     public static class GameStateMeta
     {
-        public const int CurrentVersion = 2;    // v1 = initial, v2 = added storyVars + completed list
+        public const int CurrentVersion = 3;    // v1 = initial, v2 = storyVars + completed, v3 = combat loadouts/stocks/stress (additive)
 
         static readonly Dictionary<string, MetaCharacter> _characters = new Dictionary<string, MetaCharacter>();
         static readonly Dictionary<string, int> _stash = new Dictionary<string, int>();
@@ -109,6 +113,20 @@ namespace Resonance.State
                     if (string.IsNullOrEmpty(mc.Id)) continue;
                     foreach (var s in c.GetArray("statuses") ?? new List<JsonValue>())
                         mc.Statuses.Add(new MetaStatus { Id = s.GetString("id"), RemainingUnits = (int)(s.Get("rem")?.Number ?? 0) });
+                    var lo = c.GetArray("loadout");
+                    if (lo != null)
+                    {
+                        mc.Loadout = new List<string>();
+                        foreach (var x in lo) if (!string.IsNullOrEmpty(x.Str)) mc.Loadout.Add(x.Str);
+                    }
+                    var stk = c.Get("stocks");
+                    if (stk != null && stk.Kind == JsonKind.Object)
+                    {
+                        mc.Stocks = new Dictionary<string, int>();
+                        foreach (var kv in stk.Obj) { int n = (int)(kv.Value?.Number ?? 0); if (!string.IsNullOrEmpty(kv.Key) && n > 0) mc.Stocks[kv.Key] = n; }
+                    }
+                    var stv = c.Get("stress");
+                    if (stv != null && stv.Kind == JsonKind.Number) mc.Stress = stv.Number;
                     _characters[mc.Id] = mc;
                 }
                 foreach (var it in root.GetArray("stash") ?? new List<JsonValue>())
@@ -245,6 +263,51 @@ namespace Resonance.State
             _dirty = true;
         }
 
+        // ---------------- v3: combat carry-over (loadout / personal stocks / stress) ----------------
+
+        /// <summary>Persisted 5-skill loadout; null = never saved yet (use the character default).</summary>
+        public static List<string> GetLoadout(string characterId)
+        {
+            var c = Character(characterId);
+            return c.Loadout != null && c.Loadout.Count > 0 ? new List<string>(c.Loadout) : null;
+        }
+
+        public static void SetLoadout(string characterId, List<string> skillIds)
+        {
+            if (string.IsNullOrEmpty(characterId)) return;
+            var c = Character(characterId);
+            c.Loadout = skillIds != null ? new List<string>(skillIds) : null;
+            _dirty = true;
+        }
+
+        /// <summary>Personal consumable stock; null = never saved (use character defaults).</summary>
+        public static Dictionary<string, int> GetStocks(string characterId)
+        {
+            var c = Character(characterId);
+            if (c.Stocks == null) return null;
+            var copy = new Dictionary<string, int>();
+            foreach (var kv in c.Stocks) if (kv.Value > 0) copy[kv.Key] = kv.Value;
+            return copy;
+        }
+
+        public static void SetStocks(string characterId, Dictionary<string, int> stocks)
+        {
+            if (string.IsNullOrEmpty(characterId)) return;
+            var c = Character(characterId);
+            c.Stocks = stocks != null ? new Dictionary<string, int>(stocks) : null;
+            _dirty = true;
+        }
+
+        /// <summary>Residual stress carried out of battle; -1 = none recorded.</summary>
+        public static double GetStress(string characterId) { return Character(characterId).Stress; }
+
+        public static void SetStress(string characterId, double stress)
+        {
+            if (string.IsNullOrEmpty(characterId)) return;
+            Character(characterId).Stress = stress;
+            _dirty = true;
+        }
+
         public static void Save()
         {
             var p = FilePath;
@@ -260,7 +323,8 @@ namespace Resonance.State
                 foreach (var kv in _characters)
                 {
                     var c = kv.Value;
-                    if (c.Hp < 0 && c.WoundLevel == "none" && c.Statuses.Count == 0 && c.WeaponId == null && c.ArmorId == null && !c.Down) continue;
+                    if (c.Hp < 0 && c.WoundLevel == "none" && c.Statuses.Count == 0 && c.WeaponId == null && c.ArmorId == null && !c.Down
+                        && c.Loadout == null && c.Stocks == null && c.Stress < 0) continue;
                     if (!first) sb.Append(','); first = false;
                     sb.Append("{\"id\":\"").Append(Esc(c.Id)).Append('"');
                     sb.Append(",\"hp\":").Append(c.Hp.ToString(System.Globalization.CultureInfo.InvariantCulture));
@@ -275,7 +339,28 @@ namespace Resonance.State
                         if (i > 0) sb.Append(',');
                         sb.Append("{\"id\":\"").Append(Esc(c.Statuses[i].Id)).Append("\",\"rem\":").Append(c.Statuses[i].RemainingUnits).Append('}');
                     }
-                    sb.Append("]}");
+                    sb.Append("]");
+                    if (c.Loadout != null && c.Loadout.Count > 0)
+                    {
+                        sb.Append(",\"loadout\":[");
+                        for (int i = 0; i < c.Loadout.Count; i++) { if (i > 0) sb.Append(','); sb.Append('"').Append(Esc(c.Loadout[i])).Append('"'); }
+                        sb.Append(']');
+                    }
+                    if (c.Stocks != null && c.Stocks.Count > 0)
+                    {
+                        sb.Append(",\"stocks\":{");
+                        bool fs = true;
+                        foreach (var stk in c.Stocks)
+                        {
+                            if (stk.Value <= 0) continue;
+                            if (!fs) sb.Append(','); fs = false;
+                            sb.Append('"').Append(Esc(stk.Key)).Append("\":").Append(stk.Value);
+                        }
+                        sb.Append('}');
+                    }
+                    if (c.Stress >= 0)
+                        sb.Append(",\"stress\":").Append(c.Stress.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    sb.Append('}');
                 }
                 sb.Append("],\"stash\":[");
                 first = true;

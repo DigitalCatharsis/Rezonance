@@ -72,7 +72,7 @@ namespace Resonance.Combat
                 cfg.PartyIds.Add(cid);
             }
             if (cfg.PartyIds.Count == 0) foreach (var cid in lib.Characters.Keys) cfg.PartyIds.Add(cid);
-            if (cfg.PartyIds.Count > 3) cfg.PartyIds.RemoveRange(3, cfg.PartyIds.Count - 3);
+            if (cfg.PartyIds.Count > 4) cfg.PartyIds.RemoveRange(4, cfg.PartyIds.Count - 4);   // tactical max: 4 ranks
             foreach (var kv in cd.ReturnFlags) cfg.ReturnFlags[kv.Key] = kv.Value;
             // ExpeditionRuntime.ImportState resolves cfg by id — register the synthetic battle host
             // (removed again when the session ends, so it never shows in expedition lists).

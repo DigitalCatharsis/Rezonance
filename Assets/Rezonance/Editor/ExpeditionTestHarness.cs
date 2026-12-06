@@ -25,7 +25,7 @@ namespace Resonance.Verify
             Case("library_load_clean", () =>
             {
                 Expect(lib.LoadErrors.Count == 0, "LoadErrors=" + lib.LoadErrors.Count + ": " + Join(lib.LoadErrors));
-                Expect(lib.Items.Count == 23, "items=" + lib.Items.Count);
+                Expect(lib.Items.Count == 26, "items=" + lib.Items.Count); // +3 Глория-устройства (§12): shrapnel/smoke/trap
                 Expect(lib.Rooms.Count == 13, "rooms=" + lib.Rooms.Count);
                 Expect(lib.Events.Count == 39, "events=" + lib.Events.Count);
                 Expect(lib.Expeditions.Count == 2, "expeditions=" + lib.Expeditions.Count);

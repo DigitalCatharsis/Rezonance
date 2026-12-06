@@ -53,7 +53,8 @@ namespace Resonance.Combat
             return true;
         }
 
-        /// <summary>Base scenario from data, with spawns replaced by the actual roster of the request.</summary>
+        /// <summary>Base scenario from data, with spawns replaced by the actual roster of the request.
+        /// v2: template "positions" are ranks (1 = front); extra bodies stack behind in PlaceAtEmptyRank.</summary>
         static BattleScenarioDef BuildScenario(BattleLibrary blib, ExpeditionRuntime rt, CombatRequest req)
         {
             string baseId = req.Definition != null ? req.Definition.BattleScenarioId : null;
@@ -69,43 +70,42 @@ namespace Resonance.Combat
             sc.Id = baseSc.Id + "@" + (req.ContextId ?? req.Definition?.Id ?? "gen");
             if (req.Definition != null && req.Definition.RoundLimit > 0) sc.RoundLimit = req.Definition.RoundLimit;
 
-            // party: living members of the shared expedition roster, cycled over template cells
+            // party: living members of the shared expedition roster, cycled over template ranks
             sc.Party.Clear();
-            var pcells = new List<SpawnDef>();
-            foreach (var s in baseSc.Party) pcells.Add(s);
-            if (pcells.Count == 0) { pcells.Add(new SpawnDef { X = 1, Y = 1 }); pcells.Add(new SpawnDef { X = 1, Y = 2 }); }
+            var pranks = new List<SpawnDef>();
+            foreach (var s in baseSc.Party) pranks.Add(s);
+            if (pranks.Count == 0) { pranks.Add(new SpawnDef { Rank = 1 }); pranks.Add(new SpawnDef { Rank = 2 }); }
             int pi = 0;
             foreach (var ch in rt.Party)
             {
                 if (!ch.InParty || ch.Hp <= 0) continue;
-                var cell = pcells[pi % pcells.Count];
+                var cell = pranks[pi % pranks.Count];
                 // shared state (constraint #3): the character's equipped weapon rides into battle;
-                // a template cell may override it (authored loadout for this scenario)
-                sc.Party.Add(new SpawnDef { RefId = ch.Id, X = cell.X + pi / pcells.Count, Y = cell.Y,
+                // a template slot may override it (authored loadout for this scenario)
+                sc.Party.Add(new SpawnDef { RefId = ch.Id, Rank = Math.Min(sc.Ranks, cell.Rank + pi / pranks.Count),
                     WeaponId = cell.WeaponId ?? ch.WeaponId });
                 pi++;
             }
             if (pi == 0) return null;   // nothing alive to fight with — caller falls back to mini-combat
+            sc.MaxParty = Math.Max(sc.MaxParty, Math.Min(4, pi));
 
-            // enemies: from the request (encounter overrides definition), cycled over template cells
+            // enemies: from the request (encounter overrides definition), cycled over template ranks
             var list = req.Enemies != null && req.Enemies.Count > 0 ? req.Enemies
                      : req.Definition != null ? req.Definition.Enemies : null;
-            var ecells = new List<SpawnDef>();
-            foreach (var s in baseSc.Enemies) ecells.Add(s);
-            if (ecells.Count == 0) { ecells.Add(new SpawnDef { X = sc.Width - 2, Y = sc.Height / 2 }); }
+            var eranks = new List<SpawnDef>();
+            foreach (var s in baseSc.Enemies) eranks.Add(s);
+            if (eranks.Count == 0) eranks.Add(new SpawnDef { Rank = 1 });
             sc.Enemies.Clear();
             int ei = 0;
             if (list != null)
                 foreach (var kv in list)
                     for (int n = 0; n < Math.Max(1, kv.Value); n++)
                     {
-                        var cell = ecells[ei % ecells.Count];
-                        int push = ei / ecells.Count;
+                        var cell = eranks[ei % eranks.Count];
                         sc.Enemies.Add(new SpawnDef
                         {
                             RefId = kv.Key,
-                            X = Math.Max(0, Math.Min(sc.Width - 1, cell.X - push)),
-                            Y = Math.Max(0, Math.Min(sc.Height - 1, cell.Y + (push % 2 == 1 ? 1 : 0) - push / 2)),
+                            Rank = Math.Max(1, Math.Min(sc.Ranks, cell.Rank + ei / eranks.Count)),
                             Archetype = cell.Archetype,
                             WeaponId = cell.WeaponId,
                         });
@@ -122,17 +122,16 @@ namespace Resonance.Combat
             var d = new BattleScenarioDef
             {
                 Id = s.Id, NameRu = s.NameRu, NameEn = s.NameEn, BriefRu = s.BriefRu, BriefEn = s.BriefEn,
-                Width = s.Width, Height = s.Height,
-                ApPerActivation = s.ApPerActivation, MoveAp = s.MoveAp, RoundLimit = s.RoundLimit,
-                WinCondition = s.WinCondition, WinRounds = s.WinRounds,
-                Tiebreak = s.Tiebreak,
-                ObjectiveZone = s.ObjectiveZone, HoldRounds = s.HoldRounds,
+                Ranks = s.Ranks, ApPerActivation = s.ApPerActivation, MoveOd = s.MoveOd, ItemOd = s.ItemOd,
+                RoundLimit = s.RoundLimit, WinCondition = s.WinCondition, WinRounds = s.WinRounds,
                 AllowRetreat = s.AllowRetreat, RetreatDifficulty = s.RetreatDifficulty,
+                Tiebreak = s.Tiebreak, MaxParty = s.MaxParty, Stress = s.Stress,
+                OnVictory = s.OnVictory, OnDefeat = s.OnDefeat, OnRetreat = s.OnRetreat, OnStalemate = s.OnStalemate,
             };
-            foreach (var c in s.Cells) d.Cells.Add(new CellDef { X = c.X, Y = c.Y, Terrain = c.Terrain, Zone = c.Zone });
-            foreach (var kv in s.WeaponRules) d.WeaponRules[kv.Key] = new WeaponRule { Reach = kv.Value.Reach, Ap = kv.Value.Ap, DamageAdd = kv.Value.DamageAdd };
             foreach (var r in s.Reinforcements) d.Reinforcements.Add(r);
-            foreach (var a in s.PartyAbilities) d.PartyAbilities.Add(a);
+            foreach (var a in s.PartySkills) d.PartySkills.Add(a);
+            foreach (var p in s.Party) d.Party.Add(p);       // templates; replaced per request
+            foreach (var p in s.Enemies) d.Enemies.Add(p);
             return d;   // effects stay on the CombatDef side — CombatFinished applies them once
         }
 

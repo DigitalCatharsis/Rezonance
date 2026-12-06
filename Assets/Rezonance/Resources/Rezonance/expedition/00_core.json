@@ -98,7 +98,14 @@
       "stats": {"наблюдательность": 3, "сила": 2, "ловкость": 3, "техника": 2, "воля": 4, "контакт": 3},
       "hp_max": 22,
       "skills": ["expeditionary", "observer"],
-      "portrait": "PORTRAIT_CHAR_vy"
+      "portrait": "PORTRAIT_CHAR_vy",
+      "skill_pool": ["SK_VY_SHORT_STRIKE", "SK_VY_GATHER", "SK_VY_MARK_WEAK", "SK_VY_SLOW_TEMP", "SK_VY_TRIPOD", "SK_VY_USE_MOMENT", "SK_VY_IMPROVISE"],
+      "loadout": ["SK_VY_SHORT_STRIKE", "SK_VY_GATHER"],
+      "passive": "SK_VY_PASSIVE_OBSERVE",
+      "break_behavior": "misperception",
+      "stress_threshold": 9,
+      "recovery_base": 0.2, "recovery_step": 0.22,
+      "portrait_asset": "Vy-Neutral"
     },
     {
       "id": "CHAR_irena_558e72",
@@ -109,7 +116,14 @@
       "hp_max": 18,
       "skills": ["expeditionary", "medic"],
       "weapon": "ITEM_KNIFE",
-      "portrait": "PORTRAIT_CHAR_irena"
+      "portrait": "PORTRAIT_CHAR_irena",
+      "skill_pool": ["SK_IRA_STICK", "SK_IRA_THROW_KNIFE", "SK_IRA_RUSH", "SK_IRA_KNOCK_DOWN", "SK_IRA_PRESS", "SK_IRA_SHOVE", "SK_IRA_SWING"],
+      "loadout": ["SK_IRA_STICK", "SK_IRA_THROW_KNIFE", "SK_IRA_RUSH", "SK_IRA_KNOCK_DOWN", "SK_IRA_SWING"],
+      "passive": "SK_IRA_PASSIVE_IMPETUS",
+      "break_behavior": "aggression",
+      "stress_threshold": 8,
+      "recovery_base": 0.18, "recovery_step": 0.24,
+      "portrait_asset": "Irena-Neutral"
     },
     {
       "id": "CHAR_rem_4f446d",
@@ -121,6 +135,25 @@
       "skills": ["expeditionary", "combat", "tech"],
       "weapon": "ITEM_PIPE",
       "portrait": "PORTRAIT_CHAR_rem"
+    },
+    {
+      "id": "CHAR_gloriya_c3f3f7",
+      "name_ru": "ГЛОРИЯ", "name_en": "GLORIYA",
+      "bio_ru": "Маленькая, слабая, зато сообразительная. Всё, что она тащит в карманах, когда-нибудь взорвётся — в свою пользу.",
+      "bio_en": "Small and physically weak, but quick-witted. Everything she hauls in her pockets will eventually explode — in her favor.",
+      "stats": {"наблюдательность": 4, "сила": 1, "ловкость": 3, "техника": 4, "воля": 2, "контакт": 2},
+      "hp_max": 15,
+      "skills": ["expeditionary", "device"],
+      "weapon": "ITEM_WRENCH",
+      "portrait": "PORTRAIT_CHAR_gloriya",
+      "skill_pool": ["SK_GLO_SHRAPNEL", "SK_GLO_KICK", "SK_GLO_ROCK", "SK_GLO_DISTRACT", "SK_GLO_SMOKE", "SK_GLO_TRAP"],
+      "loadout": ["SK_GLO_SHRAPNEL", "SK_GLO_KICK", "SK_GLO_ROCK", "SK_GLO_DISTRACT", "SK_GLO_SMOKE"],
+      "passive": "SK_GLO_PASSIVE_WITS",
+      "break_behavior": "stupor",
+      "stress_threshold": 7,
+      "recovery_base": 0.22, "recovery_step": 0.2,
+      "default_stocks": {"ITEM_SHRAPNEL_GRENADE": 2, "ITEM_SMOKE_BOMB": 1, "ITEM_CRUDE_TRAP": 1},
+      "portrait_asset": "Gloriya-Neutral"
     }
   ],
   "balance": [

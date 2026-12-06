@@ -611,170 +611,32 @@ namespace Resonance.Expedition
             }
         }
 
-        // ---------- full grid COMBAT (Этап 5) ----------
-        // Placeholder visuals per the art rule: flat colored tiles + letters, named as originals.
+        // ---------- full tactical COMBAT v2 — shared screen (BattleViewController) ----------
+
+        Resonance.Combat.BattleViewController _battleVC;
 
         void BuildFullBattle()
         {
-            var b = _rt.FullBattle;
-            var sc = b.Sc;
-            var dim = Img(_root, "BattleDim", new Color32(8, 10, 14, 235));
-            FullRect((RectTransform)dim.transform);
-
-            var title = Txt(_root, 28, TextAnchor.MiddleCenter, Danger);
-            Place(title.rectTransform, V(0.08f, 0.875f), V(0.92f, 0.925f));
-            title.fontStyle = FontStyles.Bold;
-            title.text = Exp.Loc(sc.NameRu, sc.NameEn) + "  ·  " + T("раунд", "round") + " "
-                       + b.Round + "/" + sc.RoundLimit
-                       + (string.IsNullOrEmpty(sc.ObjectiveZone) ? "" : "  ·  " + T("удержано", "held") + " " + b.RoundsHeld + "/" + sc.HoldRounds);
-
-            // ---- grid ----
-            float gx0 = 0.03f, gx1 = 0.60f, gy0 = 0.30f, gy1 = 0.865f;
-            float cw = (gx1 - gx0) / sc.Width, ch = (gy1 - gy0) / sc.Height;
-            for (int y = 0; y < sc.Height; y++)
-                for (int x = 0; x < sc.Width; x++)
-                {
-                    string ter = b.Terrain(x, y) ?? "open";
-                    Color col = TerrainTileColor(ter);
-                    string glyph = ter == "block" ? "■" : ter == "full" ? "▩" : ter == "half" ? "▤"
-                                 : ter == "hazard" ? "▲" : ter == "exit" ? "⇱" : ter == "zone" ? "◎" : "";
-                    var u = UnitAt(b, x, y);
-                    if (u != null)
-                    {
-                        glyph = (u.Side == "party" ? u.Name.Substring(0, 1) : u.Name.Substring(0, 1))
-                              + (b.ActiveUnitId == u.Id ? "★" : "") + " " + (int)Math.Round(u.Hp);
-                        col = u.Side == "party" ? (b.ActiveUnitId == u.Id ? new Color(0.35f, 0.75f, 0.45f) : new Color(0.22f, 0.45f, 0.30f))
-                                                : (u.Alive ? new Color(0.62f, 0.25f, 0.25f) : new Color(0.25f, 0.15f, 0.15f));
-                    }
-                    int cx = x, cy = y;
-                    var btn = ListBtn(_root, glyph, u == null || u.Side == "enemy", V(gx0 + cx * cw + 1f, gy0 + (sc.Height - 1 - cy) * ch + 1f), V(gx0 + (cx + 1) * cw - 1f, gy0 + (sc.Height - cy) * ch - 1f));
-                    SetBtnColor(btn, col);
-                    btn.onClick.AddListener(() => BattleCellClick(b, cx, cy));
-                }
-
-            // ---- units & order ----
-            var side = PanelArea(0.615f, 0.30f, 0.97f, 0.865f, "BattleSide");
-            var st = Txt(side, 17, TextAnchor.UpperLeft, TextColor);
-            st.richText = true;
-            FullRect(st.rectTransform);
-            st.margin = new Vector4(10, 6, 10, 6);
-            var sb = new StringBuilder();
-            sb.Append("<color=#8FD694>" + T("ГРУППА", "PARTY") + "</color>\n");
-            foreach (var u in b.Party) sb.Append(UnitLine(b, u));
-            sb.Append("\n<color=#E0736B>" + T("ПРОТИВ", "ENEMIES") + "</color>\n");
-            foreach (var u in b.Enemies) sb.Append(UnitLine(b, u));
-            sb.Append("\n" + T("ПОРЯДОК", "ORDER") + ": ");
-            for (int q = 0; q < b.Queue.Count; q++)
+            if (_battleVC == null) _battleVC = new Resonance.Combat.BattleViewController();
+            if (!_battleVC.IsOpen)
             {
-                var qu = UnitById(b, b.Queue[q]);
-                sb.Append(qu == null ? "?" : (qu.Side == "party" ? "·" : "") + (qu.Name.Substring(0, 1)) + (q == b.QueuePos ? "◀" : " "));
+                _battleVC.OnAction = ExpeditionSession.Autosave;   // mid-battle durability, same as before v2
+                _battleVC.Open(_root.transform, _font, OnBattleFinished, _rt);
             }
-            int lfrom = Math.Max(0, b.Log.Count - 6);
-            sb.Append("\n");
-            for (int i = lfrom; i < b.Log.Count; i++) sb.Append(b.Log[i]).Append('\n');
-            st.text = sb.ToString();
-
-            // ---- actions ----
-            var ac = PanelArea(0.03f, 0.10f, 0.60f, 0.285f, "BattleActions");
-            var at = Txt(ac, 16, TextAnchor.UpperCenter, Muted);
-            Place(at.rectTransform, V(0.02f, 0.88f), V(0.98f, 0.99f));
-            var au = UnitById(b, b.ActiveUnitId);
-            at.text = au == null ? T("…", "…")
-                : au.Name + " · " + T("ход", "act") + " — " + T("клетка: идти / враг: огонь", "tile: move · enemy: fire");
-            float ax = 0.02f;
-            BattleActBtn(ac, ref ax, T("ПРИЦЕЛ", "AIM"), au != null, () => b.ActAim(b.ActiveUnitId));
-            BattleActBtn(ac, ref ax, T("ОБОРОНА", "GUARD"), au != null, () => b.ActGuard(b.ActiveUnitId));
-            BattleActBtn(ac, ref ax, T("ВЕЩИ", "ITEMS"), au != null && au.Side == "party", () => { _attackMode = _attackMode == "fitems" ? null : "fitems"; Rebuild(); });
-            BattleActBtn(ac, ref ax, T("ОТХОД", "RETREAT"), au != null && sc.AllowRetreat, () => b.AttemptRetreat());
-            if (_attackMode == "fitems") BuildBattleItems(b);
-            if (b.Status != "active")
-            {
-                var done = ListBtn(_root, T("ЗАВЕРШИТЬ БОЙ", "FINISH COMBAT"), true, V(0.62f, 0.02f), V(0.90f, 0.09f));
-                done.onClick.AddListener(() =>
-                {
-                    var oc = FullCombatBridge.EnsureFinished(_rt);
-                    _attackMode = null; _screen = "room";
-                    if (oc != null) ShowResult(oc);
-                    ExpeditionSession.Autosave();
-                    Rebuild();
-                });
-            }
+            else
+                _battleVC.Rebuild();
         }
 
-        void BattleActBtn(GameObject panel, ref float x, string label, bool enabled, Action onClick)
+        void OnBattleFinished()
         {
-            float w = 0.185f;
-            var btn = ListBtn(panel, label, enabled, V(x, 0.60f), V(x + w, 0.85f));
-            x += w + 0.015f;
-            btn.onClick.AddListener(() => { onClick?.Invoke(); AfterBattleAction(); });
-        }
-
-        void BuildBattleItems(Resonance.Combat.BattleState b)
-        {
-            var page = PanelArea(0.25f, 0.12f, 0.75f, 0.60f, "BattleItems");
-            float y = 0.88f;
-            foreach (var s in _rt.Inventory)
-            {
-                if (s.Def == null || !s.Def.UsableInCombat || y < 0.15f) continue;
-                var btn = ListBtn(page, Exp.Loc(s.Def.NameRu, s.Def.NameEn) + " ×" + s.Count, true, V(0.05f, y - 0.12f), V(0.95f, y));
-                y -= 0.14f;
-                string iid = s.ItemId;
-                btn.onClick.AddListener(() => { b.ActUseItem(b.ActiveUnitId, iid, b.ActiveUnitId); AfterBattleAction(); });
-            }
-        }
-
-        void BattleCellClick(Resonance.Combat.BattleState b, int x, int y)
-        {
-            if (b.ActiveUnitId == null || b.Status != "active") return;
-            var au = UnitById(b, b.ActiveUnitId);
-            if (au == null || !au.Alive) return;
-            var t = UnitAt(b, x, y);
-            if (t != null && t.Side == "enemy" && t.Alive) b.ActAttack(au.Id, t.Id);
-            else if (t == null) b.ActMove(au.Id, x, y);
-            AfterBattleAction();
-        }
-
-        void AfterBattleAction()
-        {
+            // the controller closed itself; route the outcome back through the bridge
+            _battleVC = null;
+            _attackMode = null;
+            _screen = "room";
             var oc = FullCombatBridge.EnsureFinished(_rt);
+            if (oc != null) ShowResult(oc);
             ExpeditionSession.Autosave();
-            if (oc != null) { _attackMode = null; _screen = "room"; ShowResult(oc); }
             Rebuild();
-        }
-
-        string UnitLine(Resonance.Combat.BattleState b, Resonance.Combat.BattleUnit u)
-        {
-            string mark = b.ActiveUnitId == u.Id ? "<b>▶</b>" : u.Alive ? " " : "✕";
-            string ap = u.Side == "party" && u.Alive ? " AP " + u.Ap + "/" + b.Sc.ApPerActivation : "";
-            return mark + " " + u.Name + " " + (int)Math.Round(u.Hp) + "/" + (int)Math.Round(u.HpMax)
-                 + (u.Down ? T(" выбыл", " down") : "") + (u.Guarding ? T(" щит", " guard") : "") + ap + "\n";
-        }
-
-        static Color TerrainTileColor(string ter)
-        {
-            switch (ter)
-            {
-                case "block": return new Color(0.05f, 0.06f, 0.09f);
-                case "full": return new Color(0.34f, 0.39f, 0.48f);
-                case "half": return new Color(0.17f, 0.23f, 0.30f);
-                case "hazard": return new Color(0.42f, 0.18f, 0.11f);
-                case "exit": return new Color(0.16f, 0.40f, 0.28f);
-                case "zone": return new Color(0.28f, 0.24f, 0.42f);
-                default: return new Color(0.10f, 0.13f, 0.18f);
-            }
-        }
-
-        Resonance.Combat.BattleUnit UnitAt(Resonance.Combat.BattleState b, int x, int y)
-        {
-            foreach (var u in b.Units) if (u.Alive && u.X == x && u.Y == y) return u;
-            return null;
-        }
-
-        Resonance.Combat.BattleUnit UnitById(Resonance.Combat.BattleState b, string id)
-        {
-            if (string.IsNullOrEmpty(id)) return null;
-            foreach (var u in b.Units) if (u.Id == id) return u;
-            return null;
         }
 
         void SetBtnColor(UnityEngine.UI.Button btn, Color c)

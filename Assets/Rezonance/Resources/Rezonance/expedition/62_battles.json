@@ -1,283 +1,635 @@
 {
-  "version": 1,
-  "_comment": "COMBAT mode data (spec: all battle parameters live here, not in code). Sections consumed by Resonance.Combat.BattleLibrary.",
+  "version": 2,
+  "_comment": "COMBAT v2 data (spec: ПОЛНАЯ РЕАЛИЗАЦИЯ ТАКТИЧЕСКОЙ БОЕВОЙ СИСТЕМЫ). 4 ranks per side, ОД economy, everything data-driven. ALL numeric balance values here are TEMP_BALANCE pending Play Mode tuning (§21). Statuses in this file merge into the shared expedition library; combat stat_mods keys are engine tokens: hit | dmg | atk | def | agi | crit (NOT Russian stat names).",
 
   "statuses": [
     {
-      "id": "STATUS_SUPPRESSED", "name_ru": "Прижат огнём", "name_en": "Suppressed",
-      "desc_ru": "Не может нормально перемещаться в этом бою.", "desc_en": "Pinned down for the fight.",
-      "kind": "debuff", "duration": 1, "color": "8090C0",
-      "stat_mods": { "agi": -2, "ловкость": -2 }
+      "id": "STATUS_SUPPRESSED", "name_ru": "Подавлен", "name_en": "Suppressed",
+      "desc_ru": "Прижат: не может сменить позицию, попадания хуже.", "desc_en": "Pinned: cannot change position, hits suffer.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "8090C0",
+      "blocks": ["move"], "stat_mods": { "hit": -2 }
     },
     {
-      "id": "STATUS_RALLYED", "name_ru": "Под ободрением", "name_en": "Rallied",
-      "desc_ru": "Приказ лидера усиливает удар.", "desc_en": "The leader's order sharpens the strike.",
-      "kind": "buff", "duration": 1, "color": "70B070",
-      "stat_mods": { "atk": 2, "сила": 2 }
+      "id": "STATUS_STUN", "name_ru": "Оглушение", "name_en": "Stunned",
+      "desc_ru": "Пропускает активацию. Двойное оглушение даёт устойчивость.", "desc_en": "Skips the activation. Repeated control grants resistance.",
+      "kind": "debuff", "duration": 1, "combat_duration": 1, "color": "E8E890",
+      "blocks": ["act"], "stat_mods": {}
+    },
+    {
+      "id": "STATUS_MARKED", "name_ru": "Метка", "name_en": "Marked",
+      "desc_ru": "Слабое место указано. По цели легче работать в момент.", "desc_en": "A weak point is indicated. This target is a moment waiting to be used.",
+      "kind": "debuff", "duration": 3, "combat_duration": 3, "color": "E8C86A",
+      "stat_mods": { "atk": -1 }
+    },
+    {
+      "id": "STATUS_VULNERABLE", "name_ru": "Уязвимость", "name_en": "Vulnerable",
+      "desc_ru": "Открытая рана/брешь: входящий физический урон усилен.", "desc_en": "Open guard: incoming physical damage bites deeper.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "C88070",
+      "stack_rule": "stack_power", "power": 1.5, "stat_mods": {}
+    },
+    {
+      "id": "STATUS_GUARD", "name_ru": "Защита", "name_en": "Guarding",
+      "desc_ru": "Щит/поза/блок: хуже пробиваем, сильнее держим.", "desc_en": "Shield stance: harder to hurt.",
+      "kind": "buff", "duration": 2, "combat_duration": 2, "color": "7FA8FF",
+      "stat_mods": { "def": 2 }
+    },
+    {
+      "id": "STATUS_FOCUS", "name_ru": "Собранность", "name_en": "Focused",
+      "desc_ru": "Дыхание ровное, рука твёрдая: точность и крит выше.", "desc_en": "Even breath, steady hand: better accuracy and crit window.",
+      "kind": "buff", "duration": 3, "combat_duration": 3, "color": "9FE8D0",
+      "stat_mods": { "hit": 2, "crit": 2 }
+    },
+    {
+      "id": "STATUS_STRENGTHENED", "name_ru": "Усиление", "name_en": "Strengthened",
+      "desc_ru": "Адреналин или приказ — удар идёт тяжелее.", "desc_en": "Adrenaline or an order — blows land heavier.",
+      "kind": "buff", "duration": 2, "combat_duration": 2, "color": "70B070",
+      "stat_mods": { "atk": 2 }
+    },
+    {
+      "id": "STATUS_WEAKENED", "name_ru": "Ослабление", "name_en": "Weakened",
+      "desc_ru": "Сил уходит. Удар и глазомер проседают.", "desc_en": "Strength drains. Both the blow and the eye give out.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "8A8A9A",
+      "stat_mods": { "dmg": -1, "hit": -1 }
+    },
+    {
+      "id": "STATUS_SLOW", "name_ru": "Сбитый темп", "name_en": "Slowed",
+      "desc_ru": "Не успевает за очередью: инициатива и точность падает.", "desc_en": "Off the queue rhythm: initiative and accuracy drop.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "9A86B8",
+      "stat_mods": { "agi": -2, "hit": -1 }
+    },
+    {
+      "id": "STATUS_SMOKE", "name_ru": "Дым в глазах", "name_en": "Blinded by smoke",
+      "desc_ru": "Видит силуэты, не детали.", "desc_en": "Sees silhouettes, not details.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "6A6A72",
+      "stat_mods": { "hit": -2 }
+    },
+    {
+      "id": "STATUS_TRAPPED", "name_ru": "В ловушке", "name_en": "Trapped",
+      "desc_ru": "Нога зажат. Пока не вырвется — не сместиться.", "desc_en": "Leg caught. No shifting until it is free.",
+      "kind": "debuff", "duration": 2, "combat_duration": 2, "color": "B0705A",
+      "blocks": ["move"], "stat_mods": { "agi": -1 }
+    },
+    {
+      "id": "STATUS_CONTROL_RESIST", "name_ru": "Устойчивость", "name_en": "Control resistance",
+      "desc_ru": "К оглушению привыкли: следующее не сработает.", "desc_en": "Accustomed to being stunned: the next one will not bite.",
+      "kind": "buff", "duration": 3, "combat_duration": 3, "color": "A0A0B0",
+      "stat_mods": {}
     }
   ],
 
-  "abilities": [
+  "combat_skills": [
     {
-      "id": "AB_RALLY", "name_ru": "Ободрение", "name_en": "Rally",
-      "desc_ru": "Лидер подбадривает союзника: +2 к атаке на 2 раунда.", "desc_en": "Leader buffs an ally: +2 attack for 2 rounds.",
-      "target": "ally", "reach": 3, "ap": 1, "status": "STATUS_RALLYED", "status_rounds": 2, "cooldown": 3
+      "id": "SK_VY_SHORT_STRIKE", "name_ru": "Короткий удар", "name_en": "Short Strike",
+      "desc_ru": "Быстрый удар по переднему. Надежда на точность, не на силу.",
+      "desc_en": "A quick cut at the front rank. Precision over power.",
+      "type": "attack", "od": 2, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [0],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "physical",
+      "visual": "flash", "visual_color": "D89070", "sfx": "sfx_swing", "anim_event": "anim_vy_strike",
+      "source_person": "CHAR_vy_adb403", "learnable": false
     },
     {
-      "id": "AB_FIELD_MEDIC", "name_ru": "Полевая медицина", "name_en": "Field medic",
-      "desc_ru": "Возвращает 6 очков здоровья союзнику рядом.", "desc_en": "Restores 6 hp to a nearby ally.",
-      "target": "ally", "reach": 2, "ap": 1, "heal": 6, "cooldown": 3
+      "id": "SK_VY_GATHER", "name_ru": "Собраться", "name_en": "Gather",
+      "desc_ru": "Пару секунд на дыхание: точность и шанс критического выше.",
+      "desc_en": "A few seconds to breathe: accuracy and crit window improve.",
+      "type": "buff", "od": 2, "target": "self",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_FOCUS", "chance": 1.0, "rounds": 3, "on": "self" } ],
+      "visual": "highlight", "visual_color": "9FE8D0", "sfx": "sfx_focus",
+      "source_person": "CHAR_vy_adb403", "learnable": false
     },
     {
-      "id": "AB_MARK_SHOT", "name_ru": "Метка", "name_en": "Mark shot",
-      "desc_ru": "Точный выстрел: повышенный шанс попадания и урон, цель прижата.", "desc_en": "Precision shot: better hit and damage, target suppressed.",
-      "target": "enemy", "reach": 5, "ap": 2, "roll_bonus": 3, "power_bonus": 2,
-      "status": "STATUS_SUPPRESSED", "status_rounds": 2, "cooldown": 3
+      "id": "SK_VY_MARK_WEAK", "name_ru": "Отметить слабость", "name_en": "Mark Weakness",
+      "desc_ru": "Замечаешь, где броня сходится криво. Цель получает метку и момент для союзников.",
+      "desc_en": "You notice where the armor seams wrong. The target is marked — a moment anyone can use.",
+      "type": "debuff", "od": 2, "target": "enemy",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [
+        { "status": "STATUS_MARKED", "chance": 1.0, "rounds": 3 },
+        { "status": "STATUS_VULNERABLE", "chance": 0.6, "rounds": 2, "power": 1 }
+      ],
+      "params": { "moment_vs_target": 1 },
+      "visual": "shift", "visual_color": "E8C86A", "sfx": "sfx_mark",
+      "source_person": "CHAR_vy_adb403", "learnable": false
     },
     {
-      "id": "AB_SUPPRESSING_FIRE", "name_ru": "Подавляющий огонь", "name_en": "Suppressing fire",
-      "desc_ru": "Серия по позиции: прижимает цель огнём, урона почти нет.", "desc_en": "Short burst: pins the target, little damage.",
-      "target": "enemy", "reach": 3, "ap": 1, "power_bonus": 1,
-      "status": "STATUS_SUPPRESSED", "status_rounds": 2, "cooldown": 2
+      "id": "SK_VY_SLOW_TEMP", "name_ru": "Сбить темп", "name_en": "Break Tempo",
+      "desc_ru": "Вынуждаешь тратить движение и дыхание впустую.",
+      "desc_en": "Force them to spend motion and breath for nothing.",
+      "type": "debuff", "od": 2, "cooldown": 1, "target": "enemy",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_SLOW", "chance": 0.85, "rounds": 2 } ],
+      "visual": "darken", "visual_color": "9A86B8", "sfx": "sfx_tempo",
+      "source_person": "CHAR_vy_adb403", "learnable": false
     },
     {
-      "id": "AB_HEAVY_SWING", "name_ru": "Тяжёлый замах", "name_en": "Heavy swing",
-      "desc_ru": "Одиночный мощный удар с разбега.", "desc_en": "One devastating blow.",
-      "target": "enemy", "reach": 1, "ap": 2, "flat_damage": 8, "cooldown": 2
+      "id": "SK_VY_TRIPOD", "name_ru": "Подсечка", "name_en": "Trip",
+      "desc_ru": "По колену — и противник на секунду чужой.",
+      "desc_en": "Behind the knee — for a second the fight is not theirs.",
+      "type": "attack", "od": 2, "cooldown": 1, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [0],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.5, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "physical",
+      "effects": [ { "status": "STATUS_STUN", "chance": 0.35, "rounds": 1 } ],
+      "visual": "shake", "visual_color": "D8B070", "sfx": "sfx_trip", "anim_event": "anim_vy_trip",
+      "source_person": "CHAR_vy_adb403", "learnable": false
+    },
+    {
+      "id": "SK_VY_USE_MOMENT", "name_ru": "Использовать момент", "name_en": "Use the Moment",
+      "desc_ru": "Удар в отмеченную брешь: союзникам проще добить цель.",
+      "desc_en": "Strike the marked seam: allies finish the marked target easier.",
+      "type": "attack", "od": 3, "cooldown": 2, "target": "enemy",
+      "requires": "marked_target",
+      "dmg_flat": 1, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 1,
+      "hit_bonus": 2, "crit_bonus": 1, "damage_type": "physical",
+      "params": { "hit_bonus": 2 },
+      "visual": "flash", "visual_color": "FFD166", "sfx": "sfx_moment", "anim_event": "anim_vy_moment",
+      "source_person": "CHAR_vy_adb403", "learnable": false
+    },
+    {
+      "id": "SK_VY_IMPROVISE", "name_ru": "Импровизация", "name_en": "Improvise",
+      "desc_ru": "Перенять приём того, кто уже бил этим боем. Заглушка до системы обучения.",
+      "desc_en": "Borrow a move from someone who already used it this fight. Stub until the learning system exists.",
+      "type": "improvise", "od": 3, "cooldown": 2, "target": "enemy",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "visual": "shift", "visual_color": "7FD1FF", "sfx": "sfx_improvise",
+      "source_person": "CHAR_vy_adb403", "learnable": false,
+      "params": { "moment_vs_target": 0 }
+    },
+    {
+      "id": "SK_VY_PASSIVE_OBSERVE", "name_ru": "Наблюдательность", "name_en": "Observation",
+      "desc_ru": "После первого твоего точного удара по противнику следующая атака союзника по нему точнее.",
+      "desc_en": "After your first clean hit on an enemy, the next ally attack against it is truer.",
+      "type": "passive", "od": 0, "target": "self", "passive": true,
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "params": { "hit_bonus": 2 },
+      "source_person": "CHAR_vy_adb403", "learnable": false
+    },
+
+    {
+      "id": "SK_IRA_STICK", "name_ru": "Удар прутом", "name_en": "Stick Strike",
+      "desc_ru": "Короткий замах по ближнему. Звонкий и обидный.",
+      "desc_en": "A short swing at the nearest. Cracking and insulting.",
+      "type": "attack", "od": 2, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [1, 2],
+      "dmg_flat": 1, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 1,
+      "damage_type": "impact",
+      "visual": "flash", "visual_color": "C8B890", "sfx": "sfx_switch", "anim_event": "anim_ira_swing",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_THROW_KNIFE", "name_ru": "Метнуть нож", "name_en": "Throw Knife",
+      "desc_ru": "Нож возвращается — Ирена всегда подбирает свои ножи.",
+      "desc_en": "The knife comes back — Irena always collects her knives.",
+      "type": "attack", "od": 3, "cooldown": 2, "caster_ranks": [3, 4], "target": "enemy", "target_ranks": [2, 3, 4],
+      "dmg_flat": 2, "dmg_dice": 1, "dmg_atk_scale": 0.7, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "physical",
+      "visual": "shift", "visual_color": "C8D0DC", "sfx": "sfx_throw", "anim_event": "anim_ira_throw",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_RUSH", "name_ru": "Рывок", "name_en": "Rush",
+      "desc_ru": "С третьего ряда — в морду первому, и сама вставь в передний. Если встать некуда — рывок не уходит и ОД не тратятся.",
+      "desc_en": "From the third rank into the first one's face, taking the front herself. If there is no place to land, nothing is spent.",
+      "type": "rush", "od": 3, "caster_ranks": [3], "target": "enemy", "target_ranks": [1],
+      "dmg_flat": 1, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 1,
+      "hit_bonus": 2, "damage_type": "physical",
+      "move_to_front": true, "move_swap": true, "all_or_none": true,
+      "visual": "shake", "visual_color": "E0736B", "sfx": "sfx_rush", "anim_event": "anim_ira_rush",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_KNOCK_DOWN", "name_ru": "Сбить с ног", "name_en": "Knock Down",
+      "desc_ru": "Подножка первому. Упавший — на секунду оглушён.",
+      "desc_en": "A hook at the frontline's legs. Downed is briefly stunned.",
+      "type": "control", "od": 2, "cooldown": 1, "caster_ranks": [1], "target": "enemy", "target_ranks": [1],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.5, "min_damage": 0,
+      "damage_type": "impact",
+      "effects": [ { "status": "STATUS_STUN", "chance": 0.45, "rounds": 1 } ],
+      "visual": "shake", "visual_color": "E8E890", "sfx": "sfx_takedown", "anim_event": "anim_ira_leg",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_PRESS", "name_ru": "Боевой нажим", "name_en": "Battle Press",
+      "desc_ru": "Не давать поднять голову: удары тяжелее пару активаций.",
+      "desc_en": "Keep their heads down: strikes hit heavier for a couple of activations.",
+      "type": "buff", "od": 2, "cooldown": 2, "target": "self",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_STRENGTHENED", "chance": 1.0, "rounds": 2, "on": "self" } ],
+      "visual": "highlight", "visual_color": "70B070", "sfx": "sfx_press",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_SHOVE", "name_ru": "Отбросить", "name_en": "Shove Away",
+      "desc_ru": "Толчок в задний ряд. Освободить себе фронт.",
+      "desc_en": "Shove them to the rear. Clear her own front lane.",
+      "type": "push", "od": 2, "cooldown": 1, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [1, 2],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.4, "min_damage": 0,
+      "damage_type": "impact",
+      "push_chance": 1.0,
+      "visual": "shift", "visual_color": "8FA1B3", "sfx": "sfx_shove", "anim_event": "anim_ira_shove",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_SWING", "name_ru": "Размашистый удар", "name_en": "Wide Swing",
+      "desc_ru": "Один замах — двум передним. Дорого и зло.",
+      "desc_en": "One arc, two front ranks. Expensive and mean.",
+      "type": "multi", "od": 4, "cooldown": 3, "caster_ranks": [1], "target": "enemy", "target_ranks": [1, 2],
+      "max_targets": 2,
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.8, "min_damage": 1,
+      "damage_type": "impact",
+      "visual": "flash", "visual_color": "E0736B", "sfx": "sfx_swing_wide", "anim_event": "anim_ira_wide",
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+    {
+      "id": "SK_IRA_PASSIVE_IMPETUS", "name_ru": "Напор", "name_en": "Impetus",
+      "desc_ru": "Три точных физических попадания подряд заряжают удар; заряд сгорает на следующем.",
+      "desc_en": "Three clean physical hits charge the next one; the charge burns on the following blow.",
+      "type": "passive", "od": 0, "target": "self", "passive": true,
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "params": { "stacks": 3, "dmg_bonus": 2 },
+      "source_person": "CHAR_irena_558e72", "learnable": false
+    },
+
+    {
+      "id": "SK_GLO_SHRAPNEL", "name_ru": "Шрапнельная граната", "name_en": "Shrapnel Grenade",
+      "desc_ru": "Зонт поражаемости сзади строя. Кровотечение вероятна, расход — её личная.",
+      "desc_en": "A cone over their rear ranks. Bleeding likely; it is off her personal stock.",
+      "type": "multi", "od": 3, "cooldown": 2, "caster_ranks": [2, 3, 4], "target": "enemy", "target_ranks": [3, 4],
+      "max_targets": 2, "radius": 1,
+      "dmg_flat": 5, "dmg_dice": 1, "dmg_atk_scale": 0.5, "min_damage": 2,
+      "damage_type": "physical",
+      "effects": [ { "status": "STATUS_BLEED", "chance": 0.55, "rounds": 3 } ],
+      "requires_item": "ITEM_SHRAPNEL_GRENADE", "consumes": true, "from_stock": true, "consume_count": 1,
+      "visual": "shake", "visual_color": "FF9060", "sfx": "sfx_grenade", "anim_event": "anim_glo_throw",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_KICK", "name_ru": "Удар ногой", "name_en": "Kick",
+      "desc_ru": "Единственный способ достать без разгона. Иногда отдача бьёт по ней.",
+      "desc_en": "The only way to reach without a run-up. Sometimes the backfire hits her.",
+      "type": "attack", "od": 2, "caster_ranks": [1], "target": "enemy", "target_ranks": [1],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.3, "min_damage": 1,
+      "damage_type": "impact",
+      "effects": [
+        { "status": "STATUS_STUN", "chance": 0.25, "rounds": 1 },
+        { "status": "STATUS_WEAKENED", "chance": 0.30, "rounds": 2, "on": "self" }
+      ],
+      "visual": "shake", "visual_color": "C8B890", "sfx": "sfx_kick", "anim_event": "anim_glo_kick",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_ROCK", "name_ru": "Бросить камень", "name_en": "Throw a Rock",
+      "desc_ru": "Дёшево, сердито, со второго ряда.",
+      "desc_en": "Cheap, mean, from the second rank.",
+      "type": "attack", "od": 1, "caster_ranks": [2], "target": "enemy",
+      "dmg_flat": 2, "dmg_dice": 0, "dmg_atk_scale": 0.3, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "impact",
+      "visual": "shift", "visual_color": "8899AA", "sfx": "sfx_rock",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_DISTRACT", "name_ru": "Отвлекающий бросок", "name_en": "Distraction Toss",
+      "desc_ru": "Грохот в стороне — и цели по нам летят мимо.",
+      "desc_en": "A clatter to the side — and their shots go wide.",
+      "type": "debuff", "od": 2, "cooldown": 1, "caster_ranks": [2, 3, 4], "target": "enemy",
+      "max_targets": 2,
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_SMOKE", "chance": 0.75, "rounds": 2 } ],
+      "visual": "darken", "visual_color": "6A6A72", "sfx": "sfx_toss",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_SMOKE", "name_ru": "Дымовая шашка", "name_en": "Smoke Bomb",
+      "desc_ru": "Свои приходят в себя и закрываются, чужие теряют глаза. Личный расход.",
+      "desc_en": "Friends steady up and cover; foes lose their eyes. Personal stock.",
+      "type": "buff", "od": 2, "cooldown": 3, "caster_ranks": [2, 3, 4], "target": "enemy_all",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [
+        { "status": "STATUS_SMOKE", "chance": 0.9, "rounds": 2, "on": "all_enemies" },
+        { "status": "STATUS_GUARD", "chance": 1.0, "rounds": 2, "on": "all_allies" }
+      ],
+      "requires_item": "ITEM_SMOKE_BOMB", "consumes": true, "from_stock": true, "consume_count": 1,
+      "visual": "darken", "visual_color": "8A93A8", "sfx": "sfx_smoke",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_TRAP", "name_ru": "Самодельная ловушка", "name_en": "Crude Trap",
+      "desc_ru": "Пружина и верёвка под ноги первому попавшемуся. Личный расход.",
+      "desc_en": "Spring and rope under the feet of whoever comes first. Personal stock.",
+      "type": "control", "od": 2, "cooldown": 2, "caster_ranks": [3, 4], "target": "enemy",
+      "dmg_flat": 1, "dmg_dice": 0, "dmg_atk_scale": 0, "min_damage": 0,
+      "damage_type": "physical", "hit_bonus": 3,
+      "effects": [ { "status": "STATUS_TRAPPED", "chance": 0.85, "rounds": 2 } ],
+      "requires_item": "ITEM_CRUDE_TRAP", "consumes": true, "from_stock": true, "consume_count": 1,
+      "visual": "shift", "visual_color": "B0705A", "sfx": "sfx_trap",
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+    {
+      "id": "SK_GLO_PASSIVE_WITS", "name_ru": "Находчивость", "name_en": "Wits",
+      "desc_ru": "Её устройства срабатывают надёжнее: шанс побочных эффектов выше. Гранаты из воздуха не берутся.",
+      "desc_en": "Her devices deliver more reliably: extra-effect chances are higher. Grenades do not grow on their own.",
+      "type": "passive", "od": 0, "target": "self", "passive": true,
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "params": { "effect_mul": 0.25 },
+      "source_person": "CHAR_gloriya_c3f3f7", "learnable": false
+    },
+
+    {
+      "id": "SK_EN_CLUB", "name_ru": "Дубина", "name_en": "Club",
+      "desc_ru": "Простой замах чем попало.", "desc_en": "A simple swing with whatever.",
+      "type": "attack", "od": 2, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [1, 2],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 1,
+      "damage_type": "impact",
+      "visual": "flash", "visual_color": "C8B890", "sfx": "sfx_club",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_SMASH", "name_ru": "Тяжёлый удар", "name_en": "Heavy Smash",
+      "desc_ru": "Зарывается всей массой. Оглушает, если попал.",
+      "desc_en": "Puts the whole weight behind it. Stuns if it lands.",
+      "type": "attack", "od": 3, "cooldown": 2, "caster_ranks": [1], "target": "enemy", "target_ranks": [1, 2],
+      "dmg_flat": 3, "dmg_dice": 1, "dmg_atk_scale": 1.0, "min_damage": 2,
+      "damage_type": "impact",
+      "effects": [ { "status": "STATUS_STUN", "chance": 0.3, "rounds": 1 } ],
+      "visual": "shake", "visual_color": "C05050", "sfx": "sfx_smash",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_SHOT", "name_ru": "Выстрел", "name_en": "Shot",
+      "desc_ru": "Одиночный, не самый меткий.", "desc_en": "A single, not very careful shot.",
+      "type": "attack", "od": 2, "caster_ranks": [1, 2, 3], "target": "enemy",
+      "dmg_flat": 2, "dmg_dice": 1, "dmg_atk_scale": 0.7, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "physical",
+      "visual": "flash", "visual_color": "FF9060", "sfx": "sfx_shot",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_SNIPER_SHOT", "name_ru": "Точный выстрел", "name_en": "Sniper Shot",
+      "desc_ru": "Выбивает задние ряды. Бьёт больно и целенаправленно.",
+      "desc_en": "Picks out the back ranks. Painfully deliberate.",
+      "type": "attack", "od": 3, "cooldown": 1, "caster_ranks": [3, 4], "target": "enemy", "target_ranks": [2, 3, 4],
+      "dmg_flat": 4, "dmg_dice": 1, "dmg_atk_scale": 0.8, "min_damage": 3,
+      "hit_bonus": 3, "crit_bonus": 2, "damage_type": "physical",
+      "visual": "shift", "visual_color": "7FD1FF", "sfx": "sfx_sniper",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_MARK", "name_ru": "Метка", "name_en": "Mark",
+      "desc_ru": "Указывает группе цель: по ней легче работать.",
+      "desc_en": "Points the pack at one target: it becomes easier to open.",
+      "type": "debuff", "od": 2, "cooldown": 2, "target": "enemy",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_VULNERABLE", "chance": 0.8, "rounds": 2, "power": 1 } ],
+      "visual": "darken", "visual_color": "E8C86A", "sfx": "sfx_mark",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_SUPPRESS", "name_ru": "Подавляющий огонь", "name_en": "Suppressing Fire",
+      "desc_ru": "Заставляет пригнуться: перемещение невозможно.",
+      "desc_en": "Makes them duck: movement is impossible.",
+      "type": "attack", "od": 2, "cooldown": 1, "target": "enemy", "target_ranks": [1, 2, 3],
+      "dmg_flat": 1, "dmg_dice": 0, "dmg_atk_scale": 0.2, "min_damage": 0,
+      "damage_type": "physical",
+      "effects": [ { "status": "STATUS_SUPPRESSED", "chance": 0.7, "rounds": 2 } ],
+      "visual": "flash", "visual_color": "8090C0", "sfx": "sfx_burst",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_RALLY", "name_ru": "Ободрение", "name_en": "Rally",
+      "desc_ru": "Приказ: свои бьют сильнее.", "desc_en": "An order: her people hit harder.",
+      "type": "buff", "od": 3, "cooldown": 3, "target": "ally_all",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_STRENGTHENED", "chance": 1.0, "rounds": 2, "on": "all_allies" } ],
+      "visual": "highlight", "visual_color": "70B070", "sfx": "sfx_rally",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_MEDIC", "name_ru": "Полевая медицина", "name_en": "Field Medic",
+      "desc_ru": "Возвращает союзника в строй.", "desc_en": "Puts an ally back on their feet.",
+      "type": "heal", "od": 3, "cooldown": 2, "target": "ally",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "heal": 5,
+      "visual": "highlight", "visual_color": "8FD694", "sfx": "sfx_heal",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_BITE", "name_ru": "Укус", "name_en": "Bite",
+      "desc_ru": "Быстро и с кровью.", "desc_en": "Fast, and it opens skin.",
+      "type": "attack", "od": 2, "caster_ranks": [1, 2], "target": "enemy", "target_ranks": [1, 2],
+      "dmg_flat": 0, "dmg_dice": 1, "dmg_atk_scale": 0.8, "min_damage": 1,
+      "hit_bonus": 1, "damage_type": "physical",
+      "effects": [ { "status": "STATUS_BLEED", "chance": 0.3, "rounds": 2 } ],
+      "visual": "flash", "visual_color": "C05050", "sfx": "sfx_bite",
+      "learnable": false
+    },
+    {
+      "id": "SK_EN_BRACE", "name_ru": "Занять позицию", "name_en": "Brace",
+      "desc_ru": "Короткая передышка под прикрытием.", "desc_en": "A short breather behind cover.",
+      "type": "defend", "od": 1, "cooldown": 1, "target": "self",
+      "dmg_flat": 0, "dmg_dice": 0, "dmg_atk_scale": 0,
+      "effects": [ { "status": "STATUS_GUARD", "chance": 1.0, "rounds": 2, "on": "self" } ],
+      "visual": "darken", "visual_color": "7FA8FF", "sfx": "sfx_brace",
+      "learnable": false
     }
   ],
 
   "ai_archetypes": [
-    { "id": "brute", "pref_min": 1, "pref_max": 1, "default_reach": 1, "cover_value": 0, "threat_weight": 2, "objective_weight": 4, "focus_weight": 8, "melee_bonus": 10, "flee_hp_frac": 0, "surrender_hp_frac": 0 },
-    { "id": "skirmisher", "pref_min": 2, "pref_max": 3, "default_reach": 2, "cover_value": 2, "threat_weight": 6, "objective_weight": 2, "focus_weight": 4, "flank_bias": 3, "flee_hp_frac": 0.25, "melee_bonus": 2 },
-    { "id": "sniper", "pref_min": 4, "pref_max": 6, "default_reach": 5, "cover_value": 3, "threat_weight": 10, "aim_bias": 1, "objective_weight": 1, "focus_weight": 6, "flank_bias": 6, "flee_hp_frac": 0.3, "surrender_hp_frac": 0.15 },
-    { "id": "support", "pref_min": 2, "pref_max": 4, "default_reach": 2, "cover_value": 2, "threat_weight": 8, "support_bias": 30, "objective_weight": 3, "focus_weight": 2, "flee_hp_frac": 0.3 },
-    { "id": "leader", "pref_min": 2, "pref_max": 3, "default_reach": 2, "cover_value": 1, "threat_weight": 4, "objective_weight": 6, "support_bias": 12, "focus_weight": 4, "flee_hp_frac": 0.15 },
-    { "id": "coward", "pref_min": 1, "pref_max": 4, "default_reach": 1, "cover_value": 1, "threat_weight": 20, "objective_weight": 0, "focus_weight": 0, "flee_hp_frac": 0.7, "surrender_hp_frac": 0.3, "melee_bonus": 0 }
+    {
+      "id": "brute", "pref_min": 1, "pref_max": 1, "default_reach": 1,
+      "default_skills": ["SK_EN_CLUB", "SK_EN_SMASH"],
+      "threat_weight": 4, "objective_weight": 8, "focus_weight": 8, "melee_bonus": 10,
+      "flee_hp_frac": 0, "surrender_hp_frac": 0,
+      "stress_threshold": 12, "stress_on_damage": 0.2, "break_behavior": "fight_on"
+    },
+    {
+      "id": "skirmisher", "pref_min": 2, "pref_max": 3, "default_reach": 2,
+      "default_skills": ["SK_EN_SHOT", "SK_EN_SUPPRESS"],
+      "threat_weight": 6, "objective_weight": 2, "focus_weight": 4, "flank_bias": 3,
+      "flee_hp_frac": 0.25, "melee_bonus": 2,
+      "stress_threshold": 9, "break_behavior": "flee"
+    },
+    {
+      "id": "sniper", "pref_min": 3, "pref_max": 4, "default_reach": 3,
+      "default_skills": ["SK_EN_SNIPER_SHOT", "SK_EN_MARK"],
+      "threat_weight": 10, "aim_bias": 2, "objective_weight": 1, "focus_weight": 6, "flank_bias": 6,
+      "flee_hp_frac": 0.3, "surrender_hp_frac": 0.15,
+      "stress_threshold": 8, "break_behavior": "flee"
+    },
+    {
+      "id": "support", "pref_min": 3, "pref_max": 4, "default_reach": 2,
+      "default_skills": ["SK_EN_MEDIC", "SK_EN_BRACE"],
+      "threat_weight": 8, "support_bias": 30, "objective_weight": 3, "focus_weight": 2,
+      "flee_hp_frac": 0.3,
+      "stress_threshold": 8, "break_behavior": "flee"
+    },
+    {
+      "id": "leader", "pref_min": 2, "pref_max": 3, "default_reach": 2,
+      "default_skills": ["SK_EN_RALLY", "SK_EN_CLUB"],
+      "threat_weight": 4, "objective_weight": 6, "support_bias": 12, "focus_weight": 4,
+      "flee_hp_frac": 0.15,
+      "stress_threshold": 14, "break_behavior": "fight_on"
+    },
+    {
+      "id": "coward", "pref_min": 1, "pref_max": 4, "default_reach": 1,
+      "default_skills": ["SK_EN_SHOT", "SK_EN_BRACE"],
+      "threat_weight": 2, "objective_weight": 0, "focus_weight": 0, "melee_bonus": 0,
+      "flee_hp_frac": 0.7, "surrender_hp_frac": 0.3,
+      "stress_threshold": 5, "stress_on_damage": 0.8, "stress_decay": 0.5,
+      "break_behavior": "flee"
+    }
   ],
 
   "battle_scenarios": [
     {
       "id": "BS_ALLEY_FIREMATCH", "name_ru": "Переулок", "name_en": "Back Alley",
-      "brief_ru": "Двое охранников держат проход. Обычная перестрелка: укрытия, дистанция, выстрелы.",
-      "brief_en": "Two guards hold the passage. A standard firefight: cover, range, shots.",
-      "width": 12, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 10, "win": "rout",
-      "tiebreak": "attrition",
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 }, "pistol": { "reach": 3, "ap": 1 } },
-      "cells": [
-        { "x": 4, "y": 2, "terrain": "half" }, { "x": 4, "y": 3, "terrain": "half" },
-        { "x": 7, "y": 3, "terrain": "half" }, { "x": 7, "y": 4, "terrain": "half" },
-        { "x": 5, "y": 6, "terrain": "block" }, { "x": 6, "y": 6, "terrain": "block" }
-      ],
+      "brief_ru": "Двое охранников держат проход. Фронт, дистанция, выстрелы.",
+      "brief_en": "Two guards hold the passage. Fronts, ranges, shots.",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 10, "win": "rout", "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 3,
       "party": [
-        { "id": "CHAR_vy_adb403", "x": 1, "y": 1, "weapon": "ITEM_FLAREGUN" },
-        { "id": "CHAR_irena_558e72", "x": 1, "y": 5 }
+        { "id": "CHAR_vy_adb403", "rank": 1, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "rank": 2 }
       ],
       "enemies": [
-        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 3, "archetype": "brute", "weapon": "ITEM_FLAREGUN" },
-        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 4, "archetype": "skirmisher" }
+        { "id": "ENEMY_GATE_GUARD", "rank": 1, "archetype": "brute", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 2, "archetype": "skirmisher" }
       ],
-      "party_abilities": ["AB_FIELD_MEDIC"],
       "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Переулок зачищен.", "text_en": "The alley is clear." } ],
       "on_defeat": [ { "kind": "alert", "amount": 3 } ]
     },
 
     {
       "id": "BS_CORRIDOR_CHOKE", "name_ru": "Узкий коридор", "name_en": "Narrow Corridor",
-      "brief_ru": "Трое идут по коридору на вас. Место для ближнего боя и ответных выстрелов.",
-      "brief_en": "Three come down the corridor at you. A melee chokepoint with opportunity fire.",
-      "width": 14, "height": 5, "ap": 2, "move_ap": 1, "round_limit": 12, "win": "rout",
-      "tiebreak": "attrition",
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 } },
-      "cells": [
-        { "x": 4, "y": 0, "terrain": "block" }, { "x": 4, "y": 4, "terrain": "block" },
-        { "x": 5, "y": 0, "terrain": "block" }, { "x": 5, "y": 4, "terrain": "block" },
-        { "x": 9, "y": 0, "terrain": "block" }, { "x": 9, "y": 4, "terrain": "block" },
-        { "x": 7, "y": 2, "terrain": "half" }
+      "brief_ru": "Трое идут по коридору на вас. Здесь негде развернуться.",
+      "brief_en": "Three come down the corridor at you. Nowhere to turn around.",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 12, "win": "rout", "tiebreak": "attrition",
+      "allow_retreat": false,
+      "party": [
+        { "id": "CHAR_rem_4f446d", "rank": 1 }
       ],
-      "party": [ { "id": "CHAR_rem_4f446d", "x": 1, "y": 2 } ],
       "enemies": [
-        { "id": "ENEMY_ORDERLY_BRUTE", "x": 12, "y": 1, "archetype": "brute" },
-        { "id": "ENEMY_SCRAPPER", "x": 12, "y": 3, "archetype": "brute" }
+        { "id": "ENEMY_ORDERLY_BRUTE", "rank": 1, "archetype": "brute" },
+        { "id": "ENEMY_SCRAPPER", "rank": 2, "archetype": "brute" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 3, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" }
       ],
       "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Коридор пройден.", "text_en": "The corridor is behind you." } ]
     },
 
     {
       "id": "BS_SNIPER_ROOFTOP", "name_ru": "Крыша и стена", "name_en": "Rooftop and Wall",
-      "brief_ru": "Снайдер простреливает двор, поддержка лечит его. В лоб не выиграть — нужно обойти.",
-      "brief_en": "A sniper owns the yard, a support keeps him topped up. No frontal win — flank or fall.",
-      "width": 13, "height": 9, "ap": 2, "move_ap": 1, "round_limit": 14, "win": "rout",
-      "tiebreak": "attrition",
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
-      "cells": [
-        { "x": 6, "y": 1, "terrain": "full" }, { "x": 6, "y": 2, "terrain": "full" },
-        { "x": 6, "y": 3, "terrain": "block" }, { "x": 6, "y": 4, "terrain": "block" },
-        { "x": 6, "y": 5, "terrain": "full" },
-        { "x": 2, "y": 6, "terrain": "half" }, { "x": 10, "y": 2, "terrain": "half" },
-        { "x": 8, "y": 7, "terrain": "half" }
-      ],
+      "brief_ru": "Простреливают задние ряды, поддержка лечит стрелка. В лоб не выиграть — сбивай темп и меть.",
+      "brief_en": "They own your back ranks and a medic keeps the shooter up. No frontal win — break tempo, make the mark.",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 14, "win": "rout", "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 3,
       "party": [
-        { "id": "CHAR_vy_adb403", "x": 1, "y": 1 },
-        { "id": "CHAR_irena_558e72", "x": 1, "y": 7, "weapon": "ITEM_FLAREGUN" },
-        { "id": "CHAR_rem_4f446d", "x": 2, "y": 4 }
+        { "id": "CHAR_vy_adb403", "rank": 1 },
+        { "id": "CHAR_irena_558e72", "rank": 2, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_rem_4f446d", "rank": 3 }
       ],
       "enemies": [
-        { "id": "ENEMY_WATCHDOG", "x": 11, "y": 1, "archetype": "sniper", "abilities": ["AB_MARK_SHOT"] },
-        { "id": "ENEMY_GATE_GUARD", "x": 11, "y": 4, "archetype": "support", "abilities": ["AB_RALLY"] }
+        { "id": "ENEMY_WATCHDOG", "rank": 4, "archetype": "sniper" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 3, "archetype": "support" }
       ],
-      "party_abilities": ["AB_FIELD_MEDIC"]
+      "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Стрелка достали.", "text_en": "The shooter is down." } ]
     },
 
     {
       "id": "BS_HOLD_BOILER", "name_ru": "Котельная", "name_en": "Boiler Room Hold",
-      "brief_ru": "Удерживайте позицию у котлов 4 раунда, пока идёт пар. Опасные зоны и подкрепления.",
-      "brief_en": "Hold the boiler position for 4 rounds. Steam hazards and waves of reinforcements.",
-      "width": 10, "height": 8, "ap": 2, "move_ap": 1, "round_limit": 10,
-      "win": "hold", "objective_zone": "hold_a", "hold_rounds": 4,
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
-      "cells": [
-        { "x": 4, "y": 3, "terrain": "hazard" }, { "x": 5, "y": 3, "terrain": "hazard" },
-        { "x": 4, "y": 4, "terrain": "hazard" },
-        { "x": 2, "y": 4, "terrain": "half" }, { "x": 3, "y": 5, "terrain": "half" },
-        { "x": 1, "y": 6, "terrain": "zone", "zone": "hold_a" }, { "x": 2, "y": 6, "terrain": "zone", "zone": "hold_a" },
-        { "x": 1, "y": 5, "terrain": "zone", "zone": "hold_a" }, { "x": 2, "y": 5, "terrain": "zone", "zone": "hold_a" },
-        { "x": 8, "y": 1, "terrain": "block" }, { "x": 8, "y": 6, "terrain": "block" }
-      ],
+      "brief_ru": "Держись 4 раунда, пока идёт пар. Волны подкреплений.",
+      "brief_en": "Hold for 4 rounds while the steam runs. Waves of reinforcements.",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 6, "win": "survive", "win_rounds": 4,
+      "allow_retreat": false,
       "party": [
-        { "id": "CHAR_vy_adb403", "x": 0, "y": 0 },
-        { "id": "CHAR_irena_558e72", "x": 1, "y": 0 },
-        { "id": "CHAR_rem_4f446d", "x": 3, "y": 1 }
+        { "id": "CHAR_vy_adb403", "rank": 1 },
+        { "id": "CHAR_irena_558e72", "rank": 2 },
+        { "id": "CHAR_rem_4f446d", "rank": 3 }
       ],
       "enemies": [
-        { "id": "ENEMY_SCRAPPER", "x": 8, "y": 3, "archetype": "brute" },
-        { "id": "ENEMY_GATE_GUARD", "x": 8, "y": 4, "archetype": "skirmisher" }
+        { "id": "ENEMY_SCRAPPER", "rank": 1, "archetype": "brute" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 2, "archetype": "skirmisher" }
       ],
       "reinforcements": [
-        { "round": 3, "side": "enemy", "id": "ENEMY_SCRAPPER", "x": 9, "y": 1, "archetype": "brute" },
-        { "round": 5, "side": "enemy", "id": "ENEMY_SCRAPPER", "x": 9, "y": 6, "archetype": "brute" }
+        { "round": 2, "side": "enemy", "id": "ENEMY_SCRAPPER", "rank": 3, "archetype": "brute" },
+        { "round": 4, "side": "enemy", "id": "ENEMY_SCRAPPER", "rank": 3, "archetype": "brute" }
       ],
-      "party_abilities": ["AB_SUPPRESSING_FIRE"],
       "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Позиция удержана.", "text_en": "The position was held." } ]
     },
 
     {
       "id": "BS_PATROL_ROUTE", "name_ru": "Патруль в панике", "name_en": "Panicked Patrol",
       "brief_ru": "Двое стражников не горят желанием драться: раненые — убегать или сдаваться.",
-      "brief_en": "Two guards who would rather not fight: once hurt they run for the exits or yield.",
-      "width": 11, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
-      "tiebreak": "attrition",
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
-      "cells": [
-        { "x": 10, "y": 0, "terrain": "exit" }, { "x": 10, "y": 1, "terrain": "exit" },
-        { "x": 10, "y": 5, "terrain": "exit" }, { "x": 10, "y": 6, "terrain": "exit" },
-        { "x": 5, "y": 3, "terrain": "half" }
-      ],
+      "brief_en": "Two guards who would rather not fight: once hurt they run or yield.",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 8, "win": "rout", "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 3,
       "party": [
-        { "id": "CHAR_vy_adb403", "x": 1, "y": 2, "weapon": "ITEM_FLAREGUN" },
-        { "id": "CHAR_irena_558e72", "x": 1, "y": 4 }
+        { "id": "CHAR_vy_adb403", "rank": 1, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "rank": 2 }
       ],
       "enemies": [
-        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 1, "archetype": "coward", "weapon": "ITEM_FLAREGUN" },
-        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 5, "archetype": "coward", "weapon": "ITEM_FLAREGUN" }
-      ]
+        { "id": "ENEMY_GATE_GUARD", "rank": 1, "archetype": "coward", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 2, "archetype": "coward", "weapon": "ITEM_FLAREGUN" }
+      ],
+      "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Патруль рассыпался.", "text_en": "The patrol scattered." } ]
     },
 
     {
       "id": "BS_BREAKOUT_TRAP", "name_ru": "Засада у ворот", "name_en": "Gate Ambush",
       "brief_ru": "Их больше, ведущий ободряет своих. Иногда правильный приказ — отходить.",
       "brief_en": "They outnumber you and a leader rallies them. Sometimes the right call is to break away.",
-      "width": 12, "height": 8, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
-      "tiebreak": "attrition",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 8, "win": "rout", "tiebreak": "attrition",
       "allow_retreat": true, "retreat_difficulty": 3,
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
-      "cells": [
-        { "x": 0, "y": 0, "terrain": "exit" }, { "x": 0, "y": 1, "terrain": "exit" },
-        { "x": 5, "y": 2, "terrain": "half" }, { "x": 5, "y": 5, "terrain": "half" },
-        { "x": 8, "y": 3, "terrain": "full" }, { "x": 8, "y": 4, "terrain": "full" },
-        { "x": 11, "y": 0, "terrain": "block" }, { "x": 11, "y": 7, "terrain": "block" }
-      ],
       "party": [
-        { "id": "CHAR_vy_adb403", "x": 2, "y": 3, "weapon": "ITEM_FLAREGUN" },
-        { "id": "CHAR_irena_558e72", "x": 2, "y": 4 },
-        { "id": "CHAR_rem_4f446d", "x": 1, "y": 3 }
+        { "id": "CHAR_vy_adb403", "rank": 1, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "rank": 2 },
+        { "id": "CHAR_rem_4f446d", "rank": 3 }
       ],
       "enemies": [
-        { "id": "ENEMY_ORDERLY_BRUTE", "x": 9, "y": 1, "archetype": "brute" },
-        { "id": "ENEMY_GATE_GUARD", "x": 9, "y": 6, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" },
-        { "id": "ENEMY_WATCHDOG", "x": 10, "y": 3, "archetype": "sniper", "abilities": ["AB_MARK_SHOT"] },
-        { "id": "ENEMY_ORDERLY_BRUTE", "x": 7, "y": 6, "archetype": "leader", "abilities": ["AB_RALLY"] }
+        { "id": "ENEMY_ORDERLY_BRUTE", "rank": 1, "archetype": "brute" },
+        { "id": "ENEMY_GATE_GUARD", "rank": 2, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_ORDERLY_BRUTE", "rank": 3, "archetype": "leader" },
+        { "id": "ENEMY_WATCHDOG", "rank": 4, "archetype": "sniper" }
       ],
-      "party_abilities": ["AB_FIELD_MEDIC"],
       "on_retreat": [ { "kind": "alert", "amount": 2, "text_ru": "Перестрелка подняла тревогу.", "text_en": "The firefight raised the alarm." } ],
       "on_victory": [ { "kind": "item_add", "id": "ITEM_GUARD_BADGE", "count": 1 } ],
       "on_stalemate": [ { "kind": "alert", "amount": 1 } ]
     },
+
     {
       "id": "BS_TMPL_OPEN", "name_ru": "Открытый двор", "name_en": "Open yard",
       "brief_ru": "Столкновение на открытой местности.", "brief_en": "A meeting in open ground.",
-      "width": 12, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
-      "tiebreak": "attrition",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 8, "win": "rout", "tiebreak": "attrition",
       "allow_retreat": true, "retreat_difficulty": 3,
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 5, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
-      "cells": [
-        { "x": 5, "y": 2, "terrain": "full" }, { "x": 5, "y": 4, "terrain": "half" },
-        { "x": 6, "y": 5, "terrain": "block" }, { "x": 4, "y": 0, "terrain": "half" },
-        { "x": 7, "y": 1, "terrain": "full" }, { "x": 8, "y": 4, "terrain": "half" },
-        { "x": 3, "y": 5, "terrain": "block" }
-      ],
       "party": [
-        { "id": "", "x": 1, "y": 2 }, { "id": "", "x": 1, "y": 3, "weapon": "ITEM_FLAREGUN" },
-        { "id": "", "x": 1, "y": 4, "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 2, "y": 5 }
+        { "id": "", "rank": 1 }, { "id": "", "rank": 2 }, { "id": "", "rank": 3 }, { "id": "", "rank": 4 }
       ],
       "enemies": [
-        { "id": "", "x": 10, "y": 2, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 10, "y": 3, "archetype": "brute" },
-        { "id": "", "x": 9, "y": 5, "archetype": "support" }, { "id": "", "x": 11, "y": 1, "archetype": "sniper", "weapon": "ITEM_FLAREGUN" },
-        { "id": "", "x": 10, "y": 4, "archetype": "leader" }, { "id": "", "x": 9, "y": 6, "archetype": "coward" }
+        { "id": "", "rank": 1, "archetype": "brute" }, { "id": "", "rank": 2, "archetype": "skirmisher" },
+        { "id": "", "rank": 3, "archetype": "support" }, { "id": "", "rank": 4, "archetype": "sniper" }
       ]
     },
     {
       "id": "BS_TMPL_CORRIDOR", "name_ru": "Тяжёлый коридор", "name_en": "Heavy corridor",
       "brief_ru": "Узкий коридор с точкой обстрела.", "brief_en": "A narrow corridor under fire.",
-      "width": 14, "height": 5, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
-      "tiebreak": "attrition",
+      "ranks": 4, "ap": 5, "move_od": 1, "round_limit": 8, "win": "rout", "tiebreak": "attrition",
       "allow_retreat": true, "retreat_difficulty": 4,
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 5, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
-      "cells": [
-        { "x": 6, "y": 1, "terrain": "block" }, { "x": 6, "y": 2, "terrain": "full" }, { "x": 6, "y": 3, "terrain": "block" },
-        { "x": 9, "y": 2, "terrain": "half" }, { "x": 4, "y": 2, "terrain": "half" },
-        { "x": 1, "y": 0, "terrain": "block" }, { "x": 12, "y": 4, "terrain": "block" }
-      ],
       "party": [
-        { "id": "", "x": 1, "y": 1 }, { "id": "", "x": 1, "y": 2, "weapon": "ITEM_FLAREGUN" },
-        { "id": "", "x": 1, "y": 3 }, { "id": "", "x": 2, "y": 2, "weapon": "ITEM_FLAREGUN" }
+        { "id": "", "rank": 1 }, { "id": "", "rank": 2 }, { "id": "", "rank": 3 }, { "id": "", "rank": 4 }
       ],
       "enemies": [
-        { "id": "", "x": 11, "y": 1, "archetype": "skirmisher" }, { "id": "", "x": 12, "y": 2, "archetype": "brute" },
-        { "id": "", "x": 10, "y": 3, "archetype": "sniper", "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 12, "y": 3, "archetype": "support" },
-        { "id": "", "x": 11, "y": 2, "archetype": "leader" }, { "id": "", "x": 13, "y": 1, "archetype": "coward" }
+        { "id": "", "rank": 1, "archetype": "brute" }, { "id": "", "rank": 2, "archetype": "leader" },
+        { "id": "", "rank": 3, "archetype": "skirmisher" }, { "id": "", "rank": 4, "archetype": "sniper" }
       ]
     },
     {
       "id": "BS_TMPL_TIGHT", "name_ru": "Помещение впритык", "name_en": "Close quarters",
-      "brief_ru": "Бой в тесном помещении.", "brief_en": "A fight in a cramped room.",
-      "width": 8, "height": 6, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
-      "tiebreak": "attrition",
+      "brief_ru": "Бой в тесном помещении: только два ряда на сторону.",
+      "brief_en": "A fight in a cramped room: only two ranks per side.",
+      "ranks": 2, "max_party": 2, "ap": 5, "move_od": 1, "round_limit": 8, "win": "rout", "tiebreak": "attrition",
       "allow_retreat": true, "retreat_difficulty": 5,
-      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 3, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
-      "cells": [
-        { "x": 3, "y": 1, "terrain": "full" }, { "x": 4, "y": 4, "terrain": "full" },
-        { "x": 3, "y": 3, "terrain": "half" }, { "x": 5, "y": 1, "terrain": "block" },
-        { "x": 2, "y": 5, "terrain": "block" }, { "x": 6, "y": 3, "terrain": "half" }
-      ],
       "party": [
-        { "id": "", "x": 0, "y": 2 }, { "id": "", "x": 0, "y": 3, "weapon": "ITEM_FLAREGUN" },
-        { "id": "", "x": 1, "y": 4 }, { "id": "", "x": 1, "y": 1, "weapon": "ITEM_FLAREGUN" }
+        { "id": "", "rank": 1 }, { "id": "", "rank": 2 }
       ],
       "enemies": [
-        { "id": "", "x": 7, "y": 2, "archetype": "brute" }, { "id": "", "x": 7, "y": 4, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" },
-        { "id": "", "x": 6, "y": 1, "archetype": "leader" }, { "id": "", "x": 5, "y": 5, "archetype": "coward" },
-        { "id": "", "x": 6, "y": 5, "archetype": "support" }, { "id": "", "x": 7, "y": 1, "archetype": "sniper" }
+        { "id": "", "rank": 1, "archetype": "brute" }, { "id": "", "rank": 2, "archetype": "skirmisher" }
       ]
     }
   ],

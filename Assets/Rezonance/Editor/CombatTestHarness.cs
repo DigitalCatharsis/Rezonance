@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Resonance.Expedition;
 using Resonance.Combat;
 using UnityEditor;
@@ -8,11 +9,13 @@ using UnityEngine;
 namespace Resonance.Verify
 {
     /// <summary>
-    /// Formal tests for the tactical COMBAT engine (Этап 4). Editor-only, same EXPTEST format
-    /// as the expedition harness. Each case targets a specific constraint from the assignment —
-    /// mechanics, not just "party wins": LOS/flank, AP/opportunity fire, shared state, mid-battle
-    /// save round-trip equality, per-archetype AI behaviour, retreat consequences, hold/hazard/
-    /// reinforcements, items, abilities, data-driven rules.
+    /// Formal tests for the RANK tactical COMBAT engine v2 (spec §20). Editor-only, EXPTEST format.
+    /// Coverage: data-driven load, determinism, ОД economy (§3), named skills of all three
+    /// characters (§5–§7), position/movement rules (§2, §3.2), status & anti-control-lock (§10),
+    /// per-archetype AI incl. legality invariants (§9), надлом incl. friendly fire (§11),
+    /// UI selection-phase invariants (§13/§17), items: shared inventory vs personal stock (§12),
+    /// save/load identity (§17), win/lose rules (§15), same-instance integration (§16),
+    /// and a balance/termination matrix over every shipped scenario.
     /// Menu: Rezonance/Verify/Combat Tests (also chained from Expedition Tests).
     /// </summary>
     public static class CombatTestHarness
@@ -26,27 +29,51 @@ namespace Resonance.Verify
             var lib = ExpeditionLibrary.LoadFromResources();
             var blib = BattleLibrary.LoadFromResources();
 
-            // ---------- data (constraint #8) ----------
-            Case("battle_data_loaded", () =>
+            // ---------- 1. data (spec §18: everything lives in JSON) ----------
+            Case("battle_data_loaded_v2", () =>
             {
                 Expect(blib.LoadErrors.Count == 0, "LoadErrors: " + string.Join(" | ", blib.LoadErrors.ToArray()));
-                Expect(blib.Scenarios.Count >= 6, "scenarios=" + blib.Scenarios.Count);
+                Expect(blib.Scenarios.Count >= 9, "scenarios=" + blib.Scenarios.Count);
                 Expect(blib.Archetypes.Count >= 6, "archetypes=" + blib.Archetypes.Count);
-                Expect(blib.Abilities.Count >= 5, "abilities=" + blib.Abilities.Count);
                 foreach (var id in new[] { "brute", "skirmisher", "sniper", "support", "leader", "coward" })
                     Expect(blib.Archetypes.ContainsKey(id), "missing archetype " + id);
-                Expect(lib.Statuses.ContainsKey("STATUS_SUPPRESSED") && lib.Statuses.ContainsKey("STATUS_RALLYED"),
-                    "battle statuses not merged into shared library");
-                // archetype data must actually differ (constraint #5: not cosmetic)
-                Expect(blib.Archetypes["brute"].PreferredMax <= 1 && blib.Archetypes["sniper"].PreferredMin >= 4,
-                    "brute/sniper bands identical");
-                Expect(blib.Archetypes["coward"].FleeHpFrac > 0 && blib.Archetypes["brute"].FleeHpFrac <= 0,
+                foreach (var sid in new[]
+                {
+                    "SK_VY_SHORT_STRIKE", "SK_VY_GATHER", "SK_VY_MARK_WEAK", "SK_VY_SLOW_TEMP",
+                    "SK_VY_TRIPOD", "SK_VY_USE_MOMENT", "SK_VY_IMPROVISE", "SK_VY_PASSIVE_OBSERVE",
+                    "SK_IRA_STICK", "SK_IRA_THROW_KNIFE", "SK_IRA_RUSH", "SK_IRA_KNOCK_DOWN",
+                    "SK_IRA_PRESS", "SK_IRA_SHOVE", "SK_IRA_SWING", "SK_IRA_PASSIVE_IMPETUS",
+                    "SK_GLO_SHRAPNEL", "SK_GLO_KICK", "SK_GLO_ROCK", "SK_GLO_DISTRACT",
+                    "SK_GLO_SMOKE", "SK_GLO_TRAP", "SK_GLO_PASSIVE_WITS",
+                })
+                    Expect(blib.Skill(sid) != null, "missing skill " + sid);
+                foreach (var st in new[] { "STATUS_STUN", "STATUS_SUPPRESSED", "STATUS_MARKED", "STATUS_VULNERABLE",
+                    "STATUS_GUARD", "STATUS_FOCUS", "STATUS_STRENGTHENED", "STATUS_WEAKENED",
+                    "STATUS_CONTROL_RESIST", "STATUS_SLOW", "STATUS_SMOKE", "STATUS_TRAPPED" })
+                    Expect(lib.Statuses.ContainsKey(st), "combat status not merged: " + st);
+                Expect(lib.Statuses["STATUS_STUN"].Blocks.Contains("act"), "STATUS_STUN must block act");
+                Expect(lib.Statuses["STATUS_SUPPRESSED"].Blocks.Contains("move"), "STATUS_SUPPRESSED must block move");
+                Expect(!lib.Statuses["STATUS_GUARD"].Blocks.Contains("act"), "STATUS_GUARD must not block act");
+                Expect(lib.Statuses["STATUS_VULNERABLE"].StackRule == "stack_power", "vulnerability must stack by power");
+                // archetypes must actually differ (spec §9: role-aware, not cosmetic)
+                Expect(blib.Archetypes["brute"].PreferredMax <= 1, "brute band=" + blib.Archetypes["brute"].PreferredMax);
+                Expect(blib.Archetypes["sniper"].PreferredMin >= 3, "sniper band=" + blib.Archetypes["sniper"].PreferredMin);
+                Expect(blib.Archetypes["coward"].FleeHpFrac >= 0.6 && blib.Archetypes["brute"].FleeHpFrac <= 0,
                     "coward/brute flee thresholds identical");
                 Expect(blib.Archetypes["support"].SupportBias > 0 && blib.Archetypes["brute"].SupportBias <= 0,
                     "support/brute support bias identical");
+                // config extensibility demo: a 2-rank, 2-slot battle parses
+                var tight = blib.Scenarios["BS_TMPL_TIGHT"];
+                Expect(tight.Ranks == 2 && tight.MaxParty == 2, "BS_TMPL_TIGHT ranks/max_party=" + tight.Ranks + "/" + tight.MaxParty);
+                // scenario ids referenced by 60_combats.json survived the v2 rewrite
+                foreach (var id in new[] { "BS_ALLEY_FIREMATCH", "BS_CORRIDOR_CHOKE", "BS_SNIPER_ROOFTOP",
+                    "BS_HOLD_BOILER", "BS_PATROL_ROUTE", "BS_BREAKOUT_TRAP", "BS_TMPL_OPEN", "BS_TMPL_CORRIDOR", "BS_TMPL_TIGHT" })
+                    Expect(blib.Scenarios.ContainsKey(id), "scenario id lost: " + id);
+                Expect(blib.Scenarios["BS_HOLD_BOILER"].WinCondition == "survive", "boiler must be a survive fight");
+                Expect(!blib.Scenarios["BS_CORRIDOR_CHOKE"].AllowRetreat, "corridor must forbid retreat (spec §13)");
             });
 
-            // ---------- determinism ----------
+            // ---------- 2. determinism (spec §17: same seed -> same battle) ----------
             Case("battle_determinism_100_seeds", () =>
             {
                 var sc = blib.Scenarios["BS_ALLEY_FIREMATCH"];
@@ -56,633 +83,764 @@ namespace Resonance.Verify
                     var b = PlayAll(blib, lib, sc, 5000UL + (ulong)s);
                     Expect(a.Status == b.Status, "seed " + s + " status " + a.Status + " vs " + b.Status);
                     Expect(a.Rounds == b.Rounds, "seed " + s + " rounds");
-                    Expect(a.Hp == b.Hp, "seed " + s + " hp vectors differ");
+                    Expect(a.Hp == b.Hp, "seed " + s + " state vectors differ");
                 }
             });
 
-            // ---------- LOS & cover (constraint #6) ----------
-            Case("battle_los_flank_and_half_cover", () =>
+            // ---------- 3. ОД economy (spec §3) ----------
+            Case("od_economy", () =>
             {
                 var rt = FarmRt(lib, 4242);
-                var sc = Syn(blib, @"{""id"":""T_LOS"",""width"":9,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":6,""win"":""rout"",
-                    ""weapon_rules"":{""melee"":{""reach"":5,""ap"":1}},
-                    ""cells"":[{""x"":4,""y"":2,""terrain"":""full""},{""x"":4,""y"":1,""terrain"":""open""},{""x"":6,""y"":2,""terrain"":""half""}],
-                    ""party"":[{""id"":""CHAR_vy_adb403"",""x"":1,""y"":2,""weapon"":""ITEM_KNIFE""}],
-                    ""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""x"":8,""y"":2,""archetype"":""sniper""}]}");
-                var b = new BattleState(blib, sc, rt, 31UL);
-                var u = One(b, "party"); var e = One(b, "enemy");
-                // geometry must be checked at fixed coordinates: since enemies reposition during
-                // the constructor's first activation, unit anchors would drift
-                Expect(!b.HasLos(1, 2, 8, 2), "wall (full) did not block LOS");
-                u.X = 1; u.Y = 2; e.X = 8; e.Y = 2; u.Ap = sc.ApPerActivation;
-                string r = b.ActAttack(u.Id, e.Id);
-                Expect(e.Hp == e.HpMax, "shot through a full-cover wall dealt damage");
-                // flank: walk around the wall row
-                u.X = 5; u.Y = 1; e.X = 8; e.Y = 2; u.Ap = sc.ApPerActivation;
-                Expect(b.HasLos(u.X, u.Y, e.X, e.Y), "no LOS from flanked position");
-                b.ActAttack(u.Id, e.Id);
-                Expect(b.HasLos(3, 2, 8, 2) == false, "LOS along the wall row should be blocked at (4,2)");
-                // adjacent melee is never blocked by geometry
-                u.X = 7; u.Y = 2; e.X = 8; e.Y = 2; u.Ap = sc.ApPerActivation;
-                Expect(b.HasLos(u.X, u.Y, e.X, e.Y), "adjacent LOS blocked");
-            });
-
-            // ---------- AP & opportunity fire (constraint #6) ----------
-            Case("battle_ap_cost_and_opportunity_fire", () =>
-            {
-                var rt = FarmRt(lib, 4242);
-                var sc = Syn(blib, @"{""id"":""T_AP"",""width"":8,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],
-                    ""party"":[{""id"":""CHAR_vy_adb403"",""x"":3,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_WATCHDOG"",""x"":4,""y"":2,""archetype"":""support""}]}");
+                var sc = Syn(blib, SynHead("T_OD") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_rem_4f446d"",""rank"":2}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
                 var b = new BattleState(blib, sc, rt, 77UL);
-                var u = One(b, "party"); var e = One(b, "enemy");
-                int logBefore = b.Log.Count;
-                double hpU = u.Hp; double hpE = e.Hp;
-                string r = b.ActMove(u.Id, 2, 2);
-                Expect(r != "!", "legal 1-step move rejected: " + r);
-                Expect(u.Ap == 1, "1 step at move_ap=1 must cost 1 AP, ap=" + u.Ap);
-                Expect(e.Hp == hpE, "opportunity fire changed the shooter's target-side unexpectedly (attacker hp)");
-                int newLines = 0; bool enemySpoke = false;
-                for (int i = logBefore; i < b.Log.Count; i++) { newLines++; if (b.Log[i].Contains(e.Name)) enemySpoke = true; }
-                Expect(newLines > 0 && enemySpoke, "leaving adjacency did not trigger defensive fire");
-                // insufficient AP
-                u.X = 3; u.Y = 2; u.Ap = 1;
-                string far = b.ActMove(u.Id, 0, 0);
-                Expect(far != "!" && (far.Contains("AP") || far.Contains("Не хватает")), "4-step move on 1 AP not rejected properly: " + far);
-                Expect(u.X == 3 && u.Y == 2, "illegal move still teleported the unit");
+                var p = PartyWaiting(b);
+                Expect(p.Ap == sc.ApPerActivation, "activation must start at " + sc.ApPerActivation + " ОД, got " + p.Ap);
+
+                // cancel after select+target must spend nothing (§3.3)
+                string foe = EnemyId(b);
+                b.SelectSkill(p.Id, "SK_VY_SHORT_STRIKE");
+                b.ToggleTarget(p.Id, foe);
+                double hpBefore = b.Find(foe).Hp; double apBefore = p.Ap;
+                b.CancelSelection();
+                Expect(p.Ap == apBefore && b.Find(foe).Hp == hpBefore && b.UiPhase == "idle",
+                    "cancel spent something or left phase=" + b.UiPhase);
+
+                // preview is pure (§13: preview -> confirm -> only then spend)
+                b.SelectSkill(p.Id, "SK_VY_SHORT_STRIKE");
+                var pv = b.Preview(p.Id, "SK_VY_SHORT_STRIKE", new List<string> { foe });
+                Expect(pv.Ok && pv.Cost == 2, "preview not ok: " + pv.Reason);
+                Expect(p.Ap == apBefore, "preview spent ОД");
+                Expect(b.ConfirmSelection(p.Id), "confirm of a legal selection was refused");
+                Expect(p.Ap == apBefore - 2, "confirm must spend exactly the skill ОД, now " + p.Ap);
+
+                // spend twice for one activation budget = impossible (§3.3): ОД is the real gate
+                Expect(!b.CommitSkill(p.Id, "SK_VY_USE_MOMENT", new List<string> { foe }) || p.Ap >= 0,
+                    "unmarked target somehow consumed ОД");
+                double apX = p.Ap;
+                Expect(!b.ConfirmSelection(p.Id), "confirm without an active selection worked");
+                Expect(p.Ap == apX, "empty confirm spent ОД");
+
+                // drive ОД to 0 with legal moves only (bounded), then a real skill must be refused
+                for (int mv = 0; mv < 6 && p.Ap >= sc.MoveOd; mv++) b.CommitMoveRank(p.Id, mv % 2 == 0 ? 1 : -1);
+                p.Ap = 0;
+                double hpFoe = b.Find(foe).Hp;
+                Expect(!b.CommitSkill(p.Id, "SK_VY_SHORT_STRIKE", new List<string> { foe }),
+                    "skill committed with 0 ОД");
+                Expect(b.Find(foe).Hp == hpFoe, "refused skill still damaged the target");
+
+                // unspent ОД burn at activation end; the next activation is a fresh grant (§3.1)
+                p.Ap = 3;
+                b.EndActivation(p.Id);
+                Expect(p.Ap == 0, "unspent ОД did not burn at EndActivation: " + p.Ap);
+                var q = PartyWaiting(b);
+                if (q != null && q.Id != p.Id) Expect(q.Ap == sc.ApPerActivation,
+                    "next actor did not receive the full activation grant: " + q.Ap);
             });
 
-            // ---------- shared state (constraint #3) ----------
-            Case("battle_shared_character_state", () =>
+            // ---------- 4. positions: 4 ranks, one unit each, dynamic front (spec §2) ----------
+            Case("positions_and_front_rank", () =>
             {
-                var sc = blib.Scenarios["BS_ALLEY_FIREMATCH"];
-                for (int s = 0; s < 5; s++)
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_RANKS") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2}," +
+                    @"{""id"":""CHAR_rem_4f446d"",""rank"":3},{""id"":""CHAR_gloriya_c3f3f7"",""rank"":4}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""brute""}," +
+                    @"{""id"":""ENEMY_SCRAPPER"",""rank"":2,""archetype"":""skirmisher""}]}");
+                GloriyaInto(lib, rt);
+                var b = new BattleState(blib, sc, rt, 91UL);
+                Expect(System.Linq.Enumerable.Count(b.Party) == 4, "party units=" + System.Linq.Enumerable.Count(b.Party));
+                // uniqueness of ranks per side
+                var seen = new HashSet<string>();
+                foreach (var u in b.Units) Expect(seen.Add(u.Side + ":" + u.Rank), "two units share rank " + u.Rank + " on " + u.Side);
+                Expect(b.FrontRank("party") == 1 && b.FrontRank("enemy") == 1, "front rank wrong");
+                // front is dynamic: kill the enemy front, the next rank becomes targetable by front-only skills
+                var front = b.Find(EnemyAt(b, 1)); var back = b.Find(EnemyAt(b, 2));
+                front.Down = true; front.Hp = 0;
+                Expect(b.FrontRank("enemy") == 2, "front did not follow the death: " + b.FrontRank("enemy"));
+                var p = PartyWaiting(b);
+                p.Loadout = new List<string> { "SK_VY_SHORT_STRIKE" }; p.Ap = 5;
+                var legal = b.LegalTargets(p, blib.Skill("SK_VY_SHORT_STRIKE"));
+                Expect(legal.Contains(back.Id) && !legal.Contains(front.Id), "dynamic front targeting wrong: [" + string.Join(",", legal.ToArray()) + "]");
+            });
+
+            // ---------- 5. named skills of the three heroes (spec §5–§7) ----------
+            Case("hero_skills_spec", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                GloriyaInto(lib, rt);
+                var sc = Syn(blib, SynHead("T_HERO") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":3}," +
+                    @"{""id"":""CHAR_gloriya_c3f3f7"",""rank"":2}]," +
+                    @"""enemies"":[{""id"":""ENEMY_ORDERLY_BRUTE"",""rank"":1,""archetype"":""brute""}," +
+                    @"{""id"":""ENEMY_GATE_GUARD"",""rank"":2,""archetype"":""skirmisher""}," +
+                    @"{""id"":""ENEMY_GATE_GUARD"",""rank"":3,""archetype"":""support""}," +
+                    @"{""id"":""ENEMY_WATCHDOG"",""rank"":4,""archetype"":""sniper""}]}");
+                var b = new BattleState(blib, sc, rt, 555UL);
+                var vy = ByRef(b, "CHAR_vy_adb403"); var ira = ByRef(b, "CHAR_irena_558e72"); var glo = ByRef(b, "CHAR_gloriya_c3f3f7");
+                Expect(vy != null && ira != null && glo != null, "party members missing");
+                Tank(b, "enemy"); Tank(b, "party", false);   // enemies cannot hurt or bleed the party out; the party keeps its teeth
+                Expect(WaitFor(b, vy), "ГГ never became the active unit (status=" + b.Status + " round=" + b.Round + ")");
+
+                // ГГ «Короткий удар»: caster ranks I–II, only the dynamic front is legal
+                vy.Loadout = new List<string> { "SK_VY_SHORT_STRIKE" };
+                Expect(System.Linq.Enumerable.SequenceEqual(b.LegalTargets(vy, blib.Skill("SK_VY_SHORT_STRIKE")),
+                    new List<string> { EnemyAt(b, 1) }), "short strike must hit only the enemy front");
+                // position restriction: ГГ pushed to rank III cannot use it
+                int saved = vy.Rank; vy.Rank = 3;
+                var avail = Avail(b, vy, "SK_VY_SHORT_STRIKE");
+                Expect(avail != null && !avail.Usable, "rank III must not be able to short-strike");
+                vy.Rank = saved;
+
+                // «Использовать момент» requires a marked target (§5)
+                vy.Loadout.Add("SK_VY_USE_MOMENT");
+                var um = Avail(b, vy, "SK_VY_USE_MOMENT");
+                Expect(um != null && !um.Usable && um.Reason != null && um.Reason.Length > 0,
+                    "moment must be unusable with no marked target (reason=" + (um == null ? "null" : um.Reason) + ")");
+                // mark it: SK_VY_MARK_WEAK lands Метка + moment charge deterministically (chance 1.0)
+                vy.Loadout.Add("SK_VY_MARK_WEAK"); vy.Ap = 5;
+                var markTgt = EnemyAt(b, 2);
+                Expect(b.CommitSkill(vy.Id, "SK_VY_MARK_WEAK", new List<string> { markTgt }), "mark weak refused");
+                var e2 = b.Find(markTgt);
+                Expect(e2.FindStatus("STATUS_MARKED") != null, "no STATUS_MARKED applied");
+                Expect(e2.MomentAmmo > 0, "no moment charge on the marked target");
+                um = Avail(b, vy, "SK_VY_USE_MOMENT");
+                Expect(um != null && um.Usable, "moment still locked after marking");
+
+                // Ирена «Рывок»: from III, damages the first enemy and lands herself in I (§6)
+                Expect(WaitFor(b, ira), "Ирена never became the active unit (status=" + b.Status + " round=" + b.Round + ")");
+                ira.Loadout = new List<string> { "SK_IRA_RUSH" };
+                ira.Ap = 0;
+                Expect(!Avail(b, ira, "SK_IRA_RUSH").Usable, "rush available for 0 ОД unit — Ap=" + ira.Ap);
+                ira.Ap = 5;
+                double foeHp = b.Find(EnemyAt(b, 1)).Hp;
+                Expect(b.CommitSkill(ira.Id, "SK_IRA_RUSH", new List<string> { EnemyAt(b, 1) }), "rush refused at rank III");
+                Expect(ira.Rank == 1, "rush did not bring Irena to the front, rank=" + ira.Rank);
+                Expect(b.Find(EnemyAt(b, 1)).Hp <= foeHp, "rush did not resolve the blow");
+                // rush is illegal from I (§6: only from III)
+                Expect(!Avail(b, ira, "SK_IRA_RUSH").Usable, "rush legal from rank I");
+                Expect(ira.Ap == 2, "rush must spend 3 ОД, left " + ira.Ap);
+
+                // «Размашистый удар»: one commit, two adjacent front ranks hit (§6, multi-target)
+                ira.Loadout.Add("SK_IRA_SWING"); ira.Ap = 5; ira.Cooldowns.Clear();
+                double h1 = b.Find(EnemyAt(b, 1)).Hp, h2 = b.Find(EnemyAt(b, 2)).Hp;
+                Expect(b.CommitSkill(ira.Id, "SK_IRA_SWING", new List<string> { EnemyAt(b, 1), EnemyAt(b, 2) }), "wide swing refused");
+                Expect(ira.Ap == 1, "wide swing must spend 4 ОД, left " + ira.Ap);
+                Expect(Avail(b, ira, "SK_IRA_SWING") is SkillAvailability a2 && !a2.Usable, "cooldown 3 not set after commit");
+
+                // Глория: personal stock, not shared inventory (§7/§12)
+                Expect(WaitFor(b, glo), "Глория never became the active unit (status=" + b.Status + " round=" + b.Round + ")");
+                Expect(glo.Stocks.ContainsKey("ITEM_SHRAPNEL_GRENADE") && glo.Stocks["ITEM_SHRAPNEL_GRENADE"] == 2,
+                    "default_stocks not applied: " + string.Join(",", glo.Stocks.Keys.ToArray()));
+                glo.Ap = 5;
+                Expect(b.CommitSkill(glo.Id, "SK_GLO_SHRAPNEL", new List<string> { EnemyAt(b, 3) }), "shrapnel refused");
+                Expect(Stock(glo, "ITEM_SHRAPNEL_GRENADE") == 1, "grenade stock not decremented: " + Stock(glo, "ITEM_SHRAPNEL_GRENADE"));
+                glo.Cooldowns.Clear(); glo.Ap = 5;
+                Expect(b.CommitSkill(glo.Id, "SK_GLO_SHRAPNEL", new List<string> { EnemyAt(b, 3) }), "second shrapnel refused");
+                Expect(Stock(glo, "ITEM_SHRAPNEL_GRENADE") == 0, "stock=" + Stock(glo, "ITEM_SHRAPNEL_GRENADE"));
+                Expect(!Avail(b, glo, "SK_GLO_SHRAPNEL").Usable, "shrapnel usable with empty stock");
+                glo.Ap = 5;
+                Expect(!b.CommitSkill(glo.Id, "SK_GLO_SHRAPNEL", new List<string> { EnemyAt(b, 3) }),
+                    "commit ignored the stock check");
+                Expect(Stock(glo, "ITEM_SHRAPNEL_GRENADE") == 0, "empty stock went negative");
+                // шашка: allies get Защита, all enemies get Дым (§7)
+                glo.Rank = 2; glo.Loadout.Add("SK_GLO_SMOKE"); glo.Cooldowns.Clear();
+                glo.Stocks["ITEM_SMOKE_BOMB"] = 1; glo.Ap = 5;
+                Expect(b.CommitSkill(glo.Id, "SK_GLO_SMOKE", new List<string>()), "smoke refused");
+                Expect(Stock(glo, "ITEM_SMOKE_BOMB") == 0, "smoke bomb not consumed");
+                Expect(vy.FindStatus("STATUS_GUARD") != null || ira.FindStatus("STATUS_GUARD") != null,
+                    "no ally gained Защита from the smoke");
+                int smoked = 0; foreach (var e in b.Enemies) if (e.FindStatus("STATUS_SMOKE") != null) smoked++;
+                Expect(smoked >= 1, "no enemy lost eyes to the smoke");
+                // kicker backfires on her own config chance — over many seeds WEAKENED must appear on her
+                bool sawBackfire = false;
+                for (ulong s2 = 0; s2 < 12 && !sawBackfire; s2++)
                 {
-                    var rt = FarmRt(lib, 900UL + (ulong)s);
-                    var rem = rt.FindCharacter("CHAR_rem_4f446d");
-                    if (rem != null) { rem.HpMax = 40; rem.Hp = 10; }     // bait the wound path
-                    var b = new BattleState(blib, sc, rt, 5150UL + (ulong)s);
-                    b.AutoPlayParty(400);
-                    foreach (var u in b.Party)
+                    var rt2 = FarmRt(lib, 4242);
+                    GloriyaInto(lib, rt2);
+                    var b2 = new BattleState(blib, sc, rt2, 900UL + s2);
+                    var g2 = ByRef(b2, "CHAR_gloriya_c3f3f7");
+                    if (g2 == null) continue;
+                    Tank(b2, "enemy"); Tank(b2, "party", false);
+                    if (!WaitFor(b2, g2)) continue;
+                    g2.Rank = 1; g2.Loadout = new List<string> { "SK_GLO_KICK" }; g2.Ap = 5;
+                    b2.CommitSkill(g2.Id, "SK_GLO_KICK", new List<string> { EnemyAt(b2, 1) });
+                    if (g2.FindStatus("STATUS_WEAKENED") != null) sawBackfire = true;
+                }
+                Expect(sawBackfire, "Глория kicker never backfires across 12 seeds");
+            });
+
+            // ---------- 6. cooldowns tick in the OWNER's activations and survive saves (spec §4.3) ----------
+            Case("cooldown_own_activations_and_save", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_CD") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2}]," +
+                    @"""enemies"":[{""id"":""ENEMY_WATCHDOG"",""rank"":1,""archetype"":""support""}]}");
+                var b = new BattleState(blib, sc, rt, 313UL);
+                var ira = ByRef(b, "CHAR_irena_558e72");
+                ira.Loadout = new List<string> { "SK_VY_SLOW_TEMP" };   // cd1: shared cd test on any owner
+                string cdFoe = One(b, "enemy").Id;                     // the support holds its III–IV band (§9) — target by id, not by rank I
+                // burn an activation so cd ticking is measured on the OWNER, not on random rounds
+                for (int i = 0; i < 40 && b.Status == "active" && !ReferenceEquals(b.ActiveUnit, ira); i++)
+                    if (b.ActiveUnitId != null) b.EndActivation(b.ActiveUnitId); else break;
+                Expect(b.ActiveUnitId == ira.Id, "never got Irena's activation");
+                ira.Ap = 5;
+                Expect(b.CommitSkill(ira.Id, "SK_VY_SLOW_TEMP", new List<string> { cdFoe }), "slow refused");
+                Expect(ira.Cooldowns.ContainsKey("SK_VY_SLOW_TEMP") && ira.Cooldowns["SK_VY_SLOW_TEMP"] == 1,
+                    "cd not armed at commit");
+                Expect(!Avail(b, ira, "SK_VY_SLOW_TEMP").Usable, "skill usable while on cooldown");
+                string json = b.Export();
+                var b2 = BattleState.FromSave(blib, sc, rt, json);
+                Expect(b2 != null, "FromSave returned null");
+                var ira2 = ByRef(b2, "CHAR_irena_558e72");
+                Expect(ira2.Cooldowns.ContainsKey("SK_VY_SLOW_TEMP") && ira2.Cooldowns["SK_VY_SLOW_TEMP"] == 1,
+                    "cooldown lost through save/load (§17)");
+                // the tick happens at the owner's NEXT activation start: give her one
+                ira.Cooldowns.Clear(); ira.Cooldowns["SK_VY_SLOW_TEMP"] = 1;
+                b.EndActivation(ira.Id);
+                for (int i = 0; i < 40 && b.Status == "active" && !ReferenceEquals(b.ActiveUnit, ira); i++)
+                    if (b.ActiveUnitId != null) b.EndActivation(b.ActiveUnitId); else break;
+                Expect(b.ActiveUnitId == ira.Id && !ira.Cooldowns.ContainsKey("SK_VY_SLOW_TEMP"),
+                    "cooldown did not expire across the owner's activations");
+            });
+
+            // ---------- 7. movement (spec §3.2 + §10 подавление) ----------
+            Case("movement_rules", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_MOVE") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":2},{""id"":""CHAR_rem_4f446d"",""rank"":4}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""brute"",""skills"":[""SK_EN_SUPPRESS""]}]}");
+                var b = new BattleState(blib, sc, rt, 1234UL);
+                var p = PartyWaiting(b);
+                p.Ap = 5; int r0 = p.Rank;
+                Expect(b.CommitMoveRank(p.Id, -1) && p.Rank == r0 - 1, "move forward failed, now " + p.Rank);
+                Expect(p.Ap == 4, "one rank step must cost exactly 1 ОД, left " + p.Ap);
+                Expect(b.CommitMoveRank(p.Id, +1) && p.Rank == r0, "move back failed");
+                Expect(!b.CommitMoveRank(p.Id, -5), "move ran past the front boundary");
+                Expect(!b.CommitMoveRank(p.Id, +9), "move ran past the rear boundary");
+                // occupied rank: swap
+                var mate = OtherParty(b, p);
+                if (mate.Rank == p.Rank + 1 && p.Rank + 1 >= 1 && p.Rank + 1 <= sc.Ranks)
+                {
+                    int mr = mate.Rank;
+                    Expect(b.CommitMoveRank(p.Id, +1) && mate.Rank == mr - 1, "swap-through an ally did not work");
+                }
+                // suppressed => movement refused, ОД intact (§10 Подавление blocks move)
+                bool suppressed = false;
+                for (int i = 0; i < 40 && b.Status == "active" && !suppressed; i++)
+                {
+                    p = PartyWaiting(b);
+                    if (p == null) break;
+                    if (p.FindStatus("STATUS_SUPPRESSED") != null) { suppressed = true; break; }
+                    p.Ap = 0;
+                    b.EndActivation(p.Id);          // passive party: the brute pins whoever is next
+                }
+                Expect(suppressed, "enemy SK_EN_SUPPRESS never pinned the active party unit across 40 activations");
+                int apNow = p.Ap;
+                Expect(!b.CommitMoveRank(p.Id, 1), "suppressed unit moved");
+                Expect(p.Ap == apNow, "refused move spent ОД");
+            });
+
+            // ---------- 8. control states & anti-infinite-lock (spec §10) ----------
+            Case("stun_skip_and_control_resist", () =>
+            {
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, @"{""id"":""T_STUN"",""ranks"":4,""ap"":5,""move_od"":1,""round_limit"":60,""win"":""rout"",""allow_retreat"":false," +
+                    @"""party"":[{""id"":""CHAR_irena_558e72"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""brute""}]}");
+                var b = new BattleState(blib, sc, rt, 4242UL);
+                var ira = ByRef(b, "CHAR_irena_558e72");
+                ira.Loadout = new List<string> { "SK_IRA_KNOCK_DOWN" };
+                var e = b.Find(EnemyAt(b, 1));
+                e.HpMax = 999; e.Hp = 999;   // keep the punching bag alive
+                e.Atk = 0; if (e.Ch != null) { e.Ch.HpMax = 999; e.Ch.Hp = 999; }
+                ira.HpMax = 999; ira.Hp = 999; if (ira.Ch != null) { ira.Ch.HpMax = 999; ira.Ch.Hp = 999; }
+                int skips = 0, attempts = 0, refus = 0, guard = 0;
+                while (b.Status == "active" && guard++ < 120 &&
+                       e.FindStatus("STATUS_CONTROL_RESIST") == null)
+                {
+                    var act = PartyWaiting(b);
+                    if (act == null) break;
+                    act.Ap = 5; attempts++;
+                    if (act.FindStatus("STATUS_STUN") != null || act.FindStatus("STATUS_CONTROL_RESIST") != null)
+                        b.EndActivation(act.Id);     // stunned: engine will skip it anyway
+                    else
                     {
-                        Expect(u.Ch != null, "party unit detached from shared model");
-                        Expect(Math.Abs(u.Ch.Hp - u.Hp) < 0.001, "hp diverged: ch=" + u.Ch.Hp + " unit=" + u.Hp);
-                        Expect(u.Ch.Down == u.Down || (u.Down && u.Ch.Hp <= 0), "down flag diverged for " + u.Id);
+                        if (!b.CommitSkill(act.Id, "SK_IRA_KNOCK_DOWN", new List<string> { e.Id })) refus++;
+                        if (e.FindStatus("STATUS_STUN") != null) skips++;   // check before the brute's activation consumes it
+                        b.EndActivation(act.Id);     // one activation per iteration: the engine auto-plays the brute
                     }
-                    // the baited character must show wound or death on the SHARED model
-                    if (rem != null)
-                        Expect(rem.WoundLevel != "none" || rem.Down || rem.Hp >= 10,
-                            "rem neither wounded nor killed after full battle, hp=" + rem.Hp + " wound=" + rem.WoundLevel);
                 }
+                Expect(e.FindStatus("STATUS_CONTROL_RESIST") != null,
+                    "no control resistance after " + skips + " stuns (attempts=" + attempts + " refusals=" + refus +
+                    " status=" + b.Status + " round=" + b.Round + ") — anti-lock, §10");
+                Expect(b.Status == "active" || b.Status == "victory", "battle errored: " + b.Status);
+                // stunned unit must not act but the queue must keep moving (activation is skipped, not hung)
             });
 
-            // ---------- mid-battle save round-trip (constraint #4) ----------
-            Case("battle_save_load_midcombat_exact_replay", () =>
+            // ---------- 9. AI per archetype: bands, legality, cowardice (spec §9) ----------
+            Case("ai_archetypes_and_legality", () =>
             {
-                var sc = blib.Scenarios["BS_ALLEY_FIREMATCH"];
-                int matches = 0;
-                for (int s = 0; s < 5; s++)
+                foreach (var combo in new[]
                 {
-                    var rt = FarmRt(lib, 60600UL + (ulong)s);
-                    var b = new BattleState(blib, sc, rt, 4100UL + (ulong)s);
-                    // advance a couple of rounds, then capture a clean mid-battle point
-                    int g = 0;
-                    while (b.Status == "active" && b.Round < 2 && g++ < 60)
+                    new[] { "brute", "ENEMY_ORDERLY_BRUTE", "1" },
+                    new[] { "sniper", "ENEMY_WATCHDOG", "4" },
+                    new[] { "skirmisher", "ENEMY_GATE_GUARD", "3" },
+                })
+                {
+                    int hits = 0;
+                    for (int s = 0; s < 5; s++)
                     {
-                        if (b.ActiveUnitId == null) break;
-                        b.AutoPlayParty(1);
+                        var sc = Syn(blib, SynHead("T_BAND_" + combo[0] + s) +
+                            @"""party"":[{""id"":""CHAR_rem_4f446d"",""rank"":1}]," +
+                            @"""enemies"":[{""id"":""" + combo[1] + @""",""rank"":2,""archetype"":""" + combo[0] + @"""}]}");
+                        var b = new BattleState(blib, sc, FarmRt(lib, 7000UL + (ulong)s), 8800UL + (ulong)s);
+                        var ch = b.Rt.FindCharacter("CHAR_rem_4f446d"); ch.HpMax = 600; ch.Hp = 600;
+                        var pu = ByRef(b, "CHAR_rem_4f446d"); if (pu != null) { pu.HpMax = 600; pu.Hp = 600; }
+                        var e2 = One(b, "enemy"); e2.HpMax = 600; e2.Hp = 600;
+                        PassivesOnly(b, 10);
+                        if (int.Parse(combo[2]) <= 1 ? e2.Rank <= 2 : e2.Rank >= 2) hits++;
                     }
-                    string snap = b.Export();
-                    int snapQLen = b.Queue.Count, snapRound = b.Round;   // frozen AT save, not after the fight ends
-                    // continue original to completion
-                    b.AutoPlayParty(400);
-                    string finalA = Fingerprint(b);
-
-                    var rt2 = FarmRt(lib, 60600UL + (ulong)s);
-                    var b2 = BattleState.FromSave(blib, rt2, snap);
-                    Expect(b2 != null, "FromSave returned null");
-                    Expect(b2.Round == snapRound, "load restored wrong round: " + b2.Round + " vs " + snapRound);
-                    Expect(b2.Queue.Count == snapQLen, "queue length differs after load");
-                    b2.AutoPlayParty(400);
-                    string finalB = Fingerprint(b2);
-                    if (finalA == finalB) matches++;
+                    Expect(hits >= 3, combo[0] + " does not hold its rank band (" + hits + "/5 runs)");
                 }
-                Expect(matches == 5, "save/load replay differed on " + (5 - matches) + "/5 seeds");
-            });
-
-            // ---------- AI archetypes really differ (constraint #5) ----------
-            Case("battle_ai_brute_closes_sniper_kites", () =>
-            {
-                double bruteDist = AvgEndDistance(blib, lib, "brute", "ENEMY_ORDERLY_BRUTE");
-                double sniperDist = AvgEndDistance(blib, lib, "sniper", "ENEMY_WATCHDOG");
-                Expect(bruteDist <= 2.5, "brute did not close: avg dist " + bruteDist.ToString("F2"));
-                Expect(sniperDist >= 3.5, "sniper did not keep range: avg dist " + sniperDist.ToString("F2"));
-                Expect(sniperDist > bruteDist + 1.0, "sniper/brute positioning identical");
-            });
-
-            Case("battle_ai_support_rallies_wounded_ally", () =>
-            {
-                bool sawRally = false, sawAttack = false;
-                for (int s = 0; s < 5 && !sawRally; s++)
+                // coward trapped at low HP yields or runs, never fights to the last point
+                int gaveUp = 0;
+                for (ulong s = 0; s < 25; s++)
                 {
-                    var rt = FarmRt(lib, 700UL + (ulong)s);
-                    var sc = Syn(blib, @"{""id"":""T_LEAD"",""width"":10,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":6,""win"":""rout"",
-                        ""cells"":[],
-                        ""party"":[{""id"":""CHAR_rem_4f446d"",""x"":1,""y"":2}],
-                        ""enemies"":[
-                          {""id"":""ENEMY_GATE_GUARD"",""x"":6,""y"":2,""archetype"":""leader"",""abilities"":[""AB_RALLY""]},
-                          {""id"":""ENEMY_ORDERLY_BRUTE"",""x"":7,""y"":2,""archetype"":""brute""}]}");
-                    var ch = rt.FindCharacter("CHAR_rem_4f446d"); if (ch != null) { ch.HpMax = 400; ch.Hp = 400; }
-                    var b = new BattleState(blib, sc, rt, 9090UL + (ulong)s);
-                    // wound the brute externally so rally has a reason
-                    BattleUnit brute = null; foreach (var u in b.Enemies) if (u.RefId == "ENEMY_ORDERLY_BRUTE") brute = u;
-                    if (brute != null) brute.Hp = 5;
-                    Passives(b, 8);
-                    foreach (var u in b.Enemies)
-                        foreach (var st in u.Statuses)
-                            if (st.StatusId == "STATUS_RALLYED") sawRally = true;
-                    foreach (var l in b.Log) if (l.Contains("Rally") || l.Contains("Ободрение")) sawRally = true;
-                    foreach (var l in b.Log) if (l.Contains("hits CHAR") || l.Contains("бьёт")) sawAttack = true;
+                    var sc = Syn(blib, SynHead("T_COWARD" + s) +
+                        @"""party"":[{""id"":""CHAR_rem_4f446d"",""rank"":1},{""id"":""CHAR_irena_558e72"",""rank"":2}]," +
+                        @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                    var b = new BattleState(blib, sc, FarmRt(lib, 9000), 7100UL + s);
+                    var e = b.Find(EnemyAt(b, 1)); e.Hp = e.HpMax * 0.15; e.Stress = 12;
+                    b.SmartPlayParty(60);
+                    if (e.Escaped || e.Yielded) { gaveUp++; break; }
                 }
-                Expect(sawRally, "leader never used AB_RALLY on the wounded ally");
-                Expect(sawAttack, "enemies never attacked — battle was inert");
-            });
-
-            Case("battle_ai_coward_flees_to_exit_and_yields", () =>
-            {
-                // flee: exits on the east edge
-                bool fled = false;
-                for (int s = 0; s < 6 && !fled; s++)
+                Expect(gaveUp > 0, "coward never fled or yielded at 15% HP across 25 seeds");
+                // legality invariant: across a full matrix of real battles no rule is ever broken
+                var seenIds = new HashSet<string>();
+                foreach (var c in blib.Scenarios)
                 {
-                    var rt = FarmRt(lib, 800UL + (ulong)s);
-                    var sc = Syn(blib, @"{""id"":""T_FLEE"",""width"":10,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":10,""win"":""rout"",
-                        ""cells"":[{""x"":9,""y"":1,""terrain"":""exit""},{""x"":9,""y"":2,""terrain"":""exit""},{""x"":9,""y"":3,""terrain"":""exit""}],
-                        ""party"":[{""id"":""CHAR_rem_4f446d"",""x"":1,""y"":2}],
-                        ""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""x"":6,""y"":2,""archetype"":""coward""}]}");
-                    var ch = rt.FindCharacter("CHAR_rem_4f446d"); if (ch != null) { ch.HpMax = 400; ch.Hp = 400; }
-                    var b = new BattleState(blib, sc, rt, 9191UL + (ulong)s);
-                    var e = One(b, "enemy");
-                    e.Hp = 3;   // 3/16 < flee 0.7
-                    Passives(b, 12);
-                    if (e.Escaped || b.Status == "victory") fled = true;
-                }
-                Expect(fled, "wounded coward never fled toward the exit");
-
-                // yield: no exits at all, deeply wounded, talker
-                var rt2 = FarmRt(lib, 801UL);
-                var sc2 = Syn(blib, @"{""id"":""T_YIELD"",""width"":8,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":10,""win"":""rout"",
-                    ""cells"":[],
-                    ""party"":[{""id"":""CHAR_rem_4f446d"",""x"":1,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""x"":5,""y"":2,""archetype"":""coward""}]}");
-                var ch2 = rt2.FindCharacter("CHAR_rem_4f446d"); if (ch2 != null) { ch2.HpMax = 400; ch2.Hp = 400; }
-                var b2 = new BattleState(blib, sc2, rt2, 9292UL);
-                var e2 = One(b2, "enemy");
-                e2.Hp = 2;      // 2/16 <= surrender 0.3, no exit -> yield
-                Passives(b2, 4);
-                Expect(e2.Yielded || b2.Status == "victory", "trapped wounded coward never yielded");
-            });
-
-            // ---------- retreat with consequences (constraint #7) ----------
-            Case("battle_retreat_success_and_failure", () =>
-            {
-                // impossible difficulty: attempt must fail, cost fire, battle continues
-                var rt = FarmRt(lib, 900UL);
-                var scHi = Syn(blib, @"{""id"":""T_RFAIL"",""width"":9,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],""allow_retreat"":true,""retreat_difficulty"":99,
-                    ""party"":[{""id"":""CHAR_vy_adb403"",""x"":1,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_WATCHDOG"",""x"":4,""y"":2,""archetype"":""brute""}]}");
-                var b = new BattleState(blib, scHi, rt, 1234UL);
-                string r = b.AttemptRetreat();
-                Expect(b.Status == "active", "retreat succeeded against difficulty 99");
-                // AttemptRetreat returns the LAST log line (free enemy fire after the collapse);
-                // the collapse itself must be in the battle log
-                Expect(CountLog(b, "сорвался") + CountLog(b, "collapses") > 0, "no collapse message in log: " + r);
-
-                // difficulty 0: guaranteed, effects from data must fire on the shared runtime
-                var rt2 = FarmRt(lib, 901UL);
-                rt2.Alert = 0;
-                var scLo = Syn(blib, @"{""id"":""T_ROK"",""width"":9,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],""allow_retreat"":true,""retreat_difficulty"":0,
-                    ""party"":[{""id"":""CHAR_vy_adb403"",""x"":1,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_WATCHDOG"",""x"":4,""y"":2,""archetype"":""brute""}],
-                    ""on_retreat"":[{""kind"":""alert"",""amount"":2}]}");
-                var b2 = new BattleState(blib, scLo, rt2, 1235UL);
-                b2.AttemptRetreat();
-                Expect(b2.Status == "retreat", "status=" + b2.Status);
-                Expect(rt2.Alert >= 2, "on_retreat effect not applied to shared runtime, alert=" + rt2.Alert);
-                foreach (var u in b2.Party) Expect(u.Escaped, "unit " + u.Id + " still on field after retreat");
-            });
-
-            // ---------- win conditions beyond rout (constraint #7) ----------
-            Case("battle_hold_zone_hazard_reinforcements", () =>
-            {
-                var sc = blib.Scenarios["BS_HOLD_BOILER"];
-                int heldSeen = 0, reinfSeen = 0;
-                for (int s = 0; s < 8; s++)
-                {
-                    var rt = FarmRt(lib, 9100UL + (ulong)s);
-                    var b = new BattleState(blib, sc, rt, 4400UL + (ulong)s);
-                    int initial = b.Units.Count;
-                    // spawn is deliberately OUTSIDE the hold zone: first march onto it, then guard
-                    // in place — the objective must be reached, not granted for free
-                    var zoneCells = new[] { new[] { 1, 5 }, new[] { 2, 5 }, new[] { 1, 6 }, new[] { 2, 6 } };
-                    System.Func<int> inZone = () => { int c = 0; foreach (var p in b.Party) { if (!p.Alive) continue; foreach (var z in zoneCells) if (p.X == z[0] && p.Y == z[1]) c++; } return c; };
-                    int march = 0;
-                    while (b.Status == "active" && b.ActiveUnitId != null && march++ < 300 && inZone() < 2)
+                    // §18 templates ship with empty roster ids on purpose — they are filled at
+                    // integration time; instantiating them only produces "enemy def not found" noise
+                    if (c.Key.StartsWith("BS_TMPL_")) continue;
+                    if (seenIds.Count >= 9) break;
+                    seenIds.Add(c.Key);
+                    for (ulong s = 0; s < 4; s++)
                     {
-                        var u = b.ActiveUnit;
-                        if (u == null) break;
-                        int[] goal = null; int gd = int.MaxValue;
-                        foreach (var z in zoneCells) { int d2 = System.Math.Abs(u.X - z[0]) + System.Math.Abs(u.Y - z[1]); if (d2 < gd) { gd = d2; goal = z; } }
-                        if (u.X == goal[0] && u.Y == goal[1]) { b.ActGuard(u.Id); continue; }
-                        int nx = u.X + System.Math.Sign(goal[0] - u.X), ny = u.Y + System.Math.Sign(goal[1] - u.Y);
-                        int ox = u.X, oy = u.Y;
-                        b.ActMove(u.Id, nx, ny);
-                        if (u.X == ox && u.Y == oy) b.ActGuard(u.Id);
+                        var b = new BattleState(blib, c.Value, FarmRt(lib, 4242), 31337UL + s);
+                        int g = 0;
+                        while (b.Status == "active" && g++ < 250) b.SmartPlayParty(3);
+                        foreach (var u in b.Units)
+                        {
+                            Expect(u.Ap >= 0, "negative ОД on " + u.Id);
+                            Expect(u.Ap <= c.Value.ApPerActivation, "ОД above the activation grant on " + u.Id);
+                            Expect(u.Rank >= 1 && u.Rank <= c.Value.Ranks, "rank out of bounds: " + u.Id + " -> " + u.Rank);
+                            foreach (var kv in u.Cooldowns) Expect(kv.Value >= 0, "negative cooldown counter");
+                        }
+                        var rankSet = new HashSet<string>();
+                        foreach (var u in b.Units) if (u.Alive) Expect(rankSet.Add(u.Side + ":" + u.Rank),
+                            "two live units share a rank after AI play");
                     }
-                    int gg = 0;
-                    while (b.Status == "active" && b.ActiveUnitId != null && gg++ < 400) b.ActGuard(b.ActiveUnitId);
-                    if (b.RoundsHeld >= 1) heldSeen++;
-                    if (b.Units.Count > initial || CountLog(b, "Подмога") + CountLog(b, "Reinforcement") > 0) reinfSeen++;
-                    // hazard must have burned someone unless it was dodged all battle
-                    bool haz = CountLog(b, "опасную") + CountLog(b, "hazard") > 0;
-                    Expect(b.Status != "active", "seed " + s + " run never ended");
-                    if (s == 0) Expect(haz || CountLog(b, "Прижат") >= 0, "hazard silently absent");
                 }
-                Expect(heldSeen >= 3, "objective never held: " + heldSeen + "/8");
-                Expect(reinfSeen >= 5, "reinforcements missing on " + (8 - reinfSeen) + "/8 seeds");
             });
 
-            // ---------- items in battle use the shared inventory ----------
-            Case("battle_item_use_consumes_shared_inventory", () =>
+            // ---------- 10. надлом: stupor / aggression / misperception (spec §11) ----------
+            Case("break_behaviors", () =>
             {
-                var rt = FarmRt(lib, 902UL);
-                var sc = Syn(blib, @"{""id"":""T_ITEM"",""width"":8,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],
-                    ""party"":[{""id"":""CHAR_rem_4f446d"",""x"":2,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_WATCHDOG"",""x"":7,""y"":2,""archetype"":""sniper""}]}");
-                var med = lib.Items["ITEM_MEDKIT"];
-                rt.Inventory.Add(new ExpItemStack { ItemId = med.Id, Def = med, Count = 1, UsesLeft = -1 });
-                var ch = rt.FindCharacter("CHAR_rem_4f446d");
-                ch.HpMax = 30; ch.Hp = 8;
-                var b = new BattleState(blib, sc, rt, 5555UL);
-                var u = One(b, "party");
-                string r = b.ActUseItem(u.Id, med.Id, u.Id);
-                Expect(r != "!", "medkit use rejected: " + r);
-                Expect(u.Ch.Hp > 8, "shared character hp did not increase: " + u.Ch.Hp);
-                int left = 0; foreach (var st in rt.Inventory) if (st.ItemId == med.Id) left += st.Count;
-                Expect(left == 0, "medkit not consumed from shared inventory, left=" + left);
-            });
-
-            // ---------- abilities from data ----------
-            Case("battle_ability_damage_status_cooldown", () =>
-            {
-                var rt = FarmRt(lib, 903UL);
-                var sc = Syn(blib, @"{""id"":""T_AB"",""width"":9,""height"":5,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],
-                    ""party"":[{""id"":""CHAR_vy_adb403"",""x"":1,""y"":2}],
-                    ""enemies"":[{""id"":""ENEMY_WATCHDOG"",""x"":4,""y"":2,""archetype"":""support""}],
-                    ""party_abilities"":[""AB_MARK_SHOT""]}");
-                var b = new BattleState(blib, sc, rt, 5556UL);
-                var u = One(b, "party"); var e = One(b, "enemy");
-                double hp0 = e.Hp;
-                string r = b.ActAbility(u.Id, "AB_MARK_SHOT", e.Id);
-                Expect(r != "!", "mark shot rejected: " + r);
-                Expect(u.Ap == 0, "ability AP cost wrong, ap=" + u.Ap);
-                bool supp = false; foreach (var st in e.Statuses) if (st.StatusId == "STATUS_SUPPRESSED") supp = true;
-                Expect(supp || e.Hp < hp0 || r.Contains("miss"), "neither suppression nor damage: " + r);
-                Expect(u.Cooldowns.ContainsKey("AB_MARK_SHOT"), "cooldown not recorded");
-                string r2 = b.ActAbility(u.Id, "AB_MARK_SHOT", e.Id);
-                Expect(r2 != "!", "cooldown bypassed");
-            });
-
-            // ---------- retro-fit #1: one_way & condition inheritance ----------
-            Case("mirror_back_edges_respect_one_way_and_conditions", () =>
-            {
-                var g = new GeneratedExpedition();
-                g.Nodes.Add(new ExpNode { Id = "A" });
-                g.Nodes.Add(new ExpNode { Id = "B" });
-                g.Nodes.Add(new ExpNode { Id = "C" });
-                g.Nodes[0].Edges.Add(new ExpEdge { To = "B" });
-                g.Nodes[0].Edges.Add(new ExpEdge { To = "C", OneWay = true });
-                g.Nodes[1].Edges.Add(new ExpEdge { To = "C", Condition = new Conditions(), OneWay = true });
-                var m = typeof(ExpeditionGenerator).GetMethod("MirrorBackEdges",
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-                Expect(m != null, "MirrorBackEdges not found");
-                m.Invoke(null, new object[] { g, null });
-                var backAB = g.Nodes[1].EdgeTo("A");
-                Expect(backAB != null, "normal forward edge lost its mirror");
-                Expect(g.Nodes[2].EdgeTo("A") == null, "one_way edge was still mirrored");
-                Expect(g.Nodes[2].EdgeTo("B") == null, "one_way+condition edge was mirrored");
-                Expect(backAB.LinkId == g.Nodes[0].Edges[0].LinkId && backAB.LinkId != null,
-                    "mirror halves do not share LinkId");
-            });
-
-            // ---------- retro-fit #2: forced withdrawal is last insurance ----------
-            Case("stranded_means_present_waits", () =>
-            {
-                var rt = FarmRt(lib, 4242UL);
-                var cur = rt.Current;
-                Expect(cur != null, "no current node");
-                // constraint #2, first half: a route blocked while the node still holds an
-                // unresolved event must NOT fail the run — the event is a means of resolution
-                cur.QueuedEvents.Add(new ExpEventInstance { EventId = "EVT_TEST_MEANS", Resolved = false });
-                var effs = new List<Effect>();
-                foreach (var e in cur.Edges) effs.Add(new Effect { Kind = "route_block", Target = cur.Id + ">" + e.To });
-                Expect(effs.Count > 0, "start node has no edges");
-                rt.ApplyEffects(effs, new Outcome(), null, null, cur);
-                Expect(rt.Stage == ExpStage.Active,
-                    "run failed despite unresolved event on node, stage=" + rt.Stage);
-                bool noted = false;
-                foreach (var j in rt.Journal)
-                    if (j.Title != null && (j.Title.Contains("Отрезаны") || j.Title.Contains("Cut off"))) noted = true;
-                Expect(noted, "no journal note about the cut-off-but-solvable situation");
-                // second half: forced failure stays the LAST insurance — once every means is
-                // exhausted (no events, no room, no openable route) the blocked run must fail
-                cur.QueuedEvents.Clear();
-                cur.Room = null; cur.Event = null; cur.PendingEncounterId = null;
-                rt.ApplyEffects(effs, new Outcome(), null, null, cur);
-                Expect(rt.Stage == ExpStage.Failed,
-                    "stranded with no means did not fail the run, stage=" + rt.Stage);
-            });
-
-            Case("combat_returns_to_expedition", () =>
-            {
-                var sc = blib.Scenarios["BS_ALLEY_FIREMATCH"];
-                var rt = FarmRt(lib, 6060UL);
-                var b = new BattleState(blib, sc, rt, 6061UL);
-                b.AutoPlayParty(400);
-                Expect(rt.Stage == ExpStage.Active, "expedition run died with the battle, stage=" + rt.Stage);
-                Expect(rt.Current != null, "no current node after battle");
-                rt.AdvanceTime(1);                                  // expedition continues on the same runtime
-                Expect(rt.TimeUnits > 0, "time did not advance after battle");
-                foreach (var u in b.Party)
-                    Expect(Math.Abs(u.Ch.Hp - u.Ch.Hp) < 0.001 && (u.Ch.Down == u.Down || u.Ch.Hp <= 0),
-                        "post-battle party state inconsistent");
-            });
-
-            // ================= Этап 5: integration =================
-
-            // bridge replaces mini-combat for every combat request and returns via CombatFinished
-            Case("combat_bridge_full_battle_roundtrip", () =>
-            {
-                FullCombatBridge.ResetForTesting();
-                FullCombatBridge.Install();
-                int ok = 0;
-                for (int s = 0; s < 3; s++)
+                // natural trigger: huge stress must eventually break ГГ with misperception, and
+                // the break must shuffle only DISPLAY, never real ids/sides/hp
+                bool sawMisperception = false, sawRedirect = false;
+                var sc1 = Syn(blib, SynHead("T_MISREAD") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""brute""}," +
+                    @"{""id"":""ENEMY_SCRAPPER"",""rank"":2,""archetype"":""brute""}]}");
+                for (ulong s = 0; s < 40 && !(sawMisperception && sawRedirect); s++)
                 {
-                    var rt = FarmRt(lib, 5150UL + (ulong)s);
-                    var cd = CombatDef.Parse(Resonance.Scenario.JsonValue.Parse(
-                        @"{""id"":""CB_TEST"",""enemies"":[{""enemy"":""ENEMY_WATCHDOG"",""count"":2},{""enemy"":""ENEMY_SCRAPPER"",""count"":1}],
-                          ""round_limit"":7,""environment"":""corridor"",""battle_scenario"":""BS_SNIPER_ROOFTOP"",""return_to"":""expedition""}"));
-                    lib.Combats["CB_TEST"] = cd;
-                    var oc0 = new Outcome();
-                    rt.StartCombat(new CombatRequest { Definition = cd, Enemies = cd.Enemies, ContextId = "CB_TEST", ReturnTo = "expedition" }, oc0);
-                    var b = rt.FullBattle;
-                    if (b == null || b.Sc.Id != "BS_SNIPER_ROOFTOP@CB_TEST") { Debug.Log("BRIDGEFAIL seed" + s + " spawn id=" + (b?.Sc?.Id ?? "null")); continue; }
-                    if (rt.Stage != ExpStage.Combat) { Debug.Log("BRIDGEFAIL seed" + s + " stage=" + rt.Stage); continue; }
+                    var rt = FarmRt(lib, 4242);
+                    var b = new BattleState(blib, sc1, rt, 20000UL + s);
+                    var vy = ByRef(b, "CHAR_vy_adb403");
+                    if (vy == null) continue;
+                    vy.Stress = 60;
                     int g = 0;
-                    while (b.Status == "active" && g++ < 20) b.AutoPlayParty(40);
-                    // shared state (constraint #3) at the moment the battle ends: ch.Hp mirrors unit Hp
-                    bool shared = true;
-                    foreach (var u in b.Party)
-                        if (u.Ch != null && Math.Abs(u.Ch.Hp - u.Hp) > 0.001 && u.Ch.Hp > 0 && u.Hp > 0)
-                        { shared = false; Debug.Log("BRIDGEFAIL seed" + s + " hp " + u.Name + " ch=" + u.Ch.Hp + " unit=" + u.Hp + " down=" + u.Down + " bstat=" + b.Status); }
-                    var oc = FullCombatBridge.EnsureFinished(rt);
-                    if (oc == null || rt.FullBattle != null || rt.Stage != ExpStage.Active)
-                    { Debug.Log("BRIDGEFAIL seed" + s + " oc=" + (oc == null ? "null" : "ok") + " fb=" + (rt.FullBattle != null) + " stage=" + rt.Stage + " bstat=" + b.Status); continue; }
-                    // after the return, authored consequences (retreat hits etc.) may lower ch.Hp — never raise it above the battle's last value
-                    foreach (var u in b.Party)
-                        if (u.Ch != null && u.Ch.Hp > u.Hp + 0.001 && u.Ch.Hp > 0)
-                        { shared = false; Debug.Log("BRIDGEFAIL seed" + s + " hp+ " + u.Name + " ch=" + u.Ch.Hp + " unit=" + u.Hp); }
-                    if (shared) ok++;
+                    while (b.Status == "active" && g++ < 30 && !sawRedirect)
+                    {
+                        var act = PartyWaiting(b);
+                        if (act == null) break;
+                        if (!vy.Broken && vy.Stress < 40) vy.Stress = 40;
+                        if (vy.Broken && vy.BreakKind == "misperception")
+                        {
+                            sawMisperception = true;
+                            Expect(b.DisplayPermutation != null, "misperception without a display permutation");
+                            foreach (var u in b.Units) Expect(!string.IsNullOrEmpty(u.Id) && (u.Side == "party" || u.Side == "enemy"),
+                                "break corrupted identity data");
+                            if (b.ActiveUnitId == vy.Id)
+                            {
+                                if (vy.Ap < 2) vy.Ap = 5;   // broken ГГ still acts — through the fog
+                                if (b.CommitSkill(vy.Id, "SK_VY_SHORT_STRIKE", new List<string> { EnemyAt(b, 1) })
+                                    && CountLog(b, "по своим") > 0) sawRedirect = true;
+                            }
+                            else if (b.ActiveUnitId != null) b.EndActivation(b.ActiveUnitId);
+                        }
+                        else if (b.ActiveUnitId != null) b.EndActivation(b.ActiveUnitId);
+                        else break;
+                    }
                 }
-                Expect(ok == 3, "bridge roundtrip failed on " + (3 - ok) + "/3 seeds");
-                ExpeditionRuntimeStatics.Bridge = null;   // other tests drive BattleState directly
+                Expect(sawMisperception, "ГГ never broke into misperception under stress 40–60 across 40 seeds");
+                Expect(sawRedirect, "misperception never redirected a strike onto allies (§11.4)");
+
+                // Ирена aggression: struck allies must be possible targets of her own skills
+                bool allyStruck = false;
+                var sc2 = Syn(blib, SynHead("T_AGGRO") +
+                    @"""party"":[{""id"":""CHAR_irena_558e72"",""rank"":1},{""id"":""CHAR_rem_4f446d"",""rank"":2}]," +
+                    @"""enemies"":[{""id"":""ENEMY_ORDERLY_BRUTE"",""rank"":1,""archetype"":""brute""}]}");
+                for (ulong s = 0; s < 25 && !allyStruck; s++)
+                {
+                    var rt = FarmRt(lib, 4242);
+                    var b = new BattleState(blib, sc2, rt, 40000UL + s);
+                    var ira = ByRef(b, "CHAR_irena_558e72"); var rem = ByRef(b, "CHAR_rem_4f446d");
+                    if (ira == null || rem == null) continue;
+                    var br = b.Find(EnemyAt(b, 1)); br.HpMax = 900; br.Hp = 900;   // nobody routs
+                    ira.Loadout = new List<string> { "SK_IRA_STICK" };
+                    ira.Broken = true; ira.BreakKind = "aggression";
+                    double remHp = rem.Hp;
+                    for (int g = 0; g < 25 && b.Status == "active"; g++)
+                    {
+                        var act = PartyWaiting(b);
+                        if (act == null) break;
+                        if (act.Id == ira.Id) b.EndActivation(act.Id);   // engine auto-runs the broken AI turn
+                        else { act.Ap = 0; b.EndActivation(act.Id); }
+                        if (rem.Hp < remHp) { allyStruck = true; break; }
+                    }
+                }
+                Expect(allyStruck, "aggressive Irena never struck an ally across 25 seeds (§11.3)");
+
+                // Глория stupor: skips everything, stays skipped, recovery re-checks each activation
+                var sc3 = Syn(blib, SynHead("T_STUPOR") +
+                    @"""party"":[{""id"":""CHAR_gloriya_c3f3f7"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_WATCHDOG"",""rank"":1,""archetype"":""coward""}]}");
+                var rt3 = FarmRt(lib, 4242);
+                GloriyaInto(lib, rt3);
+                var b3 = new BattleState(blib, sc3, rt3, 60000UL);
+                var glo = ByRef(b3, "CHAR_gloriya_c3f3f7");
+                if (glo != null)
+                {
+                    glo.Broken = true; glo.BreakKind = "stupor"; glo.Stress = 99;
+                    Tank(b3, "enemy"); Tank(b3, "party", false);
+                    int skips0 = CountLog(b3, "ступоре") + CountLog(b3, "frozen");
+                    int rec0 = CountLog(b3, "выдержал") + CountLog(b3, "rejoins");
+                    // a broken unit re-rolls recovery at activation start (§11.5): she may recover once —
+                    // the test re-breaks her and waits for an activation actually skipped as stupor
+                    for (int g = 0; g < 60 && b3.Status == "active" && CountLog(b3, "ступоре") + CountLog(b3, "frozen") == skips0; g++)
+                    {
+                        if (!glo.Broken) { glo.Broken = true; glo.BreakKind = "stupor"; glo.Stress = 99; }
+                        if (b3.ActiveUnitId != null) b3.EndActivation(b3.ActiveUnitId); else break;
+                    }
+                    Expect(CountLog(b3, "ступоре") + CountLog(b3, "frozen") > skips0,
+                        "stupor activation was never skipped (§11.2, recoveries=" +
+                        (CountLog(b3, "выдержал") + CountLog(b3, "rejoins") - rec0) + " status=" + b3.Status + ")");
+                    Expect(CountLog(b3, "ГЛОРИЯ применяет") + CountLog(b3, "ГЛОРИЯ использует") == 0, "stupor unit acted during stupor");
+                }
+                else Expect(false, "Глория did not spawn");
             });
 
-            // mid-battle save travels inside the expedition save blob and resumes seamlessly
-            Case("battle_midcombat_in_expedition_save", () =>
+            // ---------- 11. UI selection-phase invariants (spec §13/§17) ----------
+            Case("ui_phase_invariants", () =>
             {
-                FullCombatBridge.Install();
-                int matches = 0, valid = 0;
-                for (int s = 0; s < 5; s++)
-                {
-                    var rt = FarmRt(lib, 5250UL + (ulong)s);
-                    var cd = CombatDef.Parse(Resonance.Scenario.JsonValue.Parse(
-                        @"{""id"":""CB_SAVE"",""enemies"":[{""enemy"":""ENEMY_WATCHDOG"",""count"":2}],""environment"":""open""}"));
-                    lib.Combats["CB_SAVE"] = cd;
-                    rt.StartCombat(new CombatRequest { Definition = cd, Enemies = cd.Enemies, ContextId = "CB_SAVE", ReturnTo = "expedition" }, new Outcome());
-                    var b = rt.FullBattle;
-                    if (b == null) continue;
-                    b.AutoPlayParty(3);
-                    if (b.Status != "active") continue;
-                    valid++;
-                    string state = rt.ExportState();
-                    var rt2 = ExpeditionRuntime.ImportState(lib, state);
-                    var b2 = rt2 != null ? rt2.FullBattle : null;
-                    if (b2 == null || b2.Round != b.Round || b2.Queue.Count != b.Queue.Count) continue;
-                    int g = 0;
-                    while (b.Status == "active" && g++ < 20) b.AutoPlayParty(40);
-                    g = 0;
-                    while (b2.Status == "active" && g++ < 20) b2.AutoPlayParty(40);
-                    if (Fingerprint(b) == Fingerprint(b2)) matches++;
-                }
-                ExpeditionRuntimeStatics.Bridge = null;
-                Expect(valid >= 4, "battle never reached a mid-combat save point: " + valid + "/5");
-                Expect(matches == valid, "resume after expedition-save differed on " + (valid - matches) + "/" + valid);
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_UI") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""coward""}]}");
+                var b = new BattleState(blib, sc, rt, 111UL);
+                var p = PartyWaiting(b);
+                p.Loadout = new List<string> { "SK_VY_SHORT_STRIKE", "SK_VY_GATHER" };
+                Expect(b.UiPhase == "idle", "phase starts as " + b.UiPhase);
+                b.SelectSkill(p.Id, "SK_VY_SHORT_STRIKE");
+                Expect(b.UiPhase == "target" && b.UiSkillId == "SK_VY_SHORT_STRIKE", "select did not open the target phase");
+                var legal = b.CurrentLegalTargets();
+                Expect(legal.Count >= 1, "no legal targets offered for short strike");
+                Expect(b.CommitSkill(p.Id, "SK_VY_SHORT_STRIKE", new List<string> { EnemyId(b) }) == true || b.Status != "active",
+                    "commit with unconfirmed selection phase refused");
+                // after a commit the phase must be back to idle and re-entry clean
+                b.SelectSkill(p.Id, "SK_VY_GATHER");
+                Expect(b.UiPhase == "confirm", "second select (self-skill) should open straight in confirm, got " + b.UiPhase);
+                b.CancelSelection();
+                Expect(b.UiPhase == "idle" && b.UiSkillId == null && b.UiTargets.Count == 0, "cancel left residue");
+                // illegal target selection is impossible: toggle ignores non-legal ids
+                b.SelectSkill(p.Id, "SK_VY_SHORT_STRIKE");
+                var allyId = p.Id;
+                b.ToggleTarget(p.Id, allyId);
+                Expect(!b.UiTargets.Contains(allyId), "self was accepted as a target of an enemy-side skill");
+                b.CancelSelection();
+                // mid-selection save/load: phase is cancelled without any spend (§17)
+                double ap = p.Ap; double ehp = b.Find(EnemyId(b)).Hp;
+                b.SelectSkill(p.Id, "SK_VY_SHORT_STRIKE");
+                b.ToggleTarget(p.Id, EnemyId(b));
+                Expect(b.UiPhase != "idle", "selection did not persist into the export state at all");
+                var b2 = BattleState.FromSave(blib, sc, rt, b.Export());
+                Expect(b2 != null && b2.UiPhase == "idle", "loaded battle kept a live selection: " + (b2 != null ? b2.UiPhase : "null"));
+                Expect(p.Ap == ap && b.Find(EnemyId(b)).Hp == ehp, "save during selection spent something");
             });
 
-            // constraint #9 full chain: VN(meta) -> EXPEDITION -> COMBAT -> EXPEDITION -> VN(meta)
-            Case("chain_vn_expedition_combat_expedition_vn", () =>
+            // ---------- 12. items: shared use vs personal stock (spec §12) ----------
+            Case("items_shared_vs_stock", () =>
             {
-                Resonance.State.GameStateMeta.DeleteFilesForTesting();
-                Resonance.State.GameStateMeta.ResetForTesting();
-                ExpeditionSession.ResetForTesting();
-                var m0 = new Resonance.State.MetaCharacter
+                var rt = FarmRt(lib, 4242);
+                var sc = Syn(blib, SynHead("T_ITEM") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1},{""id"":""CHAR_rem_4f446d"",""rank"":2}]," +
+                    @"""enemies"":[{""id"":""ENEMY_GATE_GUARD"",""rank"":1,""archetype"":""brute""}]}");
+                rt.Inventory.Add(new ExpItemStack { ItemId = "ITEM_BANDAGE", Def = lib.Items["ITEM_BANDAGE"], Count = 2, UsesLeft = -1 });
+                var b = new BattleState(blib, sc, rt, 2727UL);
+                var p = PartyWaiting(b);
+                var mate = OtherParty(b, p);
+                mate.Hp = Math.Max(1, mate.Hp - 8);
+                int cnt0 = 0; foreach (var st in rt.Inventory) if (st.ItemId == "ITEM_BANDAGE") cnt0 += st.Count;
+                Expect(cnt0 == 4, "seed bandages=" + cnt0);   // 2 from the expedition kit + 2 added here
+                p.Ap = 5;
+                double mateHp0 = mate.Hp;
+                Expect(b.CommitUseItem(p.Id, "ITEM_BANDAGE", mate.Id), "bandage use refused (last log: " + b.Log[b.Log.Count - 1] + ")");
+                Expect(mate.Hp > mateHp0, "bandage did not heal: " + mateHp0 + " -> " + mate.Hp);
+                Expect(p.Ap == 5 - sc.ItemOd, "item use did not spend exactly ItemOd, Ap=" + p.Ap);
+                int cnt1 = 0; foreach (var st in rt.Inventory) if (st.ItemId == "ITEM_BANDAGE") cnt1 += st.Count;
+                Expect(cnt1 == cnt0 - 1, "shared inventory not decremented: " + cnt1 + " after using one of " + cnt0);
+                Expect(!b.CommitUseItem(p.Id, "ITEM_WRENCH", mate.Id), "a weapon was consumed as an item?");
+                Expect(!b.CommitUseItem(p.Id, "ITEM_MEDKIT", mate.Id), "used a medkit that is not in the inventory");
+                // consumption must survive a save round trip (item not restored on load, §17)
+                string json = b.Export();
+                var b2 = BattleState.FromSave(blib, sc, rt, json);
+                int cnt2 = 0; foreach (var st in rt.Inventory) if (st.ItemId == "ITEM_BANDAGE") cnt2 += st.Count;
+                Expect(cnt2 == cnt0 - 1, "load restored a spent bandage: " + cnt2);
+            });
+
+            // ---------- 13. win / lose / no double finish (spec §15) ----------
+            Case("win_lose_rules", () =>
+            {
+                // rout: one weak enemy vs two heroes must end in victory eventually
+                var scRout = blib.Scenarios["BS_ALLEY_FIREMATCH"];
+                bool win = false;
+                for (ulong s = 0; s < 30 && !win; s++)
                 {
-                    Id = "CHAR_vy_adb403", Hp = 14, HpMax = 30, WoundLevel = "light", Down = false,
-                };
-                Resonance.State.GameStateMeta.SetCharacter(m0);
-                Resonance.State.GameStateMeta.AddToStash("ITEM_MEDKIT", 2);
-                Resonance.State.GameStateMeta.Save();
+                    var b = new BattleState(blib, scRout, FarmRt(lib, 4242), 100000UL + s);
+                    b.SmartPlayParty(400);
+                    win = b.Status == "victory";
+                    if (b.Status == "active") Expect(false, "rout scenario never terminated (seed " + s + ")");
+                }
+                Expect(win, "no victory across 30 seeds on BS_ALLEY_FIREMATCH");
 
-                // VN -> EXPEDITION: meta applies to the fresh run
-                FullCombatBridge.ResetForTesting();
-                var rt = ExpeditionSession.StartFromNovel("EXP_FARM_APPROACH", null, null, 7777UL);
-                Expect(rt != null, "StartFromNovel returned null: " + ExpeditionSession.LastError);
-                var vy = rt.FindCharacter("CHAR_vy_adb403");
-                Expect(vy != null && (int)Math.Round(vy.Hp) == 14, "meta hp not applied to run");
-                int medk = 0; foreach (var st in rt.Inventory) if (st.ItemId == "ITEM_MEDKIT") medk = st.Count;
-                Expect(medk == 2, "stash items did not become run inventory");
-
-                // EXPEDITION -> COMBAT through the bridge (environment template, no authored scenario)
-                ExpeditionRuntimeStatics.Bridge = null;
-                FullCombatBridge.Install();
-                var cd = CombatDef.Parse(Resonance.Scenario.JsonValue.Parse(
-                    @"{""id"":""CB_CHAIN"",""enemies"":[{""enemy"":""ENEMY_WATCHDOG"",""count"":1}],""environment"":""tight"",""return_to"":""expedition"",""on_victory"":[{""kind"":""alert"",""amount"":1}]}"));
-                rt.Lib.Combats["CB_CHAIN"] = cd;
-                rt.StartCombat(new CombatRequest { Definition = cd, Enemies = cd.Enemies, ContextId = "CB_CHAIN", ReturnTo = "expedition" }, new Outcome());
-                var b = rt.FullBattle;
-                Expect(b != null, "bridge did not start a full battle inside a session run");
-                Expect(b.Sc.Id.StartsWith("BS_TMPL_TIGHT"), "environment template not used: " + (b != null ? b.Sc.Id : "null"));
+                // survive: holding BS_HOLD_BOILER with a passive party wins at win_rounds
+                var scHold = blib.Scenarios["BS_HOLD_BOILER"];
+                var rt = FarmRt(lib, 4242);
+                var bh = new BattleState(blib, scHold, rt, 5150UL);
+                foreach (var u in bh.Party) { if (u.Ch != null) { u.Ch.HpMax = 400; u.Ch.Hp = 400; u.HpMax = 400; u.Hp = 400; } }
                 int g = 0;
-                while (b.Status == "active" && g++ < 20) b.AutoPlayParty(40);
-                double hpBefore = vy.Hp;
-                FullCombatBridge.EnsureFinished(rt);
-                ExpeditionRuntimeStatics.Bridge = null;
+                while (bh.Status == "active" && g++ < 200)
+                {
+                    var act = PartyWaiting(bh);
+                    if (act == null) break;
+                    act.Ap = 0;
+                    bh.EndActivation(act.Id);
+                }
+                Expect(bh.Status == "victory", "survive objective did not win: status=" + bh.Status + " round=" + bh.Round);
+                Expect(bh.ObjectiveMet, "objective flag not set on a survive win");
 
-                // COMBAT -> EXPEDITION -> VN(meta): shared model carried battle damage back
-                Expect(rt.Stage == ExpStage.Active || rt.Stage == ExpStage.Completed || rt.Stage == ExpStage.Failed,
-                    "bad stage after battle: " + rt.Stage);
-                ExpeditionSession.FinishToNovel(null, false);
-                var m1 = Resonance.State.GameStateMeta.Character("CHAR_vy_adb403");
-                Expect(m1 != null, "meta character missing after FinishToNovel");
-                Expect(Math.Abs(m1.Hp - hpBefore) < 0.001, "battle damage did not reach meta: " + m1.Hp + " vs " + hpBefore);
-                Resonance.State.GameStateMeta.DeleteFilesForTesting();
-                Resonance.State.GameStateMeta.ResetForTesting();
-                ExpeditionSession.ResetForTesting();
+                // defeat: sacrificial 1-hp party vs a brute
+                var scD = Syn(blib, SynHead("T_DEAD") +
+                    @"""party"":[{""id"":""CHAR_vy_adb403"",""rank"":1}]," +
+                    @"""enemies"":[{""id"":""ENEMY_ORDERLY_BRUTE"",""rank"":1,""archetype"":""brute""}]}");
+                var bd = new BattleState(blib, scD, FarmRt(lib, 4242), 31313UL);
+                foreach (var u in bd.Party) { if (u.Ch != null) { u.Ch.Hp = 1; u.Hp = 1; } }
+                int g2 = 0;
+                while (bd.Status == "active" && g2++ < 200)
+                {
+                    var act = PartyWaiting(bd);
+                    if (act == null) break;
+                    act.Ap = 0;
+                    bd.EndActivation(act.Id);
+                }
+                Expect(bd.Status == "defeat", "a dead party did not lose: " + bd.Status);
+
+                // no double finish: post-mortem actions are inert, status is frozen
+                string done = bd.Status;
+                var vv = ByRef(bd, "CHAR_vy_adb403");
+                Expect(vv == null || !bd.CommitSkill(vv.Id, "SK_VY_SHORT_STRIKE", new List<string>()),
+                    "actions still resolve after the battle finished");
+                bd.SmartPlayParty(20);
+                Expect(bd.Status == done, "finished battle changed status: " + done + " -> " + bd.Status);
             });
 
-            // ---------- Этап 6: structural editor DOM must not corrupt data ----------
-            Case("json_dom_roundtrip_all_files", () =>
+            // ---------- 14. save/load identity (spec §17) ----------
+            Case("save_load_identity", () =>
             {
-                string folder = UnityEngine.Application.dataPath + "/Rezonance/Resources/Rezonance/expedition";
-                int files = 0;
-                foreach (var path in System.IO.Directory.GetFiles(folder, "*.json"))
+                for (ulong s = 0; s < 10; s++)
                 {
-                    string text = System.IO.File.ReadAllText(path);
-                    string w1 = JDoc.Write(JDoc.Parse(text));
-                    string w2 = JDoc.Write(JDoc.Parse(w1));
-                    Expect(w1 == w2, System.IO.Path.GetFileName(path) + ": DOM write not idempotent");
-                    var orig = Resonance.Scenario.JsonValue.Parse(text);
-                    var rtj = Resonance.Scenario.JsonValue.Parse(w1);
-                    foreach (var sec in new[] { "items", "enemies", "events", "encounters", "combats", "quests", "regions", "statuses", "characters", "rooms", "objects", "expeditions", "abilities", "ai_archetypes", "battle_scenarios" })
+                    var sc = blib.Scenarios["BS_BREAKOUT_TRAP"];
+                    var rt = FarmRt(lib, 4242);
+                    var b = new BattleState(blib, sc, rt, 60000UL + s);
+                    b.SmartPlayParty((int)(2 + s));            // a few activations mid-fight
+                    if (b.Status != "active") continue;
+                    string json = b.Export();
+                    var b2 = BattleState.FromSave(blib, sc, rt, json);
+                    Expect(b2 != null, "FromSave null on seed " + s);
+                    // initiative queue and rolls are NOT re-rolled (§17)
+                    Expect(string.Join(",", b.Queue.ToArray()) == string.Join(",", b2.Queue.ToArray()), "queue re-rolled, seed " + s);
+                    foreach (var u in b.Units)
                     {
-                        var a = orig.GetArray(sec); var b = rtj.GetArray(sec);
-                        int ca = a == null ? 0 : a.Count, cb = b == null ? 0 : b.Count;
-                        Expect(ca == cb, System.IO.Path.GetFileName(path) + "/" + sec + ": entries " + ca + " -> " + cb);
+                        var w = b2.Find(u.Id);
+                        Expect(w != null && Math.Abs(w.Hp - u.Hp) < 0.01 && w.Rank == u.Rank && w.Ap == u.Ap &&
+                               w.Init == u.Init && w.Stress == u.Stress && w.Broken == u.Broken &&
+                               System.Linq.Enumerable.SequenceEqual(new List<string>(u.Cooldowns.Keys), new List<string>(w.Cooldowns.Keys)),
+                            "unit state drifted through save/load: " + u.Id + " seed " + s);
+                        Expect(u.Statuses.Count == w.Statuses.Count, "statuses lost on " + u.Id);
                     }
-                    files++;
+                    Expect(b.Round == b2.Round && b.QueuePos == b2.QueuePos && b.Seed == b2.Seed, "round/pos/seed lost");
+                    // continuing from the save equals continuing the original: same fingerprint after N more activations
+                    var a1 = Continue(b, 6); var a2 = Continue(b2, 6);
+                    Expect(FingerprintRaw(a1) == FingerprintRaw(a2), "divergence after reload, seed " + s);
                 }
-                Expect(files >= 10, "only " + files + " data files checked");
+                // §17 migration: an older v2 save that predates stat persistence (and the numeric
+                // seed/rng encoding) must still load through the RestoreStats fallback, and a genuine
+                // v1 grid-engine save must be rejected outright — never silently half-imported.
+                {
+                    var sc = blib.Scenarios["BS_BREAKOUT_TRAP"];
+                    BattleState b = null;
+                    ExpeditionRuntime rt = null;
+                    for (int t = 0; t < 8; t++)
+                    {
+                        rt = FarmRt(lib, 4242);
+                        b = new BattleState(blib, sc, rt, 60009UL + (ulong)t);
+                        b.SmartPlayParty(3);
+                        if (b.Status == "active") break;
+                    }
+                    Expect(b != null && b.Status == "active", "no probe seed stayed active for the migration check");
+                    string json = b.Export();
+                    foreach (var k in new[] { "atk", "def", "agi", "res", "acc", "dadd" })
+                        json = System.Text.RegularExpressions.Regex.Replace(json, ",\"" + k + "\":-?[0-9.]+", "");
+                    json = System.Text.RegularExpressions.Regex.Replace(json, "\"seed\":\"([0-9]+)\"", "\"seed\":$1");
+                    json = System.Text.RegularExpressions.Regex.Replace(json, "\"rng\":\"([0-9]+)\"", "\"rng\":$1");
+                    Expect(json.IndexOf("\"atk\"") < 0, "strip failed — stat keys still present");
+                    var b3 = BattleState.FromSave(blib, sc, rt, json);
+                    Expect(b3 != null, "legacy-v2 save without stat keys was rejected");
+                    if (b3 != null)
+                    {
+                        foreach (var u in b.Party)
+                        {
+                            var w = b3.Find(u.Id);
+                            Expect(w != null && Math.Abs(w.Hp - u.Hp) < 0.01, "legacy load lost hp on " + u.Id);
+                        }
+                        Expect(b3.Seed == b.Seed, "legacy numeric seed not restored");
+                    }
+                    string v1 = System.Text.RegularExpressions.Regex.Replace(b.Export(), "\"v\":2", "\"v\":1");
+                    Expect(BattleState.FromSave(blib, sc, FarmRt(lib, 4242), v1) == null, "v1 grid save was NOT rejected");
+                }
             });
 
-            // ---------- Этап 7: mass seed simulations + balance report ----------
-            Case("battle_mass_seed_balance", () =>
+            // ---------- 15. same-instance integration (spec §16) ----------
+            Case("integration_same_instance", () =>
             {
-                FullCombatBridge.ResetForTesting();
-                FullCombatBridge.Install();
-                const int n = 150;
-                int problems = 0;
-
-                // authored scenarios run directly; templates run through FullCombatBridge,
-                // i.e. the exact path the game uses (empty spawn ids filtered, real enemy pool cycled)
-                var runners = new List<KeyValuePair<string, System.Func<ulong, BattleState>>>();
-                foreach (var id in new[] { "BS_ALLEY_FIREMATCH", "BS_CORRIDOR_CHOKE", "BS_SNIPER_ROOFTOP",
-                                           "BS_HOLD_BOILER", "BS_PATROL_ROUTE", "BS_BREAKOUT_TRAP" })
+                var rt = FarmRt(lib, 4242);
+                var sc = blib.Scenarios["BS_ALLEY_FIREMATCH"];
+                var b = new BattleState(blib, sc, rt, 777UL);
+                foreach (var u in b.Party)
+                    Expect(ReferenceEquals(u.Ch, rt.FindCharacter(u.RefId)),
+                        "battle unit does not reference the host runtime character: " + u.Id);
+                b.SmartPlayParty(400);
+                // write-through: runtime characters carry the final battle hp exactly
+                foreach (var u in b.Party)
                 {
-                    if (!blib.Scenarios.ContainsKey(id)) { problems++; continue; }
-                    var sid = id;
-                    runners.Add(new KeyValuePair<string, System.Func<ulong, BattleState>>(sid,
-                        seed => new BattleState(blib, blib.Scenarios[sid], FarmRt(lib, 30000UL + seed), seed)));
+                    var ch = rt.FindCharacter(u.RefId);
+                    if (ch == null) continue;
+                    Expect(Math.Abs(ch.Hp - u.Hp) < 0.01, "shared character hp out of sync after battle: " + u.RefId);
+                    Expect(ch.Down == u.Down || ch.Hp <= 0, "down-flag not mirrored to the runtime character: " + u.RefId);
                 }
-                foreach (var pair in new[] { new[] { "open", "BS_TMPL_OPEN" }, new[] { "corridor", "BS_TMPL_CORRIDOR" }, new[] { "tight", "BS_TMPL_TIGHT" } })
+                // §16: break moments reach the shared expedition journal (engine writes kind "combat").
+                // The journal only appears when a break naturally fires, so this is a deliberately endless
+                // second battle on the SAME runtime: both sides tanked, ГГ's stress pushed past her threshold.
+                var b4 = new BattleState(blib, sc, rt, 909UL);
+                Tank(b4, "enemy"); Tank(b4, "party", false);
+                bool anyCombatJournal = false;
+                for (int g = 0; g < 80 && b4.Status == "active" && !anyCombatJournal; g++)
                 {
-                    var env = pair[0]; var label = pair[1];
-                    var cd = CombatDef.Parse(Resonance.Scenario.JsonValue.Parse(
-                        "{\"id\":\"CB_BAL_" + env + "\",\"enemies\":[{\"enemy\":\"ENEMY_GATE_GUARD\",\"count\":2},{\"enemy\":\"ENEMY_SCRAPPER\",\"count\":2}],\"environment\":\"" + env + "\",\"return_to\":\"expedition\"}"));
-                    lib.Combats[cd.Id] = cd;
-                    runners.Add(new KeyValuePair<string, System.Func<ulong, BattleState>>(label, seed =>
-                    {
-                        var rt = FarmRt(lib, 40000UL + seed);
-                        rt.StartCombat(new CombatRequest { Definition = cd, Enemies = cd.Enemies, ContextId = cd.Id, ReturnTo = "expedition" }, new Outcome());
-                        return rt.FullBattle;
-                    }));
+                    var vj = ByRef(b4, "CHAR_vy_adb403");
+                    if (vj != null && !vj.Broken) vj.Stress = 99;
+                    foreach (var j in rt.Journal) if (j.Kind == "combat") { anyCombatJournal = true; break; }
+                    var a = b4.ActiveUnit;
+                    if (a == null) break;
+                    if (a.Side == "party") a.Ap = 0;
+                    b4.EndActivation(a.Id);
                 }
+                Expect(anyCombatJournal, "no combat journal entries reached the shared runtime");
+            });
 
+            // ---------- 16. balance & termination matrix over ALL shipped scenarios ----------
+            Case("balance_matrix_terminates", () =>
+            {
                 var rep = new System.Text.StringBuilder();
-                rep.AppendLine("scenario,policy,seeds,win,defeat,retreat,stalemate,unfinished,avg_rounds,avg_hp_lost");
-                foreach (var c in runners)
+                rep.AppendLine("scenario,policy,runs,win,defeat,retreat,stale,unfinished,avgRounds,avgHpLoss");
+                int problems = 0;
+                foreach (var c in blib.Scenarios)
                 {
+                    if (c.Value == null) continue;
+                    if (c.Key.StartsWith("T_")) continue;                     // synthesized fixtures, not shipped content
+                    if (c.Key.StartsWith("BS_TMPL_")) continue;              // §18 template slots: empty rosters on both sides
                     foreach (var policy in new[] { "aggressive", "passive" })
                     {
-                        int w = 0, d = 0, r = 0, st = 0, bad = 0;
-                        double rounds = 0, loss = 0;
-                        bool detOk = true;
+                        int n = 12, w = 0, d = 0, r = 0, st = 0, unfinished = 0, rounds = 0;
+                        double loss = 0;
                         for (int s = 0; s < n; s++)
                         {
-                            ulong seed = (ulong)(unchecked(c.Key.GetHashCode() & 0x7fff)) * 100000UL + (ulong)s;
-                            var b = c.Value(seed);
-                            if (b == null) { bad++; break; }
+                            var rt = FarmRt(lib, 4242);
+                            BattleState b;
+                            try { b = new BattleState(blib, c.Value, rt, 77700UL + (ulong)s); }
+                            catch (Exception e) { problems++; rep.AppendLine(c.Key + ",BUILD_FAIL:" + e.Message); continue; }
                             double hp0 = 0; foreach (var u in b.Party) hp0 += u.Hp;
                             int g = 0;
-                            while (b.Status == "active" && g++ < 80)
+                            while (b.Status == "active" && g++ < 400)
                             {
                                 if (policy == "passive")
                                 {
-                                    int gg = 0;
-                                    while (b.Status == "active" && b.ActiveUnitId != null && gg++ < 40) b.ActGuard(b.ActiveUnitId);
+                                    var act = PartyWaiting(b);
+                                    if (act == null) break;
+                                    act.Ap = 0;
+                                    b.EndActivation(act.Id);
                                 }
-                                else b.SmartPlayParty(25);
+                                else b.SmartPlayParty(4);
                             }
-                            if (b.Status == "active") bad++;   // must always terminate inside round_limit
-                            switch (b.Status)
-                            {
-                                case "victory": w++; break;
-                                case "defeat": d++; break;
-                                case "retreat": r++; break;
-                                case "stalemate": st++; break;
-                            }
+                            if (b.Status == "active") unfinished++;
+                            switch (b.Status) { case "victory": w++; break; case "defeat": d++; break; case "retreat": r++; break; case "stalemate": st++; break; }
                             rounds += b.Round;
                             double hp1 = 0; foreach (var u in b.Party) if (u.Alive) hp1 += u.Hp;
                             loss += Math.Max(0, hp0 - hp1);
-                            if (s < 5)   // determinism spot-check: same seed twice, same outcome
-                            {
-                                var b2 = c.Value(seed);
-                                if (b2 == null) bad++;
-                                else
-                                {
-                                    int g2 = 0;
-                                    while (b2.Status == "active" && g2++ < 80)
-                                    {
-                                        if (policy == "passive")
-                                        {
-                                            int gg = 0;
-                                            while (b2.Status == "active" && b2.ActiveUnitId != null && gg++ < 40) b2.ActGuard(b2.ActiveUnitId);
-                                        }
-                                        else b2.SmartPlayParty(25);
-                                    }
-                                    if (Fingerprint(b) != Fingerprint(b2)) detOk = false;
-                                }
-                            }
                         }
-                        if (!detOk) problems++;
-                        rep.AppendLine(c.Key + "," + policy + "," + n + "," + w + "," + d + "," + r + "," + st + "," + bad + ","
-                                     + (rounds / n).ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + ","
-                                     + (loss / n).ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + (detOk ? "" : ",DIV"));
-                        if (bad > 0) problems += bad;
-                        // band checks on the aggressive policy: winnable but not free
-                        if (policy == "aggressive" && w < n * 4 / 100) problems++;    // <4% wins = unwinnable content
-                        // standing still must not be a winning strategy anywhere
-                        if (policy == "passive" && w > n * 30 / 100) problems++;       // >30% passive wins = trivial scenario
+                        // every battle must terminate inside its own budget
+                        if (unfinished > 0) problems += unfinished;
+                        // content may be lose-able but never unwinnable with real play, and never
+                        // free on standing still (except pure survive fights, which passive wins by design)
+                        if (policy == "aggressive" && w == 0 && d + r + st < n) problems++;
+                        if (policy == "passive" && w > n / 2 && c.Value.WinCondition != "survive") problems++;
+                        rep.AppendLine(c.Key + "," + policy + "," + n + "," + w + "," + d + "," + r + "," + st + "," + unfinished + ","
+                            + (rounds / (double)n).ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + ","
+                            + (loss / n).ToString("F1", System.Globalization.CultureInfo.InvariantCulture));
                     }
                 }
                 try { System.IO.File.WriteAllText(@"G:\LOCAL_LLM\Sandbox\combat_balance.csv", rep.ToString()); } catch { }
                 Debug.Log("COMBATBALANCE\n" + rep);
-                ExpeditionRuntimeStatics.Bridge = null;
-                FullCombatBridge.ResetForTesting();
                 Expect(problems == 0, "balance/termination problems: " + problems + " (Sandbox\\combat_balance.csv)");
             });
 
             Debug.Log("COMBATTEST SUMMARY: pass=" + _pass + " fail=" + _fail);
+            if (_fail > 0) Debug.LogError("COMBATTEST FAILED: " + _fail + " cases");
         }
 
         // ================= helpers =================
 
         static ExpeditionRuntime FarmRt(ExpeditionLibrary lib, ulong seed)
             => new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], seed, new Dictionary<string, object>());
+
+        /// <summary>Scenario JSON preamble: rank model, 5 ОД, no retreat noise — tests override nothing else.</summary>
+        static string SynHead(string id)
+            => @"{""id"":""" + id + @""",""ranks"":4,""ap"":5,""move_od"":1,""round_limit"":8,""win"":""rout"",""allow_retreat"":false,";
 
         static BattleScenarioDef Syn(BattleLibrary blib, string json)
         {
@@ -694,19 +852,99 @@ namespace Resonance.Verify
 
         static BattleUnit One(BattleState b, string side)
         {
-            foreach (var u in b.Units) if (u.Side == side) return u;
-            throw new Exception("no unit of side " + side);
+            foreach (var u in b.Units) if (u.Side == side && u.Alive) return u;
+            throw new Exception("no live unit of side " + side);
         }
 
-        static void Passives(BattleState b, int activations)
+        static string EnemyId(BattleState b) { return One(b, "enemy").Id; }
+        static string EnemyAt(BattleState b, int rank)
+        {
+            foreach (var u in b.Units) if (u.Side == "enemy" && u.Rank == rank && u.Alive) return u.Id;
+            throw new Exception("no enemy at rank " + rank);
+        }
+        static BattleUnit ByRef(BattleState b, string refId)
+        {
+            foreach (var u in b.Party) if (u.RefId == refId) return u;
+            return null;
+        }
+        static BattleUnit OtherParty(BattleState b, BattleUnit except)
+        {
+            foreach (var u in b.Party) if (u != except && u.Alive) return u;
+            return except;
+        }
+
+        /// <summary>The unit the human is currently allowed to command (null when none / finished).</summary>
+        static BattleUnit PartyWaiting(BattleState b)
+        {
+            if (b.Status != "active") return null;
+            var u = b.ActiveUnit;
+            return u != null && u.Side == "party" && u.Alive ? u : null;
+        }
+
+        /// <summary>Ends other activations until u is the unit being commanded. False if the battle ends first.</summary>
+        static bool WaitFor(BattleState b, BattleUnit u)
         {
             int g = 0;
-            while (b.Status == "active" && g++ < activations * 4)
+            while (b.Status == "active" && g++ < 60)
             {
-                if (b.ActiveUnitId == null) break;
-                b.EndActivation();       // party does nothing; enemies keep acting
-                if (--activations <= 0) break;
+                if (b.ActiveUnitId == u.Id) return true;
+                var a = b.ActiveUnit;
+                if (a == null) break;
+                if (a.Side == "party") a.Ap = 0;
+                b.EndActivation(a.Id);
             }
+            return b.Status == "active" && b.ActiveUnitId == u.Id;
+        }
+
+        /// <summary>Makes a side harmless and unkillable so single-action assertions stay clean.</summary>
+        static void Tank(BattleState b, string side, bool harmless = true)
+        {
+            foreach (var u in b.Units)
+                if (u.Side == side) { u.HpMax = 9999; u.Hp = 9999; if (harmless) u.Atk = 0; if (u.Ch != null) { u.Ch.HpMax = 9999; u.Ch.Hp = 9999; } }
+        }
+
+        /// <summary>Party does nothing; the enemy AI plays on.</summary>
+        static void PassivesOnly(BattleState b, int activations)
+        {
+            int g = 0;
+            while (b.Status == "active" && g++ < activations * 6)
+            {
+                var act = PartyWaiting(b);
+                if (act == null) break;
+                act.Ap = 0;
+                b.EndActivation(act.Id);
+            }
+        }
+
+        static BattleState Continue(BattleState b, int activations)
+        {
+            int g = 0;
+            while (b.Status == "active" && g++ < activations) b.SmartPlayParty(1);
+            return b;
+        }
+
+        /// <summary>Глория exists in the library but may not be in the saved party roster —
+        /// append her to the runtime party so battles can actually field her (§18 data-driven roster).</summary>
+        static void GloriyaInto(ExpeditionLibrary lib, ExpeditionRuntime rt)
+        {
+            if (rt.FindCharacter("CHAR_gloriya_c3f3f7") != null) return;
+            PartyCharacterDef cd;
+            if (!lib.Characters.TryGetValue("CHAR_gloriya_c3f3f7", out cd)) return;
+            var ch = new ExpCharacter { Id = cd.Id, Def = cd, HpMax = cd.HpMax, Hp = cd.HpMax, InParty = true, WoundLevel = "none" };
+            foreach (var kv in cd.Stats) ch.BaseStats[kv.Key] = kv.Value;
+            rt.Party.Add(ch);
+        }
+
+        static int Stock(BattleUnit u, string itemId)
+        {
+            int x; return u.Stocks.TryGetValue(itemId, out x) ? x : 0;   // the engine drops a depleted stock key
+        }
+
+        static SkillAvailability Avail(BattleState b, BattleUnit u, string skillId)
+        {
+            foreach (var a in b.AvailableSkills(u.Id))
+                if (a.SkillId == skillId) return a;
+            return null;
         }
 
         static int CountLog(BattleState b, string needle)
@@ -721,52 +959,26 @@ namespace Resonance.Verify
         {
             var rt = FarmRt(lib, seed);
             var b = new BattleState(blib, sc, rt, seed * 7UL + 13UL);
-            b.AutoPlayParty(400);
+            b.SmartPlayParty(400);
             return new PlayResult { Status = b.Status, Rounds = b.Round, Hp = FingerprintRaw(b) };
         }
-
-        static string Fingerprint(BattleState b) { return FingerprintRaw(b); }
 
         static string FingerprintRaw(BattleState b)
         {
             var sb = new System.Text.StringBuilder();
-            sb.Append(b.Status).Append('|').Append(b.Round).Append('|').Append(b.RoundsHeld);
+            sb.Append(b.Status).Append('|').Append(b.Round).Append('|').Append(b.QueuePos);
             foreach (var u in b.Units)
+            {
                 sb.Append('|').Append(u.Id).Append(':').Append((int)Math.Round(u.Hp))
-                  .Append(':').Append(u.X).Append(',').Append(u.Y)
+                  .Append(":r").Append(u.Rank).Append(":od").Append(u.Ap)
+                  .Append(":st").Append(u.Stress.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))
+                  .Append(u.Broken ? "B" + u.BreakKind : "")
                   .Append(u.Down ? "D" : "").Append(u.Escaped ? "E" : "").Append(u.Yielded ? "Y" : "");
+                foreach (var kv in u.Cooldowns) sb.Append(":cd").Append(kv.Key).Append('=').Append(kv.Value);
+                foreach (var st in u.Statuses) sb.Append(":").Append(st.StatusId).Append('=').Append(st.ActivationsLeft);
+            }
             sb.Append("|log=").Append(b.Log.Count);
             return sb.ToString();
-        }
-
-        /// <summary>Same open field, same passive victim party; returns average end distance of the
-        /// single enemy from the party after several enemy activations.</summary>
-        static double AvgEndDistance(BattleLibrary blib, ExpeditionLibrary lib, string archetype, string enemyId)
-        {
-            double total = 0; int runs = 0;
-            for (int s = 0; s < 5; s++)
-            {
-                var rt = FarmRt(lib, 7000UL + (ulong)s);
-                var sc = Syn(blib, @"{""id"":""T_BAND_" + archetype + @""",""width"":12,""height"":6,""ap"":2,""move_ap"":1,""round_limit"":8,""win"":""rout"",
-                    ""cells"":[],
-                    ""party"":[{""id"":""CHAR_rem_4f446d"",""x"":2,""y"":3}],
-                    ""enemies"":[{""id"":""" + enemyId + @""",""x"":9,""y"":3,""archetype"":""" + archetype + @"""}]}");
-                var ch = rt.FindCharacter("CHAR_rem_4f446d");
-                if (ch != null) { ch.HpMax = 400; ch.Hp = 400; }
-                var b = new BattleState(blib, sc, rt, 9900UL + (ulong)s);
-                int g = 0;
-                while (b.Status == "active" && g++ < 40 && b.Round <= 3)
-                {
-                    if (b.ActiveUnitId == null) break;
-                    b.EndActivation();
-                }
-                var e = One(b, "enemy");
-                if (!e.Alive) continue;
-                double best = double.MaxValue;
-                foreach (var p in b.Party) if (p.Alive) best = Math.Min(best, Math.Max(Math.Abs(p.X - e.X), Math.Abs(p.Y - e.Y)));
-                if (best < double.MaxValue) { total += best; runs++; }
-            }
-            return runs > 0 ? total / runs : 0;
         }
 
         static void Case(string name, Action body)

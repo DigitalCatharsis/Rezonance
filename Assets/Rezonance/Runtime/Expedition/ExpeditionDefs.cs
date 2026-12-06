@@ -370,6 +370,11 @@ namespace Resonance.Expedition
         public List<string> Blocks = new List<string>(); // action kinds blocked: combat, stealth...
         public string Color = "C06060";
         public int CombatRoundMods;           // used by mini-combat for init/atk adjustments
+        // --- COMBAT v2 state semantics (spec §10). Blocks may carry "act" (skip activation)
+        //     and "move" (cannot change rank) in addition to expedition tags.
+        public string StackRule = "refresh";  // refresh | stack_power | independent
+        public double Power;                  // generic strength knob (mods scale with it when >0)
+        public int CombatDuration;            // 0 = the applying skill's rounds win
 
         public static StatusDef Parse(JsonValue v)
         {
@@ -384,6 +389,9 @@ namespace Resonance.Expedition
                 Blocks = Exp.StrList(v.Get("blocks")),
                 Color = v.GetString("color", "C06060"),
                 CombatRoundMods = Exp.Int(v.Get("combat_mods")),
+                StackRule = v.GetString("stack_rule", "refresh"),
+                Power = Exp.Num(v.Get("power")),
+                CombatDuration = Exp.Int(v.Get("combat_duration")),
             };
             var sm = v.Get("stat_mods");
             if (sm != null && sm.Kind == JsonKind.Object)
@@ -866,6 +874,16 @@ namespace Resonance.Expedition
         public string PortraitResourceId; // reuse novel portraits for the party screen
         public string BioRu, BioEn;
         public List<string> SkillTags = new List<string>();  // 'medic', 'tech', 'combat'...
+        // --- COMBAT v2 (spec §2/§14): tactical data. Nothing here is read by expedition logic.
+        public List<string> SkillPool = new List<string>();      // every unlocked skill id
+        public List<string> DefaultLoadout = new List<string>(); // equipped at first battle (max 5)
+        public string PassiveSkill;                              // always-on skill id (not a slot)
+        public string BreakBehavior = "flee";                    // stupor | aggression | misperception | flee | fight_on
+        public double StressThreshold;                           // 0 = scenario default
+        public double RecoveryBase;                              // 0 = scenario default
+        public double RecoveryStep;                              // 0 = scenario default
+        public Dictionary<string, int> DefaultStocks = new Dictionary<string, int>(); // personal consumables
+        public string PortraitAsset;                             // Resources/scenario/Characters/<name>, no extension
 
         public static PartyCharacterDef Parse(JsonValue v)
         {
@@ -878,10 +896,27 @@ namespace Resonance.Expedition
                 PortraitResourceId = v.GetString("portrait"),
                 BioRu = v.GetString("bio_ru"), BioEn = v.GetString("bio_en"),
                 SkillTags = Exp.StrList(v.Get("skills")),
+                PassiveSkill = v.GetString("passive"),
+                BreakBehavior = v.GetString("break_behavior", "flee"),
+                StressThreshold = Exp.Num(v.Get("stress_threshold")),
+                RecoveryBase = Exp.Num(v.Get("recovery_base")),
+                RecoveryStep = Exp.Num(v.Get("recovery_step")),
+                PortraitAsset = v.GetString("portrait_asset"),
             };
             var st = v.Get("stats");
             if (st != null && st.Kind == JsonKind.Object)
                 foreach (var kv in st.Obj) d.Stats[kv.Key] = Exp.Num(kv.Value);
+            var sp = v.Get("skill_pool");
+            if (sp != null && sp.Kind == JsonKind.Array) foreach (var s in sp.Array) if (s.Str != null) d.SkillPool.Add(s.Str);
+            var dl = v.Get("loadout");
+            if (dl != null && dl.Kind == JsonKind.Array) foreach (var s in dl.Array) if (s.Str != null) d.DefaultLoadout.Add(s.Str);
+            var ds = v.Get("default_stocks");
+            if (ds != null && ds.Kind == JsonKind.Object)
+                foreach (var kv in ds.Obj)
+                {
+                    int n = Exp.Int(kv.Value, 0);
+                    if (!string.IsNullOrEmpty(kv.Key) && n > 0) d.DefaultStocks[kv.Key] = n;
+                }
             return d;
         }
     }
