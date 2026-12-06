@@ -58,6 +58,7 @@ namespace Resonance.Scenario
     public sealed class VnRuntime
     {
         readonly ScenarioProgram _program;
+        public ScenarioProgram Program => _program;   // GP preflight (CombatSession.ValidateProgram)
         readonly Dictionary<string, object> _flags = new Dictionary<string, object>();
         readonly HashSet<string> _usedChoices = new HashSet<string>();
         readonly List<string> _menuStack = new List<string>();

@@ -75,11 +75,24 @@ namespace Resonance.Scenario
                 if (!string.IsNullOrEmpty(_scenarioAssetName) && a.name == _scenarioAssetName) scenarioAsset = a;
                 if (registryAsset == null && isRegistry) registryAsset = a;
             }
+            var candidates = new List<TextAsset>();
             foreach (var a in assets)
             {
                 if (scenarioAsset != null) break;
                 if (a.name.Contains("VALIDATION") || a.name.Contains("RESOURCE_REGISTRY")) continue;
-                if (a.text != null && a.text.Contains("\"content\"")) scenarioAsset = a;
+                if (a.text != null && a.text.Contains("\"content\"")) candidates.Add(a);
+            }
+            if (candidates.Count > 0) scenarioAsset = candidates[0];
+            if (!string.IsNullOrEmpty(_scenarioAssetName) && scenarioAsset == null)
+                Debug.LogError("[ScenarioBootstrap] _scenarioAssetName='" + _scenarioAssetName +
+                    "' not found under Resources/" + _scenarioFolder);
+            else if (string.IsNullOrEmpty(_scenarioAssetName) && candidates.Count > 1)
+            {
+                var names = new List<string>();
+                foreach (var c in candidates) names.Add(c.name);
+                Debug.LogError("[ScenarioBootstrap] НЕСКОЛЬКО сценариев в Resources/" + _scenarioFolder +
+                    " (" + string.Join(", ", names.ToArray()) + ") — выбран первый '" + candidates[0].name +
+                    "'. Задайте _scenarioAssetName явно, иначе загрузка неоднозначна.");
             }
 
             if (scenarioAsset == null)
@@ -102,6 +115,17 @@ namespace Resonance.Scenario
             }
 
             Program = ScenarioCompiler.Compile(root);
+            // version evidence in the console: the JSON header pins the md master's sha256
+            {
+                int hdr = scenarioAsset.text.IndexOf("source.sha256");
+                string tail = "no sha header";
+                if (hdr >= 0)
+                {
+                    string raw = scenarioAsset.text.Substring(hdr, System.Math.Min(hdr + 110, scenarioAsset.text.Length) - hdr);
+                    tail = raw.Replace("\n", " ").Replace("\r", " ").Replace(" ", "");
+                }
+                Debug.Log("[ScenarioBootstrap] scenario='" + scenarioAsset.name + "' " + tail);
+            }
             foreach (var err in Program.Errors) LoadErrors.Add(err);
             if (Program.Errors.Count > 0)
                 Debug.LogWarning("[ScenarioBootstrap] compiler notes: " + string.Join(" | ", Program.Errors));

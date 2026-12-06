@@ -1,8 +1,8 @@
 {
   "registry_version": "1.2.0",
   "source_file": "ACT1_Demo_V3.md",
-  "source_sha256": "872dd03a73d3fbbd8d8c6c78520de277ff0da70211f5d03656d79e3bdba028e6",
-  "generated_at_utc": "2026-12-04T12:09:21.6201518Z",
+  "source_sha256": "f2ba8da724d6526b7cdb055d81c00b2b08befca7f069bd77394693a1bd95efcd",
+  "generated_at_utc": "2026-12-06T13:37:56.2449558Z",
   "profile_name": "RESONANCE Markdown",
   "path_mode": "project_relative",
   "resources": [
@@ -17,7 +17,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "c52f8d03ac323482d6c0bb1bef1541edaab4a2429796ebf92bcee9a121d56914",
-      "source_line": 144
+      "source_line": 156
     },
     {
       "resource_id": "FR002",
@@ -30,7 +30,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "6a8401945844d5d2458d6e4606577ff28c6fc0df536c27ba4a5fd83b11b50bb6",
-      "source_line": 439
+      "source_line": 451
     },
     {
       "resource_id": "FR003",
@@ -43,7 +43,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "a6fcd4cf3b6673ddadd29f505ea05693e0acadeb936031e2e08f901781343631",
-      "source_line": 1087
+      "source_line": 1099
     },
     {
       "resource_id": "FR004",
@@ -56,7 +56,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "cc2decf8f99943ee4734d4b5ecd6ae9066e4812051f45d9332335c0736a4715f",
-      "source_line": 3288
+      "source_line": 3303
     },
     {
       "resource_id": "FR005",
@@ -69,7 +69,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "13a1ee40a44a61bb607b33920c6d33c165c724c05606a678525b0d7c0f6bc4b3",
-      "source_line": 3307
+      "source_line": 3322
     },
     {
       "resource_id": "FR006",
@@ -82,7 +82,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "7753e18eb4624b13f37148592a1e972778c23756421198e0a3f56ec97c593e3c",
-      "source_line": 4136
+      "source_line": 4152
     },
     {
       "resource_id": "FR007",
@@ -95,7 +95,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "28ccc0d739a9fc1c9cd3276def3747ca12e5530ac6214b952154359ad20d49f5",
-      "source_line": 4153
+      "source_line": 4169
     },
     {
       "resource_id": "FR008",
@@ -108,7 +108,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "bb54c777988787406ed63b921f24eb04e957849100418f2052da35f049b0ff04",
-      "source_line": 4233
+      "source_line": 4249
     },
     {
       "resource_id": "FR009",
@@ -121,7 +121,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "b49147d6c041653fc1b3d8ea92e586de7f9f64030db56f4b1a79bf84ed02b225",
-      "source_line": 4357
+      "source_line": 4373
     },
     {
       "resource_id": "FR010",
@@ -134,7 +134,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "cc5cbbf6a2050f0e637e5dfd3d6e4997dc99a119f133b2d8774d0cafef1aa794",
-      "source_line": 4846
+      "source_line": 4862
     },
     {
       "resource_id": "FR011",
@@ -147,7 +147,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "f07e96108172a8a4945669d7341d7d10308fbdfd5215b3311050cdefd3082316",
-      "source_line": 4932
+      "source_line": 4948
     },
     {
       "resource_id": "FR012",
@@ -160,7 +160,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "20a3765c8f41468d1ac788fd2bc9edcfacc349d74f3376385593e6ce28d4a958",
-      "source_line": 4937
+      "source_line": 4953
     },
     {
       "resource_id": "FR013",
@@ -173,7 +173,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "a4f8c416e5da4c3d0ab59a8efc68effe5d889f6d8091d6b43104bb63120c1852",
-      "source_line": 5625
+      "source_line": 5641
     },
     {
       "resource_id": "FR014",
@@ -186,7 +186,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "ece84cbeb8d6a5ac65059046e16ce7f41d3fa4f73df4c8e9770e6eeb0effd7ec",
-      "source_line": 5657
+      "source_line": 5673
     },
     {
       "resource_id": "FR015",
@@ -199,7 +199,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "03c575115d39c3f53d525ba160d7225e177baeb20d5fa27769c5e5d1c3cf35c0",
-      "source_line": 5710
+      "source_line": 5726
     },
     {
       "resource_id": "FR016",
@@ -212,7 +212,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "a9585d906c8ebd93a1a349ce3d745b3951a720000de91c368b47177d33d4326b",
-      "source_line": 5926
+      "source_line": 5942
     },
     {
       "resource_id": "FR017",
@@ -225,7 +225,7 @@
       "category": "",
       "is_placeholder": true,
       "placeholder_sha256": "35f17c66039c63e008262797607ab12f60bfeb4efe33253da59faaa2380e1add",
-      "source_line": 6209
+      "source_line": 6225
     },
     {
       "resource_id": "SND001",
@@ -238,7 +238,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 145
+      "source_line": 157
     },
     {
       "resource_id": "SND002",
@@ -251,7 +251,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 440
+      "source_line": 452
     },
     {
       "resource_id": "SND003",
@@ -264,7 +264,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 1088
+      "source_line": 1100
     },
     {
       "resource_id": "SND004",
@@ -277,7 +277,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 3289
+      "source_line": 3304
     },
     {
       "resource_id": "SND005",
@@ -290,7 +290,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 3308
+      "source_line": 3323
     },
     {
       "resource_id": "SND006",
@@ -303,7 +303,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 4137
+      "source_line": 4153
     },
     {
       "resource_id": "SND007",
@@ -316,7 +316,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 4234
+      "source_line": 4250
     },
     {
       "resource_id": "SND008",
@@ -329,7 +329,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 4358
+      "source_line": 4374
     },
     {
       "resource_id": "SND009",
@@ -342,7 +342,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 4847
+      "source_line": 4863
     },
     {
       "resource_id": "SND010",
@@ -355,7 +355,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 4933
+      "source_line": 4949
     },
     {
       "resource_id": "SND011",
@@ -368,7 +368,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 5626
+      "source_line": 5642
     },
     {
       "resource_id": "SND012",
@@ -381,7 +381,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 5711
+      "source_line": 5727
     },
     {
       "resource_id": "SND013",
@@ -394,7 +394,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 5927
+      "source_line": 5943
     },
     {
       "resource_id": "SND014",
@@ -407,7 +407,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 6210
+      "source_line": 6226
     },
     {
       "resource_id": "SND015",
@@ -420,7 +420,7 @@
       "category": "sfx",
       "is_placeholder": true,
       "placeholder_sha256": "3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615",
-      "source_line": 6228
+      "source_line": 6244
     },
     {
       "resource_id": "PORTRAIT_CHAR_vy_adb403_neutral",
@@ -431,11 +431,11 @@
       "notes": "",
       "origin": "markdown",
       "category": "",
-      "is_placeholder": true,
-      "placeholder_sha256": "35c96ce3ee5aa2bbea77231d6b28dd837e80590949142eca0057311e8fec0868",
+      "is_placeholder": false,
+      "placeholder_sha256": "",
       "speaker_id": "CHAR_vy_adb403",
       "emotion": "neutral",
-      "source_line": 141
+      "source_line": 153
     },
     {
       "resource_id": "PORTRAIT_CHAR_neizvestnaya_f4e9a1_neutral",
@@ -450,7 +450,7 @@
       "placeholder_sha256": "ef1f2baf4a269a0a308a2abf5e903ec5db4072171e58c8120ed368c053d2f930",
       "speaker_id": "CHAR_neizvestnaya_f4e9a1",
       "emotion": "neutral",
-      "source_line": 370
+      "source_line": 382
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_neutral",
@@ -461,11 +461,11 @@
       "notes": "",
       "origin": "markdown",
       "category": "",
-      "is_placeholder": true,
-      "placeholder_sha256": "ffe650ae6941055a36513e6830cb6d995281e9056e2d1342c07157a9f6736d4e",
+      "is_placeholder": false,
+      "placeholder_sha256": "",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "neutral",
-      "source_line": 444
+      "source_line": 456
     },
     {
       "resource_id": "PORTRAIT_CHAR_sotrudnik_9c406f_neutral",
@@ -480,7 +480,7 @@
       "placeholder_sha256": "b932f8372322d1b120b6ecacc29cdbd89afd5e533772832a15d4d0a44cc398e7",
       "speaker_id": "CHAR_sotrudnik_9c406f",
       "emotion": "neutral",
-      "source_line": 644
+      "source_line": 656
     },
     {
       "resource_id": "PORTRAIT_CHAR_zhenshchina_36a196_neutral",
@@ -495,7 +495,7 @@
       "placeholder_sha256": "b58e227b5dbba73521b9d354066fabce36a542f01e42ad268b99cfc6873f3aff",
       "speaker_id": "CHAR_zhenshchina_36a196",
       "emotion": "neutral",
-      "source_line": 646
+      "source_line": 658
     },
     {
       "resource_id": "PORTRAIT_CHAR_neznakomets_a22548_neutral",
@@ -510,7 +510,7 @@
       "placeholder_sha256": "987449b332e313a3da122edc54908febf7b7b61f56958f8c0190caa4220d875c",
       "speaker_id": "CHAR_neznakomets_a22548",
       "emotion": "neutral",
-      "source_line": 891
+      "source_line": 903
     },
     {
       "resource_id": "PORTRAIT_CHAR_salvator_829657_neutral",
@@ -525,7 +525,7 @@
       "placeholder_sha256": "397de4b725f74d11c4c56f210c99783f38e879319b37ca61367fe7004b609977",
       "speaker_id": "CHAR_salvator_829657",
       "emotion": "neutral",
-      "source_line": 911
+      "source_line": 923
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_fear_anxiety",
@@ -540,7 +540,7 @@
       "placeholder_sha256": "94d2f7f1d5ec1da11b96a0c026e844aee59fa4f17cb7f2eb67bd2f9f6aada67a",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "fear_anxiety",
-      "source_line": 923
+      "source_line": 935
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_composure",
@@ -555,7 +555,7 @@
       "placeholder_sha256": "43065c91517b703f7b5c3947e2b6fa6a799de04e7ed9c6912f31bdd95364bb4a",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "composure",
-      "source_line": 933
+      "source_line": 945
     },
     {
       "resource_id": "PORTRAIT_CHAR_rem_4f446d_neutral",
@@ -570,7 +570,7 @@
       "placeholder_sha256": "4761e89b8f2f7ff241204ae712a45b620e3ac1ad00ab86d8946c0c90cb1b9005",
       "speaker_id": "CHAR_rem_4f446d",
       "emotion": "neutral",
-      "source_line": 1096
+      "source_line": 1108
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_neutral",
@@ -581,11 +581,11 @@
       "notes": "",
       "origin": "markdown",
       "category": "",
-      "is_placeholder": true,
-      "placeholder_sha256": "24af58d6e0d0d9ac424b8da1a408f74a5ff79c78ff5732d1e63a17651fb3d80d",
+      "is_placeholder": false,
+      "placeholder_sha256": "",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "neutral",
-      "source_line": 1156
+      "source_line": 1168
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_guarded_suspicion",
@@ -600,7 +600,7 @@
       "placeholder_sha256": "1ea17d49908e1fec35f7bf0b265c3912bec6e1ff1baf223ddc4ec0da49ef05ec",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "guarded_suspicion",
-      "source_line": 1160
+      "source_line": 1172
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_anger_irritation",
@@ -615,7 +615,7 @@
       "placeholder_sha256": "a2d7b53e0f096230659b555e09d39b191a97d24efcebe3f19f84ae7b4f6dfd5e",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "anger_irritation",
-      "source_line": 1186
+      "source_line": 1198
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_anger_irritation",
@@ -630,7 +630,7 @@
       "placeholder_sha256": "b15c432e7a65a7063aa75fabf7409c1792b383baacf8d4a108ca2fc033a09191",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "anger_irritation",
-      "source_line": 1250
+      "source_line": 1262
     },
     {
       "resource_id": "PORTRAIT_CHAR_okhrannik_c65541_neutral",
@@ -645,7 +645,7 @@
       "placeholder_sha256": "ff17f26563f9283d0b8a330a293750428062a43edaa415f12bc9b809cd4159ef",
       "speaker_id": "CHAR_okhrannik_c65541",
       "emotion": "neutral",
-      "source_line": 1406
+      "source_line": 1418
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_warning",
@@ -660,7 +660,7 @@
       "placeholder_sha256": "253baa12b4ee4b28cc85a76fd0afe88f3e863eb8e8d958054bef62a5634c6e44",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "warning",
-      "source_line": 2583
+      "source_line": 2597
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_irony_amusement",
@@ -675,7 +675,7 @@
       "placeholder_sha256": "7cc15666d88b2db4c69e6b993b59d0d319dbb26d225c1e0eefc0dacb645d4980",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "irony_amusement",
-      "source_line": 2585
+      "source_line": 2599
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_warmth_care",
@@ -690,7 +690,7 @@
       "placeholder_sha256": "1fb967f17c64fb83c537c23a66eddf93321cc5091eb9f1374041a38289b5d847",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "warmth_care",
-      "source_line": 2587
+      "source_line": 2601
     },
     {
       "resource_id": "PORTRAIT_CHAR_rebyonok_b1e909_neutral",
@@ -705,7 +705,7 @@
       "placeholder_sha256": "37ec9d6c6d3b33459d35e07b0ee38bcbe7be0694806a88e65be9d819e422a27a",
       "speaker_id": "CHAR_rebyonok_b1e909",
       "emotion": "neutral",
-      "source_line": 2591
+      "source_line": 2605
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_contempt",
@@ -720,7 +720,7 @@
       "placeholder_sha256": "dbe9a418163d6d2c25530daefbc0932d6f436698d6b1741fd99eb7500283ebb0",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "contempt",
-      "source_line": 2625
+      "source_line": 2639
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_guarded_suspicion",
@@ -735,7 +735,7 @@
       "placeholder_sha256": "a45e88dc0e74e4ec99f0c3c86e5e7994c7e02b3d743e0f06fb4902f1ae2d98de",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "guarded_suspicion",
-      "source_line": 2627
+      "source_line": 2641
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_surprise_confusion",
@@ -750,7 +750,7 @@
       "placeholder_sha256": "5f9883bf80bbc4dcff3a304978d262fdca6dbd388514913201ee1bcfea6189fa",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "surprise_confusion",
-      "source_line": 2679
+      "source_line": 2693
     },
     {
       "resource_id": "PORTRAIT_CHAR_master_7ed7ae_neutral",
@@ -765,7 +765,7 @@
       "placeholder_sha256": "a6d17be77c7ca959ee61266cefd3dd87f9d2d2adb33c911f7d01c16e63c1b9c2",
       "speaker_id": "CHAR_master_7ed7ae",
       "emotion": "neutral",
-      "source_line": 2903
+      "source_line": 2917
     },
     {
       "resource_id": "PORTRAIT_CHAR_devushka_196c5a_neutral",
@@ -780,7 +780,7 @@
       "placeholder_sha256": "53ac2ed230d6623ec20a25ceb4b9a4392462e63099518fe329f5acd354d31470",
       "speaker_id": "CHAR_devushka_196c5a",
       "emotion": "neutral",
-      "source_line": 2950
+      "source_line": 2964
     },
     {
       "resource_id": "PORTRAIT_CHAR_devushka_196c5a_pain",
@@ -795,7 +795,7 @@
       "placeholder_sha256": "56a92f2a7a3b180d314e40b17bac72059836eceae3574d33c90f24001106df7d",
       "speaker_id": "CHAR_devushka_196c5a",
       "emotion": "pain",
-      "source_line": 3016
+      "source_line": 3030
     },
     {
       "resource_id": "PORTRAIT_CHAR_devushka_196c5a_fear_anxiety",
@@ -810,7 +810,7 @@
       "placeholder_sha256": "132f8fcdbb47676e84a2c584de6d198368072cd4142ac184bb50b83d48d1d672",
       "speaker_id": "CHAR_devushka_196c5a",
       "emotion": "fear_anxiety",
-      "source_line": 3062
+      "source_line": 3076
     },
     {
       "resource_id": "PORTRAIT_CHAR_devushka_196c5a_panic",
@@ -825,7 +825,7 @@
       "placeholder_sha256": "dd7679da41b81e8be24c6b73bb775f9f6c08d53c8793f1084796798b10d0718c",
       "speaker_id": "CHAR_devushka_196c5a",
       "emotion": "panic",
-      "source_line": 3085
+      "source_line": 3099
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_surprise_confusion",
@@ -840,7 +840,7 @@
       "placeholder_sha256": "783fb83b5bbf7c9d8015b1571e93d18baed2881c3cd8a6910bbd7bb8c6447429",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "surprise_confusion",
-      "source_line": 3212
+      "source_line": 3226
     },
     {
       "resource_id": "PORTRAIT_CHAR_dezhurnaya_2e93e2_neutral",
@@ -855,7 +855,7 @@
       "placeholder_sha256": "0d913a69f6c39491a6425eaf5aa21f667b3c1d8ad9cbb373ba7b43a6c138863d",
       "speaker_id": "CHAR_dezhurnaya_2e93e2",
       "emotion": "neutral",
-      "source_line": 3312
+      "source_line": 3327
     },
     {
       "resource_id": "PORTRAIT_CHAR_muzhchina_6606f0_neutral",
@@ -870,7 +870,7 @@
       "placeholder_sha256": "2f806156365435e4683e0f0bccedb887a0ee944764f6941d192071ad2d2c69ee",
       "speaker_id": "CHAR_muzhchina_6606f0",
       "emotion": "neutral",
-      "source_line": 3318
+      "source_line": 3333
     },
     {
       "resource_id": "PORTRAIT_CHAR_medik_b9df2f_neutral",
@@ -885,7 +885,7 @@
       "placeholder_sha256": "312a9af6150795ce5944721806ca7dcf8869d8da03b74a75158cdbbf58277866",
       "speaker_id": "CHAR_medik_b9df2f",
       "emotion": "neutral",
-      "source_line": 3338
+      "source_line": 3353
     },
     {
       "resource_id": "PORTRAIT_CHAR_zhenshchina_za_stolikom_929f6e_neutral",
@@ -900,7 +900,7 @@
       "placeholder_sha256": "5d769e7cf9d3c0e54f63261e93d0c2f6a3f6564818839cefe69834dc540a0723",
       "speaker_id": "CHAR_zhenshchina_za_stolikom_929f6e",
       "emotion": "neutral",
-      "source_line": 3464
+      "source_line": 3479
     },
     {
       "resource_id": "PORTRAIT_CHAR_chelovek_v_kurtke_bb87d1_neutral",
@@ -915,7 +915,7 @@
       "placeholder_sha256": "377b2b803673eba8103effb8227facc1116915f0a2d15ba172d826222a9dca99",
       "speaker_id": "CHAR_chelovek_v_kurtke_bb87d1",
       "emotion": "neutral",
-      "source_line": 3958
+      "source_line": 3973
     },
     {
       "resource_id": "PORTRAIT_CHAR_sluzhashchiy_7683b0_neutral",
@@ -930,7 +930,7 @@
       "placeholder_sha256": "3b1b893c37ea4754d2c6df43988c1890db755a529a6903fd99480bf244d80309",
       "speaker_id": "CHAR_sluzhashchiy_7683b0",
       "emotion": "neutral",
-      "source_line": 4141
+      "source_line": 4157
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_warmth_care",
@@ -945,7 +945,7 @@
       "placeholder_sha256": "7362087fd1b9cae93305fc21d1fd595d60894bcaafc13207c025e2fe0aad78a8",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "warmth_care",
-      "source_line": 4145
+      "source_line": 4161
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_sadness_vulnerability",
@@ -960,7 +960,7 @@
       "placeholder_sha256": "4155a05c8ac2375e479952bc1ac41a1c7f2a631286c2c193f2866caf76b5e2db",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "sadness_vulnerability",
-      "source_line": 4219
+      "source_line": 4235
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_determination",
@@ -975,7 +975,7 @@
       "placeholder_sha256": "c82a3296feb94cfc463bbb47f32e3a9856de6ea9c2ab72a87dc38b3b6798ba34",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "determination",
-      "source_line": 4238
+      "source_line": 4254
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_irony_amusement",
@@ -990,7 +990,7 @@
       "placeholder_sha256": "1a8b4bf5d6b4e5c1a5d9b9d5669cead3dab12a4546462b73d42f39f34bab0169",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "irony_amusement",
-      "source_line": 4268
+      "source_line": 4284
     },
     {
       "resource_id": "PORTRAIT_CHAR_torgovets_73f7ca_neutral",
@@ -1005,7 +1005,7 @@
       "placeholder_sha256": "12086d2cc3e8b88034066dcf41d57991122d3370f6367c9cf5079c696f0582bf",
       "speaker_id": "CHAR_torgovets_73f7ca",
       "emotion": "neutral",
-      "source_line": 4289
+      "source_line": 4305
     },
     {
       "resource_id": "PORTRAIT_CHAR_babushka_849927_anger_irritation",
@@ -1020,7 +1020,7 @@
       "placeholder_sha256": "48247ce7e5ef6c2f29b9fa20c7c1b4f0515487cb3dd3252d6e08d9c39d80069d",
       "speaker_id": "CHAR_babushka_849927",
       "emotion": "anger_irritation",
-      "source_line": 4324
+      "source_line": 4340
     },
     {
       "resource_id": "PORTRAIT_CHAR_babushka_849927_neutral",
@@ -1035,7 +1035,7 @@
       "placeholder_sha256": "d46b16c27637a9d88506f9de7c137b438c66a875d40788c991dd481c1ddeda94",
       "speaker_id": "CHAR_babushka_849927",
       "emotion": "neutral",
-      "source_line": 4330
+      "source_line": 4346
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_fatigue",
@@ -1050,7 +1050,7 @@
       "placeholder_sha256": "fc912d59a214ae6dce32638aecc27524c7f6cc637c76d7614b31b6492777b18e",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "fatigue",
-      "source_line": 4336
+      "source_line": 4352
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_fear_anxiety",
@@ -1065,7 +1065,7 @@
       "placeholder_sha256": "403c4e2870ddf7b3048a59032ee30f030630e047bbf46c17117ecc78955060ce",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "fear_anxiety",
-      "source_line": 4364
+      "source_line": 4380
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_anger_irritation",
@@ -1080,7 +1080,7 @@
       "placeholder_sha256": "59a51ca4729ad7a8211e27ad20b71aeb82f8bb714f1a6bb1ceef3a51699e7478",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "anger_irritation",
-      "source_line": 4535
+      "source_line": 4551
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_neutral",
@@ -1095,7 +1095,7 @@
       "placeholder_sha256": "472aebceb62b83e9bcdeb691f7f363e3cea9dbcef0c4cedca451d5b76a4b0858",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "neutral",
-      "source_line": 4539
+      "source_line": 4555
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_confidence",
@@ -1110,7 +1110,7 @@
       "placeholder_sha256": "50d1b3daf443a5bb0a7d1ee0f980f85b451d36682ec88a6460f5af5693857fa2",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "confidence",
-      "source_line": 4545
+      "source_line": 4561
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_guarded_suspicion",
@@ -1125,7 +1125,7 @@
       "placeholder_sha256": "8befd68fe2df5c21940cf49076996dc2850287b8b91a16811f40fd74dd6f53b2",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "guarded_suspicion",
-      "source_line": 4633
+      "source_line": 4649
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_uncertainty_evasion",
@@ -1140,7 +1140,7 @@
       "placeholder_sha256": "bec94168b8fe35a48353d7242d7431c804da00196264927f8deb44556e7de06e",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "uncertainty_evasion",
-      "source_line": 4639
+      "source_line": 4655
     },
     {
       "resource_id": "PORTRAIT_CHAR_podrostok_5f29ff_sadness_vulnerability",
@@ -1155,7 +1155,7 @@
       "placeholder_sha256": "d30c0bbd19049f4345890ec20dda3d7614f724df85fafa0e794b55fa7f565fc9",
       "speaker_id": "CHAR_podrostok_5f29ff",
       "emotion": "sadness_vulnerability",
-      "source_line": 4651
+      "source_line": 4667
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_uncertainty_evasion",
@@ -1170,7 +1170,7 @@
       "placeholder_sha256": "8e26f75c10b15abbea67a031ac6b7f961279b88a9c929ea106b20c863c8d10e4",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "uncertainty_evasion",
-      "source_line": 4701
+      "source_line": 4717
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_refusal",
@@ -1185,7 +1185,7 @@
       "placeholder_sha256": "cf1ecd0125063663b72e1a55c03ad64facd7bf291af70d5cfdb8fe48c8f77838",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "refusal",
-      "source_line": 4744
+      "source_line": 4760
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_fear_anxiety",
@@ -1200,7 +1200,7 @@
       "placeholder_sha256": "a4b6466d7b1c578eae6865030496ff5fd8b94229248d3e9a39f66832c81805c9",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "fear_anxiety",
-      "source_line": 4774
+      "source_line": 4790
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_controlled_coldness",
@@ -1215,7 +1215,7 @@
       "placeholder_sha256": "3c8f22c2725fbb93315ea14943e8e2fe84c849a97b429951996528f504dba4f3",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "controlled_coldness",
-      "source_line": 4889
+      "source_line": 4905
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_threat",
@@ -1230,7 +1230,7 @@
       "placeholder_sha256": "16e31cddd1cd7c6d2b8ab6e59ba68a7f2b31cbe02ee31f454d66592f4ad4f1bd",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "threat",
-      "source_line": 4895
+      "source_line": 4911
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_refusal",
@@ -1245,7 +1245,7 @@
       "placeholder_sha256": "2c6b391c6593bf8764ae3783104b10359df8be13b87fd42bccbc6d10ff8fc707",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "refusal",
-      "source_line": 4900
+      "source_line": 4916
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_contempt",
@@ -1260,7 +1260,7 @@
       "placeholder_sha256": "a187dbdb6d2543558835a034281d16ba358f1b00ecbe375e233b06cb37f5fb42",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "contempt",
-      "source_line": 4905
+      "source_line": 4921
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_uncertainty_evasion",
@@ -1275,7 +1275,7 @@
       "placeholder_sha256": "b9671a130746f152ed318bedcd1846161789a42d2c3b3b3265681083b51ef74a",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "uncertainty_evasion",
-      "source_line": 4910
+      "source_line": 4926
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_neutral",
@@ -1290,7 +1290,7 @@
       "placeholder_sha256": "d665aee8278d8ff77d451448af5a8c9f676ee03acd67cc82bd760e23b14b1b89",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "neutral",
-      "source_line": 4929
+      "source_line": 4945
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_guarded_suspicion",
@@ -1305,7 +1305,7 @@
       "placeholder_sha256": "4ad1394d71f2e59e1e5f0eea2453789ec5568196e451f5862c1d29b5e85358ca",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "guarded_suspicion",
-      "source_line": 4943
+      "source_line": 4959
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_warning",
@@ -1320,7 +1320,7 @@
       "placeholder_sha256": "b682b317b1b5e1b95e4cf640a90dc19bad4c3ea06e2b0f1577e232c0c378c24b",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "warning",
-      "source_line": 4989
+      "source_line": 5005
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_anger_irritation",
@@ -1335,7 +1335,7 @@
       "placeholder_sha256": "cb62e21bf19a5a1918f02fc19442499497ebef450fb35bce8861f73ee0c9a60c",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "anger_irritation",
-      "source_line": 5027
+      "source_line": 5043
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_irony_amusement",
@@ -1350,7 +1350,7 @@
       "placeholder_sha256": "d52911e520bbc138cad0dcb46fc41ceb38983266c8c41a0f17502455f25755b6",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "irony_amusement",
-      "source_line": 5051
+      "source_line": 5067
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_indifference",
@@ -1365,7 +1365,7 @@
       "placeholder_sha256": "4fd256c190fa59a1296e8e4c1be00d7cb903a4b3963cc78686fc7720fc726e9f",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "indifference",
-      "source_line": 5057
+      "source_line": 5073
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_embarrassment",
@@ -1380,7 +1380,7 @@
       "placeholder_sha256": "04d900b14e7babfe44923e7fdcd378a637f6c8b48815de2b3ae6385ee91c79c7",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "embarrassment",
-      "source_line": 5074
+      "source_line": 5090
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_fear_anxiety",
@@ -1395,7 +1395,7 @@
       "placeholder_sha256": "45f14e7362773eef97819752c1e0bd9d73699141f166b900607bdf212fe55f58",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "fear_anxiety",
-      "source_line": 5090
+      "source_line": 5106
     },
     {
       "resource_id": "PORTRAIT_CHAR_barmen_05ae4c_determination",
@@ -1410,7 +1410,7 @@
       "placeholder_sha256": "dd710b95c717f189026fecd675eed1b65f9b1132a6af71018d583e8bab225f98",
       "speaker_id": "CHAR_barmen_05ae4c",
       "emotion": "determination",
-      "source_line": 5213
+      "source_line": 5229
     },
     {
       "resource_id": "PORTRAIT_CHAR_gruzchik_a2b75b_neutral",
@@ -1425,7 +1425,7 @@
       "placeholder_sha256": "7432f21a80f59c02258008a5c136392dd4be4c536292983d1397835a9bfbeba0",
       "speaker_id": "CHAR_gruzchik_a2b75b",
       "emotion": "neutral",
-      "source_line": 5355
+      "source_line": 5371
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_indifference",
@@ -1440,7 +1440,7 @@
       "placeholder_sha256": "57451bd58be0f186c8b3997719819487c2623f48bb300f474491c5092fe57368",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "indifference",
-      "source_line": 5484
+      "source_line": 5500
     },
     {
       "resource_id": "PORTRAIT_CHAR_kurer_d226a9_uncertainty_evasion",
@@ -1455,7 +1455,7 @@
       "placeholder_sha256": "26c503bceaef1737162a037b78a028e5db7c0d50dfe5dbf1c33c35e523b936a0",
       "speaker_id": "CHAR_kurer_d226a9",
       "emotion": "uncertainty_evasion",
-      "source_line": 5685
+      "source_line": 5701
     },
     {
       "resource_id": "PORTRAIT_CHAR_kurer_d226a9_fatigue",
@@ -1470,7 +1470,7 @@
       "placeholder_sha256": "d4abd19440693471a7aeca4f200f6fae2d80651bafe2af11cd332c835d5fe7b1",
       "speaker_id": "CHAR_kurer_d226a9",
       "emotion": "fatigue",
-      "source_line": 5689
+      "source_line": 5705
     },
     {
       "resource_id": "PORTRAIT_CHAR_kurer_d226a9_guarded_suspicion",
@@ -1485,7 +1485,7 @@
       "placeholder_sha256": "f4f19ce2cfca0f2187f9f0a7fb852b603e906febab48624f1abfd542b229c012",
       "speaker_id": "CHAR_kurer_d226a9",
       "emotion": "guarded_suspicion",
-      "source_line": 5693
+      "source_line": 5709
     },
     {
       "resource_id": "PORTRAIT_CHAR_kurer_d226a9_irony_amusement",
@@ -1500,7 +1500,7 @@
       "placeholder_sha256": "b39507b41f5dff8d00ca265b22ff220931d040787dc52f189325d9cdfcbb4e12",
       "speaker_id": "CHAR_kurer_d226a9",
       "emotion": "irony_amusement",
-      "source_line": 5701
+      "source_line": 5717
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_anger_irritation",
@@ -1515,7 +1515,7 @@
       "placeholder_sha256": "bdc01907e65c9e4cf424362b4aa9c73507e78bb61f260877eea1b22440f6d738",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "anger_irritation",
-      "source_line": 5717
+      "source_line": 5733
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_uncertainty_evasion",
@@ -1530,7 +1530,7 @@
       "placeholder_sha256": "687168e6814b7534cb3d3952cb3bf3aca25810a7146facab0f41ea80b656173c",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "uncertainty_evasion",
-      "source_line": 5723
+      "source_line": 5739
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_irony_amusement",
@@ -1545,7 +1545,7 @@
       "placeholder_sha256": "d5e9f62f22a71c7eedd7493040d11e77ccda8a34a92988847d060203f502a565",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "irony_amusement",
-      "source_line": 5727
+      "source_line": 5743
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_threat",
@@ -1560,7 +1560,7 @@
       "placeholder_sha256": "777f08b8183bc43378618d7d4289a8821f736c900d352a22d3f0c9ae3ae1b799",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "threat",
-      "source_line": 5731
+      "source_line": 5747
     },
     {
       "resource_id": "PORTRAIT_CHAR_vy_adb403_determination",
@@ -1575,7 +1575,7 @@
       "placeholder_sha256": "920502d76b72bc1277825e251562b61f7286b8efbd52f55b5e77259a744cebd2",
       "speaker_id": "CHAR_vy_adb403",
       "emotion": "determination",
-      "source_line": 5739
+      "source_line": 5755
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_contempt",
@@ -1590,7 +1590,7 @@
       "placeholder_sha256": "762e3d66172fe58b80543e427dc15670390c0f6d85762c755e9f1d8ebf82e2d6",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "contempt",
-      "source_line": 5796
+      "source_line": 5812
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_threat",
@@ -1605,7 +1605,7 @@
       "placeholder_sha256": "d0ff487d1c2b971cf26dd89f19c93b0e826ab7a4ac9969d268745bb2f48ebc8e",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "threat",
-      "source_line": 5812
+      "source_line": 5828
     },
     {
       "resource_id": "PORTRAIT_CHAR_starshiy_gruzchik_ec867a_neutral",
@@ -1620,7 +1620,7 @@
       "placeholder_sha256": "600b982c361b7ab1a60bd127782fd4f827f8a0716fb70e1ae1f0ef722f0f1e0d",
       "speaker_id": "CHAR_starshiy_gruzchik_ec867a",
       "emotion": "neutral",
-      "source_line": 5814
+      "source_line": 5830
     },
     {
       "resource_id": "PORTRAIT_CHAR_72fa1ba04d_neutral",
@@ -1635,7 +1635,7 @@
       "placeholder_sha256": "ca2254f9220ad992d27c9296713f08409d2159e6fb2ba396e46229dbc1251d6d",
       "speaker_id": "CHAR_72fa1ba04d",
       "emotion": "neutral",
-      "source_line": 5937
+      "source_line": 5953
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_neutral",
@@ -1650,7 +1650,7 @@
       "placeholder_sha256": "39e344abfe3136a78deba9985ea71be14d5c85a16e8522b47d08d773dc7b2373",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "neutral",
-      "source_line": 6086
+      "source_line": 6102
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_refusal",
@@ -1665,7 +1665,7 @@
       "placeholder_sha256": "2a783826da6e01509f93adbdb7f46418625bc623e59eaa51fb88d63aae25d802",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "refusal",
-      "source_line": 6090
+      "source_line": 6106
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_guarded_suspicion",
@@ -1680,7 +1680,7 @@
       "placeholder_sha256": "be018f7e31f775ba1bd3575da1caca1dd3e1da8d85a68c99c98bbf8987561ac8",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "guarded_suspicion",
-      "source_line": 6094
+      "source_line": 6110
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_anger_irritation",
@@ -1695,7 +1695,7 @@
       "placeholder_sha256": "6f17dd374d765ec1ba37f353ec2effc07031bf782f922b120286483af9cb5295",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "anger_irritation",
-      "source_line": 6098
+      "source_line": 6114
     },
     {
       "resource_id": "PORTRAIT_CHAR_gloriya_c3f3f7_controlled_coldness",
@@ -1710,7 +1710,7 @@
       "placeholder_sha256": "c87da2d2d20719574f74a4e9845dab6ef52b55f20c62f3941830e316cc0c038c",
       "speaker_id": "CHAR_gloriya_c3f3f7",
       "emotion": "controlled_coldness",
-      "source_line": 6102
+      "source_line": 6118
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_uncertainty_evasion",
@@ -1725,7 +1725,7 @@
       "placeholder_sha256": "80f263014f8230f54a14b72f4522ea33d86b99211b3f80c4ad090bfae4561351",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "uncertainty_evasion",
-      "source_line": 6104
+      "source_line": 6120
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_determination",
@@ -1740,7 +1740,7 @@
       "placeholder_sha256": "2741ef2e7fb6ffbe950eb11e7d65871b1ad258d90af3af47f5956f870992bd69",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "determination",
-      "source_line": 6112
+      "source_line": 6128
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_confidence",
@@ -1755,7 +1755,7 @@
       "placeholder_sha256": "5021971a01279374c7bdde2834e307397ea04b7918d327e0113be133b83c00b5",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "confidence",
-      "source_line": 6132
+      "source_line": 6148
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_irony_amusement",
@@ -1770,7 +1770,7 @@
       "placeholder_sha256": "9a5b0efc687d55041587c392d85b400d32dddac58fedbae9013e33c9315d340a",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "irony_amusement",
-      "source_line": 6140
+      "source_line": 6156
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_warmth_care",
@@ -1785,7 +1785,7 @@
       "placeholder_sha256": "2ffa1ce6accc8dffa27583416df3cc8aa747fe8653881090ca07e43945e09497",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "warmth_care",
-      "source_line": 6144
+      "source_line": 6160
     },
     {
       "resource_id": "PORTRAIT_CHAR_semyon_1371a9_warning",
@@ -1800,7 +1800,7 @@
       "placeholder_sha256": "eaf54f52d2ddd594b71eb4a75c37e078b0f4214c08849c28ee682c257b56f614",
       "speaker_id": "CHAR_semyon_1371a9",
       "emotion": "warning",
-      "source_line": 6170
+      "source_line": 6186
     },
     {
       "resource_id": "PORTRAIT_CHAR_irena_558e72_fatigue",
@@ -1815,7 +1815,7 @@
       "placeholder_sha256": "6394f7677763a3062327621e1d3009ea23eae5329bccbbf8a8c090249dd7aa6e",
       "speaker_id": "CHAR_irena_558e72",
       "emotion": "fatigue",
-      "source_line": 6194
+      "source_line": 6210
     },
     {
       "resource_id": "GP001",
@@ -1828,7 +1828,7 @@
       "category": "",
       "is_placeholder": false,
       "placeholder_sha256": "",
-      "source_line": 1436
+      "source_line": 1448
     },
     {
       "resource_id": "GP002",
@@ -1841,7 +1841,7 @@
       "category": "",
       "is_placeholder": false,
       "placeholder_sha256": "",
-      "source_line": 2086
+      "source_line": 2099
     },
     {
       "resource_id": "GP003",
@@ -1854,7 +1854,7 @@
       "category": "",
       "is_placeholder": false,
       "placeholder_sha256": "",
-      "source_line": 3259
+      "source_line": 3273
     },
     {
       "resource_id": "GP004",
@@ -1867,7 +1867,7 @@
       "category": "",
       "is_placeholder": false,
       "placeholder_sha256": "",
-      "source_line": 4016
+      "source_line": 4031
     }
   ],
   "orphaned_resources": []

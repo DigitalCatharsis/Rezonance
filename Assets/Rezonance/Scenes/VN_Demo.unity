@@ -241,9 +241,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resonance.Scenario.ScenarioBootstrap
   _scenarioFolder: Rezonance/scenario
-  _scenarioAssetName: 
+  _scenarioAssetName: ACT1_Demo_V3
   _registryAssetName: 
   _displayName: "RESONANCE \xB7 ACT I \xB7 DEMO"
+  _mainMenuOnStart: 1
 --- !u!4 &1480618733
 Transform:
   m_ObjectHideFlags: 0

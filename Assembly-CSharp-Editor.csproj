@@ -71,6 +71,7 @@
     <Compile Include="Assets\Rezonance\Editor\CombatTestHarness.cs" />
     <Compile Include="Assets\Rezonance\Editor\VerifyHarness.cs" />
     <Compile Include="Assets\Rezonance\Editor\DemoSceneBuilder.cs" />
+    <Compile Include="Assets\Rezonance\Editor\NovelCombatHarness.cs" />
     <Compile Include="Assets\Rezonance\Editor\ExpeditionStructuralEditor.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
   </ItemGroup>

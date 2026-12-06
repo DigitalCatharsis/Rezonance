@@ -4,7 +4,8 @@ README для того, кто вернулся в проект через ме�
 Здесь описано: из чего состоит игра, где лежит каждый кусок, как собрать, как проверить,
 как добавить реплику / арт / звук, и что уже решено за тебя.
 
-Дата актуальности: 10.11.2026. Движок v10.6, Акт I в версии V9, 5174 узла, 4895 реплик.
+Дата актуальности: 10.11.2026, кроме §15 (интеграция ScenarioConverter/GP-режимов) — 06.12.2026.
+Движок v10.6, Акт I в версии V9, 5174 узла, 4895 реплик.
 Это — единственный актуальный текст инструкции. Копия в папке автора больше не ведётся.
 
 ---
@@ -737,4 +738,120 @@ node unity_mcp.cjs execute_code "@args_final.json"            # прогнать
 
 Живой Play через мост имеет две особенности, о которых я спотыкался: при неактивном окне редактора
 player loop замерает (тогда `frameCount` стоит, и звуки/печать не наблюдаются — нужен фокус окна),
-а `GameBootstrap.Instance` после любой правки равен null до следующего Play.
+а `GameBootstrap.Instance` после любой правки равен null до следующего Play. Та же история с
+`Object.Destroy` из MCP-вызова: без кадров редактор в фоне destruction не исполняет, висящий
+`NovelBattle` после «ЗАВЕРШИТЬ БОЙ» — артефакт headless-прогона, а не утечка (состояние при этом чистое:
+бой обнулён, сайдкар удалён, автосейв записан).
+
+---
+
+## 15. Интеграция ScenarioConverter → ACT1 (VN / EXPEDITION / COMBAT)
+
+Вторый контур проекта: акт идёт не через `Source/*.md` + импортёр §4, а через внешнюю WPF-программу
+ScenarioConverter (SC), которая переводит авторский Markdown в JSON контракта движка v2. Играет его
+сцена `Assets/Rezonance/Scenes/VN_Demo.unity` (корень `ScenarioBootstrap`, `Resources/Rezonance/scenario`).
+Контракт синтаксиса SC — `E:\Study\C#\ScenarioConverter\ScenarioConverter\README.md` (разделы A–G).
+
+### 15.1. Мастер-файлы и их надёжное место
+
+- Авторский MD демо: `ACT1_Demo_V3.md`, sha256 `f2ba8da7…`. Рабочая копия, на которую смотрит GUI
+  конвертера — `E:\Study\C#\ScenarioConverter\ScenarioConverter\bin\Debug\net9.0-windows\Profiles\`.
+  **bin/Debug — ненадёжно:** чистка или пересборка решения стирает папку. С 06.12.2026 эталонная
+  копия (MD + все три JSON) лежит в `ScenarioConverter\Profiles\` рядом с исходниками; после
+  пересборки bin её нужно вернуть обратно копированием.
+- Полный Акт I (V15) — **другой файл, не демо**: `ACT1_Demo_V3.md` включает только демоверсию
+  первого акта. Файл V15 у автора ещё не появился; как появится — конвертация и импорт идентичны
+  (тот же SC, тот же импортёр), движку меняться не нужно: GP-узлы, `system_map` и боевые
+  конфигурации уже работают по данным, а не по коду.
+
+### 15.2. Конвертация и вывод
+
+1. Запустить SC (GUI): `E:\Study\C#\ScenarioConverter\ScenarioConverter\bin\Debug\net9.0-windows\ScenarioConverter.exe`
+   (или `dotnet run` из папки проекта). Каталог персонажей GUI берёт `Profiles/CharacterCatalog.json`
+   в своей рабочей папке. Есть headless-CLI: `ScenarioConverter\Tests\ScCli\bin\Debug\net9.0-windows\ScCli.exe`
+   (`convert`, `selftest` — 16/16 зелёны на 06.12.2026).
+2. Открыть/указать MD (`ACT1_Demo_V3.md`), нажать конвертацию. Выход (папка `LastOutputDirectory`
+   в `settings.json`, сейчас — тот же `bin/.../Profiles`): `ACT1_Demo_V3.json` (сценарий, несёт
+   `source.sha256` от MD), `ACT1_Demo_V3_RESOURCE_REGISTRY.json`, `ACT1_Demo_V3_VALIDATION.json`.
+3. Проверить соответствие JSON ↔ MD: у валидного прогона `VALIDATION.json` без ошибок; в `*_VALIDATION`
+   зашит sha256 источника (тот же `f2ba8da7…`). Ручная сверка: `sha256sum` MD против поля source в
+   JSON. Правки синтаксиса в MD допускаются только как технические (контракт SC README A–G), с
+   резервной копией и перечнем изменений — сюжет не трогать.
+
+### 15.3. Импорт в Unity и проверка загруженной версии
+
+1. Меню `Rezonance/Scenario/Import Converter Output` — сам читает `LastOutputDirectory` из
+   `E:/Study/C#/ScenarioConverter/ScenarioConverter/bin/Debug/net9.0-windows/settings.json`
+   (кандидаты путей зашиты в `Editor/ScenarioImporter.cs`; для другой машины — диалог выбора папки
+   и `EditorPrefs Rezonance.ScenarioOutputDir`).
+2. Импортёр копирует в `Assets/Rezonance/Resources/Rezonance/scenario/` только сценарий
+   (`"content"`), реестр (`*_RESOURCE_REGISTRY`) + `Placeholders/` и `Characters/` из
+   `Assets/Rezonance/`; в лог пишет `sha256=` каждого файла. Эталонное совпадение сейчас:
+   `dc89ec6d…` в Profiles и в Resources.
+3. Сцена `VN_Demo` пинит ассет явно: `ScenarioBootstrap._scenarioAssetName = "ACT1_Demo_V3"` —
+   молча подгрузить «первый попавшийся JSON» bootstrap больше не может: при неоднозначности или
+   отсутствии он пишет `Debug.LogError`, а в консоль Play — строку
+   `[ScenarioBootstrap] scenario='ACT1_Demo_V3' …`.
+
+### 15.4. Ресурсы
+
+Реестр `*_RESOURCE_REGISTRY.json` грузит `ScenarioResources.LoadRegistry`; портреты/фоны/звуки
+ищутся по ключам реестра, при отсутствии — заглушки из `Resources/Rezonance/scenario/Placeholders`
+(честная метка заглушки, фейкового арта нет). Глубина покрытия V15-ассетов — в статус-коробке ниже.
+
+### 15.5. Три уровня проверки
+
+| уровень | чем | как запустить |
+|---|---|---|
+| 1. модель/контракт | синтаксис MD↔JSON | тесты SC (`ScenarioConverter/Tests`) + `ACT1_Demo_V3_VALIDATION.json` |
+| 2. интеграция движка | Compile → VnRuntime → GP-цепочки, save/load, отступление | `Rezonance/Verify/Novel-Combat Tests` (5), `Rezonance/Verify/Expedition Tests` (24, включает `chain_vn_expedition_combat_expedition_vn`), `Rezonance/Verify/Run` (COMBAT 21) |
+| 3. живой Play Mode | загрузка сцены + настоящий `VnView`/UI | открыть `Scenes/VN_Demo`, Play; пройти до GP-узла и вернуть в новеллу кнопками оверлея |
+
+Последний прогон 06.12.2026: уровень 2 — 21/21, 24/24, 5/5; уровень 3 — GP001 (бой_в_коридоре →
+`BS_CORRIDOR_CHOKE@GP001`, победа, возврат кнопкой), GP002 (тактический_бой → `BS_SNIPER_ROOFTOP@GP002`,
+отход, `meta_last_battle=GP002`), GP003 (`приключение` → активная экспедиция + `ExpeditionCanvas`),
+ошибок в консоли 0, автосейв 191 КБ, сайдкар удалён. Найденный и исправленный на уровне 3 дефект —
+офф-бай-один генератора маршрутов на двухузловом роуте (`ExpeditionGenerator.cs`).
+
+### 15.6. Как добавить бой / экспедицию в сценарий (без правок архитектуры)
+
+1. В MD у GP-узла задать `режим` (`бой`/`приключение`) и `система: <имя>`; узел-выход того же `id`
+   получает `принять_флаги`.
+2. Для боя: в `Resources/Rezonance/expedition/60_combats.json` добавить запись в `system_map`
+   (`<имя системы>` → `CONFIG_ID`) и конфигурацию в `combats` (только поля, которые читает движок:
+   `battle_scenario`, `return_to`, `on_victory/on_defeat/on_retreat`, `return_flags`).
+3. Боевой сценарий — в `62_battles.json` (`BattleScenarioDef`: карта, юниты, AP, условия победы).
+   Новый `id` сценария = ключ моста `FullCombatBridge` (`SC@GP` генерируется сам).
+4. Экспедиция — конфигурация в `80_expeditions.json` (маршрут A→B, sizeMin/Max); генератор не
+   привязан к главе/демо.
+5. Ошибочное имя системы не запускает режим: префлайт `[RESONANCE][ГЕЙМПЛЕЙ]` при Bind + красный
+   модал с `CombatSession.LastError` при входе.
+
+### 15.7. Статусы (честно)
+
+**Реализовано и проверено (уровни 2 и 3):** VN→COMBAT→VN (победа и отход) живьём; VN→EXPEDITION
+живьём; EXP→COMBAT→EXP с восстановлением состояния — уровень 2 (`chain_vn_expedition_combat_expedition_vn`,
+`battle_midcombat_in_expedition_save`); save/load боя посередине (сайдкар + восстановление на том же
+входе) — уровень 2; отказ неизвестной системы — уровни 2 и 3 (до фикса GP001 падал именно так);
+детерминированный импорт (sha-цепочка MD→JSON→Resources), пин сценария в сцене.
+
+**Реализовано, но не проверено на полном сценарии:** тот же путь для полного V15 (файла ещё нет) —
+движок ждёт только JSON того же контракта; глубина реестра ресурсов V15 (лица/эмоции/звуки
+покрыты заглушками — полноценного арта акт не имеет); роли/портреты из `Characters/` показаны,
+но не сверялись с постановкой человека.
+
+**Пока не реализовано:** мини-игры режима
+`игра` из MD (модалка с описанием остаётся заглушкой); актизация V15-ассетов (реальные портреты
+эмоций); экспорт `задача` из GP-узлов (по решению не возвращать — сохранено как комментарий в JSON).
+
+### 15.8. Переезд на другую машину
+
+1. Скопировать Unity-проект целиком (`E:\Study\Unity\Rezonance` — самодостаточен, §0) и папку SC
+   целиком; открыть проект в Unity 6000.6.0f1, дождаться компиляции.
+2. Пути в SC `settings.json` — абсолютные; если диск другой — в GUI выбрать папку вывода ещё раз
+   (она попадёт в `LastOutputDirectory`), либо в Unity при импорте указать её в диалоге, и путь
+   запомнится в `EditorPrefs`.
+3. Мастер-копию MD/JSON из `ScenarioConverter\Profiles\` (рядом с исходниками) вернуть в
+   `bin/Debug/net9.0-windows/Profiles`, если там чистая сборка.
+4. Проверка после переезда: `Rezonance/Verify/*` (три сюиты, 50 проверок) + Play сцены `VN_Demo`
+   до GP001.

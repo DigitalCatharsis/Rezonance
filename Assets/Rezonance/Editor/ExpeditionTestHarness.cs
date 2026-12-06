@@ -29,7 +29,7 @@ namespace Resonance.Verify
                 Expect(lib.Rooms.Count == 13, "rooms=" + lib.Rooms.Count);
                 Expect(lib.Events.Count == 39, "events=" + lib.Events.Count);
                 Expect(lib.Expeditions.Count == 2, "expeditions=" + lib.Expeditions.Count);
-                Expect(lib.Combats.Count == 6, "combats=" + lib.Combats.Count);
+                Expect(lib.Combats.Count == 7, "combats=" + lib.Combats.Count); // +COMBAT_ACT1_CORRIDOR (Stage G2)
                 Expect(lib.Quests.Count == 4, "quests=" + lib.Quests.Count);
             });
 

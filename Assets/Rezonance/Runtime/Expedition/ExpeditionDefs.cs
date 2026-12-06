@@ -824,6 +824,7 @@ namespace Resonance.Expedition
         public string ObjectiveRu, ObjectiveEn; // extra goal, e.g. "no alarm"
         public List<Effect> OnObjectiveMet = new List<Effect>();
         public string BattleScenarioId;      // full-COMBAT scenario from 62_battles.json (else environment template)
+        public Dictionary<string, string> ReturnFlags = new Dictionary<string, string>(); // runtime flag -> novel flag (novel-hosted battles)
 
         public static CombatDef Parse(JsonValue v)
         {
@@ -846,6 +847,9 @@ namespace Resonance.Expedition
             d.OnDefeat = Effect.ParseList(v.Get("on_defeat"));
             d.OnRetreat = Effect.ParseList(v.Get("on_retreat"));
             d.OnObjectiveMet = Effect.ParseList(v.Get("on_objective_met"));
+            var rf = v.Get("return_flags");
+            if (rf != null && rf.Kind == JsonKind.Object)
+                foreach (var kv in rf.Obj) d.ReturnFlags[kv.Key] = kv.Value.Str;
             return d;
         }
     }

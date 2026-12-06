@@ -166,10 +166,12 @@ namespace Resonance.Expedition
 
             // ---- 8. optional side branches ----
             int maxBranches = Math.Max(1, nodes.Count / 3);
-            int branches = rng.Next(0, maxBranches);
+            // rng.Next is inclusive on both ends; with a 2-node route (synthetic battle hosts use
+            // SizeMin=SizeMax=1) the old upper clamp Math.Max(2, ...) could return at==nodes.Count.
+            int branches = nodes.Count >= 2 ? rng.Next(0, maxBranches) : 0;
             for (int b = 0; b < branches; b++)
             {
-                int at = rng.Next(1, Math.Max(2, nodes.Count - 1));
+                int at = rng.Next(1, Math.Max(1, nodes.Count - 1));
                 var a = nodes[at - 1]; var c = nodes[at];
                 if (a.AuthoredId != null || c.AuthoredId != null) continue;
                 var branch = new ExpNode

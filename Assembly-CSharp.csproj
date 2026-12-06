@@ -69,6 +69,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionCombat.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\VnRuntime.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Combat\BattleDefs.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Combat\BattleViewController.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionRng.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\ScenarioSettings.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Combat\CombatIntegration.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionSerialization.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionGenerator.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\GameStateMeta.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Combat\CombatSession.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\ScenarioProgram.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionDefs.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionRuntime.cs" />

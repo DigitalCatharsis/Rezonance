@@ -87,6 +87,7 @@ namespace Resonance.Scenario
         TextMeshProUGUI _toastText;
 
         TMP_FontAsset _font;
+        Resonance.Combat.BattleViewController _battle;   // novel-hosted COMBAT overlay (Stage G2)
         VnRuntime _runtime;
         VnUi _ui;
         ScenarioResources _resources;
@@ -684,6 +685,12 @@ namespace Resonance.Scenario
             runtime.OnTransition += OnTransition;
             runtime.OnGameplayEnter += ShowGameplayModal;
             runtime.OnGameplayReturn += delegate { _gameplayModal.gameObject.SetActive(false); };
+            // GP preflight (Stage G2): every «бой»/«приключение» node must resolve to a real
+            // configuration BEFORE the player reaches it; issues are logged loudly at bind time.
+            Resonance.Combat.CombatSession.ResetForTesting();
+            if (runtime.Program != null)
+                foreach (var issue in Resonance.Combat.CombatSession.ValidateProgram(runtime.Program))
+                    UnityEngine.Debug.LogError("[RESONANCE][ГЕЙМПЛЕЙ] " + issue);
             runtime.OnCastChanged += delegate { ReconcileCast(null); };
             runtime.OnFinished += () =>
             {
@@ -722,6 +729,7 @@ namespace Resonance.Scenario
         {
             if (_runtime == null || _runtime.Stage == VnStage.Idle) return;
             ScenarioSaves.Save(-1, _runtime, _scenarioName);
+            Resonance.Combat.CombatSession.SaveBattleSidecar();
         }
 
         public void ResetStage()
@@ -1088,6 +1096,27 @@ namespace Resonance.Scenario
 
         void ShowGameplayModal(Stmt s)
         {
+            // COMBAT mode intercept (Stage G2): author-declared «бой» hooks whose система maps
+            // to a configured combat launch the real tactical battle via CombatSession
+            // (host = novel). A failed start is shown explicitly — never a silent skip.
+            if (s.GameMode == "бой")
+            {
+                if (Resonance.Combat.CombatSession.TryStartFromNovel(s, _runtime))
+                {
+                    _gameplayModal.gameObject.SetActive(false);
+                    if (_battle == null) _battle = new Resonance.Combat.BattleViewController();
+                    _battle.Open(_root, _font, OnNovelBattleFinished);
+                    return;
+                }
+                UnityEngine.Debug.LogError("[RESONANCE][БОЙ] " + Resonance.Combat.CombatSession.LastError);
+                _gameplayModal.gameObject.SetActive(true);
+                _gameplayInfo.text = "<size=36><b>БОЙ НЕ ЗАПУЩЕН</b></size>\n\n<color=#E0736B>"
+                    + (Resonance.Combat.CombatSession.LastError ?? "неизвестная ошибка инициализации боя")
+                    + "</color>\n\n<size=80%>Узел " + s.CueId + ", система «" + (s.GameSystem ?? "—")
+                    + "». Проверьте system_map и конфигурацию боя (60_combats.json). Кнопка возврата —"
+                    + " аварийный выход без боя, а не прохождение сцены.</size>";
+                return;
+            }
             // EXPEDITION mode intercept: author-declared «приключение» hooks with a mapped
             // expedition id launch the real adventure mode instead of the placeholder.
             if (Resonance.Expedition.ExpeditionSession.TryResolveNovelHook(s, out string expCfgId))
@@ -1111,6 +1140,16 @@ namespace Resonance.Scenario
                 sb.Append("\n<size=85%>Флаги из режима: ").Append(string.Join(", ", s.TakeFlags)).Append("</size>");
             sb.Append("\n\n<size=80%><i>Мини-игра подключается к этому узлу; в демке управление возвращается кнопкой.</i></size>");
             _gameplayInfo.text = sb.ToString();
+        }
+
+        void OnNovelBattleFinished()
+        {
+            // Battle closed by BattleViewController after CombatSession.FinishAndReturn()
+            // already wrote the accepted flags into the novel runtime.
+            _battle = null;
+            if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+            _runtime?.CompleteGameplay();
+            AutoSave();
         }
 
         public void ShowToast(string msg)
@@ -1334,6 +1373,7 @@ namespace Resonance.Scenario
             ScenarioSaves.Save(-1, _runtime, _scenarioName);
             var expActive = Resonance.Expedition.ExpeditionSession.Active;
             if (expActive != null) Resonance.Expedition.ExpeditionSaves.Save(-1, expActive);
+            Resonance.Combat.CombatSession.SaveBattleSidecar();
         }
 
         public bool LoadSaved()
@@ -1345,6 +1385,13 @@ namespace Resonance.Scenario
                 var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(-1);
                 if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
                     Resonance.Expedition.ExpeditionView.OpenResume(-1, _runtime);
+                // novel-hosted battle that was in progress at save time (Stage G2 persistence)
+                else if (Resonance.Combat.CombatSession.TryRestoreBattle(_runtime))
+                {
+                    if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+                    if (_battle == null) _battle = new Resonance.Combat.BattleViewController();
+                    _battle.Open(_root, _font, OnNovelBattleFinished);
+                }
             }
             return ok;
         }
