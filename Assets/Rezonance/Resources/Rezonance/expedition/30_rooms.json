@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "rooms": [
+    {
+      "id": "ROOM_FARM_APPROACH_ROAD", "name_ru": "Просёлок к ферме", "name_en": "Track to the farm",
+      "desc_ru": "Разбитый асфальт кончается здесь. Дальше — колея, обочина и фонарь над воротами, который освещает ровно ничего полезного.",
+      "desc_en": "The cracked asphalt ends here. Beyond it — ruts, a shoulder, and a lamp over the gate that lights up nothing useful.",
+      "desc_variant_ru": "Знакомая дорога. Теперь с другой стороны она выглядит приглашением.",
+      "region_tags": ["farm"], "room_tags": ["outdoor", "road", "start"],
+      "background": "EXPBG_FARM_ROAD", "danger_level": 1, "weight": 10,
+      "objects": [
+        {"object_id": "OBJ_FARM_SIGN", "definition_id": "OBJ_FARM_SIGN", "position": {"x": 0.62, "y": 0.40}, "size": {"w": 0.10, "h": 0.16}},
+        {"object_id": "OBJ_TRACKS", "definition_id": "OBJ_TRACKS", "position": {"x": 0.22, "y": 0.10}, "size": {"w": 0.16, "h": 0.10}, "discover_rank": 1}
+      ],
+      "possible_events": ["EVT_ROAD_PANIC_SMALL", "EVT_AMB_FARM_NIGHT"]
+    },
+    {
+      "id": "ROOM_FARM_GATE", "name_ru": "Ворота", "name_en": "The gate",
+      "desc_ru": "Профлист, колючка поверху, будка охраны с полуметром целого стекла. Зелёный глазок домофона мигает с частотой чьего-то дежурства.",
+      "desc_en": "Corrugated sheeting, razor wire on top, a guard booth with half a meter of intact glass. The intercom's green eye blinks at the rhythm of somebody's shift.",
+      "desc_variant_ru": "Ваши следы у ворот уже чужие: здесь побывали раньше вас.",
+      "region_tags": ["farm"], "room_tags": ["outdoor", "gate", "alert"],
+      "background": "EXPBG_FARM_GATE", "danger_level": 2, "weight": 10,
+      "objects": [
+        {"object_id": "OBJ_GATE_MAIN", "definition_id": "OBJ_GATE_MAIN", "position": {"x": 0.44, "y": 0.22}, "size": {"w": 0.20, "h": 0.46}},
+        {"object_id": "OBJ_CAMERA_GATE", "definition_id": "OBJ_CAMERA", "position": {"x": 0.68, "y": 0.66}, "size": {"w": 0.07, "h": 0.07}},
+        {"object_id": "OBJ_BOOTH_WINDOW", "definition_id": "OBJ_DOOR_LOCKED", "position": {"x": 0.18, "y": 0.30}, "size": {"w": 0.12, "h": 0.30}, "initial_state": "locked"}
+      ],
+      "possible_events": ["EVT_GATE_POST", "EVT_SOC_FARM_CALL"]
+    },
+    {
+      "id": "ROOM_FARM_YARD", "name_ru": "Двор", "name_en": "The yard",
+      "desc_ru": "Двор между ангаром и жилым корпусом. Поддоны, канистры, тачка без колеса. Всё разложено так, как оставляют вещи там, где за ними вернутся.",
+      "desc_en": "The yard between the hangar and the living block. Pallets, cans, a wheelbarrow missing a wheel. Everything arranged the way people leave things they plan to return to.",
+      "desc_variant_ru": "Двор стал тише. Так бывает сразу после того, как что-то услышали.",
+      "region_tags": ["farm"], "room_tags": ["outdoor", "yard"],
+      "background": "EXPBG_FARM_YARD", "danger_level": 2, "weight": 10,
+      "objects": [
+        {"object_id": "OBJ_TRUCK_YARD", "definition_id": "OBJ_TRUCK", "position": {"x": 0.55, "y": 0.30}, "size": {"w": 0.26, "h": 0.28}},
+        {"object_id": "OBJ_FENCE_GAP_YARD", "definition_id": "OBJ_FENCE_GAP", "position": {"x": 0.08, "y": 0.35}, "size": {"w": 0.10, "h": 0.26}},
+        {"object_id": "OBJ_PALLETS", "definition_id": "OBJ_LOCKER", "position": {"x": 0.32, "y": 0.14}, "size": {"w": 0.12, "h": 0.14}}
+      ],
+      "possible_events": ["EVT_YARD_LOAD", "EVT_LOOT_PALLET", "EVT_HAZ_DOG_BOX"]
+    },
+    {
+      "id": "ROOM_FARM_BOILER", "name_ru": "Котельная", "name_en": "Boiler room",
+      "desc_ru": "Жар посреди холода. Трубы уходят в потолок и в стены, магистраль у клапана замотана изолентой — лечили как умели.",
+      "desc_en": "Heat in the middle of the cold. Pipes rise into the ceiling and the walls; the line by the valve is wrapped in tape — patched however they could.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "utility", "steam"],
+      "background": "EXPBG_FARM_BOILER", "danger_level": 2, "weight": 9,
+      "objects": [
+        {"object_id": "OBJ_BOILER_MAIN", "definition_id": "OBJ_BOILER", "position": {"x": 0.40, "y": 0.28}, "size": {"w": 0.24, "h": 0.40}},
+        {"object_id": "OBJ_GENERATOR_YARD", "definition_id": "OBJ_GENERATOR", "position": {"x": 0.74, "y": 0.18}, "size": {"w": 0.16, "h": 0.22}},
+        {"object_id": "OBJ_TOOLBOX_BOILER", "definition_id": "OBJ_LOCKER", "position": {"x": 0.14, "y": 0.16}, "size": {"w": 0.10, "h": 0.12}}
+      ],
+      "possible_events": ["EVT_TECH_PIPE", "EVT_HAZ_STEAM"]
+    },
+    {
+      "id": "ROOM_FARM_LAUNDRY", "name_ru": "Прачечная", "name_en": "Laundry",
+      "desc_ru": "Ряд промышленных машин, пар над третьей слева. Белья больше нет, но барабаны крутятся — цикл уже запущен кем-то до вас.",
+      "desc_en": "A row of industrial washers, steam over the third from the left. The linens are gone but the drums keep turning — a cycle someone started before you.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "utility", "noise"],
+      "background": "EXPBG_FARM_LAUNDRY", "danger_level": 1, "weight": 9,
+      "objects": [
+        {"object_id": "OBJ_WASHER", "definition_id": "OBJ_LAUNDRY_MACHINE", "position": {"x": 0.34, "y": 0.30}, "size": {"w": 0.18, "h": 0.26}, "initial_state": "off"},
+        {"object_id": "OBJ_LOCKER_L1", "definition_id": "OBJ_LOCKER", "position": {"x": 0.66, "y": 0.24}, "size": {"w": 0.09, "h": 0.30}},
+        {"object_id": "OBJ_LOCKER_L2", "definition_id": "OBJ_LOCKER", "position": {"x": 0.78, "y": 0.24}, "size": {"w": 0.09, "h": 0.30}}
+      ],
+      "possible_events": ["EVT_SOC_LAUNDRY_TAPE", "EVT_LOOT_LINENS"]
+    },
+    {
+      "id": "ROOM_FARM_CORRIDOR", "name_ru": "Коридор жилого крыла", "name_en": "Living-wing corridor",
+      "desc_ru": "Длинный коридор, лампы через одна. На стене — расписание дежурств, стёртое до половины. Двери вдоль: номерки прибиты не подряд.",
+      "desc_en": "A long corridor, every other lamp working. A duty roster on the wall, half-scrubbed away. Doors along it, numbered out of order.",
+      "desc_variant_ru": "Коридор помнит ваши шаги. Теперь он считает их.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "corridor"],
+      "background": "EXPBG_FARM_CORRIDOR", "danger_level": 2, "weight": 10,
+      "objects": [
+        {"object_id": "OBJ_DOOR_WARD", "definition_id": "OBJ_DOOR_LOCKED", "position": {"x": 0.30, "y": 0.30}, "size": {"w": 0.10, "h": 0.36}},
+        {"object_id": "OBJ_DOOR_ARCHIVE", "definition_id": "OBJ_DOOR_LOCKED", "position": {"x": 0.72, "y": 0.30}, "size": {"w": 0.10, "h": 0.36}},
+        {"object_id": "OBJ_BOARD_CORR", "definition_id": "OBJ_FARM_SIGN", "position": {"x": 0.50, "y": 0.58}, "size": {"w": 0.12, "h": 0.16}}
+      ],
+      "possible_events": ["EVT_CORR_FOOTSTEPS", "EVT_SOC_ORDERLY_PASS"]
+    },
+    {
+      "id": "ROOM_FARM_WARD", "name_ru": "Палата", "name_en": "The ward",
+      "desc_ru": "Койки в два ряда, у окна — ровно застеленная. На тумбочке недопитый сладкий чай. Кто-то уходит отсюда не по своей стопке вещей.",
+      "desc_en": "Cots in two rows, one made perfectly by the window. Half-drunk sweet tea on the bedside table. Someone leaves here without their pile of belongings.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "medical", "quiet"],
+      "background": "EXPBG_FARM_WARD", "danger_level": 1, "weight": 9,
+      "objects": [
+        {"object_id": "OBJ_BED_REST", "definition_id": "OBJ_MED_BED", "position": {"x": 0.22, "y": 0.24}, "size": {"w": 0.18, "h": 0.14}},
+        {"object_id": "OBJ_CAB_MED_WARD", "definition_id": "OBJ_CABINET_MED", "position": {"x": 0.64, "y": 0.40}, "size": {"w": 0.12, "h": 0.22}},
+        {"object_id": "OBJ_WATER_WARD", "definition_id": "OBJ_WATER_TANK", "position": {"x": 0.84, "y": 0.22}, "size": {"w": 0.09, "h": 0.14}}
+      ],
+      "possible_events": ["EVT_MED_PATIENT", "EVT_SOC_WAKE", "EVT_DILEMMA_STAY"]
+    },
+    {
+      "id": "ROOM_FARM_ARCHIVE", "name_ru": "Архив медблока", "name_en": "Med-bay archive",
+      "desc_ru": "Комната картотек. Пахнет пылью и краской для трафаретов. Ящики пронумерованы так, будто номера имели значение в момент присвоения.",
+      "desc_en": "A room of card catalogues. Dust and stencil paint. The drawers are numbered as if the numbers mattered at the moment they were assigned.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "archive", "story", "dark"],
+      "background": "EXPBG_FARM_ARCHIVE", "danger_level": 1, "weight": 8,
+      "objects": [
+        {"object_id": "OBJ_ARCHIVE_MAIN", "definition_id": "OBJ_ARCHIVE_CABINET", "position": {"x": 0.40, "y": 0.28}, "size": {"w": 0.22, "h": 0.40}},
+        {"object_id": "OBJ_LOCKER_ARCH", "definition_id": "OBJ_LOCKER", "position": {"x": 0.12, "y": 0.26}, "size": {"w": 0.09, "h": 0.28}},
+        {"object_id": "OBJ_CAMERA_ARCH", "definition_id": "OBJ_CAMERA", "position": {"x": 0.78, "y": 0.70}, "size": {"w": 0.06, "h": 0.06}, "show_if_flag": "EXP_POWER_ON"}
+      ],
+      "possible_events": ["EVT_FARM_ARCHIVE", "EVT_DIS_SECOND_COPY"]
+    },
+    {
+      "id": "ROOM_FARM_STORAGE", "name_ru": "Кладовая ангара", "name_en": "Hangar storage",
+      "desc_ru": "Стеллажи до потолка, инвентарные ведомости на скотче. Секция «мед. расходники» опечатана — пломба сорвана изнутри.",
+      "desc_en": "Ceiling-high shelves, inventory sheets on tape. The 'medical consumables' section is sealed — the seal torn from the inside.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "storage", "loot"],
+      "background": "EXPBG_FARM_STORAGE", "danger_level": 2, "weight": 9,
+      "objects": [
+        {"object_id": "OBJ_LOCKER_ST1", "definition_id": "OBJ_LOCKER", "position": {"x": 0.20, "y": 0.30}, "size": {"w": 0.10, "h": 0.34}},
+        {"object_id": "OBJ_CAB_MED_ST", "definition_id": "OBJ_CABINET_MED", "position": {"x": 0.50, "y": 0.36}, "size": {"w": 0.12, "h": 0.26}},
+        {"object_id": "OBJ_LOCKER_ST2", "definition_id": "OBJ_LOCKER", "position": {"x": 0.76, "y": 0.28}, "size": {"w": 0.10, "h": 0.36}},
+        {"object_id": "OBJ_DOOR_ST_SAFE", "definition_id": "OBJ_DOOR_LOCKED", "position": {"x": 0.36, "y": 0.18}, "size": {"w": 0.10, "h": 0.34}, "hide_if_flag": "EXP_STORAGE_CLEARED"}
+      ],
+      "possible_events": ["EVT_LOOT_SHELVES", "EVT_HAZ_SHELF", "EVT_SOC_SCRAPER"]
+    },
+    {
+      "id": "ROOM_FARM_GREENHOUSE", "name_ru": "Теплица", "name_en": "The greenhouse",
+      "desc_ru": "Соты поликарбоната, половина выломана. Внутри — лето, пахнущее землей и лекарствами. Грядки ведут к задней стенке, где её не видно с двора.",
+      "desc_en": "A honeycomb of polycarbonate, half of it smashed. Inside — a summer that smells of soil and medicine. The beds lead to the back wall, invisible from the yard.",
+      "region_tags": ["farm"], "room_tags": ["indoor", "green", "quiet", "hidden_exit"],
+      "background": "EXPBG_FARM_GREEN", "danger_level": 0, "weight": 8,
+      "objects": [
+        {"object_id": "OBJ_FENCE_GAP_GH", "definition_id": "OBJ_FENCE_GAP", "position": {"x": 0.86, "y": 0.30}, "size": {"w": 0.10, "h": 0.28}, "initial_state": "closed"},
+        {"object_id": "OBJ_WATER_GH", "definition_id": "OBJ_WATER_TANK", "position": {"x": 0.16, "y": 0.22}, "size": {"w": 0.09, "h": 0.14}},
+        {"object_id": "OBJ_CRATE_GH", "definition_id": "OBJ_LOCKER", "position": {"x": 0.48, "y": 0.16}, "size": {"w": 0.11, "h": 0.12}}
+      ],
+      "possible_events": ["EVT_DIS_SEEDS", "EVT_AMB_GROW", "EVT_SOC_RUNNER"]
+    },
+    {
+      "id": "ROOM_FARM_SHED", "name_ru": "Навес у забора", "name_en": "Shed by the fence",
+      "desc_ru": "Навес для техники, которой нет. Под брезентом — следы от неё: колеса, вмятины от ящиков, свежая мазутная полоса, уходящая к периметру.",
+      "desc_en": "A shed for machinery that isn't there. Under the tarp — the traces of it: wheel marks, crate dents, a fresh stripe of oil running toward the perimeter.",
+      "region_tags": ["farm"], "room_tags": ["outdoor", "shed", "loot"],
+      "background": "EXPBG_FARM_SHED", "danger_level": 1, "weight": 8,
+      "objects": [
+        {"object_id": "OBJ_TOOLBOX_SHED", "definition_id": "OBJ_LOCKER", "position": {"x": 0.30, "y": 0.28}, "size": {"w": 0.12, "h": 0.16}},
+        {"object_id": "OBJ_CUT_SHED", "definition_id": "OBJ_FENCE_GAP", "position": {"x": 0.68, "y": 0.32}, "size": {"w": 0.10, "h": 0.24}},
+        {"object_id": "OBJ_FUEL_SHED", "definition_id": "OBJ_WATER_TANK", "position": {"x": 0.84, "y": 0.20}, "size": {"w": 0.08, "h": 0.12}, "initial_state": "full"}
+      ],
+      "possible_events": ["EVT_LOOT_SHED", "EVT_DIS_OILTRAIL"]
+    },
+    {
+      "id": "ROOM_FARM_PERIMETER", "name_ru": "Периметр с восточной стороны", "name_en": "East perimeter",
+      "desc_ru": "Внешняя линия забора, вдоль которой ходит патруль. Отсюда видно дорогу, будку и то, сколько секунд у вас есть между вспышками прожектора.",
+      "desc_en": "The outer fence line patrolled from the booth. From here you can see the road, the booth, and exactly how many seconds you have between searchlight sweeps.",
+      "region_tags": ["farm"], "room_tags": ["outdoor", "perimeter", "exit", "alert"],
+      "background": "EXPBG_FARM_PERIM", "danger_level": 3, "weight": 8,
+      "objects": [
+        {"object_id": "OBJ_CAMERA_PERIM", "definition_id": "OBJ_CAMERA", "position": {"x": 0.52, "y": 0.68}, "size": {"w": 0.06, "h": 0.06}},
+        {"object_id": "OBJ_FENCE_GAP_PERIM", "definition_id": "OBJ_FENCE_GAP", "position": {"x": 0.22, "y": 0.34}, "size": {"w": 0.10, "h": 0.26}},
+        {"object_id": "OBJ_SEARCHLIGHT", "definition_id": "OBJ_GENERATOR", "position": {"x": 0.78, "y": 0.42}, "size": {"w": 0.10, "h": 0.26}}
+      ],
+      "possible_events": ["EVT_ROUTE_EXIT", "EVT_STEALTH_SEARCHLIGHT", "EVT_TIME_LIMIT"]
+    },
+    {
+      "id": "ROOM_GEN_FALLBACK", "name_ru": "Хозяйственное помещение", "name_en": "Utility room",
+      "desc_ru": "Небольшая комната без вывески: стеллаж, ящик, пахнет пылью и железом. Такие бывают в любом корпусе.",
+      "desc_en": "A small room with no sign: a shelf, a crate, dust and iron. Every building has one of these.",
+      "region_tags": ["farm", "city"], "room_tags": ["indoor", "generic"],
+      "background": "", "danger_level": 1, "weight": 4,
+      "objects": [
+        {"object_id": "OBJ_LOCKER_FB", "definition_id": "OBJ_LOCKER", "position": {"x": 0.30, "y": 0.28}, "size": {"w": 0.10, "h": 0.30}},
+        {"object_id": "OBJ_CAB_MED_FB", "definition_id": "OBJ_CABINET_MED", "position": {"x": 0.60, "y": 0.34}, "size": {"w": 0.11, "h": 0.24}}
+      ],
+      "possible_events": ["EVT_LOOT_SHELVES", "EVT_DIS_DUST"]
+    }
+  ]
+}

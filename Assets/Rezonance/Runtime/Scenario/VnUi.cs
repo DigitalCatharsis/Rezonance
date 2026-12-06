@@ -98,6 +98,9 @@ namespace Resonance.Scenario
                 CloseTop();
             });
             MenuButton(box.transform, ScenarioT("ЗАГРУЗИТЬ", "LOAD"), true, () => OpenLoadFromMenu());
+            MenuButton(box.transform, ScenarioT("ЭКСПЕДИЦИИ", "EXPEDITIONS"),
+                Resonance.Expedition.ExpeditionSession.IsUnlocked(liveRuntime) || Resonance.Expedition.ExpeditionSaves.ListActive().Count > 0,
+                OpenExpeditions);
             MenuButton(box.transform, ScenarioT("НАСТРОЙКИ", "SETTINGS"), true, OpenSettings);
             MenuButton(box.transform, ScenarioT("ПОМОЩЬ", "HELP"), true, OpenHelp);
             MenuButton(box.transform, ScenarioT("ВЫХОД", "QUIT"), true, () =>
@@ -157,6 +160,8 @@ namespace Resonance.Scenario
                     if (saveMode)
                     {
                         ScenarioSaves.Save(captured, b.Runtime, b.GameTitle);
+                        var expActive = Resonance.Expedition.ExpeditionSession.Active;
+                        if (expActive != null) Resonance.Expedition.ExpeditionSaves.Save(captured, expActive);
                         CloseAll();
                         if (VnView.Instance != null) VnView.Instance.ShowToast(ScenarioT("Сохранено", "Saved"));
                     }
@@ -164,8 +169,60 @@ namespace Resonance.Scenario
                     {
                         CloseAll();
                         if (VnView.Instance != null) VnView.Instance.ShowToast(ScenarioT("Загружено", "Loaded"));
+                        var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(captured);
+                        if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
+                        {
+                            var v = Resonance.Expedition.ExpeditionView.OpenResume(captured, b.Runtime);
+                            if (v != null) return;
+                        }
                     }
                 });
+            }
+
+            MenuButtonAt(page, new Vector2(0.38f, 0.03f), new Vector2(0.62f, 0.09f), ScenarioT("НАЗАД", "BACK"), true, () => CloseTop());
+            Show(page);
+        }
+
+        public void OpenExpeditions()
+        {
+            var page = CenteredPage("Expeditions", ScenarioT("ЭКСПЕДИЦИИ", "EXPEDITIONS"));
+            ScrollArea(page, new Vector2(0.1f, 0.16f), new Vector2(0.9f, 0.80f), out var content);
+            var layout = content.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 10;
+            var fitter = content.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var b = ScenarioBootstrap.Instance;
+            var runtime = b != null ? b.Runtime : null;
+
+            var actives = Resonance.Expedition.ExpeditionSaves.ListActive();
+            foreach (var info in actives)
+            {
+                int slot = info.Slot;
+                MenuButton(content, ScenarioT("ПРОДОЛЖИТЬ: ", "RESUME: ") + info.ExpeditionName + "   [" + info.SavedAtText + "]", true, () =>
+                {
+                    var v = Resonance.Expedition.ExpeditionView.OpenResume(slot, runtime);
+                    if (v != null) CloseAll();
+                });
+            }
+
+            if (Resonance.Expedition.ExpeditionSession.IsUnlocked(runtime))
+            {
+                foreach (var cfg in Resonance.Expedition.ExpeditionSession.ContractList(runtime))
+                {
+                    var c = cfg;
+                    if (c.ContractOf != null && c.ContractOf.Length == 0 && actives.Exists(a => a.ExpeditionId == c.Id)) continue;
+                    MenuButton(content, c.Name + "\n<size=70%><color=#A8B2C2>" + c.Brief + "</color></size>", true, () =>
+                    {
+                        var v = Resonance.Expedition.ExpeditionView.Open(runtime, c.Id, true);
+                        if (v != null) CloseAll();
+                    });
+                }
+            }
+            else if (actives.Count == 0)
+            {
+                var note = Text(content, "LockedNote", 22, TextAnchor.MiddleCenter, NarrationColor);
+                note.text = ScenarioT("Контракты откроются после первой сюжетной вылазки.",
+                                      "Contracts unlock after the first story expedition.");
             }
 
             MenuButtonAt(page, new Vector2(0.38f, 0.03f), new Vector2(0.62f, 0.09f), ScenarioT("НАЗАД", "BACK"), true, () => CloseTop());

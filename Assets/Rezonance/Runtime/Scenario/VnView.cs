@@ -1088,6 +1088,17 @@ namespace Resonance.Scenario
 
         void ShowGameplayModal(Stmt s)
         {
+            // EXPEDITION mode intercept: author-declared «приключение» hooks with a mapped
+            // expedition id launch the real adventure mode instead of the placeholder.
+            if (Resonance.Expedition.ExpeditionSession.TryResolveNovelHook(s, out string expCfgId))
+            {
+                var view = Resonance.Expedition.ExpeditionView.Open(_runtime, expCfgId, false);
+                if (view != null)
+                {
+                    _gameplayModal.gameObject.SetActive(false);
+                    return;
+                }
+            }
             _gameplayModal.gameObject.SetActive(true);
             var sb = new StringBuilder();
             sb.Append("<size=40><b>ГЕЙМПЛЕЙ</b></size>\n");
@@ -1321,12 +1332,21 @@ namespace Resonance.Scenario
         {
             if (_runtime == null) return;
             ScenarioSaves.Save(-1, _runtime, _scenarioName);
+            var expActive = Resonance.Expedition.ExpeditionSession.Active;
+            if (expActive != null) Resonance.Expedition.ExpeditionSaves.Save(-1, expActive);
         }
 
         public bool LoadSaved()
         {
             if (_runtime == null) return false;
-            return ScenarioSaves.TryLoad(-1, _runtime);
+            bool ok = ScenarioSaves.TryLoad(-1, _runtime);
+            if (ok)
+            {
+                var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(-1);
+                if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
+                    Resonance.Expedition.ExpeditionView.OpenResume(-1, _runtime);
+            }
+            return ok;
         }
 
         void Restart()

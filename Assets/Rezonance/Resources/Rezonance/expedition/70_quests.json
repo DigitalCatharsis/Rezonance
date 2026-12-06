@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "QST_FARM_TRACE", "type": "primary",
+      "name_ru": "Подтвердить след", "name_en": "Confirm the trace",
+      "desc_ru": "Найти в архиве медблока то, что связывает метку с маршрутом. Не версию — запись.",
+      "desc_en": "Find in the med-bay archive the thing that ties the tag to the route. Not a theory — a record.",
+      "activate": {"flags": ["EXP_STARTED"]},
+      "complete": {"flags": ["EXP_TRACE_FOUND"]},
+      "fail": {"flags": [{"flag": "EXP_CAUGHT", "op": "set"}]},
+      "intro_ru": "Три идентификатора, две бумаги и один номер на метке. Нужно, чтобы они сошлись в одном документе.",
+      "rewards": [
+        {"kind": "journal", "id": "QST_FARM_TRACE_DONE", "text_ru": "След подтверждён документами", "text_en": "Trace confirmed by documents"},
+        {"kind": "flag", "target": "EXP_TRACE_PROVEN", "value": "true"}
+      ],
+      "on_fail": [{"kind": "journal", "id": "QST_FARM_TRACE_FAIL", "text_ru": "След не подтверждён: нас взяли раньше", "text_en": "Trace unconfirmed: they took us first"}]
+    },
+    {
+      "id": "QST_NO_GHOSTS", "type": "secondary",
+      "name_ru": "Никаких призраков", "name_en": "No ghosts",
+      "desc_ru": "Вернуться так, чтобы в отчёте не пришлось писать «нам показалось».",
+      "desc_en": "Come back so the report doesn't have to say 'we thought we saw'.",
+      "activate": {"flags": ["EXP_STARTED"]},
+      "complete": {"flags": [{"flag": "EXP_EXIT_CLEAN", "op": "set"}]},
+      "rewards": [
+        {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1},
+        {"kind": "journal", "id": "QST_NO_GHOSTS_DONE", "text_ru": "Чисто вошли, чисто вышли", "text_en": "In clean, out clean"}
+      ]
+    },
+    {
+      "id": "QST_MED_SAMPLE", "type": "hidden",
+      "name_ru": "Образец", "name_en": "The sample",
+      "desc_ru": "В палате кто-то жив по расписанию. У расписания должен быть источник.",
+      "desc_en": "Someone in the ward lives on a schedule. A schedule needs a source.",
+      "activate": {"flags": ["EXP_GREEN_SEEN"]},
+      "complete": {"flags": [{"flag": "EXP_PATIENT_STABLE", "op": "set"}]},
+      "rewards": [
+        {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+        {"kind": "novel_flag", "target": "A1_FARM_SAMPLE", "value": "true"},
+        {"kind": "journal", "id": "QST_MED_SAMPLE_DONE", "text_ru": "Взяли то, что доказывает уход, а не эксперимент", "text_en": "Took what proves care, not experiment"}
+      ]
+    },
+    {
+      "id": "QST_SWEEP_MANIFEST", "type": "primary",
+      "name_ru": "Ведомость на возврат", "name_en": "The return manifest",
+      "desc_ru": "Контракт: забрать ведомость со склада и не оставить после себя адрес, по которому придут.",
+      "desc_en": "Contract: take the manifest from the stores and leave no address for anyone to follow.",
+      "activate": {"flags": ["EXP_STARTED"]},
+      "complete": {"flags": ["EXP_MANIFEST_TAKEN"]},
+      "rewards": [
+        {"kind": "flag", "target": "EXP_CONTRACT_DONE", "value": "true"},
+        {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1},
+        {"kind": "novel_flag", "target": "A1_CONTRACT_FARM_DONE", "value": "true"}
+      ],
+      "on_fail": [{"kind": "novel_flag", "target": "A1_CONTRACT_FARM_DONE", "value": "failed"}]
+    }
+  ]
+}

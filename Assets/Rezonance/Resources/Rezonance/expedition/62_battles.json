@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "_comment": "COMBAT mode data (spec: all battle parameters live here, not in code). Sections consumed by Resonance.Combat.BattleLibrary.",
+
+  "statuses": [
+    {
+      "id": "STATUS_SUPPRESSED", "name_ru": "Прижат огнём", "name_en": "Suppressed",
+      "desc_ru": "Не может нормально перемещаться в этом бою.", "desc_en": "Pinned down for the fight.",
+      "kind": "debuff", "duration": 1, "color": "8090C0",
+      "stat_mods": { "agi": -2, "ловкость": -2 }
+    },
+    {
+      "id": "STATUS_RALLYED", "name_ru": "Под ободрением", "name_en": "Rallied",
+      "desc_ru": "Приказ лидера усиливает удар.", "desc_en": "The leader's order sharpens the strike.",
+      "kind": "buff", "duration": 1, "color": "70B070",
+      "stat_mods": { "atk": 2, "сила": 2 }
+    }
+  ],
+
+  "abilities": [
+    {
+      "id": "AB_RALLY", "name_ru": "Ободрение", "name_en": "Rally",
+      "desc_ru": "Лидер подбадривает союзника: +2 к атаке на 2 раунда.", "desc_en": "Leader buffs an ally: +2 attack for 2 rounds.",
+      "target": "ally", "reach": 3, "ap": 1, "status": "STATUS_RALLYED", "status_rounds": 2, "cooldown": 3
+    },
+    {
+      "id": "AB_FIELD_MEDIC", "name_ru": "Полевая медицина", "name_en": "Field medic",
+      "desc_ru": "Возвращает 6 очков здоровья союзнику рядом.", "desc_en": "Restores 6 hp to a nearby ally.",
+      "target": "ally", "reach": 2, "ap": 1, "heal": 6, "cooldown": 3
+    },
+    {
+      "id": "AB_MARK_SHOT", "name_ru": "Метка", "name_en": "Mark shot",
+      "desc_ru": "Точный выстрел: повышенный шанс попадания и урон, цель прижата.", "desc_en": "Precision shot: better hit and damage, target suppressed.",
+      "target": "enemy", "reach": 5, "ap": 2, "roll_bonus": 3, "power_bonus": 2,
+      "status": "STATUS_SUPPRESSED", "status_rounds": 2, "cooldown": 3
+    },
+    {
+      "id": "AB_SUPPRESSING_FIRE", "name_ru": "Подавляющий огонь", "name_en": "Suppressing fire",
+      "desc_ru": "Серия по позиции: прижимает цель огнём, урона почти нет.", "desc_en": "Short burst: pins the target, little damage.",
+      "target": "enemy", "reach": 3, "ap": 1, "power_bonus": 1,
+      "status": "STATUS_SUPPRESSED", "status_rounds": 2, "cooldown": 2
+    },
+    {
+      "id": "AB_HEAVY_SWING", "name_ru": "Тяжёлый замах", "name_en": "Heavy swing",
+      "desc_ru": "Одиночный мощный удар с разбега.", "desc_en": "One devastating blow.",
+      "target": "enemy", "reach": 1, "ap": 2, "flat_damage": 8, "cooldown": 2
+    }
+  ],
+
+  "ai_archetypes": [
+    { "id": "brute", "pref_min": 1, "pref_max": 1, "default_reach": 1, "cover_value": 0, "threat_weight": 2, "objective_weight": 4, "focus_weight": 8, "melee_bonus": 10, "flee_hp_frac": 0, "surrender_hp_frac": 0 },
+    { "id": "skirmisher", "pref_min": 2, "pref_max": 3, "default_reach": 2, "cover_value": 2, "threat_weight": 6, "objective_weight": 2, "focus_weight": 4, "flank_bias": 3, "flee_hp_frac": 0.25, "melee_bonus": 2 },
+    { "id": "sniper", "pref_min": 4, "pref_max": 6, "default_reach": 5, "cover_value": 3, "threat_weight": 10, "aim_bias": 1, "objective_weight": 1, "focus_weight": 6, "flank_bias": 6, "flee_hp_frac": 0.3, "surrender_hp_frac": 0.15 },
+    { "id": "support", "pref_min": 2, "pref_max": 4, "default_reach": 2, "cover_value": 2, "threat_weight": 8, "support_bias": 30, "objective_weight": 3, "focus_weight": 2, "flee_hp_frac": 0.3 },
+    { "id": "leader", "pref_min": 2, "pref_max": 3, "default_reach": 2, "cover_value": 1, "threat_weight": 4, "objective_weight": 6, "support_bias": 12, "focus_weight": 4, "flee_hp_frac": 0.15 },
+    { "id": "coward", "pref_min": 1, "pref_max": 4, "default_reach": 1, "cover_value": 1, "threat_weight": 20, "objective_weight": 0, "focus_weight": 0, "flee_hp_frac": 0.7, "surrender_hp_frac": 0.3, "melee_bonus": 0 }
+  ],
+
+  "battle_scenarios": [
+    {
+      "id": "BS_ALLEY_FIREMATCH", "name_ru": "Переулок", "name_en": "Back Alley",
+      "brief_ru": "Двое охранников держат проход. Обычная перестрелка: укрытия, дистанция, выстрелы.",
+      "brief_en": "Two guards hold the passage. A standard firefight: cover, range, shots.",
+      "width": 12, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 10, "win": "rout",
+      "tiebreak": "attrition",
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 }, "pistol": { "reach": 3, "ap": 1 } },
+      "cells": [
+        { "x": 4, "y": 2, "terrain": "half" }, { "x": 4, "y": 3, "terrain": "half" },
+        { "x": 7, "y": 3, "terrain": "half" }, { "x": 7, "y": 4, "terrain": "half" },
+        { "x": 5, "y": 6, "terrain": "block" }, { "x": 6, "y": 6, "terrain": "block" }
+      ],
+      "party": [
+        { "id": "CHAR_vy_adb403", "x": 1, "y": 1, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "x": 1, "y": 5 }
+      ],
+      "enemies": [
+        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 3, "archetype": "brute", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 4, "archetype": "skirmisher" }
+      ],
+      "party_abilities": ["AB_FIELD_MEDIC"],
+      "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Переулок зачищен.", "text_en": "The alley is clear." } ],
+      "on_defeat": [ { "kind": "alert", "amount": 3 } ]
+    },
+
+    {
+      "id": "BS_CORRIDOR_CHOKE", "name_ru": "Узкий коридор", "name_en": "Narrow Corridor",
+      "brief_ru": "Трое идут по коридору на вас. Место для ближнего боя и ответных выстрелов.",
+      "brief_en": "Three come down the corridor at you. A melee chokepoint with opportunity fire.",
+      "width": 14, "height": 5, "ap": 2, "move_ap": 1, "round_limit": 12, "win": "rout",
+      "tiebreak": "attrition",
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 } },
+      "cells": [
+        { "x": 4, "y": 0, "terrain": "block" }, { "x": 4, "y": 4, "terrain": "block" },
+        { "x": 5, "y": 0, "terrain": "block" }, { "x": 5, "y": 4, "terrain": "block" },
+        { "x": 9, "y": 0, "terrain": "block" }, { "x": 9, "y": 4, "terrain": "block" },
+        { "x": 7, "y": 2, "terrain": "half" }
+      ],
+      "party": [ { "id": "CHAR_rem_4f446d", "x": 1, "y": 2 } ],
+      "enemies": [
+        { "id": "ENEMY_ORDERLY_BRUTE", "x": 12, "y": 1, "archetype": "brute" },
+        { "id": "ENEMY_SCRAPPER", "x": 12, "y": 3, "archetype": "brute" }
+      ],
+      "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Коридор пройден.", "text_en": "The corridor is behind you." } ]
+    },
+
+    {
+      "id": "BS_SNIPER_ROOFTOP", "name_ru": "Крыша и стена", "name_en": "Rooftop and Wall",
+      "brief_ru": "Снайдер простреливает двор, поддержка лечит его. В лоб не выиграть — нужно обойти.",
+      "brief_en": "A sniper owns the yard, a support keeps him topped up. No frontal win — flank or fall.",
+      "width": 13, "height": 9, "ap": 2, "move_ap": 1, "round_limit": 14, "win": "rout",
+      "tiebreak": "attrition",
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
+      "cells": [
+        { "x": 6, "y": 1, "terrain": "full" }, { "x": 6, "y": 2, "terrain": "full" },
+        { "x": 6, "y": 3, "terrain": "block" }, { "x": 6, "y": 4, "terrain": "block" },
+        { "x": 6, "y": 5, "terrain": "full" },
+        { "x": 2, "y": 6, "terrain": "half" }, { "x": 10, "y": 2, "terrain": "half" },
+        { "x": 8, "y": 7, "terrain": "half" }
+      ],
+      "party": [
+        { "id": "CHAR_vy_adb403", "x": 1, "y": 1 },
+        { "id": "CHAR_irena_558e72", "x": 1, "y": 7, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_rem_4f446d", "x": 2, "y": 4 }
+      ],
+      "enemies": [
+        { "id": "ENEMY_WATCHDOG", "x": 11, "y": 1, "archetype": "sniper", "abilities": ["AB_MARK_SHOT"] },
+        { "id": "ENEMY_GATE_GUARD", "x": 11, "y": 4, "archetype": "support", "abilities": ["AB_RALLY"] }
+      ],
+      "party_abilities": ["AB_FIELD_MEDIC"]
+    },
+
+    {
+      "id": "BS_HOLD_BOILER", "name_ru": "Котельная", "name_en": "Boiler Room Hold",
+      "brief_ru": "Удерживайте позицию у котлов 4 раунда, пока идёт пар. Опасные зоны и подкрепления.",
+      "brief_en": "Hold the boiler position for 4 rounds. Steam hazards and waves of reinforcements.",
+      "width": 10, "height": 8, "ap": 2, "move_ap": 1, "round_limit": 10,
+      "win": "hold", "objective_zone": "hold_a", "hold_rounds": 4,
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
+      "cells": [
+        { "x": 4, "y": 3, "terrain": "hazard" }, { "x": 5, "y": 3, "terrain": "hazard" },
+        { "x": 4, "y": 4, "terrain": "hazard" },
+        { "x": 2, "y": 4, "terrain": "half" }, { "x": 3, "y": 5, "terrain": "half" },
+        { "x": 1, "y": 6, "terrain": "zone", "zone": "hold_a" }, { "x": 2, "y": 6, "terrain": "zone", "zone": "hold_a" },
+        { "x": 1, "y": 5, "terrain": "zone", "zone": "hold_a" }, { "x": 2, "y": 5, "terrain": "zone", "zone": "hold_a" },
+        { "x": 8, "y": 1, "terrain": "block" }, { "x": 8, "y": 6, "terrain": "block" }
+      ],
+      "party": [
+        { "id": "CHAR_vy_adb403", "x": 0, "y": 0 },
+        { "id": "CHAR_irena_558e72", "x": 1, "y": 0 },
+        { "id": "CHAR_rem_4f446d", "x": 3, "y": 1 }
+      ],
+      "enemies": [
+        { "id": "ENEMY_SCRAPPER", "x": 8, "y": 3, "archetype": "brute" },
+        { "id": "ENEMY_GATE_GUARD", "x": 8, "y": 4, "archetype": "skirmisher" }
+      ],
+      "reinforcements": [
+        { "round": 3, "side": "enemy", "id": "ENEMY_SCRAPPER", "x": 9, "y": 1, "archetype": "brute" },
+        { "round": 5, "side": "enemy", "id": "ENEMY_SCRAPPER", "x": 9, "y": 6, "archetype": "brute" }
+      ],
+      "party_abilities": ["AB_SUPPRESSING_FIRE"],
+      "on_victory": [ { "kind": "journal", "id": "JOURNAL", "text_ru": "Позиция удержана.", "text_en": "The position was held." } ]
+    },
+
+    {
+      "id": "BS_PATROL_ROUTE", "name_ru": "Патруль в панике", "name_en": "Panicked Patrol",
+      "brief_ru": "Двое стражников не горят желанием драться: раненые — убегать или сдаваться.",
+      "brief_en": "Two guards who would rather not fight: once hurt they run for the exits or yield.",
+      "width": 11, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
+      "tiebreak": "attrition",
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
+      "cells": [
+        { "x": 10, "y": 0, "terrain": "exit" }, { "x": 10, "y": 1, "terrain": "exit" },
+        { "x": 10, "y": 5, "terrain": "exit" }, { "x": 10, "y": 6, "terrain": "exit" },
+        { "x": 5, "y": 3, "terrain": "half" }
+      ],
+      "party": [
+        { "id": "CHAR_vy_adb403", "x": 1, "y": 2, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "x": 1, "y": 4 }
+      ],
+      "enemies": [
+        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 1, "archetype": "coward", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_GATE_GUARD", "x": 7, "y": 5, "archetype": "coward", "weapon": "ITEM_FLAREGUN" }
+      ]
+    },
+
+    {
+      "id": "BS_BREAKOUT_TRAP", "name_ru": "Засада у ворот", "name_en": "Gate Ambush",
+      "brief_ru": "Их больше, ведущий ободряет своих. Иногда правильный приказ — отходить.",
+      "brief_en": "They outnumber you and a leader rallies them. Sometimes the right call is to break away.",
+      "width": 12, "height": 8, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
+      "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 3,
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "stun": { "reach": 1, "ap": 1 } },
+      "cells": [
+        { "x": 0, "y": 0, "terrain": "exit" }, { "x": 0, "y": 1, "terrain": "exit" },
+        { "x": 5, "y": 2, "terrain": "half" }, { "x": 5, "y": 5, "terrain": "half" },
+        { "x": 8, "y": 3, "terrain": "full" }, { "x": 8, "y": 4, "terrain": "full" },
+        { "x": 11, "y": 0, "terrain": "block" }, { "x": 11, "y": 7, "terrain": "block" }
+      ],
+      "party": [
+        { "id": "CHAR_vy_adb403", "x": 2, "y": 3, "weapon": "ITEM_FLAREGUN" },
+        { "id": "CHAR_irena_558e72", "x": 2, "y": 4 },
+        { "id": "CHAR_rem_4f446d", "x": 1, "y": 3 }
+      ],
+      "enemies": [
+        { "id": "ENEMY_ORDERLY_BRUTE", "x": 9, "y": 1, "archetype": "brute" },
+        { "id": "ENEMY_GATE_GUARD", "x": 9, "y": 6, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" },
+        { "id": "ENEMY_WATCHDOG", "x": 10, "y": 3, "archetype": "sniper", "abilities": ["AB_MARK_SHOT"] },
+        { "id": "ENEMY_ORDERLY_BRUTE", "x": 7, "y": 6, "archetype": "leader", "abilities": ["AB_RALLY"] }
+      ],
+      "party_abilities": ["AB_FIELD_MEDIC"],
+      "on_retreat": [ { "kind": "alert", "amount": 2, "text_ru": "Перестрелка подняла тревогу.", "text_en": "The firefight raised the alarm." } ],
+      "on_victory": [ { "kind": "item_add", "id": "ITEM_GUARD_BADGE", "count": 1 } ],
+      "on_stalemate": [ { "kind": "alert", "amount": 1 } ]
+    },
+    {
+      "id": "BS_TMPL_OPEN", "name_ru": "Открытый двор", "name_en": "Open yard",
+      "brief_ru": "Столкновение на открытой местности.", "brief_en": "A meeting in open ground.",
+      "width": 12, "height": 7, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
+      "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 3,
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 5, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
+      "cells": [
+        { "x": 5, "y": 2, "terrain": "full" }, { "x": 5, "y": 4, "terrain": "half" },
+        { "x": 6, "y": 5, "terrain": "block" }, { "x": 4, "y": 0, "terrain": "half" },
+        { "x": 7, "y": 1, "terrain": "full" }, { "x": 8, "y": 4, "terrain": "half" },
+        { "x": 3, "y": 5, "terrain": "block" }
+      ],
+      "party": [
+        { "id": "", "x": 1, "y": 2 }, { "id": "", "x": 1, "y": 3, "weapon": "ITEM_FLAREGUN" },
+        { "id": "", "x": 1, "y": 4, "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 2, "y": 5 }
+      ],
+      "enemies": [
+        { "id": "", "x": 10, "y": 2, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 10, "y": 3, "archetype": "brute" },
+        { "id": "", "x": 9, "y": 5, "archetype": "support" }, { "id": "", "x": 11, "y": 1, "archetype": "sniper", "weapon": "ITEM_FLAREGUN" },
+        { "id": "", "x": 10, "y": 4, "archetype": "leader" }, { "id": "", "x": 9, "y": 6, "archetype": "coward" }
+      ]
+    },
+    {
+      "id": "BS_TMPL_CORRIDOR", "name_ru": "Тяжёлый коридор", "name_en": "Heavy corridor",
+      "brief_ru": "Узкий коридор с точкой обстрела.", "brief_en": "A narrow corridor under fire.",
+      "width": 14, "height": 5, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
+      "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 4,
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 5, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
+      "cells": [
+        { "x": 6, "y": 1, "terrain": "block" }, { "x": 6, "y": 2, "terrain": "full" }, { "x": 6, "y": 3, "terrain": "block" },
+        { "x": 9, "y": 2, "terrain": "half" }, { "x": 4, "y": 2, "terrain": "half" },
+        { "x": 1, "y": 0, "terrain": "block" }, { "x": 12, "y": 4, "terrain": "block" }
+      ],
+      "party": [
+        { "id": "", "x": 1, "y": 1 }, { "id": "", "x": 1, "y": 2, "weapon": "ITEM_FLAREGUN" },
+        { "id": "", "x": 1, "y": 3 }, { "id": "", "x": 2, "y": 2, "weapon": "ITEM_FLAREGUN" }
+      ],
+      "enemies": [
+        { "id": "", "x": 11, "y": 1, "archetype": "skirmisher" }, { "id": "", "x": 12, "y": 2, "archetype": "brute" },
+        { "id": "", "x": 10, "y": 3, "archetype": "sniper", "weapon": "ITEM_FLAREGUN" }, { "id": "", "x": 12, "y": 3, "archetype": "support" },
+        { "id": "", "x": 11, "y": 2, "archetype": "leader" }, { "id": "", "x": 13, "y": 1, "archetype": "coward" }
+      ]
+    },
+    {
+      "id": "BS_TMPL_TIGHT", "name_ru": "Помещение впритык", "name_en": "Close quarters",
+      "brief_ru": "Бой в тесном помещении.", "brief_en": "A fight in a cramped room.",
+      "width": 8, "height": 6, "ap": 2, "move_ap": 1, "round_limit": 8, "win": "rout",
+      "tiebreak": "attrition",
+      "allow_retreat": true, "retreat_difficulty": 5,
+      "weapon_rules": { "melee": { "reach": 1, "ap": 1 }, "ranged": { "reach": 3, "ap": 1 }, "stun": { "reach": 2, "ap": 1 } },
+      "cells": [
+        { "x": 3, "y": 1, "terrain": "full" }, { "x": 4, "y": 4, "terrain": "full" },
+        { "x": 3, "y": 3, "terrain": "half" }, { "x": 5, "y": 1, "terrain": "block" },
+        { "x": 2, "y": 5, "terrain": "block" }, { "x": 6, "y": 3, "terrain": "half" }
+      ],
+      "party": [
+        { "id": "", "x": 0, "y": 2 }, { "id": "", "x": 0, "y": 3, "weapon": "ITEM_FLAREGUN" },
+        { "id": "", "x": 1, "y": 4 }, { "id": "", "x": 1, "y": 1, "weapon": "ITEM_FLAREGUN" }
+      ],
+      "enemies": [
+        { "id": "", "x": 7, "y": 2, "archetype": "brute" }, { "id": "", "x": 7, "y": 4, "archetype": "skirmisher", "weapon": "ITEM_FLAREGUN" },
+        { "id": "", "x": 6, "y": 1, "archetype": "leader" }, { "id": "", "x": 5, "y": 5, "archetype": "coward" },
+        { "id": "", "x": 6, "y": 5, "archetype": "support" }, { "id": "", "x": 7, "y": 1, "archetype": "sniper" }
+      ]
+    }
+  ],
+  "combat_defaults": [
+    { "environment": "open", "scenario": "BS_TMPL_OPEN" },
+    { "environment": "corridor", "scenario": "BS_TMPL_CORRIDOR" },
+    { "environment": "tight", "scenario": "BS_TMPL_TIGHT" }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "combats": [
+    {
+      "id": "COMBAT_FARM_GATE", "name_ru": "Будка", "name_en": "The booth",
+      "brief_ru": "Выбить пост у ворот, не подняв всю ферму.",
+      "environment": "open", "round_limit": 8, "return_to": "expedition", "battle_scenario": "BS_ALLEY_FIREMATCH",
+      "objective_ru": "Без тревоги: ни одного выстрела-вызова по рации",
+      "enemies": [{"enemy": "ENEMY_GATE_GUARD", "count": 1}, {"enemy": "ENEMY_SCRAPPER", "count": 1}],
+      "on_victory": [
+        {"kind": "flag", "target": "EXP_GATE_OPENED", "value": "true"},
+        {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "open"},
+        {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1},
+        {"kind": "toast", "text_ru": "Будка ваша. Рация ещё жива — решайте, что с ней.", "text_en": "The booth is yours. The radio still works — decide what to do with it."}
+      ],
+      "on_defeat": [
+        {"kind": "flag", "target": "EXP_GATE_LOST", "value": "true"},
+        {"kind": "alert", "amount": 3}
+      ],
+      "on_retreat": [{"kind": "noise", "amount": 2}],
+      "on_objective": [
+        {"kind": "flag", "target": "EXP_RADIO_INTACT", "value": "true"},
+        {"kind": "clue", "id": "CLUE_RADIO_SCHEDULE", "text_ru": "Обрывок передачи, пока вы держали будку: смена, окно в двенадцать минут, «возврат без сопровождения».", "text_en": "A transmission fragment while you held the booth: shift change, a twelve-minute window, 'unaccompanied return'."}
+      ]
+    },
+    {
+      "id": "COMBAT_FARM_DOGS", "name_ru": "Псы", "name_en": "The dogs",
+      "brief_ru": "Разомкнуться и не умереть от шума, который они поднимают.",
+      "environment": "open", "round_limit": 5, "return_to": "expedition", "battle_scenario": "BS_PATROL_ROUTE",
+      "enemies": [{"enemy": "ENEMY_WATCHDOG", "count": 2}],
+      "on_victory": [
+        {"kind": "noise", "amount": 2},
+        {"kind": "toast", "text_ru": "Тише они не станут. Зато перестанут.", "text_en": "It won't be quieter. But it will be over."}
+      ],
+      "on_defeat": [{"kind": "wound", "amount": 6, "scope": "party", "text_ru": "Зубы берут своё. Дальше — кровь и время.", "text_en": "Teeth collect their tax. After: blood and time."}]
+    },
+    {
+      "id": "COMBAT_STORAGE_SCRAP", "name_ru": "Кладовая", "name_en": "The storeroom",
+      "brief_ru": "Тесно, стеллажи падают, свидетелей быть не должно.",
+      "environment": "tight", "round_limit": 7, "return_to": "expedition",
+      "enemies": [{"enemy": "ENEMY_SCRAPPER", "count": 1}],
+      "on_victory": [
+        {"kind": "loot", "id": "LOOT_FARM_TECH", "count": 2},
+        {"kind": "noise", "amount": 2}
+      ],
+      "on_defeat": [{"kind": "flag", "target": "EXP_STORAGE_LOST", "value": "true"}]
+    },
+    {
+      "id": "COMBAT_CORRIDOR", "name_ru": "Коридор", "name_en": "The corridor",
+      "brief_ru": "Узкое пространство, лампы через одна, звук распространяется быстрее людей.",
+      "environment": "corridor", "round_limit": 8, "return_to": "expedition", "battle_scenario": "BS_CORRIDOR_CHOKE",
+      "enemies": [{"enemy": "ENEMY_ORDERLY_BRUTE", "count": 1}],
+      "on_victory": [
+        {"kind": "flag", "target": "EXP_CORRIDOR_PASSED", "value": "true"},
+        {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}
+      ],
+      "on_defeat": [{"kind": "alert", "amount": 2}]
+    },
+    {
+      "id": "COMBAT_TACTICAL", "name_ru": "Тактический контакт", "name_en": "Tactical contact",
+      "brief_ru": "Зарезервировано под полноценный режим БОЙ (GP001). Внутри экспедиции не запускается.",
+      "environment": "open", "round_limit": 10, "return_to": "novel", "battle_scenario": "BS_SNIPER_ROOFTOP",
+      "enemies": [{"enemy": "ENEMY_GATE_GUARD", "count": 2}],
+      "on_victory": [{"kind": "flag", "target": "COMBAT_TACTICAL_WON", "value": "true"}],
+      "on_defeat": [{"kind": "flag", "target": "COMBAT_TACTICAL_LOST", "value": "true"}]
+    },
+    {
+      "id": "COMBAT_STREET", "name_ru": "Улица", "name_en": "Street fight",
+      "brief_ru": "Зарезервировано под городской бой (GP004). Внутри экспедиции не запускается.",
+      "environment": "open", "round_limit": 10, "return_to": "novel", "battle_scenario": "BS_BREAKOUT_TRAP",
+      "enemies": [{"enemy": "ENEMY_SCRAPPER", "count": 2}, {"enemy": "ENEMY_GATE_GUARD", "count": 1}],
+      "on_victory": [{"kind": "flag", "target": "COMBAT_STREET_WON", "value": "true"}],
+      "on_defeat": [{"kind": "flag", "target": "COMBAT_STREET_LOST", "value": "true"}]
+    }
+  ],
+  "system_map": {
+    "городская_экспедиция": "EXP_FARM_APPROACH",
+    "бой_у_ворот": "COMBAT_FARM_GATE",
+    "бой_в_кладовой": "COMBAT_STORAGE_SCRAP",
+    "бой_тактический": "COMBAT_TACTICAL",
+    "бой_на_улице": "COMBAT_STREET"
+  }
+}

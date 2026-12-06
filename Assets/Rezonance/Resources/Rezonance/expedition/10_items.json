@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ITEM_BANDAGE", "name_ru": "Бинт", "name_en": "Bandage",
+      "desc_ru": "Остановить кровь, не думать о том, что будет завтра.",
+      "desc_en": "Stop the blood, don't think about tomorrow.",
+      "category": "medical", "rarity": "common", "tags": ["med"],
+      "stack_limit": 4, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true, "usable_in_expedition": true,
+      "effects": [
+        {"kind": "hp", "amount": 5, "scope": "actor"},
+        {"kind": "status_remove", "id": "STATUS_BLEED"}
+      ],
+      "consumption_rule": "always", "icon_color": "E8E0D0"
+    },
+    {
+      "id": "ITEM_MEDKIT", "name_ru": "Аптечка", "name_en": "Medkit",
+      "desc_ru": "Полевая. Всё, что влезло в железный ящик.",
+      "desc_en": "Field issue. Everything a tin box can hold.",
+      "category": "medical", "rarity": "uncommon", "tags": ["med"],
+      "stack_limit": 2, "target_type": "character", "use_time": 2,
+      "usable_in_combat": true, "usable_in_expedition": true,
+      "effects": [
+        {"kind": "hp", "amount": 12, "scope": "actor"},
+        {"kind": "status_remove", "id": "STATUS_BLEED"},
+        {"kind": "status_remove", "id": "STATUS_WOUND_SEVERE"},
+        {"kind": "flag", "target": "EXP_USED_MEDKIT", "value": "true"}
+      ],
+      "consumption_rule": "always", "icon_color": "D06060"
+    },
+    {
+      "id": "ITEM_STIM", "name_ru": "Стимулятор", "name_en": "Stimulant",
+      "desc_ru": "Короткий долгий день.",
+      "desc_en": "A short, long day.",
+      "category": "medical", "rarity": "rare", "tags": ["med"],
+      "stack_limit": 2, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true,
+      "effects": [
+        {"kind": "status_add", "id": "STATUS_ADRENALINE", "scope": "actor"},
+        {"kind": "status_remove", "id": "STATUS_COLD"}
+      ],
+      "consumption_rule": "always", "icon_color": "9FE8D0"
+    },
+    {
+      "id": "ITEM_FLASHLIGHT", "name_ru": "Фонарь", "name_en": "Flashlight",
+      "desc_ru": "Слабый, но твой. Заряда хватает ровно на самое нужное.",
+      "desc_en": "Dim, but yours. The battery lasts exactly as long as it needs to.",
+      "category": "tool", "rarity": "common", "tags": ["light"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "tool": {"bonus": 2, "against_tags": ["dark"], "uses": 0},
+      "icon_color": "FFE9A0"
+    },
+    {
+      "id": "ITEM_MULTITOOL", "name_ru": "Мультитул", "name_en": "Multitool",
+      "desc_ru": "Нож, отвёртка, плоскогубцы. И всё кривовато.",
+      "desc_en": "Knife, screwdriver, pliers. All slightly crooked.",
+      "category": "tool", "rarity": "common", "tags": ["tech"],
+      "stack_limit": 1,
+      "tool": {"bonus": 2, "against_tags": ["tech"], "uses": 0},
+      "icon_color": "B8C4D0"
+    },
+    {
+      "id": "ITEM_LOCKPICK", "name_ru": "Отмычка", "name_en": "Lockpick",
+      "desc_ru": "Кусок спицы. Кто-то сделал её очень спокойно.",
+      "desc_en": "A spoke fragment. Someone made it very calmly.",
+      "category": "tool", "rarity": "uncommon", "tags": ["quiet"],
+      "stack_limit": 2,
+      "tool": {"bonus": 2, "against_tags": ["lock"], "uses": 3},
+      "icon_color": "9AA8B8"
+    },
+    {
+      "id": "ITEM_CUTTERS", "name_ru": "Кусачки", "name_en": "Wire cutters",
+      "desc_ru": "Для сетки, для цепей, для чужих планов.",
+      "desc_en": "For mesh, for chains, for other people's plans.",
+      "category": "tool", "rarity": "uncommon", "tags": ["loud"],
+      "stack_limit": 1,
+      "tool": {"bonus": 3, "against_tags": ["fence"], "uses": 0},
+      "icon_color": "C08050"
+    },
+    {
+      "id": "ITEM_ROPE", "name_ru": "Верёвка", "name_en": "Rope",
+      "desc_ru": "Десять метров бельевой верёвки. Пахнет прачечной.",
+      "desc_en": "Ten meters of laundry line. Smells like the laundromat.",
+      "category": "tool", "rarity": "common", "tags": [],
+      "stack_limit": 2,
+      "tool": {"bonus": 2, "against_tags": ["climb"], "uses": 0},
+      "icon_color": "C8B890"
+    },
+    {
+      "id": "ITEM_DUCT_TAPE", "name_ru": "Изоляционная лента", "name_en": "Duct tape",
+      "desc_ru": "Чинит всё, кроме людей.",
+      "desc_en": "Fixes everything except people.",
+      "category": "resource", "rarity": "common", "tags": [],
+      "stack_limit": 4,
+      "tool": {"bonus": 1, "against_tags": ["tech", "quiet"], "uses": 0},
+      "icon_color": "50545C"
+    },
+    {
+      "id": "ITEM_KNIFE", "name_ru": "Нож", "name_en": "Knife",
+      "desc_ru": "Кухонный. Точен плохо, но привычно.",
+      "desc_en": "Kitchen issue. Badly sharpened, but familiar.",
+      "category": "weapon", "rarity": "common", "tags": ["melee", "quiet"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "weapon": {"attack": 2, "accuracy": 1, "kind": "melee"},
+      "icon_color": "C8D0DC"
+    },
+    {
+      "id": "ITEM_PIPE", "name_ru": "Труба", "name_en": "Steel pipe",
+      "desc_ru": "Отрезок водопроводной трубы. Ремов любимец.",
+      "desc_en": "A cut of water pipe. Rem's favourite.",
+      "category": "weapon", "rarity": "common", "tags": ["melee", "loud"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "weapon": {"attack": 4, "accuracy": 0, "kind": "melee"},
+      "icon_color": "8C9AAC"
+    },
+    {
+      "id": "ITEM_WRENCH", "name_ru": "Гаечный ключ", "name_en": "Wrench",
+      "desc_ru": "Инструмент и аргумент одновременно.",
+      "desc_en": "Both a tool and an argument.",
+      "category": "weapon", "rarity": "common", "tags": ["melee", "tech"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "weapon": {"attack": 3, "accuracy": 1, "kind": "melee"},
+      "tool": {"bonus": 1, "against_tags": ["tech"], "uses": 0},
+      "icon_color": "B0708C"
+    },
+    {
+      "id": "ITEM_TASER", "name_ru": "Электрошокер", "name_en": "Taser",
+      "desc_ru": "Разряжается в самый неподходящий момент. Обычно.",
+      "desc_en": "Dies at the worst possible moment. Usually.",
+      "category": "weapon", "rarity": "uncommon", "tags": ["quiet", "stun"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "weapon": {"attack": 2, "accuracy": 0, "kind": "stun"},
+      "tool": {"bonus": 0, "against_tags": [], "uses": 3},
+      "icon_color": "A0D8FF"
+    },
+    {
+      "id": "ITEM_FLAREGUN", "name_ru": "Сигнальный пистолет", "name_en": "Flare pistol",
+      "desc_ru": "Из будки дежурного. Громче, чем бьёт, — но с расстояния попадает.",
+      "desc_en": "Taken from the duty booth. Louder than it hits — but it hits from a distance.",
+      "category": "weapon", "rarity": "uncommon", "tags": ["loud", "gun"],
+      "stack_limit": 1, "usable_in_expedition": false,
+      "weapon": {"attack": 3, "accuracy": 1, "kind": "pistol", "reach": 3, "ap": 1},
+      "icon_color": "FF9060"
+    },
+    {
+      "id": "ITEM_FOOD_BAR", "name_ru": "Батончик", "name_en": "Ration bar",
+      "desc_ru": "Сладкая прессованная ничья забота.",
+      "desc_en": "A sweet pressed piece of nobody's care.",
+      "category": "consumable", "rarity": "common", "tags": [],
+      "stack_limit": 4, "target_type": "character", "use_time": 1,
+      "usable_in_combat": true,
+      "effects": [{"kind": "hp", "amount": 3, "scope": "actor"}, {"kind": "status_remove", "id": "STATUS_COLD"}],
+      "consumption_rule": "always", "icon_color": "C8A070"
+    },
+    {
+      "id": "ITEM_BLANKET", "name_ru": "Термоодеяло", "name_en": "Thermal blanket",
+      "desc_ru": "Фольга, в которую заворачивают тех, кого ещё могут спасти.",
+      "desc_en": "Foil they wrap around people who can still be saved.",
+      "category": "consumable", "rarity": "uncommon", "tags": [],
+      "stack_limit": 2, "target_type": "character", "use_time": 1,
+      "effects": [{"kind": "status_remove", "id": "STATUS_COLD"}, {"kind": "hp", "amount": 2, "scope": "actor"}, {"kind": "status_add", "id": "STATUS_CALMED", "scope": "actor"}],
+      "consumption_rule": "never", "icon_color": "D8D8E8"
+    },
+    {
+      "id": "ITEM_SCRAP", "name_ru": "Металлолом", "name_en": "Scrap metal",
+      "desc_ru": "Валюта периферии.",
+      "desc_en": "The currency of the periphery.",
+      "category": "resource", "rarity": "common", "tags": ["trade"],
+      "stack_limit": 20, "can_trade": true, "can_sell": true,
+      "icon_color": "8899AA"
+    },
+    {
+      "id": "ITEM_FUEL", "name_ru": "Канистра", "name_en": "Fuel can",
+      "desc_ru": "Полная на треть. Больше чем ноль.",
+      "desc_en": "A third full. More than zero.",
+      "category": "resource", "rarity": "uncommon", "tags": ["flammable"],
+      "stack_limit": 2,
+      "icon_color": "D05050"
+    },
+    {
+      "id": "NO_THING", "name_ru": "Пусто", "name_en": "Nothing",
+      "desc_ru": "Пустая строка в таблице добычи.",
+      "desc_en": "The empty row of a loot table.",
+      "category": "misc", "rarity": "common", "tags": [],
+      "stack_limit": 1, "usable_in_expedition": false, "usable_in_combat": false,
+      "can_drop": false, "icon_color": "3A4150"
+    },
+    {
+      "id": "ITEM_METAL_TAG", "name_ru": "Метка", "name_en": "The tag",
+      "desc_ru": "Та самая метка с фермы. Она и привела вас сюда.",
+      "desc_en": "The tag from the farm. It's what led you here.",
+      "category": "quest", "rarity": "unique", "tags": ["story"],
+      "stack_limit": 1, "is_quest_item": true, "is_unique": true,
+      "can_drop": false, "usable_in_expedition": false,
+      "icon_color": "7FD1FF"
+    },
+    {
+      "id": "ITEM_FARM_LOG_PAGE", "name_ru": "Страница журнала", "name_en": "Log page",
+      "desc_ru": "Мед. контур → внешний аннекс → подтверждение трёх идентификаторов → запрос на возврат. Строки, которых «не существует».",
+      "desc_en": "Med contour → external annex → three-identifier confirmation → return request. Lines that 'do not exist'.",
+      "category": "quest", "rarity": "unique", "tags": ["story", "evidence"],
+      "stack_limit": 1, "is_quest_item": true, "is_unique": true,
+      "can_drop": false, "usable_in_novel": true,
+      "icon_color": "E8A87C"
+    },
+    {
+      "id": "ITEM_GUARD_BADGE", "name_ru": "Пропуск охранника", "name_en": "Guard badge",
+      "desc_ru": "Чужое лицо на пластике. Работает, пока никто не смотрит в глаза.",
+      "desc_en": "Somebody else's face on plastic. Works as long as nobody looks into your eyes.",
+      "category": "key", "rarity": "uncommon", "tags": ["social"],
+      "stack_limit": 1, "can_drop": true,
+      "icon_color": "C58AF1"
+    },
+    {
+      "id": "ITEM_ROUTE_MAP", "name_ru": "Разметка маршрута", "name_en": "Route sketch",
+      "desc_ru": "Карандаш по кальке: двор, периметр, точка выхода.",
+      "desc_en": "Pencil on tracing paper: yard, perimeter, exit point.",
+      "category": "info", "rarity": "uncommon", "tags": [],
+      "stack_limit": 1, "is_quest_item": true,
+      "icon_color": "A8B2C2"
+    }
+  ],
+  "loot_tables": [
+    {
+      "id": "LOOT_FARM_COMMON",
+      "entries": [
+        {"item": "ITEM_SCRAP", "weight": 30, "min": 1, "max": 3},
+        {"item": "ITEM_BANDAGE", "weight": 20},
+        {"item": "ITEM_FOOD_BAR", "weight": 18},
+        {"item": "ITEM_DUCT_TAPE", "weight": 12},
+        {"item": "ITEM_FLASHLIGHT", "weight": 6},
+        {"item": "ITEM_KNIFE", "weight": 6},
+        {"item": "NO_THING", "weight": 10}
+      ]
+    },
+    {
+      "id": "LOOT_FARM_MED",
+      "entries": [
+        {"item": "ITEM_BANDAGE", "weight": 30, "min": 1, "max": 2},
+        {"item": "ITEM_MEDKIT", "weight": 15},
+        {"item": "ITEM_STIM", "weight": 8},
+        {"item": "ITEM_BLANKET", "weight": 14},
+        {"item": "ITEM_FUEL", "weight": 6},
+        {"item": "NO_THING", "weight": 12}
+      ]
+    },
+    {
+      "id": "LOOT_FARM_TECH",
+      "entries": [
+        {"item": "ITEM_MULTITOOL", "weight": 16},
+        {"item": "ITEM_WRENCH", "weight": 16},
+        {"item": "ITEM_CUTTERS", "weight": 10},
+        {"item": "ITEM_ROPE", "weight": 14},
+        {"item": "ITEM_SCRAP", "weight": 26, "min": 2, "max": 4},
+        {"item": "NO_THING", "weight": 10}
+      ]
+    },
+    {
+      "id": "LOOT_FARM_VALUABLE",
+      "entries": [
+        {"item": "ITEM_GUARD_BADGE", "weight": 12},
+        {"item": "ITEM_TASER", "weight": 10},
+        {"item": "ITEM_FLAREGUN", "weight": 10},
+        {"item": "ITEM_MEDKIT", "weight": 16},
+        {"item": "ITEM_STIM", "weight": 12},
+        {"item": "ITEM_SCRAP", "weight": 24, "min": 3, "max": 6},
+        {"item": "NO_THING", "weight": 16}
+      ]
+    }
+  ]
+}

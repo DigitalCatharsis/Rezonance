@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "enemies": [
+    {
+      "id": "ENEMY_GATE_GUARD", "name_ru": "Дежурный у ворот", "name_en": "Gate guard",
+      "desc_ru": "Не охранник. Тот, кому не повезло больше, чем вам: у него рация, дубинка и инструкция.",
+      "desc_en": "Not security. Just whoever drew the worse lot: a radio, a baton, and an instruction sheet.",
+      "hp": 16, "attack": 3, "defense": 2, "agility": 2, "perception": 3, "resolve": 2,
+      "weapon": "ITEM_TASER", "loot_rolls": 1, "loot_table": "LOOT_FARM_VALUABLE",
+      "tags": ["human", "talker", "alarm"],
+      "noise_aggro": 3, "can_capture": true, "can_talk": true, "can_flee": true, "threat": 2, "color": "C06060"
+    },
+    {
+      "id": "ENEMY_WATCHDOG", "name_ru": "Фермерский кобель", "name_en": "Farm watchdog",
+      "desc_ru": "Голодный сильнее, чем выученный. Цепь короткая, голос громкий.",
+      "desc_en": "Hungrier than trained. Short chain, loud voice.",
+      "hp": 11, "attack": 4, "defense": 1, "agility": 4, "perception": 4, "resolve": 3,
+      "loot_rolls": 0, "tags": ["animal", "noise"],
+      "noise_aggro": 4, "can_capture": false, "can_talk": false, "can_flee": true, "threat": 1, "color": "B07050"
+    },
+    {
+      "id": "ENEMY_ORDERLY_BRUTE", "name_ru": "Санитар из крыла", "name_en": "Wing orderly",
+      "desc_ru": "Работает руками, потому что головой за него решают. Не злой — приставленный.",
+      "desc_en": "Works with his hands because others decide with his head. Not cruel — assigned.",
+      "hp": 20, "attack": 4, "defense": 2, "agility": 1, "perception": 2, "resolve": 3,
+      "weapon": "ITEM_PIPE", "loot_rolls": 1, "loot_table": "LOOT_FARM_COMMON",
+      "tags": ["human", "meat"],
+      "noise_aggro": 2, "can_capture": true, "can_talk": true, "can_flee": false, "threat": 2, "color": "A06880"
+    },
+    {
+      "id": "ENEMY_SCRAPPER", "name_ru": "Мародёр с периферии", "name_en": "Periphery scrapper",
+      "desc_ru": "Не из фермы. Пришёл за тем же, за чем и вы, — но без ваших вопросов.",
+      "desc_en": "Not from the farm. Here for the same thing you are — without your questions.",
+      "hp": 13, "attack": 3, "defense": 1, "agility": 3, "perception": 3, "resolve": 2,
+      "weapon": "ITEM_KNIFE", "loot_rolls": 1, "loot_table": "LOOT_FARM_TECH",
+      "tags": ["human", "thief"],
+      "noise_aggro": 2, "can_capture": true, "can_talk": true, "can_flee": true, "threat": 1, "color": "B08850"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ENC_GATE_WATCH", "name_ru": "Смена у будки", "name_en": "Shift change at the booth",
+      "text_ru": "Двое у будки. Один с фонарём, второй с ведомостью. Свет ходит между ними, как между двумя решениями.",
+      "tags": ["gate", "farm", "alert"],
+      "enemies": [{"enemy": "ENEMY_GATE_GUARD", "count": 1}, {"enemy": "ENEMY_SCRAPPER", "count": 1}],
+      "npc": "ENEMY_GATE_GUARD", "ambushed": false, "weight": 9, "repeat_policy": "once",
+      "options": [
+        {
+          "kind": "talk", "text_ru": "Показать метку: «Я по возврату»", "text_en": "Show the tag: 'I'm about the return'",
+          "time_cost": 1,
+          "conditions": {"items_required": ["ITEM_METAL_TAG"]},
+          "check": {"stat": "контакт", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_GATE_ANNOUNCED", "add": 1}, {"source": "flag", "id": "EXP_CALLED_IN", "add": 2}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_GATE_WALKED", "value": "true"},
+              {"kind": "clue", "id": "CLUE_TAG_OPENS", "text_ru": "Номер работает как пропуск. Вас не пропускают — вас не замечают. Разница спасёт вам на обратном пути.", "text_en": "The number works like a pass. They don't let you through — they fail to notice you. That difference will save you on the way back."},
+              {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "open"}
+            ],
+            "on_partial": [
+              {"kind": "flag", "target": "EXP_GATE_WATCHED", "value": "true"},
+              {"kind": "noise", "amount": 1},
+              {"kind": "toast", "text_ru": "Один из них запомнил ваше лицо. Второй нет. Угадайте, кто на башке.", "text_en": "One of them memorized your face. The other didn't. Guess who's on the tower."}
+            ],
+            "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "combat", "id": "COMBAT_FARM_GATE"}]}
+        },
+        {
+          "kind": "pay", "text_ru": "Отдать металлолом за пять минут тишины", "text_en": "Buy five minutes of quiet with scrap",
+          "time_cost": 1,
+          "conditions": {"items_required": ["ITEM_SCRAP"]},
+          "cost": [{"kind": "item_remove", "id": "ITEM_SCRAP", "count": 2}],
+          "effects": [
+            {"kind": "flag", "target": "EXP_GATE_BUYOUT", "value": "true"},
+            {"kind": "noise", "amount": -1},
+            {"kind": "toast", "text_ru": "Они отворачиваются профессионально. Это дороже любых ворот.", "text_en": "They look away professionally. That's worth more than any gate."}
+          ]
+        },
+        {
+          "kind": "sneak", "text_ru": "Обойти по канаве", "text_en": "Go around through the ditch",
+          "time_cost": 2,
+          "check": {"stat": "ловкость", "difficulty": 3, "partial_at": 2, "time": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_NOISE_COVER", "add": 2}, {"source": "flag", "id": "EXP_Knows_Pattern", "add": 1}, {"source": "flag", "id": "EXP_LIGHT_CUT", "add": 2}],
+            "on_success": [{"kind": "flag", "target": "EXP_GATE_UNSEEN", "value": "true"}, {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "closed"}],
+            "on_partial": [{"kind": "status_add", "id": "STATUS_COLD", "scope": "actor"}, {"kind": "noise", "amount": 2}],
+            "on_failure": [{"kind": "alert", "amount": 1}, {"kind": "combat", "id": "COMBAT_FARM_GATE"}]}
+        },
+        {
+          "kind": "fight", "text_ru": "Взять будку силой", "text_en": "Take the booth by force",
+          "combat": "COMBAT_FARM_GATE", "confirm": true
+        },
+        {
+          "kind": "flee", "text_ru": "Лечь и отползти к дороге", "text_en": "Drop and crawl back to the road",
+          "effects": [{"kind": "noise", "amount": 1}, {"kind": "flag", "target": "EXP_BACKED_OFF", "value": "true"}]
+        }
+      ]
+    },
+    {
+      "id": "ENC_FARM_DOGS", "name_ru": "Псы на выгоне", "name_en": "Dogs on the run",
+      "text_ru": "Два голоса сначала вразнобой, потом в лад. Так бывает, когда их выпускают.",
+      "tags": ["road", "animal", "farm"],
+      "enemies": [{"enemy": "ENEMY_WATCHDOG", "count": 2}],
+      "ambushed": true, "weight": 8, "repeat_policy": "once",
+      "options": [
+        {
+          "kind": "pay", "text_ru": "Еда на землю — и медленно назад", "text_en": "Food on the ground — and back up slowly",
+          "conditions": {"items_required": ["ITEM_FOOD_BAR"]},
+          "time_cost": 1,
+          "cost": [{"kind": "item_remove", "id": "ITEM_FOOD_BAR", "count": 1}],
+          "effects": [
+            {"kind": "flag", "target": "EXP_DOG_CALM", "value": "true"},
+            {"kind": "clue", "id": "CLUE_DOGS_FED", "text_ru": "Кормлены недавно и кем-то регулярно. На ферме кто-то живёт по расписанию.", "text_en": "Fed recently and on a schedule. Someone on this farm still lives by one."}
+          ]
+        },
+        {
+          "kind": "sneak", "text_ru": "Замереть: голодные не кусают, они хватают", "text_en": "Freeze: starving dogs snap, they don't bite",
+          "time_cost": 1,
+          "check": {"stat": "воля", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "character", "id": "CHAR_vy_adb403", "add": 1}],
+            "on_success": [{"kind": "status_add", "id": "STATUS_CALMED", "scope": "party", "hidden": true}, {"kind": "toast", "text_ru": "Они берут след и уходят к воротам. Этот след — ваш.", "text_en": "They pick the scent and head for the gate. That scent is yours."}],
+            "on_partial": [{"kind": "noise", "amount": 2}, {"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}],
+            "on_failure": [{"kind": "combat", "id": "COMBAT_FARM_DOGS"}, {"kind": "noise", "amount": 3}]}
+        },
+        {
+          "kind": "special", "text_ru": "Кинуть в сторону канистру и бежать", "text_en": "Hurl the can the other way and run",
+          "conditions": {"items_required": ["ITEM_FUEL"]},
+          "time_cost": 1,
+          "cost": [{"kind": "item_remove", "id": "ITEM_FUEL", "count": 1}],
+          "effects": [
+            {"kind": "noise", "amount": 2},
+            {"kind": "flag", "target": "EXP_DOGS_DIVERTED", "value": "true"},
+            {"kind": "toast", "text_ru": "Металл о бетон. Собаки выбирают звук, а не вас. Вы выбираете направление.", "text_en": "Metal on concrete. The dogs pick the sound over you. You pick a direction."}
+          ]
+        },
+        {"kind": "fight", "text_ru": "Отбиваться", "combat": "COMBAT_FARM_DOGS"}
+      ]
+    },
+    {
+      "id": "ENC_ROAD_PANIC", "name_ru": "Паника на дороге", "name_en": "Panic on the road",
+      "text_ru": "Навстречу бежит человек без одной теории заговора: он точно знает, что там, на ферме, и именно поэтому бежит от неё, а не к ней.",
+      "tags": ["road", "social", "farm"],
+      "enemies": [],
+      "npc": "CHAR_neznakomets_a22548", "weight": 7, "repeat_policy": "once",
+      "options": [
+        {
+          "kind": "talk", "text_ru": "Остановить и выслушать", "text_en": "Stop him and listen",
+          "time_cost": 2,
+          "check": {"stat": "контакт", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_METAL_TAG", "add": 2}],
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_WITNESS", "text_ru": "«Возврат без сопровождения». Он слышал это своими ушами и поэтому бежит. Он дал вам слово, которое вы не могли вывести из бумаг.", "text_en": "'Unaccompanied return.' He heard it with his own ears — that's why he runs. He gave you the word papers couldn't derive."},
+              {"kind": "flag", "target": "EXP_WITNESS", "value": "true"},
+              {"kind": "item_add", "id": "ITEM_ROUTE_MAP", "count": 1}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_WITNESS", "text_ru": "Он говорит слишком быстро; из этого остаётся одна фраза.", "text_en": "He talks too fast; one sentence survives."}],
+            "on_failure": [{"kind": "time", "amount": 1}, {"kind": "toast", "text_ru": "Он вырывается и уходит в темноту. Убеждённых не ловят.", "text_en": "He breaks loose into the dark. You don't catch the convinced."}]}
+        },
+        {"kind": "inspect", "text_ru": "Осмотреть его вещи, пока он отходит", "text_en": "Watch what he's carrying as he backs off",
+         "effects": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}, {"kind": "noise", "amount": 1}]},
+        {"kind": "flee", "text_ru": "Не связываться", "effects": [{"kind": "toast", "text_ru": "Двое в темноте — это уже толпа. Вы расходитесь.", "text_en": "Two people in the dark is already a crowd. You part."}]}
+      ]
+    },
+    {
+      "id": "ENC_STOWAWAY", "name_ru": "Кто-то в кузове", "name_en": "Somebody in the bed",
+      "text_ru": "Из-под брезента кузова — движение, от которого пахнет страхом и чистым бельём. Он не нападет. Он цепляется.",
+      "tags": ["farm", "yard", "social"],
+      "enemies": [],
+      "weight": 6, "repeat_policy": "once",
+      "conditions": {"flags": [{"flag": "EXP_TRUCK_READY", "op": "truthy"}]},
+      "options": [
+        {
+          "kind": "special", "text_ru": "Взять с собой", "text_en": "Take them along",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "flag", "target": "EXP_STOWAWAY_ON", "value": "true"},
+            {"kind": "novel_flag", "target": "A1_FARM_STOWAWAY", "value": "true"},
+            {"kind": "journal", "id": "JOURNAL_STOWAWAY", "text_ru": "Взяли человека, у которого не было причины остаться", "text_en": "Took a person who had no reason to stay"},
+            {"kind": "noise", "amount": 1},
+            {"kind": "clue", "id": "CLUE_STOWAWAY", "text_ru": "Он знает восточную стену изнутри. В прямом смысле.", "text_en": "They know the east wall from the inside. Literally."}
+          ]
+        },
+        {
+          "kind": "talk", "text_ru": "Выслушать и отправить пешком к трассе", "text_en": "Listen, then send them to the highway on foot",
+          "time_cost": 2,
+          "check": {"stat": "контакт", "difficulty": 2, "partial_at": 1, "time": 2,
+            "on_success": [{"kind": "flag", "target": "EXP_STOWAWAY_FREE", "value": "true"}, {"kind": "novel_flag", "target": "A1_FARM_STOWAWAY", "value": "walked"}, {"kind": "clue", "id": "CLUE_STOWAWAY", "text_ru": "Он унесёт вашу версию событий. Это тоже свидетельство.", "text_en": "They'll carry your version of events. That's evidence too."}],
+            "on_partial": [{"kind": "flag", "target": "EXP_STOWAWAY_FREE", "value": "true"}]}
+        },
+        {"kind": "flee", "text_ru": "Отойти. Вы не приют.", "text_en": "Step back. You're not a shelter.",
+         "effects": [{"kind": "flag", "target": "EXP_STOWAWAY_LEFT", "value": "true"}, {"kind": "novel_flag", "target": "A1_FARM_STOWAWAY", "value": "left"}, {"kind": "journal", "id": "JOURNAL_STOWAWAY_LEFT", "text_ru": "Оставили в кузове", "text_en": "Left in the truck bed"}]}
+      ]
+    },
+    {
+      "id": "ENC_CORRIDOR_ORDERLY", "name_ru": "Коридор, тупик, поднос", "name_en": "Corridor, dead end, tray",
+      "text_ru": "Он не ожидал вас. Вы не ожидали его. Поднос — единственное, что решается быстрее, чем люди.",
+      "tags": ["farm", "corridor"],
+      "enemies": [{"enemy": "ENEMY_ORDERLY_BRUTE", "count": 1}],
+      "npc": "ENEMY_ORDERLY_BRUTE", "ambushed": false, "weight": 6, "repeat_policy": "once",
+      "options": [
+        {
+          "kind": "deceive", "text_ru": "«Вы меня вызывают, крыло В, я забыл бейдж»", "text_en": "'You paged me, wing B, badge left in my other life'",
+          "time_cost": 1,
+          "check": {"stat": "контакт", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_GUARD_BADGE", "add": 3}, {"source": "flag", "id": "EXP_INSIDER", "add": 2}],
+            "on_success": [{"kind": "flag", "target": "EXP_CORRIDOR_PASSED", "value": "true"}, {"kind": "toast", "text_ru": "Он отходит первым. Вежливость — единственная форма конвоя.", "text_en": "He steps aside first. Politeness is escort's only gentle form."}],
+            "on_failure": [{"kind": "noise", "amount": 3}, {"kind": "combat", "id": "COMBAT_CORRIDOR"}]}
+        },
+        {
+          "kind": "sneak", "text_ru": "Развернуться и уйти по другому коридору", "text_en": "Turn into the other corridor",
+          "time_cost": 2,
+          "effects": [{"kind": "time", "amount": 1}, {"kind": "noise", "amount": -1}]
+        },
+        {"kind": "fight", "text_ru": "Не оставлять свидетеля", "combat": "COMBAT_CORRIDOR"}
+      ]
+    },
+    {
+      "id": "ENC_STORAGE_SNAPSHOT", "name_ru": "Кто-то уже здесь", "name_en": "Someone's already here",
+      "text_ru": "В кладовой свет фонаря, которого не должно быть, и тень, которая держит его как оружие.",
+      "tags": ["farm", "storage"],
+      "enemies": [{"enemy": "ENEMY_SCRAPPER", "count": 1}],
+      "ambushed": false, "weight": 7, "repeat_policy": "once",
+      "options": [
+        {"kind": "talk", "text_ru": "Предложить делёж", "time_cost": 1,
+         "check": {"stat": "контакт", "difficulty": 2, "partial_at": 1, "time": 1,
+           "modifiers": [{"source": "item", "id": "ITEM_SCRAP", "add": 2}],
+           "on_success": [{"kind": "loot", "id": "LOOT_FARM_TECH", "count": 1}, {"kind": "flag", "target": "EXP_SCRAP_ALLY", "value": "true"}, {"kind": "clue", "id": "CLUE_SCRAP_ALLY", "text_ru": "Он видел машину у восточной стены чаще вас. За горсть металлолома он отдаёт вам день и час.", "text_en": "He's seen the truck at the east wall more often than you. For a handful of scrap he sells you a day and an hour."}],
+           "on_partial": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}],
+           "on_failure": [{"kind": "alert", "amount": 1}, {"kind": "combat", "id": "COMBAT_STORAGE_SCRAP"}]}},
+        {"kind": "pay", "text_ru": "Просто купить молчание", "conditions": {"items_required": ["ITEM_SCRAP"]},
+         "cost": [{"kind": "item_remove", "id": "ITEM_SCRAP", "count": 3}],
+         "effects": [{"kind": "flag", "target": "EXP_SCRAP_ALLY", "value": "true"}]},
+        {"kind": "fight", "text_ru": "Разойтись по-плохому", "combat": "COMBAT_STORAGE_SCRAP"},
+        {"kind": "flee", "text_ru": "Уйти, оставив ему кладовую", "effects": [{"kind": "noise", "amount": 1}, {"kind": "flag", "target": "EXP_STORAGE_CLEARED", "value": "rival"}]}
+      ]
+    }
+  ]
+}

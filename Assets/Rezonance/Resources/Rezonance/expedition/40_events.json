@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "EVT_FARM_START", "name_ru": "Метка с фермы", "name_en": "The tag from the farm",
+      "category": "story", "trigger": "story", "region_tags": ["farm"], "tags": ["objective"],
+      "repeat_policy": "once", "weight": 10,
+      "text_ru": "Просёлок кончился. Фарма стоит так, будто её не бросили, а только оставили на минуту.\n\nВ кармане — метка. Тот самый номер, который не смог прочитать дежурный. Здесь он читается сам: щит у ворот, трафарет по свежей краске.\n\nВзять то, что подтвердит маршрут, и уйти до смены патруля. Не геройство — арифметика времени.",
+      "text_en": "The track ends. The farm stands as if it wasn't abandoned — just left for a minute.\n\nIn your pocket, the tag. The very number the duty officer couldn't read. Here it reads itself: a sign by the gate, a stencil through fresh paint.\n\nTake what confirms the route and leave before the patrol rotates. Not heroics — arithmetic of time.",
+      "choices": [
+        {
+          "id": "go", "text_ru": "Подойти к воротам", "text_en": "Approach the gate",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "journal", "id": "JOURNAL_EXP_START", "text_ru": "Экспедиция началась: внешний контур фермы", "text_en": "Expedition begins: the farm's outer contour"},
+            {"kind": "flag", "target": "EXP_STARTED", "value": "true"}
+          ],
+          "result_ru": "Вы идёте к воротам. Дорога больше не спасает тем, что её нет.",
+          "result_en": "You walk to the gate. The road stops helping by being absent."
+        },
+        {
+          "id": "scan", "text_ru": "Сначала осмотреться с обочины", "text_en": "Scan from the shoulder first",
+          "time_cost": 2,
+          "check": {
+            "stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_FLASHLIGHT", "add": -1}],
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_GATE_PATTERN", "text_ru": "Прожектор ходит циклом в сорок секунд. Будка греется, но не светится: внутри один человек.", "text_en": "The searchlight runs a forty-second cycle. The booth is warm but dark: one person inside."},
+              {"kind": "flag", "target": "EXP_Knows_Pattern", "value": "true"}
+            ],
+            "on_partial": [{"kind": "toast", "text_ru": "Цикл уловили, детали — нет.", "text_en": "You catch the cycle, not the details."}],
+            "on_failure": [{"kind": "time", "amount": 1, "hidden": true}]
+          },
+          "result_ru": "Потраченное время, купленное глазами.",
+          "result_en": "Time spent, bought with eyes."
+        }
+      ]
+    },
+    {
+      "id": "EVT_FARM_ARCHIVE", "name_ru": "Картотека: мед. контур", "name_en": "Catalogue: med contour",
+      "category": "story", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["objective", "archive"],
+      "room_tags": ["archive"], "repeat_policy": "once", "weight": 10,
+      "text_ru": "Архив заперт изнутри не был. Это худший вид гостеприимства: здесь никого не боятся, потому что боятся другого — чтобы кто-то пришёл и всё это прочитал.\n\nКартотека есть. Нужны руки, свет и терпение.",
+      "text_en": "The archive wasn't locked from the inside. That's the worst kind of hospitality: nobody here fears you — they fear someone reading all this.",
+      "choices": [
+        {
+          "id": "read", "text_ru": "Разобрать карточки (это то, за чем пришли)", "text_en": "Sort the cards (this is why we came)",
+          "conditions": {"items_required": ["ITEM_FLASHLIGHT"]},
+          "disabled_reason_ru": "Нужен свет: фонарь или хотя бы телефон",
+          "time_cost": 3,
+          "check": {
+            "stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 3, "roller": "best_party",
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 1}, {"source": "flag", "id": "EXP_STEAM_CUT", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_TRACE_FOUND", "value": "true"},
+              {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+              {"kind": "clue", "id": "CLUE_FARM_TRACE", "text_ru": "Три идентификатора идут из «мед. контура» в «внешний аннекс» и закрываются запросом на возврат. Подписанта в списках нет.", "text_en": "Three identifiers run from the 'med contour' into the 'external annex' and close with a return request. The signer appears on no list."},
+              {"kind": "objective", "target": "QST_FARM_TRACE", "id": "complete"},
+              {"kind": "toast", "text_ru": "Есть. Теперь это можно доказать.", "text_en": "Got it. Now it can be proven."}
+            ],
+            "on_partial": [
+              {"kind": "clue", "id": "CLUE_FARM_ALPHABET", "text_ru": "Система обозначений понята, но ключевой карточки нет — её забрали.", "text_en": "You grasp the naming system, but the key card is gone — taken."},
+              {"kind": "toast", "text_ru": "Частично. Достаточно, чтобы копать дальше, мало, чтобы доказать.", "text_en": "Partial. Enough to dig, not enough to prove."}
+            ],
+            "on_failure": [
+              {"kind": "time", "amount": 2},
+              {"kind": "toast", "text_ru": "Буквы плывут. Ничего.", "text_en": "The letters swim. Nothing."}
+            ]
+          }
+        },
+        {
+          "id": "grab", "text_ru": "Вырвать ящик целиком", "text_en": "Pull the whole drawer out",
+          "time_cost": 1,
+          "check": {
+            "stat": "сила", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_TRACE_FOUND", "value": "true"},
+              {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+              {"kind": "noise", "amount": 3},
+              {"kind": "objective", "target": "QST_FARM_TRACE", "id": "complete"}
+            ],
+            "on_partial": [{"kind": "noise", "amount": 3}, {"kind": "clue", "id": "CLUE_FARM_ALPHABET", "text_ru": "Половина карточек рассыпалась. Что-то уцелело.", "text_en": "Half the cards scattered. Some survived."}],
+            "on_failure": [
+              {"kind": "noise", "amount": 4},
+              {"kind": "alert", "amount": 1}
+            ]
+          },
+          "result_ru": "Громко. Быстро. Так делают, когда время дороже тишины.",
+          "result_en": "Loud. Fast. That's how you do it when time costs more than silence."
+        }
+      ]
+    },
+    {
+      "id": "EVT_FARM_EXFIL", "name_ru": "Точка выхода", "name_en": "Extraction point",
+      "category": "story", "trigger": "story", "region_tags": ["farm"], "tags": ["objective", "exit"],
+      "repeat_policy": "once", "weight": 10,
+      "text_ru": "Периметр. За проволкой — просёлок, он же свобода, он же дорога обратно в сюжет.\n\nОдин вопрос: как выходить — тихо, быстро или с доказательствами, которые весят больше, чем вы.",
+      "text_en": "The perimeter. Beyond the wire — the track: freedom, the road back into the story.\n\nOne question: leave quietly, leave fast, or leave with evidence that weighs more than you do.",
+      "choices": [
+        {
+          "id": "quiet", "text_ru": "Тихо, через лаз", "text_en": "Quiet, through the gap",
+          "time_cost": 2,
+          "check": {
+            "stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_GAP_OPEN", "add": 2}, {"source": "flag", "id": "EXP_CAMERA_DOWN", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_EXIT_CLEAN", "value": "true"},
+              {"kind": "novel_flag", "target": "A1_ROUTE_EXIT_CLEAN", "value": "true"},
+              {"kind": "journal", "id": "JOURNAL_EXIT", "text_ru": "Вышли без следа", "text_en": "Left without a trace"}
+            ],
+            "on_partial": [{"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}, {"kind": "flag", "target": "EXP_EXIT_SEEN", "value": "true"}],
+            "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "flag", "target": "EXP_EXIT_SEEN", "value": "true"}]
+          }
+        },
+        {
+          "id": "truck", "text_ru": "На грузовике — напрямую", "text_en": "Take the truck — straight out",
+          "conditions": {"flags": [{"flag": "EXP_TRUCK_READY", "op": "set"}]},
+          "disabled_reason_ru": "Грузовик не заведён",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "flag", "target": "EXP_EXIT_LOUD", "value": "true"},
+            {"kind": "alert", "amount": 2},
+            {"kind": "noise", "amount": 3},
+            {"kind": "novel_flag", "target": "A1_ROUTE_EXIT_LOUD", "value": "true"},
+            {"kind": "journal", "id": "JOURNAL_EXIT", "text_ru": "Ушли на машине — вас запомнили", "text_en": "Left by vehicle — you were remembered"}
+          ],
+          "result_ru": "Ворота не выдержали. Дорога — да.",
+          "result_en": "The gate didn't hold. The road did."
+        }
+      ]
+    },
+    {
+      "id": "EVT_TIME_LIMIT", "name_ru": "Вышли за время", "name_en": "Out of time",
+      "category": "timed", "trigger": "auto_enter", "region_tags": ["farm", "city"], "tags": ["failstate"],
+      "repeat_policy": "once", "weight": 1,
+      "text_ru": "Смена патруля раньше, чем вы рассчитывали. Прожекторы находят вас не все сразу — этого и не нужно.\n\nДальше — выбор: рваться или залечь и платить временем за тишину.",
+      "text_en": "The patrol rotates sooner than calculated. The searchlights don't find you all at once — that's not required.",
+      "choices": [
+        {
+          "id": "run", "text_ru": "Рвануть к выходу", "text_en": "Run for the exit",
+          "time_cost": 1,
+          "check": {
+            "stat": "ловкость", "difficulty": 3, "partial_at": 1, "time": 1, "allow_retry": false,
+            "modifiers": [{"source": "status", "id": "STATUS_ADRENALINE", "add": 2}, {"source": "flag", "id": "EXP_Knows_Pattern", "add": 1}],
+            "on_success": [{"kind": "flag", "target": "EXP_MADE_DEADLINE", "value": "true"}, {"kind": "noise", "amount": 2}],
+            "on_partial": [{"kind": "wound", "amount": 3, "scope": "party"}, {"kind": "flag", "target": "EXP_MADE_DEADLINE", "value": "true"}],
+            "on_failure": [{"kind": "toast", "text_ru": "Вас берут в коридоре между вспышками.", "text_en": "They take you between the flashes."}],
+            "on_critical": [{"kind": "flag", "target": "EXP_CAUGHT", "value": "true"}]
+          }
+        },
+        {
+          "id": "hide", "text_ru": "Переждать, заплатив временем", "text_en": "Wait it out — pay in time",
+          "time_cost": 2,
+          "effects": [
+            {"kind": "time", "amount": 2},
+            {"kind": "status_add", "id": "STATUS_COLD", "scope": "party"},
+            {"kind": "noise", "amount": -2},
+            {"kind": "toast", "text_ru": "Вы лежите там, где лежите, и слышите, как проходят минуты.", "text_en": "You lie exactly where you are, hearing minutes go by."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_GATE_POST", "name_ru": "Пост у ворот", "name_en": "Gate post",
+      "category": "social", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["gate", "social"],
+      "room_tags": ["gate"], "repeat_policy": "once", "weight": 9,
+      "text_ru": "В будке свет не горит, но чайник ещё тёплый. Рядом, на перевёрнутом ведре, — дежурный журнал раскрыт на странице, которую не должны были оставить открытой.",
+      "text_en": "No light in the booth, but the kettle is still warm. On an upturned bucket — the duty log, open at a page nobody should have left open.",
+      "choices": [
+        {
+          "id": "read", "text_ru": "Пробежать страницу", "text_en": "Skim the page",
+          "time_cost": 1,
+          "check": {"stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 1,
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_DUTY_LOG", "text_ru": "«Возврат» в графе тринадцатой минуты. Подпись неразборчива, но чернила те же, что на конверте метки.", "text_en": "'Return' in the thirteen-minute column. The signature is illegible, but the ink matches the tag's envelope."},
+              {"kind": "flag", "target": "EXP_GATE_READ", "value": "true"}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_DUTY_LOG", "text_ru": "Успели запомнить только слово «возврат».", "text_en": "All you caught was the word 'return'."}],
+            "on_failure": [{"kind": "toast", "text_ru": "Шаги снаружи. Журнал закрыт вашей рукой.", "text_en": "Footsteps outside. The log closes under your hand."}]}
+        },
+        {
+          "id": "leave", "text_ru": "Оставить как было", "text_en": "Leave it be",
+          "time_cost": 0,
+          "effects": [{"kind": "flag", "target": "EXP_GATE_CLEAN", "value": "true"}, {"kind": "toast", "text_ru": "Вы ничего здесь не взяли. Пока.", "text_en": "You took nothing here. Yet."}]
+        }
+      ]
+    },
+    {
+      "id": "EVT_SOC_FARM_CALL", "name_ru": "Телефон будки", "name_en": "Booth phone",
+      "category": "social", "trigger": "interaction", "region_tags": ["farm"], "tags": ["social", "alert"],
+      "room_tags": ["gate", "corridor"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Стационарный аппарат на проводе, который никуда не уходит. Он звонит ровно один раз — и этого хватает.",
+      "text_en": "A landline on a wire that goes nowhere. It rings exactly once — and that's enough.",
+      "choices": [
+        {
+          "id": "answer", "text_ru": "Взять трубку", "text_en": "Pick up",
+          "time_cost": 1,
+          "check": {"stat": "контакт", "difficulty": 3, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 1}, {"source": "flag", "id": "EXP_GATE_ANNOUNCED", "add": 2}],
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_VOICE_DISPATCH", "text_ru": "Голос называет вас по фамилии и просит «не задерживать возврат». Он не удивлен. Это хуже угрозы.", "text_en": "The voice uses your surname and asks you not to 'delay the return'. It isn't surprised. That's worse than a threat."},
+              {"kind": "flag", "target": "EXP_CALLED_IN", "value": "true"}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_VOICE_FRAGMENT", "text_ru": "Обрывок: «…второй контур не прим…». Соединение кончилось.", "text_en": "A fragment: '...second contour won't ta...'. The line dies."}],
+            "on_failure": [{"kind": "alert", "amount": 1}, {"kind": "toast", "text_ru": "Вы молчите в трубку. Собеседник — нет: он повесил первым, и это был не жест вежливости.", "text_en": "You say nothing into the receiver. The other side hangs up first — and it wasn't politeness."}]}
+        },
+        {
+          "id": "ignore", "text_ru": "Не трогать", "text_en": "Don't touch it",
+          "effects": [{"kind": "flag", "target": "EXP_IGNORING_CALL", "value": "true"}, {"kind": "toast", "text_ru": "Аппарат умолкает сам. В тишине это звучит как решение.", "text_en": "It stops on its own. In the silence, that sounds like a decision."}]
+        }
+      ]
+    },
+    {
+      "id": "EVT_SOC_ORDERLY_PASS", "name_ru": "Разнорабочий в коридоре", "name_en": "Orderly in the corridor",
+      "category": "social", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["social"],
+      "room_tags": ["corridor", "yard"], "repeat_policy": "per_expedition", "weight": 8,
+      "text_ru": "Он идёт с тазом, в котором нет воды, и делает вид, что вас нет. У него это получается лучше, чем у вас — быть на его месте.",
+      "text_en": "He walks with a basin that holds no water, pretending you're not there. He's better at it than you'd be in his place.",
+      "choices": [
+        {
+          "id": "let", "text_ru": "Дать ему пройти", "text_en": "Let him pass",
+          "effects": [{"kind": "flag", "target": "EXP_ORDERLY_SEES", "value": "false"}, {"kind": "status_add", "id": "STATUS_CALMED", "scope": "party", "hidden": true}]
+        },
+        {
+          "id": "ask", "text_ru": "Спросить про «возврат»", "text_en": "Ask about the 'return'",
+          "time_cost": 1,
+          "check": {"stat": "контакт", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_METAL_TAG", "add": 2}],
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_ORDERLY", "text_ru": "«Возврат» — не от вас и не к вам. Это между двумя бумагами, и обе подписаны одним человеком: мастером.", "text_en": "'Return' isn't to you or from you. It moves between two papers, both signed by one person: the foreman."},
+              {"kind": "flag", "target": "EXP_ORDERLY_TALKED", "value": "true"}
+            ],
+            "on_partial": [{"kind": "toast", "text_ru": "Он слышал слово. Он не слышал вопроса.", "text_en": "He heard the word. He didn't hear the question."}],
+            "on_failure": [{"kind": "noise", "amount": 2}, {"kind": "toast", "text_ru": "Таз ставится на пол раньше, чем он успевает решить, куда деть лицо.", "text_en": "The basin hits the floor before he decides what to do with his face."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_SOC_LAUNDRY_TAPE", "name_ru": "Кассета в отсеке", "name_en": "Tape in the compartment",
+      "category": "discovery", "trigger": "interaction", "region_tags": ["farm"], "tags": ["archive"],
+      "room_tags": ["utility", "noise"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Между стенкой машины и барабаном — диктофонная кассета, подписанная маркером. Подпись не человеческая: «Ф-2, ночь, третий».",
+      "text_en": "Between the washer shell and the drum — a tape, labeled in marker. Not a human label: 'F-2, night, third'.",
+      "choices": [
+        {
+          "id": "take", "text_ru": "Забрать", "text_en": "Take it",
+          "effects": [
+            {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+            {"kind": "flag", "target": "EXP_TAKE_TAPE", "value": "true"},
+            {"kind": "clue", "id": "CLUE_TAPE", "text_ru": "Если плеера нет здесь — будет там. Кассета того стоит.", "text_en": "If there's no player here — there'll be one there. The tape is worth it."}
+          ]
+        },
+        {
+          "id": "listen_now", "text_ru": "Слушать на машинном гуле", "text_en": "Listen over the drum's roar",
+          "time_cost": 2,
+          "conditions": {"flags": [{"flag": "EXP_NOISE_COVER", "op": "truthy"}]},
+          "disabled_reason_ru": "Шум корпуса заглушает всё — нужна завеса или тишина",
+          "check": {"stat": "наблюдательность", "difficulty": 3, "partial_at": 2, "time": 2,
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_TAPE_WORDS", "text_ru": "Голос без интонаций перечисляет: «второй контур… подтверждение… возврат без сопровождения». Последний идентификатор — ваш.", "text_en": "A voice without inflection lists: 'second contour... confirmation... unaccompanied return'. The last identifier is yours."},
+              {"kind": "flag", "target": "EXP_TRACE_FOUND", "value": "true"}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_TAPE_WORDS", "text_ru": "Слышны только два слова из ленты: «без сопровождения».", "text_en": "Only two words survive the static: 'unaccompanied'."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_DIS_SECOND_COPY", "name_ru": "Второй экземпляр", "name_en": "The second copy",
+      "category": "discovery", "trigger": "interaction", "region_tags": ["farm"], "tags": ["archive", "story"],
+      "room_tags": ["archive", "storage"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "У каждой карточки здесь был второй экземпляр — так ведут архивы, которые боятся пожаров. Второй экземпляр лежит не в архиве. Он в мусорном ведре, и он не сожжен. Его только порвали, торопясь.",
+      "text_en": "Every card here had a second copy — that's how archives afraid of fire are kept. The second copy isn't in the archive. It's in the bin, and it wasn't burned. Torn, in a hurry.",
+      "choices": [
+        {
+          "id": "piece", "text_ru": "Собрать по фрагментам", "text_en": "Piece it together",
+          "time_cost": 2,
+          "check": {"stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_DUCT_TAPE", "add": 2}, {"source": "status", "id": "STATUS_CALMED", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_TRACE_FOUND", "value": "true"},
+              {"kind": "objective", "target": "QST_FARM_TRACE", "id": "complete"},
+              {"kind": "clue", "id": "CLUE_SECOND_COPY", "text_ru": "Фрагменты складываются в ту же цепочку, что и картотека. Совпадение в два источника — уже доказательство.", "text_en": "The fragments close the same chain as the catalogue. Two independent sources matching is already proof."}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_SECOND_COPY", "text_ru": "Одна строка читается целиком: адрес точки возврата.", "text_en": "One line reads whole: the return point address."}],
+            "on_failure": [{"kind": "time", "amount": 1}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_DIS_SEEDS", "name_ru": "Грядки не по сезону", "name_en": "Out-of-season beds",
+      "category": "discovery", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["farm"],
+      "room_tags": ["green"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Теплица кормила бы людей этой зимой, если бы её топили иначе. Между рядками — не рассада. Те самые горшочки, что ставят у кроватей, чтобы человек не чувствовал себя грузом.",
+      "text_en": "The greenhouse would be feeding people this winter, were it not heated for something else. Between the rows — not seedlings. The small pots they place by beds so a person doesn't feel like cargo.",
+      "choices": [
+        {
+          "id": "note", "text_ru": "Запомнить расположение", "text_en": "Note the layout",
+          "effects": [
+            {"kind": "clue", "id": "CLUE_GREEN_POTS", "text_ru": "Горшочков ровно на одну больше, чем мест в палате.", "text_en": "One more pot than there are cots in the ward."},
+            {"kind": "flag", "target": "EXP_GREEN_SEEN", "value": "true"}
+          ]
+        },
+        {
+          "id": "take", "text_ru": "Взять один", "text_en": "Take one",
+          "confirm": true,
+          "check": {"stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 1,
+            "on_success": [{"kind": "loot", "id": "LOOT_FARM_MED", "count": 1}],
+            "on_failure": [{"kind": "noise", "amount": 2}, {"kind": "alert", "amount": 1, "hidden": true}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_DIS_OILTRAIL", "name_ru": "Мазутная полоса", "name_en": "The oil trail",
+      "category": "discovery", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["route"],
+      "room_tags": ["shed", "yard", "perimeter"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Полоса свежая: край ещё не заветрен. Она тянется от ангара к восточной стене и обрывается там, где грузовик разворачивается.",
+      "text_en": "The stripe is fresh — the edge hasn't weathered yet. It runs from the hangar to the east wall and stops where a truck would turn around.",
+      "choices": [
+        {
+          "id": "follow", "text_ru": "Пройти по полосе", "text_en": "Follow it",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "flag", "target": "EXP_SIDE_ROUTE_KNOWN", "value": "true"},
+            {"kind": "clue", "id": "CLUE_OIL_EAST", "text_ru": "Восточная стена. Там нет ворот на плане участка. Для грузовика это не проблема.", "text_en": "The east wall. The site plan shows no gate there. For a truck, that's not a problem."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_DIS_DUST", "name_ru": "Пыль, которую не трогали", "name_en": "Undisturbed dust",
+      "category": "discovery", "trigger": "random_pool", "region_tags": ["farm", "city"], "tags": ["flavor"],
+      "repeat_policy": "per_expedition", "weight": 6,
+      "text_ru": "На подоконнике — след. Один. Не от обуви и не от руки, которую тянули за собой. Человек сидел здесь и ждал. Долго.",
+      "text_en": "On the sill — one mark. Not from shoes, not from a hand dragged along. Someone sat here and waited. A long time.",
+      "choices": [
+        {
+          "id": "note", "text_ru": "Записать в журнал", "text_en": "Log it",
+          "effects": [{"kind": "journal", "id": "JOURNAL_DUST", "text_ru": "След ожидания", "text_en": "A trace of waiting"}]
+        },
+        {
+          "id": "nothing", "text_ru": "Идти дальше", "text_en": "Move on",
+          "effects": [{"kind": "toast", "text_ru": "Вы выходите, не стряхивая пыль. Она важнее вас.", "text_en": "You leave the dust untouched. It matters more than you do."}]
+        }
+      ]
+    },
+    {
+      "id": "EVT_LOOT_PALLET", "name_ru": "Поддоны у стены", "name_en": "Pallets by the wall",
+      "category": "loot", "trigger": "interaction", "region_tags": ["farm"], "tags": ["loot"],
+      "room_tags": ["yard", "shed", "storage"], "repeat_policy": "once", "weight": 8,
+      "text_ru": "Поддоны стоят так, будто их никто не сдвигал, и одновременно так, будто их сдвигали вчера. Между нижним и землёй — зазор ровно с коробку.",
+      "text_en": "The pallets are stacked as if nobody moved them and, at the same time, as if they were moved yesterday. Between the bottom tier and the ground — a gap exactly one box deep.",
+      "choices": [
+        {
+          "id": "pry", "text_ru": "Поддеть", "text_en": "Pry it open",
+          "time_cost": 1,
+          "check": {"stat": "сила", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 1}, {"source": "item", "id": "ITEM_PIPE", "add": 1}],
+            "on_success": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 2}],
+            "on_partial": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}],
+            "on_failure": [{"kind": "hp", "amount": 2, "scope": "actor"}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_LOOT_SHELVES", "name_ru": "Стеллажи", "name_en": "The shelves",
+      "category": "loot", "trigger": "interaction", "region_tags": ["farm", "city"], "tags": ["loot"],
+      "room_tags": ["storage", "utility", "generic"], "repeat_policy": "once_per_node", "weight": 8,
+      "text_ru": "Инвентарь разложен по категориям, а не по важности. Так делают склады, которые проверяют.",
+      "text_en": "Stock sorted by category, not by value. That's how you keep a warehouse that gets audited.",
+      "choices": [
+        {
+          "id": "fast", "text_ru": "Быстро нахватать", "text_en": "Grab fast",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1},
+            {"kind": "noise", "amount": 1}
+          ]
+        },
+        {
+          "id": "careful", "text_ru": "Разобрать по ведомости", "text_en": "Sort by the inventory sheet",
+          "time_cost": 3,
+          "check": {"stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 3,
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 1}, {"source": "character", "id": "CHAR_rem_4f446d", "add": 1}],
+            "on_success": [{"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1}, {"kind": "loot", "id": "LOOT_FARM_TECH", "count": 1}],
+            "on_partial": [{"kind": "loot", "id": "LOOT_FARM_TECH", "count": 1}],
+            "on_failure": [{"kind": "time", "amount": 1, "text_ru": "Ведомость врала. Стойки пусты именно там, где должны быть полны.", "text_en": "The sheet lied. The shelves are empty exactly where they're supposed to be full."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_LOOT_LINENS", "name_ru": "Чистое бельё", "name_en": "Clean linens",
+      "category": "loot", "trigger": "interaction", "region_tags": ["farm"], "tags": ["loot", "quiet"],
+      "room_tags": ["utility", "medical", "quiet"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Стопка простыней, отглаженных в месте, где не глажат. Кто-то здесь верит, что порядок лечит.",
+      "text_en": "A stack of ironed sheets in a place that doesn't iron. Someone here believes order is medicine.",
+      "choices": [
+        {
+          "id": "take", "text_ru": "Взять стопку", "text_en": "Take the stack",
+          "effects": [
+            {"kind": "item_add", "id": "ITEM_BLANKET", "count": 1},
+            {"kind": "status_add", "id": "STATUS_CALMED", "scope": "party", "hidden": true}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_LOOT_SHED", "name_ru": "Ящик под брезентом", "name_en": "Crate under the tarp",
+      "category": "loot", "trigger": "interaction", "region_tags": ["farm"], "tags": ["loot"],
+      "room_tags": ["shed", "yard"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Ящик не закрашен — его завалили брезентом так, чтобы не спрашивали. Внутри — то, что выдают не всем и не со склада.",
+      "text_en": "The crate isn't painted over — it's tarpaulined so nobody asks. Inside: things not issued to everyone, not from the main store.",
+      "choices": [
+        {
+          "id": "open", "text_ru": "Открыть", "text_en": "Open it",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1},
+            {"kind": "clue", "id": "CLUE_SHED_CRATE", "text_ru": "Упаковочные листы из той же пачки, что и на архивных папках. Склад кормит архив, а не ферму.", "text_en": "Packing slips from the same ream as the archive folders. The stores feed the archive, not the farm."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_HAZ_STEAM", "name_ru": "Паровая магистраль", "name_en": "The steam line",
+      "category": "hazard", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["hazard", "steam"],
+      "room_tags": ["utility", "steam", "corridor"], "repeat_policy": "once", "weight": 8,
+      "text_ru": "Коридор заволокло до потолка. Впереди что-то есть — прожектор не пробивает пар. Зато тепло: в него хочется войти, и это ловушка.",
+      "text_en": "The corridor is fogged to the ceiling. There's something ahead — the beam won't cut the steam. But it's warm: you want to walk into it. That's the trap.",
+      "choices": [
+        {
+          "id": "through", "text_ru": "Через пар", "text_en": "Through the steam",
+          "time_cost": 1,
+          "check": {"stat": "воля", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_STEAM_CUT", "add": 3}],
+            "on_success": [{"kind": "status_add", "id": "STATUS_SOOTED", "scope": "party"}, {"kind": "toast", "text_ru": "Прошли. Кожа помнит.", "text_en": "Through. Skin remembers."}],
+            "on_partial": [{"kind": "hp", "amount": 4, "scope": "party"}, {"kind": "status_add", "id": "STATUS_SOOTED", "scope": "party"}],
+            "on_failure": [{"kind": "hp", "amount": 8, "scope": "party"}, {"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}, {"kind": "toast", "text_ru": "Обожглись на слепом повороте.", "text_en": "Scalded at the blind turn."}]}
+        },
+        {
+          "id": "wait", "text_ru": "Ждать тягу", "text_en": "Wait for the draft",
+          "time_cost": 3,
+          "effects": [{"kind": "time", "amount": 1}, {"kind": "status_add", "id": "STATUS_COLD", "scope": "party"}, {"kind": "toast", "text_ru": "Пар ушёл сам. Время — тоже.", "text_en": "The steam leaves on its own. So does time."}]
+        }
+      ]
+    },
+    {
+      "id": "EVT_HAZ_SHELF", "name_ru": "Стеллаж под собственным весом", "name_en": "A shelf past its weight",
+      "category": "hazard", "trigger": "interaction", "region_tags": ["farm", "city"], "tags": ["hazard"],
+      "room_tags": ["storage", "utility", "generic"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Верхняя полка прогнута так, что груз уже на честном слове. Если брать — брать снизу и быстро.",
+      "text_en": "The top shelf sags; the load hangs on honesty. If you take anything — take low, take fast.",
+      "choices": [
+        {
+          "id": "grab_low", "text_ru": "Взять нижнее", "text_en": "Grab the low box",
+          "time_cost": 1,
+          "effects": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}],
+          "check": {"stat": "ловкость", "difficulty": 1, "time": 1,
+            "on_failure": [{"kind": "noise", "amount": 3}, {"kind": "hp", "amount": 3, "scope": "actor"}]}
+        },
+        {
+          "id": "grab_high", "text_ru": "Дотянуть до верхней", "text_en": "Reach the top shelf",
+          "time_cost": 1,
+          "confirm": true,
+          "check": {"stat": "ловкость", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_ROPE", "add": 1}],
+            "on_success": [{"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1}],
+            "on_partial": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}, {"kind": "noise", "amount": 2}],
+            "on_failure": [{"kind": "noise", "amount": 4}, {"kind": "wound", "amount": 5, "scope": "actor"}, {"kind": "alert", "amount": 1}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_HAZ_DOG_BOX", "name_ru": "Будка на цепи", "name_en": "The chained kennel",
+      "category": "hazard", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["hazard", "animal"],
+      "room_tags": ["yard"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Цепь короче, чем кажется лай за углом. Миска пуста второй день — голодная собака громче сигнализации.",
+      "text_en": "The chain is shorter than the barking suggests. The bowl's been empty two days — a hungry dog is louder than an alarm.",
+      "choices": [
+        {
+          "id": "feed", "text_ru": "Отдать еду из инвентаря", "text_en": "Give it food",
+          "conditions": {"items_required": ["ITEM_FOOD_BAR"]},
+          "time_cost": 1,
+          "effects": [
+            {"kind": "item_remove", "id": "ITEM_FOOD_BAR", "count": 1},
+            {"kind": "flag", "target": "EXP_DOG_CALM", "value": "true"},
+            {"kind": "status_add", "id": "STATUS_CALMED", "scope": "actor"},
+            {"kind": "toast", "text_ru": "Она ест и впервые не смотрит вам в горло.", "text_en": "It eats, and for the first time it doesn't look at your throat."}
+          ]
+        },
+        {
+          "id": "slip", "text_ru": "Пройти по слепой стороне", "text_en": "Pass on its blind side",
+          "time_cost": 1,
+          "check": {"stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_DOG_CALM", "add": 2}],
+            "on_success": [{"kind": "toast", "text_ru": "Цепь тявкнула лаем, а не зубами.", "text_en": "The chain gave bark, not teeth."}],
+            "on_partial": [{"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}, {"kind": "noise", "amount": 3}],
+            "on_failure": [{"kind": "wound", "amount": 4, "scope": "actor"}, {"kind": "noise", "amount": 4}, {"kind": "alert", "amount": 2, "text_ru": "Лай дошёл до будки. Через минуту здесь будет кто-то злой.", "text_en": "The bark reached the booth. In a minute someone angry will be here."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_TECH_PIPE", "name_ru": "Разобранный узел", "name_en": "A stripped fitting",
+      "category": "technical", "trigger": "interaction", "region_tags": ["farm"], "tags": ["tech"],
+      "room_tags": ["utility", "steam"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Кто-то снял клапан, но не унес: резьба целая, прокладка на месте. Узел ждут обратно. Или ждут, что его поставите вы.",
+      "text_en": "Someone removed a valve but didn't take it: threads intact, gasket in place. The fitting is expected back. Or expected to be put back by you.",
+      "choices": [
+        {
+          "id": "refit", "text_ru": "Поставить на место", "text_en": "Refit it",
+          "time_cost": 2,
+          "check": {"stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_WRENCH", "add": 2}, {"source": "item", "id": "ITEM_DUCT_TAPE", "add": 1}, {"source": "character", "id": "CHAR_rem_4f446d", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_STEAM_CUT", "value": "true"},
+              {"kind": "loot", "id": "LOOT_FARM_TECH", "count": 1},
+              {"kind": "toast", "text_ru": "Магистраль замолчала. В тишине корпуса слышно, что дом не пуст.", "text_en": "The line goes quiet. In the sudden hush you hear the building isn't empty."}
+            ],
+            "on_partial": [{"kind": "noise", "amount": 1}],
+            "on_failure": [{"kind": "noise", "amount": 3}, {"kind": "hp", "amount": 3, "scope": "actor"}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_CORR_FOOTSTEPS", "name_ru": "Шаги в другой части коридора", "name_en": "Steps in the far corridor",
+      "category": "stealth", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["stealth", "alert"],
+      "room_tags": ["corridor", "ward"], "repeat_policy": "once", "weight": 8,
+      "text_ru": "Ритм не патрульный: человек идёт с подносом. Значит, кухня кормит. Значит, на кухне есть свет, и света в коридоре будет меньше, когда он пройдёт.",
+      "text_en": "Not a patrol's rhythm: someone walks carrying a tray. So the kitchen feeds. So there's light there — and less of it in the corridor when they pass.",
+      "choices": [
+        {
+          "id": "wait_shadow", "text_ru": "Залечь в нише", "text_en": "Fold into the alcove",
+          "time_cost": 1,
+          "check": {"stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_STEAM_CUT", "add": -1}, {"source": "status", "id": "STATUS_CALMED", "add": 1}],
+            "on_success": [{"kind": "flag", "target": "EXP_UNSEEN", "value": "true"}, {"kind": "toast", "text_ru": "Он проходит в метре. Пахнет хлебом и антисептиком.", "text_en": "He passes a meter away. Bread and antiseptic."}],
+            "on_partial": [{"kind": "noise", "amount": 2}],
+            "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "alert", "amount": 1, "hidden": true}]}
+        },
+        {
+          "id": "follow", "text_ru": "Идти за подносом", "text_en": "Follow the tray",
+          "time_cost": 2,
+          "check": {"stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_NOISE_COVER", "add": 2}],
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_KITCHEN_ROUTE", "text_ru": "Поднос уходит в крыло, которого нет на плане. Дверь с домофоном, которого нет на плане.", "text_en": "The tray heads into a wing that isn't on the plan. A door with an intercom that isn't on the plan."},
+              {"kind": "flag", "target": "EXP_Knows_Pattern", "value": "true"}
+            ],
+            "on_partial": [{"kind": "toast", "text_ru": "Вы теряете его на повороте. Поворот, впрочем, запомнили.", "text_en": "You lose him at the turn. You keep the turn."}],
+            "on_failure": [{"kind": "noise", "amount": 2}, {"kind": "alert", "amount": 1}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_STEALTH_SEARCHLIGHT", "name_ru": "Прожектор на башке", "name_en": "The tower searchlight",
+      "category": "stealth", "trigger": "interaction", "region_tags": ["farm"], "tags": ["stealth", "perimeter"],
+      "room_tags": ["perimeter", "outdoor", "yard"], "repeat_policy": "once", "weight": 8,
+      "text_ru": "Свет ходит циклом. Между вспышками — ровно столько, сколько нужно, и ровно столько, сколько нельзя потратить зря.",
+      "text_en": "The beam runs its cycle. Between sweeps — exactly the time you need and exactly the time you can't waste.",
+      "choices": [
+        {
+          "id": "cross", "text_ru": "Перебежка в паузе", "text_en": "Cross on the pause",
+          "time_cost": 1,
+          "check": {"stat": "ловкость", "difficulty": 3, "partial_at": 1, "time": 1, "allow_retry": true, "retry_cost": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_Knows_Pattern", "add": 2}, {"source": "flag", "id": "EXP_CAMERA_DOWN", "add": 1}, {"source": "status", "id": "STATUS_ADRENALINE", "add": 1}],
+            "on_success": [{"kind": "flag", "target": "EXP_PAST_LIGHT", "value": "true"}, {"kind": "toast", "text_ru": "Вы на темной стороне. Свет находит пустоту ровно там, где вы стояли.", "text_en": "Dark side. The beam finds emptiness exactly where you stood."}],
+            "on_partial": [{"kind": "noise", "amount": 2}, {"kind": "flag", "target": "EXP_EXIT_SEEN", "value": "true"}],
+            "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "noise", "amount": 2}]}
+        },
+        {
+          "id": "kill", "text_ru": "Обесточить башку", "text_en": "Cut power to the tower",
+          "time_cost": 2,
+          "conditions": {"items_required": ["ITEM_CUTTERS", "ITEM_MULTITOOL"]},
+          "disabled_reason_ru": "Нужен инструмент для линии",
+          "check": {"stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_POWER_ON", "add": 1}],
+            "on_success": [{"kind": "flag", "target": "EXP_LIGHT_CUT", "value": "true"}, {"kind": "alert", "amount": 1, "text_ru": "Свет умер. Это заметят.", "text_en": "The light is dead. Someone will notice."}],
+            "on_failure": [{"kind": "alert", "amount": 2}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_ROUTE_EXIT", "name_ru": "Разметка выхода", "name_en": "Exit marking",
+      "category": "route", "trigger": "interaction", "region_tags": ["farm"], "tags": ["route", "exit"],
+      "room_tags": ["perimeter", "shed"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "На столбе — мелкая насечка, повторяющая номер щита. Здесь выходят. Кто выходит — не пишут.",
+      "text_en": "On the post — small notches repeating the sign's number. This is an exit. Who exits is not written down.",
+      "choices": [
+        {
+          "id": "mark", "text_ru": "Отметить путь на карте", "text_en": "Mark the way on the map",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "item_add", "id": "ITEM_ROUTE_MAP", "count": 1},
+            {"kind": "flag", "target": "EXP_EXIT_KNOWN", "value": "true"},
+            {"kind": "route_unlock", "target": "NODE_EXP_FARM_YARD>NODE_EXP_FARM_EXFIL", "text_ru": "Прямая линия к периметру открыта.", "text_en": "The straight line to the perimeter opens."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_ROUTE_YARD_SHORT", "name_ru": "Между ангарами", "name_en": "Between the hangars",
+      "category": "route", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["route"],
+      "room_tags": ["yard"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Проход между стенами, который не видно ни с ворот, ни с башки. Такие ходы не чертят. Такие запоминают.",
+      "text_en": "A gap between walls invisible from both the gate and the tower. You don't draw these. You remember them.",
+      "choices": [
+        {
+          "id": "learn", "text_ru": "Запомнить", "text_en": "Learn it",
+          "effects": [
+            {"kind": "flag", "target": "EXP_YARD_SHORTCUT", "value": "true"},
+            {"kind": "route_unlock", "target": "NODE_EXP_FARM_GATE>NODE_EXP_FARM_TRACE", "hidden": true}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_MED_PATIENT", "name_ru": "Тот, кого нельзя оставить", "name_en": "The one you can't leave",
+      "category": "medical", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["medical", "story"],
+      "room_tags": ["medical", "quiet", "ward"], "repeat_policy": "once", "weight": 8,
+      "text_ru": "Он не просит. Это хуже просьбы: у него есть на то причины, и они не про вас. Температура рифмуется со всем архивом, который вы читали краем глаза.\n\nС собой его не понести. Без вас — тоже.",
+      "text_en": "He doesn't ask. That's worse: he has reasons, and they're not about you. His fever rhymes with the archive you've been reading out of the corner of your eye.\n\nYou can't carry him. He can't stay.",
+      "choices": [
+        {
+          "id": "treat", "text_ru": "Стабилизировать и оставить записку, где он", "text_en": "Stabilize, leave a note on his location",
+          "time_cost": 2,
+          "conditions": {"items_required": ["ITEM_BANDAGE", "ITEM_MEDKIT"]},
+          "disabled_reason_ru": "Нечем работать: нужны хотя бы бинты",
+          "check": {"stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 2}, {"source": "item", "id": "ITEM_MEDKIT", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_PATIENT_STABLE", "value": "true"},
+              {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "stable"},
+              {"kind": "item_remove", "id": "ITEM_BANDAGE", "count": 2},
+              {"kind": "journal", "id": "JOURNAL_PATIENT", "text_ru": "Стабилизирован, оставлен в палате; точка отмечена", "text_en": "Stabilized, left in the ward; location marked"}
+            ],
+            "on_partial": [
+              {"kind": "flag", "target": "EXP_PATIENT_STABLE", "value": "weak"},
+              {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "weak"},
+              {"kind": "toast", "text_ru": "Держится. Столько, сколько успеете вы.", "text_en": "He holds. As long as you make it."}
+            ]}
+        },
+        {
+          "id": "carry", "text_ru": "Вести к выходу с собой", "text_en": "Take him out",
+          "time_cost": 3, "confirm": true,
+          "check": {"stat": "воля", "difficulty": 3, "partial_at": 2, "time": 3,
+            "modifiers": [{"source": "character", "id": "CHAR_rem_4f446d", "add": 2}, {"source": "flag", "id": "EXP_GAP_OPEN", "add": 1}, {"source": "flag", "id": "EXP_TRUCK_READY", "add": 2}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_PATIENT_OUT", "value": "true"},
+              {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "extracted"},
+              {"kind": "journal", "id": "JOURNAL_PATIENT_OUT", "text_ru": "Выведен", "text_en": "Extracted"}
+            ],
+            "on_partial": [
+              {"kind": "flag", "target": "EXP_PATIENT_OUT", "value": "slow"},
+              {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "slow"},
+              {"kind": "time", "amount": 2},
+              {"kind": "noise", "amount": 3}
+            ],
+            "on_failure": [
+              {"kind": "wound", "amount": 4, "scope": "party"},
+              {"kind": "flag", "target": "EXP_PATIENT_LOST", "value": "true"},
+              {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "lost"},
+              {"kind": "journal", "id": "JOURNAL_PATIENT_LOST", "text_ru": "Не довели", "text_en": "Didn't make it"}
+            ]}
+        },
+        {
+          "id": "leave", "text_ru": "Уйти. Метка важнее.", "text_en": "Leave. The tag matters more.",
+          "effects": [
+            {"kind": "flag", "target": "EXP_PATIENT_LEFT", "value": "true"},
+            {"kind": "novel_flag", "target": "A1_FARM_PATIENT", "value": "left"},
+            {"kind": "journal", "id": "JOURNAL_PATIENT_LEFT", "text_ru": "Оставлен в палате", "text_en": "Left in the ward"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_SOC_WAKE", "name_ru": "Не для всех глаз", "name_en": "Not for everyone's eyes",
+      "category": "medical", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["social", "ward"],
+      "room_tags": ["ward", "medical"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Койка у окна собрана так, как собирают, чтобы не возвращаться. Тумбочка вымыта изнутри. На стекле, снаружи, — отпечаток ладони. Ребёнком так не ставят.",
+      "text_en": "The window cot is made the way you make a bed when you're not coming back. The nightstand washed from the inside. On the glass, outside — a palm print. Not placed there as a child.",
+      "choices": [
+        {
+          "id": "check", "text_ru": "Осмотреть", "text_en": "Examine",
+          "time_cost": 1,
+          "effects": [
+            {"kind": "clue", "id": "CLUE_EMPTY_COT", "text_ru": "Отпечаток совпадает по размеру с тем, кто в палате ещё есть. Один в один. Это не совпадение, это выбор.", "text_en": "The print matches the size of someone still in this ward. Exactly. That's not coincidence, that's a choice."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_DILEMMA_STAY", "name_ru": "Ещё одна комната", "name_en": "One more room",
+      "category": "dilemma", "trigger": "interaction", "region_tags": ["farm"], "tags": ["dilemma", "time"],
+      "room_tags": ["archive", "storage", "ward"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Впереди — ещё одна дверь, и она точно стоит того. Позади — время, которое вы уже почти потратили. Каждый, кто когда-то решал это здесь, решил, что ещё одна.",
+      "text_en": "Ahead: one more door, and it's worth it. Behind: the time you've nearly spent. Everyone who faced this here decided: one more.",
+      "choices": [
+        {
+          "id": "push", "text_ru": "Ещё одна комната", "text_en": "One more room",
+          "time_cost": 2,
+          "check": {"stat": "воля", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "flag", "id": "EXP_RESTED", "add": 1}, {"source": "status", "id": "STATUS_ADRENALINE", "add": 1}],
+            "on_success": [
+              {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1},
+              {"kind": "clue", "id": "CLUE_ONE_MORE", "text_ru": "В той самой комнате — то, ради чего стоило рисковать всем остальным.", "text_en": "In that very room: the thing all the rest risked for."}
+            ],
+            "on_partial": [{"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}],
+            "on_failure": [{"kind": "time", "amount": 2}, {"kind": "status_add", "id": "STATUS_COLD", "scope": "actor"}, {"kind": "toast", "text_ru": "Комната была пустой. Время — нет.", "text_en": "The room was empty. Your time wasn't."}]}
+        },
+        {
+          "id": "enough", "text_ru": "Хватит. Разворот к выходу.", "text_en": "Enough. Turn for the exit.",
+          "effects": [
+            {"kind": "flag", "target": "EXIT_EARLY_SAFE", "value": "true"},
+            {"kind": "noise", "amount": -1},
+            {"kind": "journal", "id": "JOURNAL_ENOUGH", "text_ru": "Развернулись сами, а не потому что пришлось", "text_en": "Turned around on our own, not because we had to"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVT_ROAD_PANIC_SMALL", "name_ru": "Дальний шум на дороге", "name_en": "Distant road noise",
+      "category": "random", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["road", "random"],
+      "room_tags": ["road", "outdoor"], "repeat_policy": "unlimited", "weight": 5,
+      "text_ru": "Далеко за фармой кто-то очень быстро едет туда, откуда не едут просто так.",
+      "text_en": "Far beyond the farm, something drives fast toward a place you don't drive to for no reason.",
+      "choices": [
+        {
+          "id": "note", "text_ru": "Запомнить направление", "text_en": "Note the direction",
+          "effects": [{"kind": "flag", "target": "EXP_ROAD_CLOCK", "value": "true"}, {"kind": "toast", "text_ru": "Через десять минут станет ясно, что это был не грузовик.", "text_en": "In ten minutes it'll be clear that wasn't a truck."}]
+        },
+        {"id": "ignore", "text_ru": "Не поднимать голову", "text_en": "Keep your head down", "effects": [{"kind": "noise", "amount": -1, "hidden": true}]}
+      ]
+    },
+    {
+      "id": "EVT_AMB_FARM_NIGHT", "name_ru": "Ферма ночью", "name_en": "Farm at night",
+      "category": "ambience", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["ambience"],
+      "repeat_policy": "unlimited", "weight": 6,
+      "text_ru": "Ночью ферма дышит металлом: остывает кровля, пощёлкивает остывающий контур. Между щелчками — тишина, в которой кто-то работает.",
+      "text_en": "At night the farm breathes metal: the roof cools, the frame ticks. Between the ticks — a silence with something working inside it.",
+      "choices": [
+        {"id": "listen", "text_ru": "Прислушаться к паузам", "text_en": "Listen to the pauses",
+         "effects": [{"kind": "clue", "id": "CLUE_TICKS", "text_ru": "Ритм — не термический. Кто-то включает и выключает оборудование по циклу. Тот же цикл, что и у прожектора.", "text_en": "Not thermal. Someone cycles machinery on a loop — the same loop as the searchlight."}]}
+      ]
+    },
+    {
+      "id": "EVT_AMB_GROW", "name_ru": "Рост", "name_en": "Growing",
+      "category": "ambience", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["ambience"],
+      "room_tags": ["green"], "repeat_policy": "unlimited", "weight": 5,
+      "text_ru": "Теплица — единственная часть фермы, которая сегодня кого-то кормила. В этом есть всё: и доказательство заботы, и обвинение.",
+      "text_en": "The greenhouse is the only part of the farm that fed anyone today. That holds everything: proof of care, and the indictment.",
+      "choices": [
+        {"id": "breathe", "text_ru": "Просто постоять", "text_en": "Just stand a moment",
+         "effects": [{"kind": "status_add", "id": "STATUS_CALMED", "scope": "party"}, {"kind": "time", "amount": 1}]}
+      ]
+    },
+    {
+      "id": "EVT_SOC_RUNNER", "name_ru": "Тот, кто бегает между", "name_en": "The runner between",
+      "category": "social", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["social"],
+      "room_tags": ["green", "yard", "corridor"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Он не спрашивает, кто вы. Он спрашивает, из какого вы крыла — и по тому, как вы молчите, сам решает, из какого.",
+      "text_en": "He doesn't ask who you are. He asks which wing you're from — and by your silence decides it himself.",
+      "choices": [
+        {
+          "id": "bluff", "text_ru": "Согласиться с его версией", "text_en": "Accept his version",
+          "time_cost": 1,
+          "check": {"stat": "контакт", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_GUARD_BADGE", "add": 2}, {"source": "flag", "id": "EXP_GATE_ANNOUNCED", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_INSIDER", "value": "true"},
+              {"kind": "clue", "id": "CLUE_RUNNER", "text_ru": "«Если возврат отменят — везите через восток. Там не спрашивают». Он сказал это вам. Он хотел, чтобы это услышал кто-то.", "text_en": "'If the return is cancelled — route through the east. Nobody asks there.' He said it to you. He wanted someone to hear it."}
+            ],
+            "on_partial": [{"kind": "flag", "target": "EXP_INSIDER", "value": "weak"}],
+            "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "alert", "amount": 2}]}
+        },
+        {"id": "walk", "text_ru": "Отойти первым", "text_en": "Walk away first", "effects": [{"kind": "noise", "amount": 1}]}
+      ]
+    },
+    {
+      "id": "EVT_SOC_SCRAPER", "name_ru": "Ночной упаковщик", "name_en": "The night packer",
+      "category": "social", "trigger": "auto_enter", "region_tags": ["farm"], "tags": ["social", "storage"],
+      "room_tags": ["storage"], "repeat_policy": "once", "weight": 6,
+      "text_ru": "Он упаковывает ящики так, как упаковывают не для хранения, а для отправки. Маркирует их от руки. Одну — уже вашей рукой: номер метки.",
+      "text_en": "He crates things the way you pack for shipping, not storage. Labels are handwritten. One label is in your hand already: the tag's number.",
+      "choices": [
+        {
+          "id": "confront", "text_ru": "Спросить прямо", "text_en": "Ask him straight",
+          "time_cost": 1,
+          "check": {"stat": "воля", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "character", "id": "CHAR_vy_adb403", "add": 1}, {"source": "flag", "id": "EXP_TRACE_FOUND", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_PACKER_TALKS", "value": "true"},
+              {"kind": "flag", "target": "EXP_MANIFEST_TAKEN", "value": "true"},
+              {"kind": "objective", "target": "QST_SWEEP_MANIFEST", "id": "complete"},
+              {"kind": "clue", "id": "CLUE_PACKER", "text_ru": "«Я только клею. Спрашивайте того, кто диктует». Он диктовал вам: ваш голос звучал в трубке будки.", "text_en": "'I only stick labels. Ask who dictates.' It dictated to you: your voice was on the booth line."},
+              {"kind": "item_add", "id": "ITEM_GUARD_BADGE", "count": 1}
+            ],
+            "on_partial": [{"kind": "flag", "target": "EXP_PACKER_WATCHES", "value": "true"}],
+            "on_failure": [{"kind": "alert", "amount": 2}]}
+        },
+        {"id": "watch", "text_ru": "Молча смотреть, что он клеит", "text_en": "Watch what he labels",
+         "time_cost": 1,
+         "check": {"stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 1,
+           "on_success": [{"kind": "flag", "target": "EXP_PACKER_WATCHES", "value": "true"}, {"kind": "clue", "id": "CLUE_PACK_LABELS", "text_ru": "Пол адреса, который он клеит, совпадает с полем «мед. контур → внешний аннекс». Пачка не уходит со склада. Она уходит из здания.", "text_en": "The address field he labels matches 'med contour → external annex'. The crate doesn't leave the store. It leaves the building."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_YARD_LOAD", "name_ru": "Погрузка без груза", "name_en": "Loading without cargo",
+      "category": "encounter", "trigger": "conditional", "region_tags": ["farm"], "tags": ["alert", "road"],
+      "room_tags": ["yard"], "repeat_policy": "once", "weight": 7,
+      "conditions": {"flags": [{"flag": "EXP_TRUCK_READY", "op": "truthy"}]},
+      "text_ru": "Ангар открывается не для вас. Для вас в нём уже стоит то, что должно было уехать.",
+      "text_en": "The hangar isn't opening for you. For you, it already holds what was meant to leave.",
+      "choices": [
+        {"id": "hide", "text_ru": "Лечь между поддонами", "text_en": "Flat between the pallets", "time_cost": 1,
+         "check": {"stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 1,
+           "modifiers": [{"source": "flag", "id": "EXP_NOISE_COVER", "add": 2}],
+           "on_success": [{"kind": "flag", "target": "EXP_LOAD_WITNESS", "value": "true"}, {"kind": "clue", "id": "CLUE_LOAD_MANIFEST", "text_ru": "Ведомость в руках у того, кто грузит. Имена столбца справа — те самые три идентификатора.", "text_en": "The manifest is in the loader's hands. The right-hand column names are your three identifiers."}],
+           "on_failure": [{"kind": "alert", "amount": 2}, {"kind": "alert", "amount": 2}]}}
+      ]
+    },
+    {
+      "id": "EVT_SOC_WARD_LISTEN", "name_ru": "Голоса за дверью", "name_en": "Voices behind the door",
+      "category": "outcome", "trigger": "conditional", "region_tags": ["farm"], "tags": ["outcome"],
+      "room_tags": ["corridor", "ward"], "repeat_policy": "once", "weight": 6,
+      "conditions": {"flags": [{"flag": "EXP_TRACE_FOUND", "op": "truthy"}]},
+      "text_ru": "Вы уже знаете, что здесь «возврат». Теперь вы слышите, как слово используют как глагол.",
+      "text_en": "You already know what a 'return' is here. Now you hear the word used as a verb.",
+      "choices": [
+        {
+          "id": "listen", "text_ru": "Дослушать", "text_en": "Stay until the end",
+          "time_cost": 1,
+          "check": {"stat": "воля", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_RESTED", "add": 1}],
+            "on_success": [{"kind": "novel_flag", "target": "A1_ROUTE_VERBS", "value": "true"}, {"kind": "clue", "id": "CLUE_VERBS", "text_ru": "«Вернуть» означает не «отвезти». Это меняет всё, что вы собираетесь рассказать в участке.", "text_en": "'Return' does not mean 'take back'. That changes everything you're about to tell at the precinct."}],
+            "on_partial": [{"kind": "toast", "text_ru": "Вы слышите достаточно, чтобы не спать, и мало, чтобы доказать.", "text_en": "Enough to lose sleep, not enough to prove."}],
+            "on_failure": [{"kind": "journal", "id": "JOURNAL_HEARD_TOO_MUCH", "text_ru": "Услышал лишнее, выдал себя меньше", "text_en": "Heard too much, betrayed yourself a little"}, {"kind": "noise", "amount": 1}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_SYS_SEARCHLIGHT_DEAD", "name_ru": "Система: прожектор обесточен", "name_en": "System: searchlight dead",
+      "category": "system", "trigger": "conditional", "region_tags": ["farm"], "tags": ["system"],
+      "repeat_policy": "once", "weight": 1,
+      "conditions": {"flags": [{"flag": "EXP_LIGHT_CUT", "op": "truthy"}]},
+      "text_ru": "Башка молчит. Патруль это заметит не сразу — но заметит тем раньше, чем дальше вы идёте в темноте, которую сами сделали.",
+      "text_en": "The tower is silent. The patrol won't notice at once — but will notice sooner the further you go into the dark you made.",
+      "choices": [
+        {"id": "ack", "text_ru": "Принять риск", "text_en": "Accept the risk",
+         "effects": [{"kind": "flag", "target": "EXP_TOWER_CLOCK", "value": "true"}, {"kind": "toast", "text_ru": "Темнота — ваш союзник с таймером.", "text_en": "Darkness is an ally with a countdown."}]}
+      ]
+    },
+    {
+      "id": "EVT_MED_TRIAGE", "name_ru": "Сортировка своими руками", "name_en": "Hand-run triage",
+      "category": "medical", "trigger": "random_pool", "region_tags": ["farm"], "tags": ["medical"],
+      "repeat_policy": "once", "weight": 6,
+      "text_ru": "Кто-то уже сделал перевязку, пользуясь тем, что нашёл. Узлы живые, но неровные. Если вы медик — вы это видите; если нет — вам это запомнят руки.",
+      "text_en": "Someone already bandaged, using what they found. Knots holding but crooked. If you're medic — you see it; if not, your hands will remember it.",
+      "choices": [
+        {
+          "id": "fix", "text_ru": "Перебинтовать как надо", "text_en": "Rebandage properly",
+          "time_cost": 2,
+          "conditions": {"items_required": ["ITEM_BANDAGE"]},
+          "effects": [
+            {"kind": "item_remove", "id": "ITEM_BANDAGE", "count": 1},
+            {"kind": "hp", "amount": 6, "scope": "party"},
+            {"kind": "status_remove", "id": "STATUS_BLEED", "scope": "party"},
+            {"kind": "flag", "target": "EXP_FIXED_BANDAGE", "value": "true"}
+          ]
+        },
+        {
+          "id": "look", "text_ru": "Запомнить узел", "text_en": "Learn the knot",
+          "effects": [{"kind": "clue", "id": "CLUE_KNOT", "text_ru": "Узел завязан левой рукой и торопливо. Тот же почерк, что на щите у ворот: трафарет ставят левой.", "text_en": "The knot is left-handed and rushed. Same hand as the stencil on the gate sign: the stenciler is left-handed."}]
+        }
+      ]
+    },
+    {
+      "id": "EVT_TECH_JUNCTION", "name_ru": "Щитовая", "name_en": "Junction panel",
+      "category": "technical", "trigger": "interaction", "region_tags": ["farm", "city"], "tags": ["tech", "alarm"],
+      "room_tags": ["utility", "corridor", "storage"], "repeat_policy": "once", "weight": 7,
+      "text_ru": "Щит открыт, потому что здесь не было смысла его закрывать: линия старая, её не охраняют. Автомат с подписью «камеры» держится на одном контакте — и на вашей решимости.",
+      "text_en": "The panel hangs open — no reason to close it: the line is old, unguarded. The breaker labeled 'cameras' holds on one contact, and on your resolve.",
+      "choices": [
+        {
+          "id": "pull", "text_ru": "Выбрать камеру, не тревогу", "text_en": "Pull the cameras, not the alarm",
+          "time_cost": 1,
+          "check": {"stat": "техника", "difficulty": 3, "partial_at": 2, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 2}, {"source": "item", "id": "ITEM_CUTTERS", "add": 1}, {"source": "flag", "id": "EXP_Knows_Pattern", "add": 1}],
+            "on_success": [{"kind": "flag", "target": "EXP_CAMERA_DOWN", "value": "true"}, {"kind": "object_state", "target": "OBJ_CAMERA", "id": "disabled"}],
+            "on_partial": [{"kind": "flag", "target": "EXP_CAMERA_GLITCH", "value": "true"}],
+            "on_failure": [{"kind": "alert", "amount": 3}, {"kind": "toast", "text_ru": "Вы взяли не тот автомат. Ферма узнала о вас громче.", "text_en": "Wrong breaker. The farm learns of you louder."}]}
+        }
+      ]
+    },
+    {
+      "id": "EVT_ROAD_AMBUSH_HINT", "name_ru": "Следы на обочине", "name_en": "Shoulder marks",
+      "category": "route", "trigger": "conditional", "region_tags": ["farm"], "tags": ["road", "warn"],
+      "room_tags": ["road"], "repeat_policy": "once", "weight": 5,
+      "conditions": {"flags": [{"flag": "EXP_NOISE_HIGH", "op": "set"}]},
+      "text_ru": "На обочине кто-то стоял, когда вы шли сюда. Теперь он идёт за вами.",
+      "text_en": "Someone stood on this shoulder while you walked in. Now he walks behind you.",
+      "choices": [
+        {"id": "shake", "text_ru": "Срезать через поле", "text_en": "Cut across the field", "time_cost": 2,
+         "effects": [{"kind": "noise", "amount": -2}, {"kind": "status_add", "id": "STATUS_COLD", "scope": "party"}]}
+      ]
+    },
+    {
+      "id": "EVT_SOC_MASTER_OFFER", "name_ru": "Предложение мастера", "name_en": "The foreman's offer",
+      "category": "dilemma", "trigger": "conditional", "region_tags": ["farm"], "tags": ["social", "story"],
+      "room_tags": ["storage", "yard"], "repeat_policy": "once", "weight": 6,
+      "conditions": {"flags": [{"flag": "EXP_TRACE_FOUND", "op": "truthy"}]},
+      "text_ru": "Он выходит из-за стеллажа без страха — так выходят, когда уже решили, чем заплатят. Он знает про метку. Он знает, что вы не отдадите бумаги без ответа.\n\n«Заберёшь всё — оставь ведомость. Я не уйду, а ты уйдёшь. Подумай, чей это выбор».",
+      "text_en": "He steps from behind the shelves without fear — that's how people move when they've already priced themselves. He knows about the tag. He knows you won't hand over paperwork without an answer.\n\n'Take everything — leave the manifest. I won't leave; you will. Consider whose choice this is.'",
+      "choices": [
+        {
+          "id": "deal", "text_ru": "Оставить ведомость", "text_en": "Leave the manifest",
+          "effects": [
+            {"kind": "flag", "target": "EXP_DEAL_MADE", "value": "true"},
+            {"kind": "novel_flag", "target": "A1_FARM_DEAL", "value": "true"},
+            {"kind": "alert", "amount": -2},
+            {"kind": "toast", "text_ru": "Он выпускает вас через восточную стену. Это будет значить то, что вы решите, что это значит.", "text_en": "He lets you out through the east wall. That will mean whatever you decide it means."}
+          ]
+        },
+        {
+          "id": "refuse", "text_ru": "Забрать всё", "text_en": "Take everything",
+          "confirm": true,
+          "check": {"stat": "воля", "difficulty": 2, "time": 1,
+            "modifiers": [{"source": "flag", "id": "EXP_PACKER_TALKS", "add": 1}, {"source": "character", "id": "CHAR_rem_4f446d", "add": 1}],
+            "on_success": [
+              {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+              {"kind": "flag", "target": "EXP_DEAL_REFUSED", "value": "true"},
+              {"kind": "novel_flag", "target": "A1_FARM_DEAL", "value": "refused"},
+              {"kind": "alert", "amount": 1}
+            ],
+            "on_failure": [{"kind": "combat_start", "id": "COMBAT_STORAGE_SCRAP"}, {"kind": "flag", "target": "EXP_DEAL_BROKE", "value": "true"}]}
+        }
+      ]
+    }
+  ]
+}

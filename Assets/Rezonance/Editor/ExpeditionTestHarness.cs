@@ -1,0 +1,569 @@
+using System;
+using System.Collections.Generic;
+using Resonance.Expedition;
+using UnityEditor;
+using UnityEngine;
+
+namespace Resonance.Verify
+{
+    /// <summary>
+    /// Formal unit/regression harness for the expedition engine. Runs entirely in the
+    /// editor (no play mode): the engine is pure C# over Resources data.
+    /// Menu: Rezonance/Verify/Expedition Tests. Each case logs "EXPTEST PASS/FAIL <name>".
+    /// Sequences mirror the live-verified smoke tests (seeds 424242 combat/playthrough).
+    /// </summary>
+    public static class ExpeditionTestHarness
+    {
+        static int _pass, _fail;
+
+        [MenuItem("Rezonance/Verify/Expedition Tests")]
+        public static void RunAll()
+        {
+            _pass = 0; _fail = 0;
+            var lib = ExpeditionLibrary.LoadFromResources();
+
+            Case("library_load_clean", () =>
+            {
+                Expect(lib.LoadErrors.Count == 0, "LoadErrors=" + lib.LoadErrors.Count + ": " + Join(lib.LoadErrors));
+                Expect(lib.Items.Count == 23, "items=" + lib.Items.Count);
+                Expect(lib.Rooms.Count == 13, "rooms=" + lib.Rooms.Count);
+                Expect(lib.Events.Count == 39, "events=" + lib.Events.Count);
+                Expect(lib.Expeditions.Count == 2, "expeditions=" + lib.Expeditions.Count);
+                Expect(lib.Combats.Count == 6, "combats=" + lib.Combats.Count);
+                Expect(lib.Quests.Count == 4, "quests=" + lib.Quests.Count);
+            });
+
+            Case("validator_negative", () =>
+            {
+                var bad = new ExpeditionLibrary();
+                var broken = new ExpeditionConfig();
+                broken.Id = "EXP_TEST_BROKEN";
+                var fn = new FixedNodeDef { Id = "NODE_X", RoomId = "ROOM_DOES_NOT_EXIST" };
+                broken.FixedNodes.Add(fn);
+                bad.Expeditions[broken.Id] = broken;
+                var m = typeof(ExpeditionLibrary).GetMethod("ValidateReferences",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                m.Invoke(bad, null);
+                Expect(bad.LoadErrors.Count > 0, "expected REF error, got 0");
+            });
+
+            Case("generator_determinism_50_seeds", () =>
+            {
+                var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
+                for (int s = 0; s < 50; s++)
+                {
+                    var a = Nodes(new ExpeditionRuntime(lib, cfg, 1000UL + (ulong)s, null));
+                    var b = Nodes(new ExpeditionRuntime(lib, cfg, 1000UL + (ulong)s, null));
+                    Expect(a.Length == b.Length, "seed " + s + " length");
+                    for (int i = 0; i < a.Length; i++) Expect(a[i] == b[i], "seed " + s + " node " + i);
+                }
+            });
+
+            Case("generator_200_seeds_valid", () =>
+            {
+                int bad = 0;
+                for (int s = 0; s < 200; s++)
+                {
+                    try
+                    {
+                        var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 7000UL + (ulong)s, null);
+                        if (rt.Nodes.Count < 3) bad++;
+                    }
+                    catch (Exception) { bad++; }
+                }
+                Expect(bad == 0, "bad=" + bad + "/200");
+            });
+
+            Case("full_playthrough_result_full", () =>
+            {
+                var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
+                var rt = new ExpeditionRuntime(lib, cfg, 424242UL, new Dictionary<string, object>());
+                Outcome oc;
+                rt.TryMove("NODE_EXP_FARM_GATE", out oc);
+                var go = rt.BestAt("контакт");
+                var r1 = rt.ChooseEncounterOption("talk", go != null ? go.Id : null);
+                Expect(r1 != null, "talk option null");
+                rt.TryMove("NODE_EXP_FARM_YARD", out oc);
+                rt.SearchRoom(go != null ? go.Id : rt.Party[0].Id);
+                rt.TryMove("NODE_EXP_FARM_TRACE", out oc);
+                var rr = rt.BestAt("наблюдательность");
+                var r4 = rt.ChooseEventOption("read", rr != null ? rr.Id : null);
+                Expect(r4 != null, "read choice null");
+                Expect(rt.Clues.Count >= 2, "clues=" + rt.Clues.Count);
+                rt.TryMove("NODE_EXP_FARM_EXFIL", out oc);
+                var ra = rt.BestAt("ловкость");
+                rt.ChooseEventOption("quiet", ra != null ? ra.Id : null);
+                rt.RequestEvacuate();
+                Expect(rt.Stage == ExpStage.Completed, "stage=" + rt.Stage);
+                Expect(rt.NovelReturnFlags.ContainsKey("EXP_FARM_APPROACH_RESULT"), "no RESULT flag");
+                string res = rt.NovelReturnFlags["EXP_FARM_APPROACH_RESULT"];
+                Expect(res == "full", "RESULT=" + res);
+            });
+
+            Case("combat_victory_and_flags", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                var req = new CombatRequest
+                {
+                    Definition = lib.Combats["COMBAT_FARM_GATE"],
+                    ReturnTo = "expedition",
+                    ContextId = "HARNESS"
+                };
+                rt.StartCombat(req, new Outcome());
+                var ci = rt.GetOrCreateCombat();
+                int guard = 0;
+                while (ci.Status == "active" && guard++ < 40)
+                {
+                    CombatUnit attacker = null, target = null;
+                    foreach (var u in ci.Party) if (!u.Down) { attacker = u; break; }
+                    foreach (var u in ci.Enemies) if (!u.Down) { target = u; break; }
+                    if (attacker == null || target == null) break;
+                    ci.PlayerAttack(attacker.Id, target.Id);
+                }
+                Expect(ci.Status != "active", "combat not finished, round=" + ci.Round);
+                var fin = rt.CombatFinished(ci.Status, null);
+                Expect(fin != null, "CombatFinished null");
+                Expect(rt.Stage != ExpStage.Combat, "stage stuck in Combat");
+            });
+
+            Case("time_limit_fails_run", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 99UL, null);
+                rt.AdvanceTime(40);
+                Expect(rt.Stage == ExpStage.Failed, "stage=" + rt.Stage);
+            });
+
+            Case("save_roundtrip", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 55UL, null);
+                Outcome oc;
+                rt.TryMove("NODE_EXP_FARM_GATE", out oc);
+                string json = rt.ExportState();
+                var rt2 = ExpeditionRuntime.ImportState(lib, json);
+                Expect(rt2 != null, "import null");
+                Expect(rt2.CurrentNodeId == rt.CurrentNodeId, "node " + rt2.CurrentNodeId + " vs " + rt.CurrentNodeId);
+                Expect(rt2.TimeUnits == rt.TimeUnits, "time " + rt2.TimeUnits + " vs " + rt.TimeUnits);
+            });
+
+            Case("novel_hook_resolution", () =>
+            {
+                var st = new Resonance.Scenario.Stmt();
+                typeof(Resonance.Scenario.Stmt).GetField("GameMode").SetValue(st, "приключение");
+                typeof(Resonance.Scenario.Stmt).GetField("GameSystem").SetValue(st, "городская_экспедиция");
+                string cfgId;
+                bool ok = ExpeditionSession.TryResolveNovelHook(st, out cfgId);
+                Expect(ok && cfgId == "EXP_FARM_APPROACH", "ok=" + ok + " cfg=" + cfgId);
+            });
+
+            Case("session_facade_and_contracts", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var s1 = ExpeditionSession.StartFromMenu("EXP_FARM_APPROACH", null, 999UL);
+                Expect(s1 != null, "start null");
+                ExpeditionSession.Autosave();
+                var s2 = ExpeditionSession.Resume(-1);
+                Expect(s2 != null, "resume null");
+                ExpeditionSession.FinishToNovel(null, true);
+                Expect(ExpeditionSession.Active == null, "still active after finish");
+            });
+
+            // ---------------- stage 2: shared state + save resilience ----------------
+
+            Case("meta_carry_over_between_expeditions", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                Resonance.State.GameStateMeta.DeleteFilesForTesting();
+                var rt = ExpeditionSession.StartFromMenu("EXP_FARM_APPROACH", null, 7777UL);
+                Expect(rt != null && rt.Party.Count > 0, "party empty");
+                var ch = rt.Party[0];
+                ch.Hp = 5; ch.WoundLevel = "severe";
+                rt.AddItem("ITEM_BANDAGE", 3, silent: true);
+                ExpeditionSession.FinishToNovel(null, true);
+                var mc = Resonance.State.GameStateMeta.Character(ch.Id);
+                Expect(mc.Hp == 5, "meta hp=" + mc.Hp);
+                Expect(mc.WoundLevel == "severe", "meta wound=" + mc.WoundLevel);
+                int stashBandages = 0;
+                Resonance.State.GameStateMeta.Stash.TryGetValue("ITEM_BANDAGE", out stashBandages);
+                Expect(stashBandages >= 3, "stash=" + stashBandages);
+                // second expedition must start wounded, not healed, and carry the stash
+                var rt2 = ExpeditionSession.StartFromMenu("EXP_FARM_APPROACH", null, 8888UL);
+                var ch2 = rt2.Party.Find(c => c.Id == ch.Id);
+                Expect(ch2 != null, "char missing in run 2");
+                Expect(ch2.Hp <= 5 && ch2.Hp >= 1, "carry hp=" + ch2.Hp);
+                bool severe = false;
+                foreach (var s in ch2.Statuses) if (s.StatusId == "STATUS_WOUND_SEVERE") severe = true;
+                Expect(severe, "severe status not carried");
+                int cnt = 0;
+                foreach (var s in rt2.Inventory) if (s.ItemId == "ITEM_BANDAGE") cnt += s.Count;
+                Expect(cnt >= 3, "run2 bandages=" + cnt);
+                ExpeditionSession.FinishToNovel(null, true);
+                Resonance.State.GameStateMeta.DeleteFilesForTesting();
+            });
+
+            Case("meta_file_roundtrip_and_fallback", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                Resonance.State.GameStateMeta.DeleteFilesForTesting();
+                Resonance.State.GameStateMeta.SetStoryVar("probe_key", "probe_val");
+                var mc = new Resonance.State.MetaCharacter { Id = "probe_char", Hp = 12, HpMax = 20, WoundLevel = "light" };
+                Resonance.State.GameStateMeta.SetCharacter(mc);
+                Resonance.State.GameStateMeta.AddToStash("ITEM_ROPE", 2);
+                Resonance.State.GameStateMeta.Save();
+                // mutate memory, then reload from disk — the file must win
+                Resonance.State.GameStateMeta.SetStoryVar("probe_key", "changed");
+                Resonance.State.GameStateMeta.ReloadFromDiskForTesting();
+                Expect(Resonance.State.GameStateMeta.StoryVar("probe_key") == "probe_val", "storyVar lost");
+                Expect(Resonance.State.GameStateMeta.Character("probe_char").Hp == 12, "hp lost");
+                int ropes = 0;
+                Resonance.State.GameStateMeta.Stash.TryGetValue("ITEM_ROPE", out ropes);
+                Expect(ropes == 2, "ropes=" + ropes);
+                Resonance.State.GameStateMeta.DeleteFilesForTesting();
+                Resonance.State.GameStateMeta.ResetForTesting();
+            });
+
+            Case("save_v1_compat_and_bak_recovery", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var lib = ExpeditionSession.Library;
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 4242UL, null);
+                Outcome oc;
+                rt.TryMove("NODE_EXP_FARM_GATE", out oc);
+                ExpeditionSaves.Save(5, rt);
+                string dir = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Rezonance", "saves");
+                string f5 = System.IO.Path.Combine(dir, "exp_slot_5.json");
+                Expect(System.IO.File.Exists(f5), "save file missing");
+                // a v1-shaped file (version:1) must still load — the format was additive
+                string txt = System.IO.File.ReadAllText(f5).Replace("\"version\":2", "\"version\":1");
+                System.IO.File.WriteAllText(f5, txt);
+                var rtV1 = ExpeditionSaves.TryLoad(5, lib);
+                Expect(rtV1 != null && rtV1.CurrentNodeId == rt.CurrentNodeId, "v1 load failed");
+                // corrupt the primary, the .bak from the second save generation must recover
+                ExpeditionSaves.Save(5, rt);
+                ExpeditionSaves.Save(5, rt);
+                Expect(System.IO.File.Exists(f5 + ".bak"), "bak not written");
+                System.IO.File.WriteAllText(f5, "{ this is not json");
+                var rtBak = ExpeditionSaves.TryLoad(5, lib);
+                Expect(rtBak != null && rtBak.CurrentNodeId == rt.CurrentNodeId, "bak recovery failed");
+                ExpeditionSaves.Delete(5);
+            });
+
+            // ---------------- stage 3: bidirectional movement (spec §1.2) ----------------
+
+            Case("routes_bidirectional_100_seeds", () =>
+            {
+                var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
+                for (int s = 0; s < 100; s++)
+                {
+                    var rt = new ExpeditionRuntime(lib, cfg, 30000UL + (ulong)s, null);
+                    var byId = new Dictionary<string, ExpNode>();
+                    foreach (var n in rt.Nodes) byId[n.Id] = n;
+                    foreach (var n in rt.Nodes)
+                        foreach (var e in n.Edges)
+                        {
+                            ExpNode other;
+                            Expect(byId.TryGetValue(e.To, out other), "seed " + s + " dangling edge " + n.Id + "->" + e.To);
+                            var back = other.EdgeTo(n.Id);
+                            Expect(back != null, "seed " + s + " no reverse edge for " + n.Id + "->" + e.To);
+                            Expect(!string.IsNullOrEmpty(e.LinkId) && back.LinkId == e.LinkId, "seed " + s + " LinkId mismatch");
+                        }
+                }
+            });
+
+            Case("backtrack_and_block_both_directions", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4242UL, new Dictionary<string, object>());
+                string a = rt.CurrentNodeId;
+                var start = rt.Nodes.Find(n => n.Id == a);
+                Expect(start != null && start.Edges.Count > 0, "start has no edges");
+                string b = start.Edges[0].To;
+                Outcome oc;
+                Expect(rt.TryMove(b, out oc), "move a->b");
+                Expect(rt.CurrentNodeId == b, "not at b, at " + rt.CurrentNodeId);
+                // a node event may open on entry — resolve it the same way the player does
+                if (rt.Stage == ExpStage.Event)
+                {
+                    var ch = rt.EventChoices();
+                    Expect(ch != null && ch.Count > 0, "event stage with no choices");
+                    rt.ChooseEventOption(ch[0].Def.Id, rt.Party[0].Id);
+                }
+                Expect(rt.TryMove(a, out oc), "backtrack b->a failed (spec §1.2): stage=" + rt.Stage +
+                    " edge=" + (rt.Nodes.Find(n => n.Id == b).EdgeTo(a) != null) +
+                    " blocked=" + (rt.Nodes.Find(n => n.Id == b).EdgeTo(a) != null && rt.Nodes.Find(n => n.Id == b).EdgeTo(a).Blocked) +
+                    " toState=" + rt.Nodes.Find(n => n.Id == a).State);
+                Expect(rt.CurrentNodeId == a, "not back at a");
+                Expect(rt.TryMove(b, out oc), "re-enter b after backtrack failed");
+                // room state persists on revisit: node keeps Visited semantics, room Entered
+                var nodeB = rt.Nodes.Find(n => n.Id == b);
+                Expect(nodeB.Room != null && nodeB.Room.Entered, "room state lost on revisit");
+                // route_block must seal the route in BOTH directions
+                rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_block", Target = a + ">" + b, TextRu = "тест", TextEn = "test" } },
+                    new Outcome(), null, null, nodeB);
+                Expect(start.EdgeTo(b).Blocked, "forward edge not blocked");
+                Expect(nodeB.EdgeTo(a).Blocked, "reverse edge not blocked");
+                Expect(rt.TryMove(a, out oc) == false, "move over blocked route allowed");
+                // route_unlock restores both
+                rt.ApplyEffects(new List<Effect> { new Effect { Kind = "route_unlock", Target = a + ">" + b } },
+                    new Outcome(), null, null, nodeB);
+                Expect(!nodeB.EdgeTo(a).Blocked && !start.EdgeTo(b).Blocked, "unlock left a blocked half");
+                Expect(rt.TryMove(a, out oc), "move after unlock failed");
+            });
+
+            Case("backtrack_survives_save", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4243UL, null);
+                string a = rt.CurrentNodeId;
+                string b = rt.Nodes.Find(n => n.Id == a).Edges[0].To;
+                Outcome oc;
+                rt.TryMove(b, out oc);
+                var rt2 = ExpeditionRuntime.ImportState(lib, rt.ExportState());
+                Expect(rt2 != null, "import null");
+                var nb = rt2.Nodes.Find(n => n.Id == b);
+                Expect(nb != null && nb.EdgeTo(a) != null && !string.IsNullOrEmpty(nb.EdgeTo(a).LinkId),
+                    "reverse edge/LinkId lost through save roundtrip");
+            });
+
+            Case("one_shot_interaction_no_reward_duplication", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var l = ExpeditionSession.Library;
+                var rt = new ExpeditionRuntime(l, l.Expeditions["EXP_FARM_SWEEP"], 4242UL, null);
+                var n = rt.Current;
+                Expect(n != null && n.Room != null && n.Room.Objects.Count > 0, "start room has no objects");
+                var obj = n.Room.Objects[0];
+                var fake = new InteractionDef
+                {
+                    Id = "TEST_ONESHOT", Type = "search", NameRu = "тест", NameEn = "test", Repeatable = false,
+                    NoCheckEffects = new List<Effect> { new Effect { Kind = "item_add", Id = "ITEM_ROPE", Count = 1 } },
+                };
+                obj.Def.Interactions.Add(fake);
+                int ropes0 = rt.CountItem("ITEM_ROPE");
+                rt.DoInteraction(obj.InstanceId, "TEST_ONESHOT", rt.Party[0].Id);
+                int ropes1 = rt.CountItem("ITEM_ROPE");
+                var list = rt.Interactions(obj.InstanceId, rt.Party[0].Id);
+                bool enabledAfter = false;
+                foreach (var x in list) if (x.Def.Id == "TEST_ONESHOT" && x.Enabled) enabledAfter = true;
+                rt.DoInteraction(obj.InstanceId, "TEST_ONESHOT", rt.Party[0].Id);
+                int ropes2 = rt.CountItem("ITEM_ROPE");
+                obj.Def.Interactions.Remove(fake);
+                Expect(ropes1 == ropes0 + 1, "first use gave +" + (ropes1 - ropes0));
+                Expect(ropes2 == ropes1, "one-shot repeated: +" + (ropes2 - ropes1));
+                Expect(!enabledAfter, "one-shot still enabled in list");
+            });
+
+            Case("interaction_state_transitions_per_result", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var l = ExpeditionSession.Library;
+                var rt = new ExpeditionRuntime(l, l.Expeditions["EXP_FARM_SWEEP"], 4242UL, null);
+                var n = rt.Current; var obj = n.Room.Objects[0];
+                var fake = new InteractionDef
+                {
+                    Id = "TEST_STATE", Type = "use", NameRu = "тест", NameEn = "test", Repeatable = true,
+                    NewObjectState = "on", StateOnFailure = "broken",
+                    Check = new CheckDef { Stat = "сила", Difficulty = 100 },   // cannot pass
+                };
+                obj.Def.Interactions.Add(fake);
+                var oc = rt.DoInteraction(obj.InstanceId, "TEST_STATE", rt.Party[0].Id);
+                Expect(oc != null && oc.Check != null && !oc.Check.Success, "check did not fail");
+                Expect(obj.State == "broken", "fail transition missing, state=" + obj.State);
+                fake.Check.Difficulty = -100;                                     // cannot fail
+                rt.DoInteraction(obj.InstanceId, "TEST_STATE", rt.Party[0].Id);
+                Expect(obj.State == "on", "success transition missing, state=" + obj.State);
+                obj.Def.Interactions.Remove(fake);
+            });
+
+            Case("check_opposed_multistage_roller", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4242UL, null);
+                var ch = rt.Party[0];
+                ch.BaseStats["сила"] = 100; ch.BaseStats["воля"] = 0;
+                // opposed: +100 vs a 0-voля rival can never lose
+                var opp = new CheckDef { Stat = "сила", Opposed = "character:" + ch.Id, OpposedStat = "воля", Difficulty = 0 };
+                var r1 = rt.ResolveCheckPublic(opp, ch, null, rt.Current);
+                Expect(r1.Success && r1.OpponentTotal > 0, "opposed failed, total=" + r1.Total + " opp=" + r1.OpponentTotal);
+                // multi-stage: trivial target, all 4 stages must register as successes
+                var ms = new CheckDef { Stat = "сила", Difficulty = -10, Stages = 4 };
+                var r2 = rt.ResolveCheckPublic(ms, ch, null, rt.Current);
+                Expect(r2.Successes == 4 && r2.Success, "multistage successes=" + r2.Successes);
+                // impossible multi-stage: no success, no partial
+                ch.BaseStats["сила"] = 0;   // with +100 the d6 could legally clear difficulty 100
+                var ms2 = new CheckDef { Stat = "сила", Difficulty = 100, Stages = 3 };
+                var r3 = rt.ResolveCheckPublic(ms2, ch, null, rt.Current);
+                Expect(!r3.Success && !r3.Partial && r3.Successes == 0, "impossible multistage leaked");
+                // roller=best_party picks a capable actor even when none was requested
+                var rb = new CheckDef { Stat = "ловкость", Difficulty = -10, Roller = "best_party" };
+                var r4 = rt.ResolveCheckPublic(rb, null, null, rt.Current);
+                Expect(r4.Success && !string.IsNullOrEmpty(r4.ActorId), "roller best_party ignored");
+            });
+
+            Case("background_trigger_fires", () =>
+            {
+                var l2 = ExpeditionLibrary.LoadFromResources();
+                var bg = new EventDef
+                {
+                    Id = "EVT_TEST_BG", Trigger = "background", Category = "ambience",
+                    Weight = 100, RepeatPolicy = "once",
+                    AutoEffects = new List<Effect> { new Effect { Kind = "flag", Target = "bg_fired", Value = "true" } },
+                };
+                l2.Events[bg.Id] = bg;
+                var rt = new ExpeditionRuntime(l2, l2.Expeditions["EXP_FARM_SWEEP"], 4242UL, null);
+                bool fired = false;
+                for (int i = 0; i < 12 && rt.Stage == ExpStage.Active; i++)
+                {
+                    rt.AdvanceTime(12);
+                    if (rt.Stage == ExpStage.Event) { fired = true; break; }
+                }
+                Expect(fired, "background event never fired in 12 ticks");
+                bool queued = false;
+                foreach (var n in rt.Nodes)
+                    foreach (var q in n.QueuedEvents)
+                        if (q.EventId == "EVT_TEST_BG") queued = true;
+                Expect(queued, "background not delivered as an instance");
+                // once-policy: no second copy after the first is pending
+                rt.Stage = ExpStage.Active;
+                for (int i = 0; i < 6; i++) rt.AdvanceTime(12);
+                int copies = 0;
+                foreach (var n in rt.Nodes)
+                    foreach (var q in n.QueuedEvents)
+                        if (q.EventId == "EVT_TEST_BG") copies++;
+                Expect(copies == 1, "once-policy background copies=" + copies);
+            });
+
+            Case("repeat_event_rearms_on_revisit", () =>
+            {
+                ExpeditionSession.ResetForTesting();
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 4242UL, null);
+                var nA = rt.Current;
+                var rep = new EventDef
+                {
+                    Id = "EVT_TEST_REP", Trigger = "auto_enter", Category = "ambience", RepeatPolicy = "unlimited",
+                    AutoEffects = new List<Effect> { new Effect { Kind = "resource", Target = "rep_token", Amount = 1 } },
+                };
+                nA.Event = new ExpEventInstance { EventId = rep.Id, Def = rep, Resolved = true, ResolvedAtTurn = 0 };
+                string b = nA.Edges[0].To;
+                bool rearmed = false;
+                Outcome oc;
+                for (int i = 0; i < 8 && !rearmed; i++)
+                {
+                    if (rt.Stage != ExpStage.Active) break;
+                    if (!rt.TryMove(b, out oc)) break;
+                    if (rt.Stage == ExpStage.Event)
+                    {
+                        var chs = rt.EventChoices();
+                        if (chs != null && chs.Count > 0) rt.ChooseEventOption(chs[0].Def.Id, rt.Party[0].Id);
+                        else rt.Stage = ExpStage.Active;
+                    }
+                    if (!rt.TryMove(nA.Id, out oc)) break;
+                    object tok;
+                    if (rt.Flags.TryGetValue("rep_token", out tok)) rearmed = true;
+                }
+                Expect(rearmed, "unlimited event never re-armed on revisit");
+            });
+
+            Case("stranded_route_block_resolves_run", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome oc;
+                rt.TryMove("NODE_EXP_FARM_GATE", out oc);
+                var go = rt.BestAt("контакт");
+                rt.ChooseEncounterOption("talk", go != null ? go.Id : null);
+                var cur = rt.Current;
+                Expect(cur != null && cur.Id == "NODE_EXP_FARM_GATE", "not at gate, at " + rt.CurrentNodeId);
+                // Этап 4 constraint #2: forced withdrawal is the LAST insurance — strip every
+                // resolution means first (content is already handled by the talk above).
+                cur.Room = null; cur.Event = null; cur.QueuedEvents.Clear(); cur.PendingEncounterId = null;
+                var effs = new List<Effect>();
+                foreach (var e in cur.Edges) effs.Add(new Effect { Kind = "route_block", Target = cur.Id + ">" + e.To });
+                Expect(effs.Count > 0, "gate has no edges");
+                rt.ApplyEffects(effs, new Outcome(), null, null, cur);
+                Expect(rt.Stage == ExpStage.Failed, "stranded run still going, stage=" + rt.Stage);
+            });
+
+            Case("generator_1000_seeds_symmetric", () =>
+            {
+                var cfg = lib.Expeditions["EXP_FARM_APPROACH"];
+                for (int s = 0; s < 1000; s++)
+                {
+                    var rt = new ExpeditionRuntime(lib, cfg, 900000UL + (ulong)s, null);
+                    Expect(rt.Nodes.Count >= 3, "seed " + s + " tiny graph");
+                    foreach (var n in rt.Nodes)
+                        foreach (var e in n.Edges)
+                        {
+                            var o = rt.Nodes.Find(x => x.Id == e.To);
+                            Expect(o != null && o.EdgeTo(n.Id) != null, "seed " + s + " asymmetric " + n.Id + "->" + e.To);
+                        }
+                }
+            });
+
+            Case("alert_hunts_the_party", () =>
+            {
+                // single-seed dice are a lottery; the escalation is verified statistically.
+                // an intervention = a road ambush injected on approach (PendingEncounterId),
+                // not merely entering an encounter-type node.
+                int ambushes = 0, runs = 0;
+                for (int s = 0; s < 30; s++)
+                {
+                    var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 500UL + (ulong)s, null);
+                    rt.Alert = 10; rt.Noise = 0;
+                    runs++;
+                    string a = rt.CurrentNodeId, b = rt.Current.Edges[0].To;
+                    for (int i = 0; i < 6; i++)
+                    {
+                        Outcome oc;
+                        rt.Alert = 10; rt.Noise = 0;   // hold the zone hot for the whole probe
+                        rt.TryMove(rt.CurrentNodeId == a ? b : a, out oc);
+                        if (Injected(rt)) { ambushes++; break; }
+                        if (rt.Stage != ExpStage.Active) break;
+                    }
+                }
+                Expect(ambushes >= 4, "ambushes=" + ambushes + "/" + runs + " runs with alert=10");
+                // control: a calm zone (alert=0, noise=0) must never auto-intercept
+                int calm = 0;
+                for (int s = 0; s < 10; s++)
+                {
+                    var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_SWEEP"], 500UL + (ulong)s, null);
+                    string a = rt.CurrentNodeId, b = rt.Current.Edges[0].To;
+                    for (int i = 0; i < 6; i++)
+                    {
+                        Outcome oc;
+                        rt.Alert = 0; rt.Noise = 0;
+                        rt.TryMove(rt.CurrentNodeId == a ? b : a, out oc);
+                        if (Injected(rt)) { calm++; break; }
+                        if (rt.Stage != ExpStage.Active) break;
+                    }
+                }
+                Expect(calm == 0, "calm zone auto-ambushed " + calm + "/10 runs");
+            });
+
+            Resonance.Verify.CombatTestHarness.RunAll();
+
+            Debug.Log("EXPTEST SUMMARY: pass=" + _pass + " fail=" + _fail);
+        }
+
+        static bool Injected(ExpeditionRuntime rt)
+        {
+            foreach (var n in rt.Nodes) if (!string.IsNullOrEmpty(n.PendingEncounterId)) return true;
+            return false;
+        }
+
+        static string[] Nodes(Resonance.Expedition.ExpeditionRuntime rt)
+        {
+            var arr = new string[rt.Nodes.Count];
+            for (int i = 0; i < rt.Nodes.Count; i++) arr[i] = rt.Nodes[i].Id;
+            return arr;
+        }
+
+        static string Join(List<string> l) { return string.Join(" | ", l.ToArray()); }
+
+        static void Case(string name, Action body)
+        {
+            try { body(); _pass++; Debug.Log("EXPTEST PASS " + name); }
+            catch (Exception e) { _fail++; Debug.LogError("EXPTEST FAIL " + name + ": " + e.Message); }
+        }
+
+        static void Expect(bool cond, string info)
+        {
+            if (!cond) throw new Exception("false (" + info + ")");
+        }
+    }
+}

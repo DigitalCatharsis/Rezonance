@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "expeditions": [
+    {
+      "id": "EXP_FARM_APPROACH", "version": 1,
+      "name_ru": "Ферма: внешний контур", "name_en": "Farm: Outer Contour",
+      "brief_ru": "Первая экспедиция (GP003). Пройти внешний контур фермы, найти в архиве подтверждение маршрута и выйти до смены патруля. Бой — крайняя мера, а не план.",
+      "brief_en": "First expedition (GP003). Walk the farm's outer contour, find the route confirmation in the archive, and leave before the patrol rotates. Fighting is the last resort, not the plan.",
+      "region": "REG_FARM",
+      "size_min": 5, "size_max": 7,
+      "event_pool": 8,
+      "room_filter": ["farm"],
+      "difficulty": "normal",
+      "rhythm": "quiet_finale",
+      "time_profile": "limited", "time_budget": 30,
+      "max_combat_encounters": 1,
+      "party": ["CHAR_vy_adb403", "CHAR_irena_558e72", "CHAR_rem_4f446d"],
+      "starting_items": ["ITEM_BANDAGE:2", "ITEM_FLASHLIGHT", "ITEM_MULTITOOL", "ITEM_KNIFE", "ITEM_FOOD_BAR:2", "ITEM_METAL_TAG"],
+      "quests": ["QST_FARM_TRACE", "QST_NO_GHOSTS", "QST_MED_SAMPLE"],
+      "fixed_nodes": [
+        {
+          "id": "NODE_EXP_FARM_ROAD", "type": "EVENT",
+          "room": "ROOM_FARM_APPROACH_ROAD", "event": "EVT_FARM_START",
+          "mandatory": true, "min_progress": 0, "max_progress": 0.05,
+          "label_ru": "Просёлок", "label_en": "The track"
+        },
+        {
+          "id": "NODE_EXP_FARM_GATE", "type": "ENCOUNTER",
+          "room": "ROOM_FARM_GATE",
+          "encounter": "ENC_GATE_WATCH",
+          "mandatory": true, "min_progress": 0.2, "max_progress": 0.4,
+          "links_from": ["NODE_EXP_FARM_ROAD"],
+          "label_ru": "Ворота", "label_en": "The gate"
+        },
+        {
+          "id": "NODE_EXP_FARM_YARD", "type": "LOCATION",
+          "room": "ROOM_FARM_YARD",
+          "min_progress": 0.35, "max_progress": 0.55,
+          "links_from": ["NODE_EXP_FARM_GATE"],
+          "label_ru": "Двор", "label_en": "The yard"
+        },
+        {
+          "id": "NODE_EXP_FARM_TRACE", "type": "EVENT",
+          "room": "ROOM_FARM_ARCHIVE", "event": "EVT_FARM_ARCHIVE",
+          "mandatory": true, "min_progress": 0.65, "max_progress": 0.8,
+          "links_from": ["NODE_EXP_FARM_YARD"],
+          "label_ru": "Архив медблока", "label_en": "Med-bay archive"
+        },
+        {
+          "id": "NODE_EXP_FARM_EXFIL", "type": "STORY_NODE",
+          "room": "ROOM_FARM_PERIMETER", "event": "EVT_FARM_EXFIL",
+          "mandatory": true, "min_progress": 0.95,
+          "links_from": ["NODE_EXP_FARM_TRACE"],
+          "label_ru": "Точка выхода", "label_en": "Extraction point"
+        }
+      ],
+      "optional_nodes": [
+        {
+          "id": "NODE_EXP_FARM_BOILER", "type": "LOCATION",
+          "room": "ROOM_FARM_BOILER", "min_progress": 0.45,
+          "links_from": ["NODE_EXP_FARM_YARD"],
+          "label_ru": "Котельная", "label_en": "Boiler room"
+        },
+        {
+          "id": "NODE_EXP_FARM_WARD", "type": "EVENT",
+          "room": "ROOM_FARM_WARD", "event": "EVT_MED_PATIENT", "min_progress": 0.55,
+          "links_from": ["NODE_EXP_FARM_YARD"],
+          "label_ru": "Палата", "label_en": "The ward"
+        },
+        {
+          "id": "NODE_EXP_FARM_LAUNDRY", "type": "LOCATION",
+          "room": "ROOM_FARM_LAUNDRY", "min_progress": 0.6,
+          "links_from": ["NODE_EXP_FARM_TRACE"],
+          "label_ru": "Прачечная", "label_en": "Laundry"
+        }
+      ],
+      "return_flags": {
+        "EXP_TRACE_FOUND": "A1_ROUTE_TRACE",
+        "EXP_EXIT_CLEAN": "A1_ROUTE_CLEAN",
+        "EXP_PATIENT_OUT": "A1_ROUTE_PATIENT",
+        "EXP_STOWAWAY_ON": "A1_ROUTE_STOWAWAY"
+      },
+      "completion_rewards": [
+        {"kind": "novel_flag", "target": "A1_EXPEDITION_FIRST", "value": "true"},
+        {"kind": "journal", "id": "JOURNAL_EXP_DONE", "text_ru": "Внешний контур пройден", "text_en": "Outer contour completed"}
+      ],
+      "on_fail": [
+        {"kind": "novel_flag", "target": "A1_ROUTE_TRACE", "value": "false"},
+        {"kind": "journal", "id": "JOURNAL_EXP_FAIL", "text_ru": "Контур не пройден: возвращаемся ни с чем, но живыми", "text_en": "Contour failed: we return empty-handed, but alive"}
+      ],
+      "seed_mode": "fixed_per_run"
+    },
+    {
+      "id": "EXP_FARM_SWEEP", "version": 1, "contract_of": "Ферма",
+      "name_ru": "Контракт: складская ведомость", "name_en": "Contract: Warehouse Manifest",
+      "brief_ru": "Постоянный контракт после первой экспедиции. Забрать ведомость на возврат с ангара фермы. Оплата — по факту, без вопросов; вопросы задаёт тот, кто платит.",
+      "brief_en": "Standing contract after the first expedition. Take the return manifest from the farm hangar. Paid on delivery, no questions; the payer asks those.",
+      "region": "REG_FARM",
+      "size_min": 5, "size_max": 8,
+      "event_pool": 8,
+      "room_filter": ["farm"],
+      "difficulty": "normal",
+      "rhythm": "tension",
+      "time_profile": "free",
+      "max_combat_encounters": 2,
+      "party": ["CHAR_vy_adb403", "CHAR_irena_558e72", "CHAR_rem_4f446d"],
+      "starting_items": ["ITEM_BANDAGE:2", "ITEM_FLASHLIGHT", "ITEM_KNIFE", "ITEM_FOOD_BAR:2", "ITEM_SCRAP:2"],
+      "quests": ["QST_SWEEP_MANIFEST"],
+      "unlock_flag": "A1_EXPEDITIONS_UNLOCKED",
+      "fixed_nodes": [
+        {
+          "id": "NODE_SWEEP_ROAD", "type": "LOCATION",
+          "room": "ROOM_FARM_APPROACH_ROAD", "mandatory": true, "min_progress": 0, "max_progress": 0.05,
+          "label_ru": "Подход", "label_en": "Approach"
+        },
+        {
+          "id": "NODE_SWEEP_STORAGE", "type": "LOCATION",
+          "room": "ROOM_FARM_STORAGE", "mandatory": true, "min_progress": 0.65, "max_progress": 0.85,
+          "label_ru": "Кладовая ангара", "label_en": "Hangar storage"
+        },
+        {
+          "id": "NODE_SWEEP_EXIT", "type": "STORY_NODE",
+          "room": "ROOM_FARM_PERIMETER", "event": "EVT_FARM_EXFIL", "mandatory": true, "min_progress": 0.95,
+          "links_from": ["NODE_SWEEP_STORAGE"],
+          "label_ru": "Уход", "label_en": "Extraction"
+        }
+      ],
+      "optional_nodes": [
+        {"id": "NODE_SWEEP_CORRIDOR", "type": "LOCATION", "room": "ROOM_FARM_CORRIDOR", "links_from": ["NODE_SWEEP_STORAGE"]},
+        {"id": "NODE_SWEEP_GREEN", "type": "LOCATION", "room": "ROOM_FARM_GREENHOUSE", "links_from": ["NODE_SWEEP_ROAD"]}
+      ],
+      "return_flags": {
+        "EXP_MANIFEST_TAKEN": "A1_CONTRACT_FARM_MANIFEST",
+        "EXP_TRACE_FOUND": "A1_ROUTE_TRACE"
+      },
+      "completion_rewards": [
+        {"kind": "novel_flag", "target": "A1_CONTRACT_FARM_DONE", "value": "true"},
+        {"kind": "loot", "id": "LOOT_FARM_VALUABLE", "count": 1}
+      ],
+      "seed_mode": "fixed_per_run"
+    }
+  ]
+}

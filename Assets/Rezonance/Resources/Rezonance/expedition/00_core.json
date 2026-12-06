@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "REG_FARM",
+      "name_ru": "Ферма",
+      "name_en": "The Farm",
+      "desc_ru": "Закрытый объект с медицинским контуром. снаружи — обычный периметр: КПП, двор, котельная. внутри — то, о чём не говорят в открытых каналах.",
+      "desc_en": "A closed object with a medical contour. Outside it looks ordinary: checkpoint, yard, boiler room. Inside is what nobody discusses on open channels.",
+      "room_tags": ["farm"],
+      "event_tags": ["farm"],
+      "encounter_tags": ["farm", "road"],
+      "threat_level": 2
+    }
+  ],
+  "statuses": [
+    {
+      "id": "STATUS_WOUND_LIGHT",
+      "name_ru": "Лёгкое ранение", "name_en": "Light wound",
+      "desc_ru": "Болит, но терпишь. -1 к силе и ловкости.",
+      "desc_en": "It hurts, but you endure. -1 strength and agility.",
+      "kind": "debuff", "duration": -1,
+      "stat_mods": {"сила": -1, "ловкость": -1},
+      "color": "D89070"
+    },
+    {
+      "id": "STATUS_WOUND_SEVERE",
+      "name_ru": "Тяжёлое ранение", "name_en": "Severe wound",
+      "desc_ru": "Кровотечение. Нужно лечение, иначе станет хуже.",
+      "desc_en": "Bleeding. Needs treatment or it gets worse.",
+      "kind": "debuff", "duration": -1,
+      "hp_per_tick": -0.5,
+      "stat_mods": {"сила": -2, "ловкость": -2, "воля": -1},
+      "blocks": [],
+      "color": "C05050"
+    },
+    {
+      "id": "STATUS_BLEED",
+      "name_ru": "Кровотечение", "name_en": "Bleeding",
+      "desc_ru": "Теряешь кровь с каждой единицей времени.",
+      "desc_en": "Losing blood every time unit.",
+      "kind": "debuff", "duration": 5,
+      "hp_per_tick": -1,
+      "color": "B04040"
+    },
+    {
+      "id": "STATUS_ADRENALINE",
+      "name_ru": "Адреналин", "name_en": "Adrenaline",
+      "desc_ru": "Руки не дрожат. Пока.",
+      "desc_en": "Your hands don't shake. For now.",
+      "kind": "buff", "duration": 4,
+      "stat_mods": {"сила": 1, "воля": 1, "ловкость": 1},
+      "color": "8FD694"
+    },
+    {
+      "id": "STATUS_COLD",
+      "name_ru": "Переохложен", "name_en": "Cold",
+      "desc_ru": "Пальцы не слушаются.",
+      "desc_en": "Fingers won't obey.",
+      "kind": "debuff", "duration": 4,
+      "stat_mods": {"техника": -1, "воля": -1},
+      "color": "7FA8FF"
+    },
+    {
+      "id": "STATUS_BLINDED",
+      "name_ru": "Ослеплён", "name_en": "Blinded",
+      "desc_ru": "В глазах плывёт.",
+      "desc_en": "Everything swims before your eyes.",
+      "kind": "debuff", "duration": 2,
+      "stat_mods": {"наблюдательность": -2, "ловкость": -2},
+      "color": "E8E8E8"
+    },
+    {
+      "id": "STATUS_SOOTED",
+      "name_ru": "В саже", "name_en": "Sooted",
+      "desc_ru": "Дым выел глаза и лёгкие, зато следов почти не видно.",
+      "desc_en": "Smoke ate your eyes and lungs, but your trail is nearly invisible.",
+      "kind": "debuff", "duration": 3,
+      "stat_mods": {"ловкость": -1, "контакт": -1},
+      "color": "6A6A72"
+    },
+    {
+      "id": "STATUS_CALMED",
+      "name_ru": "Спокойствие", "name_en": "Calm",
+      "desc_ru": "Дыхание ровное. Внятно говорить проще.",
+      "desc_en": "Even breathing. Easier to speak clearly.",
+      "kind": "buff", "duration": 3,
+      "stat_mods": {"контакт": 1, "воля": 1},
+      "color": "9FE8D0"
+    }
+  ],
+  "characters": [
+    {
+      "id": "CHAR_vy_adb403",
+      "name_ru": "ВЫ", "name_en": "YOU",
+      "bio_ru": "Ты здесь, потому что метка привела сюда. Потому что возвращают не всех.",
+      "bio_en": "You are here because the tag led here. Because not everyone comes back.",
+      "stats": {"наблюдательность": 3, "сила": 2, "ловкость": 3, "техника": 2, "воля": 4, "контакт": 3},
+      "hp_max": 22,
+      "skills": ["expeditionary", "observer"],
+      "portrait": "PORTRAIT_CHAR_vy"
+    },
+    {
+      "id": "CHAR_irena_558e72",
+      "name_ru": "ИРЕНА", "name_en": "IRENA",
+      "bio_ru": "Знает, что там умирают люди. И всё равно идёт — со своей аптечкой и своей яростью.",
+      "bio_en": "She knows people die in there. She comes anyway — with her medkit and her fury.",
+      "stats": {"наблюдательность": 3, "сила": 1, "ловкость": 2, "техника": 3, "воля": 4, "контакт": 4},
+      "hp_max": 18,
+      "skills": ["expeditionary", "medic"],
+      "weapon": "ITEM_KNIFE",
+      "portrait": "PORTRAIT_CHAR_irena"
+    },
+    {
+      "id": "CHAR_rem_4f446d",
+      "name_ru": "РЕМ", "name_en": "REM",
+      "bio_ru": "Молчаливый. Таскает тяжёлое, чинит кривое, прикрывает спину.",
+      "bio_en": "Silent. Carries heavy things, fixes crooked things, watches your back.",
+      "stats": {"наблюдательность": 2, "сила": 4, "ловкость": 3, "техника": 3, "воля": 3, "контакт": 1},
+      "hp_max": 26,
+      "skills": ["expeditionary", "combat", "tech"],
+      "weapon": "ITEM_PIPE",
+      "portrait": "PORTRAIT_CHAR_rem"
+    }
+  ],
+  "balance": [
+    {
+      "id": "easy",
+      "enemy_hp_scale": 0.8, "enemy_attack_scale": 0.8,
+      "check_difficulty_shift": -1, "loot_scale": 1.2,
+      "noise_decay": 2, "alert_decay": 4,
+      "wound_threshold_pct": 25, "down_stabilize_units": 3,
+      "allow_protagonist_death": false, "move_time": 1
+    },
+    {
+      "id": "normal",
+      "enemy_hp_scale": 1.0, "enemy_attack_scale": 1.0,
+      "check_difficulty_shift": 0, "loot_scale": 1.0,
+      "noise_decay": 3, "alert_decay": 6,
+      "wound_threshold_pct": 25, "down_stabilize_units": 4,
+      "allow_protagonist_death": false, "move_time": 1
+    },
+    {
+      "id": "hard",
+      "enemy_hp_scale": 1.2, "enemy_attack_scale": 1.15,
+      "check_difficulty_shift": 1, "loot_scale": 0.9,
+      "noise_decay": 4, "alert_decay": 8,
+      "wound_threshold_pct": 30, "down_stabilize_units": 5,
+      "allow_protagonist_death": false, "move_time": 1
+    },
+    {
+      "id": "brutal",
+      "enemy_hp_scale": 1.5, "enemy_attack_scale": 1.3,
+      "check_difficulty_shift": 2, "loot_scale": 0.8,
+      "noise_decay": 5, "alert_decay": 10,
+      "wound_threshold_pct": 35, "down_stabilize_units": 6,
+      "allow_protagonist_death": true, "move_time": 2
+    }
+  ],
+  "rhythms": [
+    {
+      "id": "standard",
+      "bands": [
+        { "from": 0.0, "to": 0.25, "weights": {"LOCATION": 4, "EVENT": 3, "LOOT": 2, "HAZARD": 1, "ENCOUNTER": 1} },
+        { "from": 0.25, "to": 0.6, "weights": {"LOCATION": 3, "EVENT": 3, "LOOT": 2, "HAZARD": 2, "ENCOUNTER": 2} },
+        { "from": 0.6, "to": 1.0, "weights": {"LOCATION": 2, "EVENT": 2, "LOOT": 1, "HAZARD": 2, "ENCOUNTER": 3} }
+      ]
+    },
+    {
+      "id": "tension",
+      "bands": [
+        { "from": 0.0, "to": 0.3, "weights": {"LOCATION": 3, "EVENT": 2, "LOOT": 1, "HAZARD": 2, "ENCOUNTER": 3} },
+        { "from": 0.3, "to": 0.7, "weights": {"LOCATION": 2, "EVENT": 2, "LOOT": 1, "HAZARD": 3, "ENCOUNTER": 4} },
+        { "from": 0.7, "to": 1.0, "weights": {"LOCATION": 2, "EVENT": 1, "HAZARD": 3, "ENCOUNTER": 5} }
+      ]
+    },
+    {
+      "id": "quiet_finale",
+      "bands": [
+        { "from": 0.0, "to": 0.4, "weights": {"LOCATION": 3, "EVENT": 4, "LOOT": 2, "HAZARD": 1} },
+        { "from": 0.4, "to": 0.75, "weights": {"LOCATION": 3, "EVENT": 3, "LOOT": 2, "HAZARD": 2, "ENCOUNTER": 2} },
+        { "from": 0.75, "to": 1.0, "weights": {"LOCATION": 5, "EVENT": 2, "HAZARD": 1, "ENCOUNTER": 1} }
+      ]
+    }
+  ]
+}

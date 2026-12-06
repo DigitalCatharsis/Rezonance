@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "objects": [
+    {
+      "id": "OBJ_GATE_MAIN", "name_ru": "Главные ворота", "name_en": "Main gate",
+      "desc_ru": "Профлист на раме, цепь и висячий замок. Домофон ещё питается — зелёный глазок мигает.",
+      "desc_en": "Corrugated sheet on a frame, a chain and a padlock. The intercom still has power — its green eye blinks.",
+      "group": "passage", "tags": ["gate", "lock"], "initial_state": "closed",
+      "states": ["closed", "open", "blocked"], "icon": "В", "color": "7FD1FF",
+      "interactions": [
+        {
+          "id": "intercom", "type": "talk", "name_ru": "Воспользоваться домофоном", "name_en": "Use the intercom",
+          "time_cost": 1,
+          "check": {
+            "stat": "контакт", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_GUARD_BADGE", "add": 3}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "open", "text_ru": "Щёлкнуло реле. Цепь спала сама.", "text_en": "A relay clicked. The chain fell on its own."},
+              {"kind": "flag", "target": "EXP_GATE_OPENED", "value": "true"},
+              {"kind": "flag", "target": "EXP_GATE_ANNOUNCED", "value": "true"}
+            ],
+            "on_partial": [
+              {"kind": "flag", "target": "EXP_GATE_WATCHED", "value": "true"},
+              {"kind": "noise", "amount": 1, "hidden": true},
+              {"kind": "toast", "text_ru": "На другом конце молчат, но слушают.", "text_en": "Silence on the other end — but somebody is listening."}
+            ],
+            "on_failure": [
+              {"kind": "alert", "amount": 1},
+              {"kind": "toast", "text_ru": "Связь оборвали. Вас зарегистрировали.", "text_en": "The line went dead. You have been logged."}
+            ]
+          },
+          "repeatable": false
+        },
+        {
+          "id": "wheel", "type": "force", "name_ru": "Отжать раму ломом/трубой", "name_en": "Force the frame",
+          "object_states": ["closed"], "time_cost": 2, "confirm": false,
+          "check": {
+            "stat": "сила", "difficulty": 3, "partial_at": 2, "time": 2,
+            "modifiers": [
+              {"source": "item", "id": "ITEM_PIPE", "add": 2},
+              {"source": "item", "id": "ITEM_WRENCH", "add": 1}
+            ],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "open"},
+              {"kind": "flag", "target": "EXP_GATE_OPENED", "value": "true"},
+              {"kind": "noise", "amount": 3},
+              {"kind": "toast", "text_ru": "Металл поехал. Соседи это слышали.", "text_en": "The metal gave. The neighbours heard it."}
+            ],
+            "on_failure": [
+              {"kind": "noise", "amount": 2},
+              {"kind": "wound", "amount": 2, "scope": "actor"},
+              {"kind": "toast", "text_ru": "Рама вернулась по лицу.", "text_en": "The frame came back across your face."}
+            ]
+          }
+        },
+        {
+          "id": "climb", "type": "stealth_pass", "name_ru": "Перелезть", "name_en": "Climb over",
+          "object_states": ["closed"], "time_cost": 2,
+          "check": {
+            "stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_ROPE", "add": 2}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_GATE_MAIN", "id": "open"},
+              {"kind": "flag", "target": "EXP_GATE_PASSED", "value": "true"},
+              {"kind": "noise", "amount": 1},
+              {"kind": "toast", "text_ru": "Ты по ту сторону. Замок остался закрыт — это заметят.", "text_en": "You are on the other side. The lock stayed shut — someone will notice."}
+            ],
+            "on_partial": [
+              {"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"},
+              {"kind": "flag", "target": "EXP_GATE_PASSED", "value": "true"},
+              {"kind": "noise", "amount": 2},
+              {"kind": "toast", "text_ru": "Верхний край резанул предплечье, но ты перебрался.", "text_en": "The top edge opened your forearm, but you made it over."}
+            ],
+            "on_failure": [
+              {"kind": "noise", "amount": 2},
+              {"kind": "hp", "amount": 4, "scope": "actor"},
+              {"kind": "toast", "text_ru": "Сорвался со штырей обратно.", "text_en": "You slipped off the spikes back onto the road."}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_DOOR_LOCKED", "name_ru": "Запертая дверь", "name_en": "Locked door",
+      "desc_ru": "Обычная дверь с самодельной задвижкой изнутри. Или навесным замком снаружи — как повезёт.",
+      "desc_en": "An ordinary door with a homemade bolt inside. Or a padlock outside — depends on your luck.",
+      "group": "passage", "tags": ["lock", "door"], "initial_state": "locked",
+      "states": ["locked", "open", "blocked"], "icon": "Д", "color": "A8B2C2",
+      "interactions": [
+        {
+          "id": "pick", "type": "unlock", "name_ru": "Вскрыть", "name_en": "Pick it",
+          "object_states": ["locked"], "time_cost": 2,
+          "check": {
+            "stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_LOCKPICK", "add": 3}, {"source": "item", "id": "ITEM_MULTITOOL", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_DOOR_LOCKED", "id": "open"},
+              {"kind": "item_consume", "id": "ITEM_LOCKPICK", "count": 1},
+              {"kind": "toast", "text_ru": "Тихий щелчок. Лучший звук в мире.", "text_en": "One quiet click. The best sound in the world."}
+            ],
+            "on_failure": [
+              {"kind": "item_consume", "id": "ITEM_LOCKPICK", "count": 1},
+              {"kind": "noise", "amount": 1},
+              {"kind": "toast", "text_ru": "Отмычка свернулась. Замок — нет.", "text_en": "The pick curled up. The lock did not."}
+            ]
+          }
+        },
+        {
+          "id": "force", "type": "force", "name_ru": "Выломать", "name_en": "Break it in",
+          "object_states": ["locked"], "time_cost": 1,
+          "check": {
+            "stat": "сила", "difficulty": 3, "partial_at": 2, "time": 1,
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_DOOR_LOCKED", "id": "open"},
+              {"kind": "noise", "amount": 4},
+              {"kind": "toast", "text_ru": "Дверь в щепках. Эхо разбежалось по корпусу.", "text_en": "The door is kindling. The echo runs down the corridor."}
+            ],
+            "on_failure": [{"kind": "hp", "amount": 3, "scope": "party"}]
+          }
+        },
+        {
+          "id": "listen", "type": "inspect", "name_ru": "Прислушаться", "name_en": "Listen",
+          "time_cost": 1,
+          "check": {
+            "stat": "наблюдательность", "difficulty": 1, "time": 1, "hidden": false,
+            "on_success": [
+              {"kind": "clue", "id": "CLUE_DOOR_BEHIND", "text_ru": "За дверью ровно капает вода и кто-то очень ровно дышит.", "text_en": "Water drips in a steady rhythm behind it. So does someone's breathing."}
+            ],
+            "on_failure": [{"kind": "toast", "text_ru": "Слышно только собственное сердце.", "text_en": "All you hear is your own heart."}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LOCKER", "name_ru": "Камерная шкафчина", "name_en": "Locker",
+      "desc_ru": "Металлический шкаф с вмятиной. Кто-то открывал его не ключом.",
+      "desc_en": "A metal cabinet with a dent. Someone opened it without a key.",
+      "group": "container", "tags": ["container", "lock"], "initial_state": "closed",
+      "states": ["closed", "open", "searched"], "icon": "Ш", "color": "8899AA",
+      "interactions": [
+        {
+          "id": "open", "type": "open", "name_ru": "Открыть", "name_en": "Open",
+          "object_states": ["closed"], "time_cost": 1,
+          "check": {
+            "stat": "ловкость", "difficulty": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 2}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_LOCKER", "id": "open"},
+              {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}
+            ],
+            "on_failure": [{"kind": "toast", "text_ru": "Заело. Понадобится рычаг.", "text_en": "It jammed. You'll need a lever."}]
+          },
+          "new_object_state": "open"
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Обыскать", "name_en": "Search",
+          "object_states": ["open"], "time_cost": 1, "repeatable": false,
+          "on_success": [
+            {"kind": "object_state", "target": "OBJ_LOCKER", "id": "searched"},
+            {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}
+          ],
+          "effects": [
+            {"kind": "object_state", "target": "OBJ_LOCKER", "id": "searched"},
+            {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBJ_CABINET_MED", "name_ru": "Медицинский шкаф", "name_en": "Medical cabinet",
+      "desc_ru": "Стеклянная дверца, крест наклеен скотчем. Половина пустая, вторая половина — не по списку.",
+      "desc_en": "Glass door, a cross taped on. Half empty, the other half not on any list.",
+      "group": "container", "tags": ["container", "medicine"], "initial_state": "closed",
+      "states": ["closed", "open", "searched"], "icon": "М", "color": "D06060",
+      "interactions": [
+        {
+          "id": "open", "type": "open", "name_ru": "Открыть шкаф", "name_en": "Open the cabinet",
+          "object_states": ["closed"], "time_cost": 1,
+          "check": {
+            "stat": "сила", "difficulty": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_WRENCH", "add": 1}, {"source": "item", "id": "ITEM_MULTITOOL", "add": 1}],
+            "on_partial": [{"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}, {"kind": "object_state", "target": "OBJ_CABINET_MED", "id": "open"}],
+            "on_success": [{"kind": "object_state", "target": "OBJ_CABINET_MED", "id": "open"}]
+          }
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Выбрать медикаменты", "name_en": "Take what's useful",
+          "object_states": ["open"], "time_cost": 2, "repeatable": false,
+          "check": {
+            "stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 2}, {"source": "status", "id": "STATUS_CALMED", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_CABINET_MED", "id": "searched"},
+              {"kind": "loot", "id": "LOOT_FARM_MED", "count": 2}
+            ],
+            "on_partial": [
+              {"kind": "object_state", "target": "OBJ_CABINET_MED", "id": "searched"},
+              {"kind": "loot", "id": "LOOT_FARM_MED", "count": 1}
+            ],
+            "on_failure": [
+              {"kind": "object_state", "target": "OBJ_CABINET_MED", "id": "searched"},
+              {"kind": "toast", "text_ru": "Просрочка и пустые блистеры. Время потрачено.", "text_en": "Expired stock and empty blister packs. Time wasted."}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LAUNDRY_MACHINE", "name_ru": "Промышленная стиральная машина", "name_en": "Industrial washer",
+      "desc_ru": "Барабан с противовесом. Если запустить пустой, корпус гудит так, что не слышно шагов.",
+      "desc_en": "A drum with counterweights. Run it empty and the whole building hums loud enough to swallow footsteps.",
+      "group": "environment", "tags": ["tech", "noise"], "initial_state": "off",
+      "states": ["off", "running", "broken"], "icon": "С", "color": "8FB8D8",
+      "interactions": [
+        {
+          "id": "run", "type": "activate", "name_ru": "Запустить (шумовая завеса)", "name_en": "Start it (noise cover)",
+          "object_states": ["off"], "time_cost": 1,
+          "check": {
+            "stat": "техника", "difficulty": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_LAUNDRY_MACHINE", "id": "running"},
+              {"kind": "flag", "target": "EXP_NOISE_COVER", "value": "true"},
+              {"kind": "noise", "amount": 2},
+              {"kind": "toast", "text_ru": "Барабан загудел. Теперь ваш шум утонет в его.", "text_en": "The drum growls to life. Your noise will drown in its own."}
+            ],
+            "on_failure": [
+              {"kind": "object_state", "target": "OBJ_LAUNDRY_MACHINE", "id": "broken"},
+              {"kind": "noise", "amount": 3}
+            ]
+          }
+        },
+        {
+          "id": "stop", "type": "deactivate", "name_ru": "Остановить", "name_en": "Stop it",
+          "object_states": ["running"], "time_cost": 1,
+          "effects": [
+            {"kind": "object_state", "target": "OBJ_LAUNDRY_MACHINE", "id": "off"},
+            {"kind": "flag", "target": "EXP_NOISE_COVER", "value": "false"}
+          ]
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Заглянуть в отсек", "name_en": "Look inside the compartment",
+          "time_cost": 1, "repeatable": false,
+          "effects": [
+            {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1},
+            {"kind": "toast", "text_ru": "Между стенкой и барабаном что-то застряло. Кто-то прятал это торопливо.", "text_en": "Something wedged between the drum and the shell. Hidden in a hurry."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBJ_BOILER", "name_ru": "Котёл", "name_en": "Boiler",
+      "desc_ru": "Старый котёл на солярке. Трубчатый радиатор греет корпус до сих пор. Пар из разбитой магистрали — ширма и ожог одновременно.",
+      "desc_en": "An old diesel boiler. The radiator still heats the building. Steam from the ruptured line is cover and burn at once.",
+      "group": "electricity", "tags": ["tech", "hazard", "steam"], "initial_state": "hissing",
+      "states": ["hissing", "valve_closed", "valve_burst"], "icon": "К", "color": "D89060",
+      "interactions": [
+        {
+          "id": "shut_valve", "type": "use", "name_ru": "Перекрыть вентиль", "name_en": "Shut the valve",
+          "object_states": ["hissing"], "time_cost": 1,
+          "check": {
+            "stat": "техника", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_WRENCH", "add": 2}, {"source": "item", "id": "ITEM_DUCT_TAPE", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_BOILER", "id": "valve_closed"},
+              {"kind": "flag", "target": "EXP_STEAM_CUT", "value": "true"},
+              {"kind": "status_remove", "id": "STATUS_COLD", "scope": "party"},
+              {"kind": "toast", "text_ru": "Пар осел. В коридоре стало видно дальше метра на три.", "text_en": "The steam settles. The corridor is three meters longer now."}
+            ],
+            "on_partial": [
+              {"kind": "hp", "amount": 4, "scope": "actor"},
+              {"kind": "object_state", "target": "OBJ_BOILER", "id": "valve_closed"},
+              {"kind": "flag", "target": "EXP_STEAM_CUT", "value": "true"}
+            ],
+            "on_failure": [
+              {"kind": "object_state", "target": "OBJ_BOILER", "id": "valve_burst"},
+              {"kind": "hp", "amount": 7, "scope": "actor"},
+              {"kind": "noise", "amount": 4},
+              {"kind": "toast", "text_ru": "Сорвало гайку. Облако обожгло, магистраль завыла пуще прежнего.", "text_en": "The nut blew out. The cloud scalds; the line screams louder than before."}
+            ]
+          }
+        },
+        {
+          "id": "inspect", "type": "inspect", "name_ru": "Осмотреть магистрали", "name_en": "Inspect the pipes",
+          "time_cost": 1,
+          "check": {
+            "stat": "наблюдательность", "difficulty": 1, "time": 1,
+            "on_success": [{"kind": "clue", "id": "CLUE_BOILER_RIG", "text_ru": "Врезку в магистраль сделали недавно и криво: кто-то грел здесь помещение давно и спешно.", "text_en": "The tap into the line is recent and crooked: someone has been heating this place, urgently."}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_ARCHIVE_CABINET", "name_ru": "Архивный шкаф", "name_en": "Archive cabinet",
+      "desc_ru": "Картотека медблока. Ярлыки на папках заклеены белыми полосками — аккуратными, канцелярскими.",
+      "desc_en": "The med-bay card catalogue. Folder labels are covered with neat white strips — office stationery, neatly applied.",
+      "group": "information", "tags": ["information", "lock", "dark"], "initial_state": "closed",
+      "states": ["closed", "open", "searched"], "icon": "Ар", "color": "E8A87C",
+      "interactions": [
+        {
+          "id": "open", "type": "open", "name_ru": "Открыть картотеку", "name_en": "Open the catalogue",
+          "object_states": ["closed"], "time_cost": 1,
+          "check": {"stat": "ловкость", "difficulty": 1, "time": 1, "modifiers": [{"source": "item", "id": "ITEM_LOCKPICK", "add": 2}],
+            "on_success": [{"kind": "object_state", "target": "OBJ_ARCHIVE_CABINET", "id": "open"}]}
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Разобрать карточки", "name_en": "Sort through the cards",
+          "object_states": ["open"], "time_cost": 3, "repeatable": false,
+          "check": {
+            "stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 3, "roller": "best_party",
+            "modifiers": [
+              {"source": "item", "id": "ITEM_FLASHLIGHT", "add": 2},
+              {"source": "status", "id": "STATUS_ADRENALINE", "add": -1}
+            ],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_ARCHIVE_CABINET", "id": "searched"},
+              {"kind": "flag", "target": "EXP_TRACE_FOUND", "value": "true"},
+              {"kind": "item_add", "id": "ITEM_FARM_LOG_PAGE", "count": 1},
+              {"kind": "clue", "id": "CLUE_FARM_TRACE", "text_ru": "Три идентификатора повторяются в «мед. контуре» и в «внешнем аннексе». Между ними — запрос на возврат, подписанный тем, кого в списке нет.", "text_en": "Three identifiers repeat across the 'med contour' and the 'external annex'. Between them — a return request signed by someone who is not on any list."},
+              {"kind": "journal", "id": "JOURNAL_TRACE_FOUND", "text_ru": "Архив: след подтверждён", "text_en": "Archive: trace confirmed"}
+            ],
+            "on_partial": [
+              {"kind": "object_state", "target": "OBJ_ARCHIVE_CABINET", "id": "searched"},
+              {"kind": "clue", "id": "CLUE_FARM_ALPHABET", "text_ru": "Вы понимаете систему обозначений, но конкретную карточку вытащить не успели — её кто-то забрал раньше.", "text_en": "You grasp the naming system, but the one card you needed was taken before you got here."}
+            ],
+            "on_failure": [
+              {"kind": "time", "amount": 1},
+              {"kind": "toast", "text_ru": "Руки уже не чувствуют бумагу. Ничего.", "text_en": "Your fingers have stopped feeling the paper. Nothing."}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_GENERATOR", "name_ru": "Генератор", "name_en": "Generator",
+      "desc_ru": "Дизель в клетке из арматуры. Топливо есть. Осталось решиться.",
+      "desc_en": "A diesel unit inside a rebar cage. There is fuel. All that's left is deciding to.",
+      "group": "electricity", "tags": ["tech", "noise"], "initial_state": "off",
+      "states": ["off", "on", "broken"], "icon": "Г", "color": "FFE9A0",
+      "interactions": [
+        {
+          "id": "start", "type": "activate", "name_ru": "Запустить", "name_en": "Start it",
+          "object_states": ["off"], "time_cost": 2,
+          "check": {
+            "stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_FUEL", "add": 2}, {"source": "character", "id": "CHAR_rem_4f446d", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_GENERATOR", "id": "on"},
+              {"kind": "flag", "target": "EXP_POWER_ON", "value": "true"},
+              {"kind": "noise", "amount": 4},
+              {"kind": "item_consume", "id": "ITEM_FUEL", "count": 1},
+              {"kind": "toast", "text_ru": "Окна по корпусу вспыхнули одна за другой. Свет — это видность. Свет — это вызов.", "text_en": "Windows light up along the building, one after another. Light means seen. Light means invited."}
+            ],
+            "on_partial": [
+              {"kind": "flag", "target": "EXP_POWER_FLICKER", "value": "true"},
+              {"kind": "noise", "amount": 3},
+              {"kind": "toast", "text_ru": "Мотор схватил и заглох. Но его слышали.", "text_en": "The engine catches, dies. It was heard."}
+            ],
+            "on_failure": [
+              {"kind": "object_state", "target": "OBJ_GENERATOR", "id": "broken"},
+              {"kind": "noise", "amount": 3}
+            ]
+          }
+        },
+        {
+          "id": "stop", "type": "deactivate", "name_ru": "Глушить", "name_en": "Kill it",
+          "object_states": ["on"], "time_cost": 1,
+          "effects": [
+            {"kind": "object_state", "target": "OBJ_GENERATOR", "id": "off"},
+            {"kind": "flag", "target": "EXP_POWER_ON", "value": "false"},
+            {"kind": "noise", "amount": -2}
+          ]
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Обшарить клетку", "name_en": "Rummage the cage",
+          "time_cost": 1, "repeatable": false,
+          "effects": [{"kind": "loot", "id": "LOOT_FARM_TECH", "count": 1}]
+        }
+      ]
+    },
+    {
+      "id": "OBJ_TRUCK", "name_ru": "Грузовик у ангара", "name_en": "Truck by the hangar",
+      "desc_ru": "Тент в заплатах, кузов наклонён на спущенное заднее. В кабине пахнет соляркой и чужим табаком.",
+      "desc_en": "Patched canvas awning, body listing on a flat rear tire. The cab smells of diesel and somebody else's tobacco.",
+      "group": "environment", "tags": ["tech", "vehicle"], "initial_state": "parked",
+      "states": ["parked", "ready", "searched"], "icon": "Гр", "color": "B0C0A0",
+      "interactions": [
+        {
+          "id": "hotwire", "type": "hack", "name_ru": "Завести напрямую", "name_en": "Hotwire it",
+          "object_states": ["parked"], "time_cost": 2, "confirm": true,
+          "check": {
+            "stat": "техника", "difficulty": 3, "partial_at": 2, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_MULTITOOL", "add": 2}, {"source": "character", "id": "CHAR_rem_4f446d", "add": 2}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_TRUCK", "id": "ready"},
+              {"kind": "flag", "target": "EXP_TRUCK_READY", "value": "true"},
+              {"kind": "node_reveal", "target": "NODE_EXP_FARM_EXFIL", "text_ru": "Если дойдем до периметра — у нас будет чем уходить.", "text_en": "If we reach the perimeter — we'll have a way out."}
+            ],
+            "on_partial": [{"kind": "flag", "target": "EXP_TRUCK_STALLED", "value": "true"}],
+            "on_failure": [
+              {"kind": "noise", "amount": 3},
+              {"kind": "status_add", "id": "STATUS_SOOTED", "scope": "actor"}
+            ]
+          }
+        },
+        {
+          "id": "search", "type": "search", "name_ru": "Обыскать кузов", "name_en": "Search the bed",
+          "time_cost": 2, "repeatable": false,
+          "effects": [
+            {"kind": "object_state", "target": "OBJ_TRUCK", "id": "searched"},
+            {"kind": "loot", "id": "LOOT_FARM_COMMON", "count": 1},
+            {"kind": "clue", "id": "CLUE_TRUCK_ROUTES", "text_ru": "На фанере кузова — маршруты. Одна и та же точка раз в три дня, всегда после отбоя.", "text_en": "Routes scribbled on the truck's plywood. One stop, every third day, always after lights out."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBJ_FENCE_GAP", "name_ru": "Проволочный забор", "name_en": "Wire fence",
+      "desc_ru": "Сетка-рабица поверх бетонного блока. В одном месте нижний край отогнут — протиснуться можно, оставляя куртку.",
+      "desc_en": "Chain-link over a concrete block. In one spot the bottom edge is bent back — you can squeeze through, leaving your jacket behind.",
+      "group": "passage", "tags": ["fence", "quiet"], "initial_state": "closed",
+      "states": ["closed", "open"], "icon": "З", "color": "A8B2C2",
+      "interactions": [
+        {
+          "id": "squeeze", "type": "stealth_pass", "name_ru": "Протиснуться", "name_en": "Squeeze through",
+          "object_states": ["closed"], "time_cost": 1,
+          "check": {
+            "stat": "ловкость", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "status", "id": "STATUS_CALMED", "add": 1}],
+            "on_success": [{"kind": "object_state", "target": "OBJ_FENCE_GAP", "id": "open"}, {"kind": "flag", "target": "EXP_GAP_OPEN", "value": "true"}],
+            "on_partial": [
+              {"kind": "object_state", "target": "OBJ_FENCE_GAP", "id": "open"},
+              {"kind": "flag", "target": "EXP_GAP_OPEN", "value": "true"},
+              {"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"},
+              {"kind": "noise", "amount": 1}
+            ],
+            "on_failure": [{"kind": "status_add", "id": "STATUS_WOUND_LIGHT", "scope": "actor"}]
+          }
+        },
+        {
+          "id": "cut", "type": "use", "name_ru": "Перекусить сетку", "name_en": "Cut the mesh",
+          "conditions": {"items_required": ["ITEM_CUTTERS"]},
+          "object_states": ["closed"], "time_cost": 2,
+          "check": {"stat": "сила", "difficulty": 1, "time": 2,
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_FENCE_GAP", "id": "open"},
+              {"kind": "flag", "target": "EXP_GAP_OPEN", "value": "true"},
+              {"kind": "noise", "amount": 2},
+              {"kind": "clue", "id": "CLUE_CUT_MARKS", "text_ru": "Свежие концы проволоки. Этим путем уже ходили. Недавно.", "text_en": "Fresh cut ends. Someone has used this way. Recently."}
+            ]}
+        }
+      ]
+    },
+    {
+      "id": "OBJ_CAMERA", "name_ru": "Камера наблюдения", "name_en": "Surveillance camera",
+      "desc_ru": "Коробка с объективом на кронштейне. Смотрит на ворота. Провод уходит в щитовую.",
+      "desc_en": "A box with a lens on a bracket. It watches the gate. Its cable runs into the junction panel.",
+      "group": "hazard", "tags": ["tech", "alarm", "camera"], "initial_state": "active",
+      "states": ["active", "disabled", "smashed"], "icon": "Кам", "color": "C06060",
+      "interactions": [
+        {
+          "id": "disable", "type": "disable", "name_ru": "Перерезать линию в щитке", "name_en": "Cut the line at the panel",
+          "object_states": ["active"], "time_cost": 2,
+          "check": {
+            "stat": "техника", "difficulty": 2, "partial_at": 1, "time": 2,
+            "modifiers": [{"source": "item", "id": "ITEM_CUTTERS", "add": 2}, {"source": "item", "id": "ITEM_MULTITOOL", "add": 1}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_CAMERA", "id": "disabled"},
+              {"kind": "flag", "target": "EXP_CAMERA_DOWN", "value": "true"},
+              {"kind": "toast", "text_ru": "Чёрный кадр. Запись продолжится без вас.", "text_en": "Black frame. The recording goes on without you."}
+            ],
+            "on_partial": [
+              {"kind": "object_state", "target": "OBJ_CAMERA", "id": "disabled"},
+              {"kind": "flag", "target": "EXP_CAMERA_GLITCH", "value": "true"},
+              {"kind": "toast", "text_ru": "Камера умерила уверенность, но не умерла: на записи будут помехи. Это заметят медленнее, чем обрыв.", "text_en": "The camera didn't die, just stuttered — static on the tape. Static is noticed slower than a cut."}
+            ],
+            "on_failure": [{"kind": "alert", "amount": 1}]
+          }
+        },
+        {
+          "id": "smash", "type": "force", "name_ru": "Разбить", "name_en": "Smash it",
+          "object_states": ["active"], "time_cost": 1,
+          "check": {"stat": "сила", "difficulty": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_PIPE", "add": 2}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_CAMERA", "id": "smashed"},
+              {"kind": "alert", "amount": 2},
+              {"kind": "noise", "amount": 3},
+              {"kind": "toast", "text_ru": "Осколки. В щитовой этот хлопок услышат раньше, чем вы спрыгнете.", "text_en": "Glass everywhere. The panel room hears that pop before your feet land."}
+            ]}
+        }
+      ]
+    },
+    {
+      "id": "OBJ_MED_BED", "name_ru": "Медицинская койка", "name_en": "Medical cot",
+      "desc_ru": "Ровная койка в ряду неровных. Здесь хоть кто-то спал спокойно.",
+      "desc_en": "A level cot in a row of crooked ones. Someone, at least, slept flat here.",
+      "group": "medicine", "tags": ["rest"], "initial_state": "available",
+      "states": ["available", "used"], "icon": "К", "color": "8FE0B8",
+      "interactions": [
+        {
+          "id": "rest", "type": "use", "name_ru": "Перевязать и передохнуть", "name_en": "Patch up and rest",
+          "object_states": ["available"], "time_cost": 3, "repeatable": false,
+          "check": {
+            "stat": "воля", "difficulty": 1, "time": 3,
+            "modifiers": [{"source": "character", "id": "CHAR_irena_558e72", "add": 2}],
+            "on_success": [
+              {"kind": "object_state", "target": "OBJ_MED_BED", "id": "used"},
+              {"kind": "hp", "amount": 8, "scope": "party"},
+              {"kind": "status_remove", "id": "STATUS_BLEED", "scope": "party"},
+              {"kind": "status_remove", "id": "STATUS_COLD", "scope": "party"},
+              {"kind": "flag", "target": "EXP_RESTED", "value": "true"},
+              {"kind": "toast", "text_ru": "Десять минут, которые стоили часа.", "text_en": "Ten minutes that were worth an hour."}
+            ],
+            "on_failure": [
+              {"kind": "object_state", "target": "OBJ_MED_BED", "id": "used"},
+              {"kind": "hp", "amount": 4, "scope": "party"},
+              {"kind": "toast", "text_ru": "Полежать не дали: на каждом всхлипе вы поднимали голову.", "text_en": "You never lay back down fully. Every sob had you lifting your head."}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_TRACKS", "name_ru": "Следы у стены", "name_en": "Tracks along the wall",
+      "desc_ru": "Цепочка протекторов, ведущих мимо ворот туда, где их быть не должно.",
+      "desc_en": "A line of tire treads that bypasses the gate and goes where it shouldn't.",
+      "group": "hidden", "tags": ["information"], "initial_state": "hidden",
+      "states": ["hidden", "found"], "icon": "Сл", "color": "C58AF1",
+      "interactions": [
+        {
+          "id": "inspect", "type": "inspect", "name_ru": "Разобрать след", "name_en": "Read the tracks",
+          "object_states": ["found"], "time_cost": 1,
+          "check": {"stat": "наблюдательность", "difficulty": 2, "partial_at": 1, "time": 1,
+            "modifiers": [{"source": "item", "id": "ITEM_FLASHLIGHT", "add": 1}],
+            "on_success": [
+              {"kind": "flag", "target": "EXP_SIDE_ROUTE_KNOWN", "value": "true"},
+              {"kind": "clue", "id": "CLUE_SIDE_TRACKS", "text_ru": "Один и тот же автомобиль, задний привод, груз сзади. Ездит мимо ворот к восточной стене. Грузят не зерно.", "text_en": "One car, rear drive, loaded rear axle. It bypasses the gate to the east wall. That is not grain being loaded."}
+            ],
+            "on_partial": [{"kind": "clue", "id": "CLUE_SIDE_TRACKS", "text_ru": "Колея есть, рисунок разобрать нечем.", "text_en": "There's a track; you can't read its pattern."}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "OBJ_FARM_SIGN", "name_ru": "Щит у ворот", "name_en": "Farm sign by the gate",
+      "desc_ru": "Металлический щит. Название агрохолдинга закрашено, ниже — трафарет, выбитый по свежей краске.",
+      "desc_en": "A metal board. The agroholding's name is painted over; below it, a stencil cut through fresh paint.",
+      "group": "story", "tags": ["story"], "initial_state": "available",
+      "states": ["available"], "icon": "!", "color": "E8A87C",
+      "interactions": [
+        {
+          "id": "read", "type": "read", "name_ru": "Прочитать", "name_en": "Read it",
+          "time_cost": 1, "repeatable": false,
+          "effects": [
+            {"kind": "clue", "id": "CLUE_FARM_SIGN", "text_ru": "Номер совпадает с меткой. Точь-в-точь, до последней цифры, которую никто в участке не смог прочитать.", "text_en": "The number matches the tag. Exactly — down to the last digit nobody at the precinct could read."},
+            {"kind": "journal", "id": "JOURNAL_SIGN", "text_ru": "Щит у ворот: номер совпал", "text_en": "Gate sign: the number matched"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBJ_WATER_TANK", "name_ru": "Бак с водой", "name_en": "Water tank",
+      "desc_ru": "Питьевой бак под навесом. Кран течёт, вода холодная и железистая.",
+      "desc_en": "A drinking tank under the awning. The tap leaks; the water is cold and tastes of iron.",
+      "group": "environment", "tags": ["supply"], "initial_state": "full",
+      "states": ["full", "empty"], "icon": "В", "color": "80C8E0",
+      "interactions": [
+        {
+          "id": "drink", "type": "use", "name_ru": "Напиться", "name_en": "Drink",
+          "object_states": ["full"], "time_cost": 1,
+          "effects": [
+            {"kind": "hp", "amount": 2, "scope": "party"},
+            {"kind": "status_remove", "id": "STATUS_COLD", "scope": "party"},
+            {"kind": "status_add", "id": "STATUS_CALMED", "scope": "party", "hidden": true}
+          ]
+        },
+        {
+          "id": "fill", "type": "use", "name_ru": "Набрать в канистру", "name_en": "Fill a can",
+          "object_states": ["full"], "time_cost": 1,
+          "effects": [{"kind": "item_add", "id": "ITEM_FOOD_BAR", "count": 1, "text_ru": "За краном в нише кто-то держал запас. На всякий случай.", "text_en": "Behind the tap, in the niche — someone kept a spare. Just in case."}]
+        }
+      ]
+    }
+  ]
+}

@@ -580,6 +580,18 @@ namespace Resonance.Scenario
 
         public bool IsChoiceUsed(string id) => id != null && _usedChoices.Contains(id);
 
+        /// <summary>Flag written back by an external gameplay mode (expedition/mini-combat)
+        /// before CompleteGameplay. Value is parsed like scenario JSON scalars.</summary>
+        public void SetExternalFlag(string name, string raw)
+        {
+            if (string.IsNullOrEmpty(name)) return;
+            raw = raw ?? string.Empty;
+            var kind = JsonKind.String;
+            if (raw == "true" || raw == "false") kind = JsonKind.Bool;
+            else if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out _)) kind = JsonKind.Number;
+            SetFlag(name, raw, kind);
+        }
+
         void SetFlag(string name, string value, JsonKind valueType)
         {
             if (string.IsNullOrEmpty(name)) return;
