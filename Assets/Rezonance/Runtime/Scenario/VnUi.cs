@@ -591,8 +591,13 @@ namespace Resonance.Scenario
             var t = Text((RectTransform)go.transform, "Label", 30, TextAnchor.MiddleCenter,
                 interactable ? TextColor : new Color(1, 1, 1, 0.30f));
             FullRect(t.rectTransform);
+            // §69: menu labels shrink to fit instead of being cut with an ellipsis.
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Overflow;
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 18f;
+            t.fontSizeMax = 30f;
             t.text = label;
-            t.overflowMode = TextOverflowModes.Ellipsis;
             var le = go.AddComponent<LayoutElement>();
             le.preferredHeight = 64;
             b.interactable = interactable;

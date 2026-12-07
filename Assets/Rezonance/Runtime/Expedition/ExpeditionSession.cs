@@ -226,7 +226,19 @@ namespace Resonance.Expedition
         public static void Autosave()
         {
             if (Active == null) return;
+            // §70: a finished run (failed or completed) must never overwrite the last good
+            // snapshot — «continue from the last point» restores the moment before the failure.
+            if (Active.Stage != ExpStage.Active) return;
             ExpeditionSaves.Save(-1, Active);
+        }
+
+        /// <summary>§70: defeat — drop the failed run WITHOUT FinishToNovel's side effects:
+        /// no scenario flags, no CaptureMeta of the broken party, autosave -1 stays intact
+        /// so the novel load can resume the expedition from the last good point.</summary>
+        public static void AbandonFailed()
+        {
+            Active = null;
+            ActiveSlot = -1;
         }
 
         public static void SaveLinked(int slot)

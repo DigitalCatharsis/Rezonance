@@ -373,19 +373,9 @@ namespace Resonance.Expedition
                 }
             // background triggers: the world moves while the party moves (spec §13)
             if (units > 0 && Stage == ExpStage.Active) BackgroundTick(units);
-            // time-limit story beat
-            if (Cfg.TimeProfile == "limited" && Cfg.TimeBudgetUnits > 0 && TimeUnits >= Cfg.TimeBudgetUnits)
-            {
-                var o = new Outcome();
-                if (Lib.Events.TryGetValue("EVT_TIME_LIMIT", out var te) && !EventAlreadyResolvedGlobally(te.Id))
-                {
-                    Current?.QueuedEvents.Add(new ExpEventInstance { EventId = te.Id, Def = te });
-                    Stage = ExpStage.Event;
-                }
-                o.Toasts.Add(Exp.Loc("Время вышло — придётся уходить.", "Time is up — you have to leave."));
-                FailExpedition(Exp.Loc("Вышли за рамки времени", "Overran the time budget"), o);
-                OnChanged?.Invoke();
-            }
+            // user decision 07.12: no hard time limit in expeditions anymore.
+            // TimeUnits stays a pure counter (event scheduling, journal turns);
+            // exceeding a "limited" budget no longer fails the run.
         }
 
         bool EventAlreadyResolvedGlobally(string eventId)

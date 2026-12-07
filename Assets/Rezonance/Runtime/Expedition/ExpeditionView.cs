@@ -37,6 +37,7 @@ namespace Resonance.Expedition
         string _selectedObject;
         string _pendingActor;               // for item use / attack
         string _equipPick;                  // item id whose "НАДЕТЬ" actor picker is open (§2.3)
+        string _usePick;                    // item id whose "ИСПОЛЬЗ." target picker is open (user 07.12)
         string _attackMode;                 // itemId/unit targeted
         bool _arrivePrompt;                 // §3.4: on arrival offer to inspect the room
         UnityEngine.CanvasGroup _fade;      // §3.3: fade between nodes
@@ -255,12 +256,14 @@ namespace Resonance.Expedition
             st.text = T("ВРЕМЯ " + _rt.TimeUnits, "TIME " + _rt.TimeUnits) + "   " +
                       T("ШУМ " + _rt.Noise, "NOISE " + _rt.Noise) + "   " +
                       T("ТРЕВОГА " + _rt.Alert, "ALERT " + _rt.Alert);
-            if (_rt.Cfg.TimeProfile == "limited" && _rt.Cfg.TimeBudgetUnits > 0)
-                st.text += " / " + _rt.Cfg.TimeBudgetUnits;
+            // user 07.12: no hard time limit — the "/ budget" tail is gone
 
             float x = 0.63f;
             // §3.1: no КОМНАТА/КАРТА tabs — the map is the main screen and the room is opened
             // from the map (arrival prompt or click on the current node).
+            // user 07.12: «КАРТА» is an explicit back button — journal/вещи/группа no longer
+            // need Esc to leave.
+            NavBtn(ref x, T("◂ КАРТА", "◂ MAP"), "map");
             NavBtn(ref x, T("ЖУРНАЛ", "JOURNAL"), "journal");
             NavBtn(ref x, T("ВЕЩИ", "ITEMS"), "inventory");
             NavBtn(ref x, T("ГРУППА", "PARTY"), "party");
@@ -1057,8 +1060,43 @@ namespace Resonance.Expedition
                     // §2.2: the button is real; when it can't fire the row says why (stage/no live actor)
                     bool live = _rt.BestActor() != null;
                     bool here = s.Def.UsableInExpedition && _rt.Stage == ExpStage.Active && live;
-                    var us = ListBtn(row, T("ИСПОЛЬЗ.", "USE"), here, V(0.83f, 0.1f), V(0.99f, 0.9f));
-                    us.onClick.AddListener(() => { ShowResult(_rt.UseItem(iid, _pendingActor, _selectedObject)); Rebuild(); });
+                    // user 07.12: character-target items (бинты и пр.) must ASK «на кого» —
+                    // the item is spent only through the picker, exactly like НАДЕТЬ.
+                    bool needsPick = here && s.Def.TargetType == "character";
+                    var us = ListBtn(row, needsPick ? T("ИСПОЛЬЗ. ▸", "USE ▸") : T("ИСПОЛЬЗ.", "USE"), here, V(0.83f, 0.1f), V(0.99f, 0.9f));
+                    if (needsPick)
+                    {
+                        us.onClick.AddListener(() => { _usePick = _usePick == iid ? null : iid; Rebuild(); });
+                        if (_usePick == iid)
+                        {
+                            y -= 0.115f;
+                            foreach (var ch in _rt.Party)
+                            {
+                                var arow = new GameObject("use_" + s.ItemId + "_" + ch.Id, typeof(RectTransform));
+                                arow.transform.SetParent(content, false);
+                                Place((RectTransform)arow.transform, V(0.06f, y - 0.075f), V(0.99f, y));
+                                string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
+                                    + "  ·  " + T("здоровье", "HP") + " " + (int)Math.Round(ch.Hp) + "/" + (int)Math.Round(ch.HpMax)
+                                    + (ch.IsAlive ? "" : "  ·  " + T("без сознания", "down"));
+                                var pick = ListBtn(arow, label, ch.IsAlive, V(0.01f, 0.06f), V(0.99f, 0.94f));
+                                string cid = ch.Id;
+                                pick.onClick.AddListener(() =>
+                                {
+                                    _usePick = null;
+                                    ShowResult(_rt.UseItem(iid, cid, _selectedObject));
+                                    Rebuild();
+                                });
+                                y -= 0.082f;
+                            }
+                            var cancel = ListBtn(content, T("ОТМЕНА", "CANCEL"), true, V(0.06f, y - 0.06f), V(0.40f, y));
+                            cancel.onClick.AddListener(() => { _usePick = null; Rebuild(); });
+                            y -= 0.07f;
+                        }
+                    }
+                    else
+                    {
+                        us.onClick.AddListener(() => { ShowResult(_rt.UseItem(iid, _pendingActor, _selectedObject)); Rebuild(); });
+                    }
                     if (!here)
                     {
                         var why = Txt(row, 11, TextAnchor.UpperCenter, Danger);
@@ -1185,7 +1223,7 @@ namespace Resonance.Expedition
             t.fontStyle = FontStyles.Bold;
             t.text = win ? T("ЭКСПЕДИЦИЯ ЗАВЕРШЕНА", "EXPEDITION COMPLETE") : T("ЭКСПЕДИЦИЯ ПРОВАЛЕНА", "EXPEDITION FAILED");
             var body = Txt(page, 19, TextAnchor.UpperLeft, TextColor);
-            Place(body.rectTransform, V(0.05f, 0.30f), V(0.95f, 0.82f));
+            Place(body.rectTransform, V(0.05f, win ? 0.30f : 0.41f), V(0.95f, 0.82f));
             var sb = new StringBuilder();
             sb.Append(Exp.Loc(_rt.ResultSummaryRu, _rt.ResultSummaryEn)).Append("\n\n");
             sb.Append(T("Время в пути: ", "Time on route: ")).Append(_rt.TimeUnits).Append('\n');
@@ -1200,7 +1238,32 @@ namespace Resonance.Expedition
             }
             body.text = sb.ToString();
 
-            var back = ListBtn(page, T("ВЕРНУТЬСЯ К НОВЕЛЛЕ", "RETURN TO THE STORY"), true, V(0.25f, 0.06f), V(0.75f, 0.16f));
+            // §70: a failed run gets the rollback options BEFORE any scenario consequences.
+            // Neither button calls FinishToNovel, so defeat flags stay unapplied and the
+            // pre-failure autosave (-1) is what the novel loads back.
+            if (!win)
+            {
+                var retry = ListBtn(page, T("ПРОДОЛЖИТЬ С ПОСЛЕДНЕЙ ТОЧКИ (АВТОСЕЙВ)", "CONTINUE FROM LAST AUTOSAVE"), true, V(0.20f, 0.285f), V(0.80f, 0.375f));
+                retry.onClick.AddListener(() =>
+                {
+                    ExpeditionSession.AbandonFailed();
+                    Close();
+                    var b0 = ScenarioBootstrap.Instance;
+                    if (b0 != null && b0.View != null && !b0.View.LoadSaved())
+                        b0.View.ShowToast("Автосейв не найден — выберите сохранение вручную");
+                });
+                var pick = ListBtn(page, T("ЗАГРУЗИТЬ СОХРАНЕНИЕ", "LOAD A SAVE"), false, V(0.25f, 0.185f), V(0.75f, 0.265f));
+                pick.onClick.AddListener(() =>
+                {
+                    ExpeditionSession.AbandonFailed();
+                    Close();
+                    var b1 = ScenarioBootstrap.Instance;
+                    if (b1 != null && b1.View != null) b1.View.ShowLoadScreen();
+                });
+            }
+            var back = ListBtn(page, win ? T("ВЕРНУТЬСЯ К НОВЕЛЛЕ", "RETURN TO THE STORY")
+                                         : T("ВЕРНУТЬСЯ ПО СЦЕНАРИЮ (ПРОИГРЫШ ЗАСЧИТАН)", "RETURN AS WRITTEN (DEFEAT STANDS)"), win,
+                               V(0.25f, 0.06f), V(0.75f, 0.16f));
             back.onClick.AddListener(() =>
             {
                 ExpeditionSession.FinishToNovel(_novel, win);
@@ -1410,6 +1473,13 @@ namespace Resonance.Expedition
                         overrideColor ?? (active ? Accent : TextColor));
             t.raycastTarget = false;
             t.margin = new Vector4(6, 2, 6, 2);
+            // §69: button labels must never be ellipsized into unreadability
+            // («ПРОДОЛЖИТЬ С ПОСЛЕДНЕЙ ТОЧКИ…» on the defeat screen). One line, shrink to fit.
+            t.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Overflow;
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 10f;
+            t.fontSizeMax = size;
             t.text = label;
             return btn;
         }

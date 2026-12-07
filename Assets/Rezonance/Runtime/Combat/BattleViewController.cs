@@ -41,7 +41,12 @@ namespace Resonance.Combat
         TMPro.TMP_FontAsset _font;
         Action _onFinished;
         ExpeditionRuntime _rtOverride;          // expedition host; null -> novel (CombatSession)
-        string _modal;                          // null | items | loadout | journal  (always blocking)
+        string _modal;                          // null | items | loadout | journal | defeat  (always blocking)
+        // §70 (07.12): death in combat must not silently pour defeat flags into the story —
+        // the editor gets a choice: retry from the last autosave, open LOAD, or accept the scripted path.
+        public Action OnDefeatRetry;            // set by VnView: rollback to autosave (sidecar keeps the battle replayable)
+        public Action OnDefeatLoad;             // set by VnView: open the novel LOAD screen
+        bool _defeatAccepted;                   // «по сценарию» pressed — Finish() then runs the normal path
         string _loadoutChar;
         string _pendingItem;                    // items modal: chosen item, awaiting target
         string _moveSel;                        // §1.3 (07.12 UI spec): unit id while the swap picker is open
@@ -78,6 +83,9 @@ namespace Resonance.Combat
             // over a plain sibling Image, so the battle root gets its own sorting order.
             var bcv = _dim.AddComponent<Canvas>();
             bcv.overrideSorting = true; bcv.sortingOrder = 100;
+            // a nested overrideSorting canvas is NOT raycast by the parent GraphicRaycaster —
+            // without its own raycaster the whole battle screen was visible but unclickable
+            _dim.AddComponent<UnityEngine.UI.GraphicRaycaster>();
             // alpha=1: the battle is a full-screen mode; any novel UI behind must not bleed through
             _dim.AddComponent<Image>().color = new Color(UiPalette.BgDeep.r, UiPalette.BgDeep.g, UiPalette.BgDeep.b, 1f);
             _keys = _dim.AddComponent<KeyWatcher>();
@@ -87,6 +95,7 @@ namespace Resonance.Combat
             _keys.OnActivate = Activate;
             _keys.OnPointerMove = pos => MoveTip(pos, PointerCam());
             _modal = null; _pendingItem = null; _fx.Clear();
+            _defeatAccepted = false;
             _moveSel = null; _moveOpts = null; _moveWhyNone = null;
             _cycle = -1; _hover = null; _info = null;
             _open = true;
@@ -332,6 +341,39 @@ namespace Resonance.Combat
             if (_modal == "items") OpenModal("Предметы", "Items", p => BuildItemsBody(b, rt, au, mine, p));
             else if (_modal == "loadout") OpenModal("Подготовка навыков", "Skill preparation", p => BuildLoadoutBody(b, rt, au, p));
             else if (_modal == "journal") OpenModal("Журнал", "Journal", p => BuildJournalBody(b, rt, p));
+            else if (_modal == "defeat") OpenModal("Поражение", "Defeat", p => BuildDefeatBody(p));
+        }
+
+        // §70: the defeat choice screen. Retry/load never run FinishAndReturn, so the defeat
+        // flags stay out of the novel and the battle sidecar stays replayable.
+        void BuildDefeatBody(GameObject page)
+        {
+            var body = new GameObject("body", typeof(RectTransform));
+            body.transform.SetParent(page.transform, false);
+            var brt = (RectTransform)body.transform;
+            brt.anchorMin = V(0.03f, 0.05f); brt.anchorMax = V(0.97f, 0.90f);
+            brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
+
+            var head = TextIn(body, "dh", 15, TextAlignmentOptions.TopLeft, Muted);
+            head.rectTransform.anchorMin = V(0, 0.74f); head.rectTransform.anchorMax = V(1, 1);
+            head.rectTransform.offsetMin = new Vector2(4, 0); head.rectTransform.offsetMax = new Vector2(-4, -2);
+            head.richText = true;
+            head.text = Exp.Loc("Отряд выбит. Сценарные последствия поражения ещё не применены — выберите, что делать.",
+                                "The party is down. The scripted consequences of defeat are NOT applied yet — choose.");
+
+            if (OnDefeatRetry != null)
+            {
+                var retry = BtnIn(body, Exp.Loc("↺ ПОВТОРИТЬ С ПОСЛЕДНЕЙ ТОЧКИ (автосейв)", "↺ RETRY FROM LAST AUTOSAVE"), V(0.02f, 0.50f), V(0.98f, 0.70f));
+                retry.GetComponent<Image>().color = new Color(Good.r, Good.g, Good.b, 0.18f);
+                retry.onClick.AddListener(() => { var h = OnDefeatRetry; Close(); h?.Invoke(); });
+            }
+            if (OnDefeatLoad != null)
+            {
+                var load = BtnIn(body, Exp.Loc("ЗАГРУЗИТЬ СОХРАНЕНИЕ", "LOAD A SAVE"), V(0.02f, 0.28f), V(0.98f, 0.46f));
+                load.onClick.AddListener(() => { var h = OnDefeatLoad; Close(); h?.Invoke(); });
+            }
+            var scripted = BtnIn(body, Exp.Loc("ПРОДОЛЖИТЬ ПО СЦЕНАРИЮ", "CONTINUE AS WRITTEN"), V(0.02f, 0.02f), V(0.98f, 0.20f));
+            scripted.onClick.AddListener(() => { _defeatAccepted = true; _modal = null; Finish(); });
         }
 
         bool IsMisreading(BattleState b, BattleUnit u)
@@ -1019,7 +1061,11 @@ namespace Resonance.Combat
             var back = BtnRaw("modal_back", V(0, 0), V(1, 1), new Color(0.01f, 0.015f, 0.02f, 225));
             back.onClick.AddListener(() => { });          // eating stray clicks IS the blocking
             var panel = Panel("modal", V(0.24f, 0.12f), V(0.76f, 0.86f));
-            var mimg = panel.AddComponent<Image>();
+            // Panel() already carries an Image — a second AddComponent<Image> returns NULL
+            // (Graphic is DisallowMultipleComponent in this UI package), which NRE'd every
+            // battle modal at mimg.sprite (live repro 07.12, ИНВЕНТАРЬ click).
+            var mimg = panel.GetComponent<Image>();
+            if (mimg == null) mimg = panel.AddComponent<Image>();
             mimg.sprite = UiArt.Get("UI_MODAL_FRAME"); mimg.color = Color.white;
             var head = TextIn(panel, "mh", 18, TextAlignmentOptions.Left, Accent);
             head.fontStyle = FontStyles.Bold;
@@ -1268,6 +1314,16 @@ namespace Resonance.Combat
                 var cb = _onFinished;
                 Close();
                 cb?.Invoke();
+                return;
+            }
+            // §70: defeat first goes to the choice screen — FinishAndReturn would already
+            // pour the defeat flags into the novel and delete the replayable sidecar.
+            var fb = CombatSession.Battle;
+            if (!_defeatAccepted && fb != null && fb.Status == "defeat"
+                && (OnDefeatRetry != null || OnDefeatLoad != null))
+            {
+                _modal = "defeat";
+                Rebuild();
                 return;
             }
             CombatSession.FinishAndReturn();

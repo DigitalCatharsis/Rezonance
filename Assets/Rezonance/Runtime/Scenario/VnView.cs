@@ -1132,6 +1132,8 @@ namespace Resonance.Scenario
                 {
                     _gameplayModal.gameObject.SetActive(false);
                     if (_battle == null) _battle = new Resonance.Combat.BattleViewController();
+                    _battle.OnDefeatRetry = BattleDefeatRetry;   // §70
+                    _battle.OnDefeatLoad = BattleDefeatLoad;     // §70
                     _battle.Open(_root, _font, OnNovelBattleFinished);
                     return;
                 }
@@ -1177,6 +1179,36 @@ namespace Resonance.Scenario
             if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
             _runtime?.CompleteGameplay();
             AutoSave();
+        }
+
+        // §70 — defeat-screen choices for a novel-hosted battle.
+        // Retry: nothing of the defeat is applied; the novel rolls back to its autosave and
+        // the still-intact battle sidecar reopens the same fight from its start position.
+        void BattleDefeatRetry()
+        {
+            _battle = null;
+            if (LoadSaved()) { ShowToast("Последняя точка восстановлена — бой можно пройти заново"); return; }
+            Resonance.Combat.CombatSession.FinishAndReturn();
+            if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+            _runtime?.CompleteGameplay();
+            ShowToast("Автосейва нет — поражение засчитано по сценарию");
+        }
+
+        // Load: close the battle the scripted way (defeat consequences stand), but do NOT
+        // overwrite the autosave here — the last point before the defeat stays restorable.
+        void BattleDefeatLoad()
+        {
+            _battle = null;
+            Resonance.Combat.CombatSession.FinishAndReturn();
+            if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+            _runtime?.CompleteGameplay();
+            ShowLoadScreen();
+        }
+
+        public void ShowLoadScreen()
+        {
+            if (_ui != null) _ui.OpenSaveLoad(false);
+            else ShowToast("Меню загрузки недоступно");
         }
 
         public void ShowToast(string msg)
@@ -1538,6 +1570,8 @@ namespace Resonance.Scenario
                 {
                     if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
                     if (_battle == null) _battle = new Resonance.Combat.BattleViewController();
+                    _battle.OnDefeatRetry = BattleDefeatRetry;   // §70: restored battle keeps the same choice screen
+                    _battle.OnDefeatLoad = BattleDefeatLoad;     // §70
                     _battle.Open(_root, _font, OnNovelBattleFinished);
                 }
             }

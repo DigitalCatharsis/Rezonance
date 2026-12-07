@@ -126,11 +126,14 @@ namespace Resonance.Verify
                 Expect(rt.Stage != ExpStage.Combat, "stage stuck in Combat");
             });
 
-            Case("time_limit_fails_run", () =>
+            Case("time_limit_no_longer_fails_run", () =>
             {
+                // user decision 07.12: expeditions have no hard time limit; the old
+                // budget (EXP_FARM_APPROACH: limited/30) must NOT fail the run anymore.
                 var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 99UL, null);
                 rt.AdvanceTime(40);
-                Expect(rt.Stage == ExpStage.Failed, "stage=" + rt.Stage);
+                Expect(rt.TimeUnits >= 40, "counter lost: " + rt.TimeUnits);
+                Expect(rt.Stage != ExpStage.Failed, "stage=" + rt.Stage + " — time must not fail runs");
             });
 
             Case("save_roundtrip", () =>
