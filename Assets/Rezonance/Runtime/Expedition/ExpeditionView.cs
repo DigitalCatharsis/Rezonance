@@ -116,6 +116,7 @@ namespace Resonance.Expedition
             _log.Clear();
             gameObject.SetActive(true);
             Rebuild();
+            Resonance.Scenario.VnPerf.MarkOnce("exp_first_rebuild");
         }
 
         // ================= main loop =================
@@ -393,7 +394,10 @@ namespace Resonance.Expedition
 
             // room-wide action + actor selector: available without selecting an object (§3.5)
             {
-                var b = ListBtn(side, T("Осмотреть помещение", "Search the room"), _rt.Stage == ExpStage.Active, V(0.03f, 0.285f), V(0.97f, 0.34f));
+                // v2 §11: the button only mirrors what the Runtime already enforces
+                bool searchedNow = _rt.Current != null && _rt.Current.Room != null && _rt.Current.Room.Searched;
+                var b = ListBtn(side, searchedNow ? T("Помещение осмотрено", "Room searched") : T("Осмотреть помещение", "Search the room"),
+                    _rt.Stage == ExpStage.Active && !searchedNow, V(0.03f, 0.285f), V(0.97f, 0.34f));
                 b.onClick.AddListener(() => { ShowResult(_rt.SearchRoom(_pendingActor)); Rebuild(); });
             }
             var actorLbl = Txt(side, 16, TextAnchor.UpperLeft, Muted);

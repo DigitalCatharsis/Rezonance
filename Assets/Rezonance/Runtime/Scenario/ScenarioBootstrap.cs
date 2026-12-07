@@ -34,9 +34,12 @@ namespace Resonance.Scenario
         void Awake()
         {
             Instance = this;
+            VnPerf.Start("scenario_bootstrap");
             ScenarioSettings.Load();
             EnsureEventSystem();
+            VnPerf.Mark("settings+eventsystem");
             LoadAndStart();
+            VnPerf.Mark("load_and_start_total");
         }
 
         public void RestartGame()
@@ -64,6 +67,7 @@ namespace Resonance.Scenario
         {
             LoadErrors.Clear();
             var assets = Resources.LoadAll<TextAsset>(_scenarioFolder);
+            VnPerf.Mark("resources_loadall_scenario");
             TextAsset scenarioAsset = null;
             TextAsset registryAsset = null;
 
@@ -113,8 +117,10 @@ namespace Resonance.Scenario
                 Debug.LogError("[ScenarioBootstrap] " + LoadErrors[0]);
                 return;
             }
+            VnPerf.Mark("scenario_json_parse");
 
             Program = ScenarioCompiler.Compile(root);
+            VnPerf.Mark("scenario_compile");
             // version evidence in the console: the JSON header pins the md master's sha256
             {
                 int hdr = scenarioAsset.text.IndexOf("source.sha256");
@@ -133,11 +139,13 @@ namespace Resonance.Scenario
             Resources2 = new ScenarioResources();
             if (registryAsset != null) Resources2.LoadRegistry(registryAsset);
             else Debug.LogWarning("[ScenarioBootstrap] resource registry not found; portraits/frames/sounds will be skipped");
+            VnPerf.Mark("registry_load");
 
             var go = new GameObject("VnView", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             View = go.AddComponent<VnView>();
             View.Build();
+            VnPerf.Mark("vnview_build");
 
             Runtime = new VnRuntime(Program);
             Runtime.OnFinished += () => Debug.Log("[ScenarioBootstrap] scenario finished");
@@ -151,6 +159,7 @@ namespace Resonance.Scenario
             }
             else
                 Runtime.Start(Program.EntryPoint);
+            VnPerf.Mark("bind_and_start");
         }
 
         void EnsureEventSystem()

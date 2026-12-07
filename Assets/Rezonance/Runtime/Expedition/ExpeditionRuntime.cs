@@ -81,6 +81,7 @@ namespace Resonance.Expedition
         public string CurrentNodeId;
         public string PendingCombatId, PendingCombatReturnTo, PendingCombatContext;
         public List<string> PendingCombatEnemies = new List<string>(); // "ENEMY_x:count"
+        public List<string> PendingCombatPartyIds = new List<string>(); // v2 §3: combat participants — the revive rule applies to them
         public CombatInstance Combat;
         /// <summary>Full grid battle owned by the ICombatBridge (Этап 5). When non-null the view
         /// draws the tactical map instead of the mini-combat; its snapshot rides in ExportState.</summary>
@@ -850,6 +851,9 @@ namespace Resonance.Expedition
                 foreach (var kv in req.Definition.Enemies) PendingCombatEnemies.Add(kv.Key + ":" + kv.Value);
             if (req.Enemies != null)
                 foreach (var kv in req.Enemies) PendingCombatEnemies.Add(kv.Key + ":" + kv.Value);
+            // v2 §3: roster of the living at request time = exactly the set that can "fall in combat"
+            PendingCombatPartyIds.Clear();
+            foreach (var ch in Party) if (ch.InParty && ch.Hp > 0) PendingCombatPartyIds.Add(ch.Id);
             var handler = OnCombatRequested;
             if (handler != null) { handler(req); return; }
             if (ExpeditionRuntimeStatics.Bridge != null && ExpeditionRuntimeStatics.Bridge.TryStartCombat(this, req)) return;
@@ -897,6 +901,8 @@ namespace Resonance.Expedition
                 }
                 outcome.Toasts.Add(Exp.Loc("Вас скрутили.", "You were overpowered."));
             }
+            // v2 §3: a fallen ally returns from this combat with 1 HP (any completed outcome).
+            ReviveFallenAfterCombat(outcome);
             if (cd != null && cd.ReturnTo == "novel") { FinishToNovel(outcome); }
             PendingCombatId = null; PendingCombatEnemies.Clear();
             Combat = null;
@@ -912,6 +918,28 @@ namespace Resonance.Expedition
             CheckQuests();
             OnChanged?.Invoke();
             return outcome;
+        }
+
+        /// <summary>
+        /// Spec v2 §3: anyone from this combat's participant roster who ended at HP<=0 gets up with
+        /// exactly 1 HP — not a full heal, not the survivors, not the allies who were already down
+        /// when the combat started. Runs for every completed outcome (victory/defeat/retreat/negotiated).
+        /// </summary>
+        void ReviveFallenAfterCombat(Outcome outcome)
+        {
+            var ids = PendingCombatPartyIds;
+            bool scoped = ids != null && ids.Count > 0;
+            foreach (var ch in Party)
+            {
+                if (!ch.InParty || ch.Hp > 0) continue;
+                if (scoped && !ids.Contains(ch.Id)) continue;
+                ch.Hp = 1;
+                ch.Down = false;
+                string nm = Exp.Loc(ch.Def != null ? ch.Def.NameRu : ch.Id, ch.Def != null ? ch.Def.NameEn : ch.Id);
+                outcome.Toasts.Add(Exp.Loc(nm + ": пришёл в себя (1 HP).", nm + ": comes to (1 HP)."));
+                JournalAdd("combat", nm, Exp.Loc("восстановлен после боя (1 HP)", "revived after combat (1 HP)"));
+            }
+            if (PendingCombatPartyIds != null) PendingCombatPartyIds.Clear();
         }
 
         // ================= inventory =================
@@ -1631,12 +1659,19 @@ namespace Resonance.Expedition
         {
             var outcome = new Outcome();
             var n = Current; if (n?.Room == null) return outcome;
+            if (n.Room.Searched)
+            {   // v2 §11: protection lives in the Runtime, not in the UI
+                outcome.Toasts.Add(Exp.Loc("Помещение уже осмотрено — второй раз тех же глаз не даёт.",
+                                           "The room has already been searched."));
+                return outcome;
+            }
             var actor = FindCharacter(actorId) ?? BestActor();
             var fakeCheck = new CheckDef { Stat = "наблюдательность", Difficulty = 2, AllowRetry = true };
             var res = ResolveCheck(fakeCheck, actor, null, n, outcome);
             outcome.Check = res;
             if (res.Success || res.Partial)
             {
+                n.Room.Searched = true;     // the search was performed: no second reward roll, no second time cost
                 int found = 0;
                 foreach (var o in n.Room.Objects)
                     if (!o.Discovered && o.MinRankForVisibility == 1) { o.Discovered = true; found++; }

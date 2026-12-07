@@ -86,6 +86,7 @@ namespace Resonance.Expedition
         public RoomDef Def;
         public List<ExpObjectInstance> Objects = new List<ExpObjectInstance>();
         public bool Entered;
+        public bool Searched;               // v2 §11: whole-room search happened once — serializable
 
         public ExpObjectInstance Find(string instanceId)
         {

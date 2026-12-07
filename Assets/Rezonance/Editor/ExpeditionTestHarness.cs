@@ -676,6 +676,229 @@ namespace Resonance.Verify
                 Expect(rt2.CountItem("ITEM_KNIFE") == 1, "unequipped knife not returned: " + rt2.CountItem("ITEM_KNIFE"));
             });
 
+            // ---------- spec v2 §3: павшие в бою союзники возвращаются с 1 HP ----------
+
+            Case("revive_fallen_ally_after_combat", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Expect(rt.Party.Count >= 2, "party=" + rt.Party.Count);
+                rt.StartCombat(new CombatRequest { Definition = lib.Combats["COMBAT_FARM_GATE"], ReturnTo = "expedition", ContextId = "HARNESS_REV1" }, new Outcome());
+                var ci = rt.GetOrCreateCombat();
+                int guard = 0;
+                while (ci.Status == "active" && guard++ < 40)
+                {
+                    CombatUnit atk = null, tgt = null;
+                    foreach (var u in ci.Party) if (!u.Down) { atk = u; break; }
+                    foreach (var u in ci.Enemies) if (!u.Down) { tgt = u; break; }
+                    if (atk == null || tgt == null) break;
+                    ci.PlayerAttack(atk.Id, tgt.Id);
+                }
+                var fallen = rt.Party[1];
+                fallen.Hp = 0; fallen.Down = true;      // «пал в этом бою»
+                rt.CombatFinished("victory", new Dictionary<string, object> { { "victor", "party" } });
+                Expect(fallen.Hp == 1, "fallen hp=" + fallen.Hp);
+                Expect(!fallen.Down, "fallen still down");
+                Expect(rt.Stage != ExpStage.Combat, "stage stuck=" + rt.Stage);
+            });
+
+            Case("revive_keeps_survivors_and_preserves_precombat_down", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Expect(rt.Party.Count >= 3, "party=" + rt.Party.Count);
+                var survivor = rt.Party[1]; survivor.Hp = 3;
+                var downedBefore = rt.Party[2]; downedBefore.Hp = 0; downedBefore.Down = true;
+                rt.StartCombat(new CombatRequest { Definition = lib.Combats["COMBAT_FARM_GATE"], ReturnTo = "expedition", ContextId = "HARNESS_REV2" }, new Outcome());
+                Expect(!rt.PendingCombatPartyIds.Contains(downedBefore.Id), "down-before made it into the roster");
+                Expect(rt.PendingCombatPartyIds.Contains(survivor.Id), "survivor missing from the roster");
+                rt.CombatFinished("defeat", new Dictionary<string, object> { { "victor", "enemy" } });
+                Expect(survivor.Hp == 3, "survivor hp=" + survivor.Hp);
+                Expect(downedBefore.Hp == 0 && downedBefore.Down, "down-before was healed");
+            });
+
+            Case("revive_multiple_fallen_all_outcomes", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Expect(rt.Party.Count >= 3, "party=" + rt.Party.Count);
+                rt.StartCombat(new CombatRequest { Definition = lib.Combats["COMBAT_FARM_GATE"], ReturnTo = "expedition", ContextId = "HARNESS_REV3" }, new Outcome());
+                foreach (var ch in rt.Party) { ch.Hp = 0; ch.Down = true; }
+                rt.CombatFinished("retreat", new Dictionary<string, object> { { "victor", "none" } });
+                foreach (var ch in rt.Party)
+                    Expect(ch.Hp == 1 && !ch.Down, ch.Id + " hp=" + ch.Hp + " down=" + ch.Down);
+            });
+
+            Case("revive_returns_to_expedition_active", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.StartCombat(new CombatRequest { Definition = lib.Combats["COMBAT_FARM_GATE"], ReturnTo = "expedition", ContextId = "HARNESS_REV4" }, new Outcome());
+                rt.Party[1].Hp = 0;
+                rt.CombatFinished("victory", new Dictionary<string, object> { { "victor", "party" } });
+                Expect(rt.Stage == ExpStage.Active, "stage=" + rt.Stage);
+                Expect(rt.Current != null, "no current node after combat");
+                Expect(rt.Party[1].Hp == 1, "hp=" + rt.Party[1].Hp);
+                // the node stays usable: no stuck Combat stage
+                Expect(rt.Current.Room != null || rt.Current.Event != null || rt.Current.Edges.Count > 0, "node is inert");
+            });
+
+            Case("revive_result_survives_save", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                rt.StartCombat(new CombatRequest { Definition = lib.Combats["COMBAT_FARM_GATE"], ReturnTo = "expedition", ContextId = "HARNESS_REV5" }, new Outcome());
+                Expect(rt.PendingCombatPartyIds.Count > 0, "roster empty at combat start");
+                rt.Party[1].Hp = 0;
+                rt.CombatFinished("victory", new Dictionary<string, object> { { "victor", "party" } });
+                Expect(rt.Party[1].Hp == 1, "pre-save hp=" + rt.Party[1].Hp);
+                Expect(rt.PendingCombatPartyIds.Count == 0, "roster not cleared");
+                string json = rt.ExportState();
+                var rt2 = ExpeditionRuntime.ImportState(lib, json);
+                Expect(rt2 != null, "import null");
+                ExpCharacter ch = null;
+                foreach (var p in rt2.Party) if (p.Id == rt.Party[1].Id) ch = p;
+                Expect(ch != null, "character missing after load");
+                Expect(ch.Hp == 1 && !ch.Down, "after load hp=" + ch.Hp + " down=" + ch.Down);
+                Expect(rt2.PendingCombatPartyIds.Count == 0, "roster leaked into the save");
+            });
+
+            // ---------- spec v2 §11: повторный осмотр комнаты невозможен в Runtime ----------
+
+            Case("room_search_once_runtime_guard", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.TryMove("NODE_EXP_FARM_YARD", out mv);
+                var room = rt.Current != null ? rt.Current.Room : null;
+                Expect(room != null, "no room at " + (rt.Current != null ? rt.Current.Id : "?"));
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = 20;   // успех детерминирован
+                rt.SearchRoom(null);
+                Expect(room.Searched, "not marked searched after a successful look");
+                int dsc = 0; foreach (var o in room.Objects) if (o.Discovered) dsc++;
+                var s2 = rt.SearchRoom(null);
+                int dsc2 = 0; foreach (var o in room.Objects) if (o.Discovered) dsc2++;
+                Expect(dsc2 == dsc, "objects changed after repeat: " + dsc + "->" + dsc2);
+                Expect(s2.Toasts.Count > 0, "no refusal toast");
+                Expect(s2.Check == null, "second search rolled a check anyway");
+            });
+
+            Case("room_search_failure_is_retryable", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.TryMove("NODE_EXP_FARM_YARD", out mv);
+                var room = rt.Current.Room;
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = -50;  // d2 непроходим
+                var s1 = rt.SearchRoom(null);
+                Expect(s1.Check != null && !s1.Check.Success && !s1.Check.Partial, "expected a failed check");
+                Expect(!room.Searched, "failed look marked the room searched");
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = 20;
+                rt.SearchRoom(null);
+                Expect(room.Searched, "retry after a failure never succeeded");
+            });
+
+            Case("room_search_state_survives_save", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.TryMove("NODE_EXP_FARM_YARD", out mv);
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = 20;
+                rt.SearchRoom(null);
+                Expect(rt.Current.Room.Searched, "not searched before save");
+                string json = rt.ExportState();
+                var rt2 = ExpeditionRuntime.ImportState(lib, json);
+                Expect(rt2 != null && rt2.Current != null && rt2.Current.Room != null, "import lost the room");
+                Expect(rt2.Current.Room.Searched, "searched flag lost on load");
+                int d1 = 0; foreach (var o in rt2.Current.Room.Objects) if (o.Discovered) d1++;
+                var s = rt2.SearchRoom(null);
+                int d2 = 0; foreach (var o in rt2.Current.Room.Objects) if (o.Discovered) d2++;
+                Expect(s.Check == null && d2 == d1, "loaded run searched again: " + d1 + "->" + d2);
+            });
+
+            Case("room_search_reward_not_doubled", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.TryMove("NODE_EXP_FARM_YARD", out mv);
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = 20;
+                rt.SearchRoom(null);
+                var inv0 = rt.Inventory.Count; var items0 = 0;
+                foreach (var st in rt.Inventory) items0 += st.Count;
+                rt.SearchRoom(null); rt.SearchRoom(null);
+                var inv1 = rt.Inventory.Count; var items1 = 0;
+                foreach (var st in rt.Inventory) items1 += st.Count;
+                Expect(inv0 == inv1 && items0 == items1, "inventory grew on repeated search: " + items0 + "->" + items1);
+            });
+
+            Case("room_search_time_charged_once", () =>
+            {
+                var rt = new ExpeditionRuntime(lib, lib.Expeditions["EXP_FARM_APPROACH"], 424242UL, new Dictionary<string, object>());
+                Outcome mv; rt.TryMove("NODE_EXP_FARM_GATE", out mv);
+                rt.TryMove("NODE_EXP_FARM_YARD", out mv);
+                foreach (var ch in rt.Party) ch.BaseStats["наблюдательность"] = 20;
+                int t0 = rt.TimeUnits;
+                rt.SearchRoom(null);
+                int t1 = rt.TimeUnits;
+                Expect(t1 > t0, "first search charged no time");
+                rt.SearchRoom(null);
+                Expect(rt.TimeUnits == t1, "blocked search still charged time: +" + (rt.TimeUnits - t1));
+            });
+
+            // spec v2 §5 — graphics registry contract (UiArt)
+            Case("ui_registry_clean", () =>
+            {
+                Resonance.Art.UiArt.ResetForTesting();
+                int n = 0; var seen = new HashSet<string>();
+                foreach (var e in Resonance.Art.UiArt.Entries)
+                {
+                    n++;
+                    Expect(seen.Add(e.Key), "duplicate registry key " + e.Key);
+                    Expect(!string.IsNullOrEmpty(e.File), "empty file for " + e.Key);
+                }
+                Expect(n >= 60, "registry entries=" + n);
+                var le = new List<string>(Resonance.Art.UiArt.LoadErrors);
+                Expect(le.Count == 0, "loadErrors: " + Join(le));
+            });
+
+            Case("ui_portraits_reuse_novel_art", () =>
+            {
+                var sp = Resonance.Art.UiArt.Get("PORTRAIT_IRENA");
+                Expect(sp != null && sp.texture != null, "PORTRAIT_IRENA null");
+                Expect(Resonance.Art.UiArt.PortraitKeyFor("CHAR_irena_558e72") == "PORTRAIT_IRENA",
+                    "key for CHAR_irena_558e72 = " + Resonance.Art.UiArt.PortraitKeyFor("CHAR_irena_558e72"));
+                Expect(Resonance.Art.UiArt.PortraitFor("CHAR_unknown_000000") != null, "generic portrait null");
+            });
+
+            Case("ui_item_icon_fallback_chain", () =>
+            {
+                var real = Resonance.Art.UiArt.ItemIcon("ITEM_BANDAGE", "medical");
+                Expect(real != null && real.name == "ICON_ITEM_BANDAGE", "bandage -> " + (real == null ? "null" : real.name));
+                var cat = Resonance.Art.UiArt.ItemIcon("ITEM_NOT_DEFINED_EVER", "consumable");
+                Expect(cat != null && cat.name == "ICON_CAT_CONSUMABLE", "unknown item -> " + (cat == null ? "null" : cat.name));
+                Expect(Resonance.Art.UiArt.StatusIcon("WOUND_LIGHT") != null, "status icon null");
+            });
+
+            Case("ui_missing_key_placeholders", () =>
+            {
+                var ph = Resonance.Art.UiArt.Get("KEY_TOTALLY_ABSENT");
+                Expect(ph != null && ph.texture != null, "placeholder null");
+                var tex = ph.texture as Texture2D;
+                Expect(tex != null && tex.width > 0, "placeholder texture empty");
+            });
+
+            Case("ui_same_name_replace_contract", () =>
+            {
+                // a dropped PNG must be picked up through the registry file, no code path changes:
+                // every registered key with an existing file resolves to that file's texture
+                int checkedFiles = 0;
+                foreach (var e in Resonance.Art.UiArt.Entries)
+                {
+                    var asset = UnityEngine.Resources.Load<Texture2D>(e.File);
+                    if (asset == null) continue;
+                    var sp = Resonance.Art.UiArt.Get(e.Key);
+                    Expect(sp != null && sp.texture == asset, "key " + e.Key + " does not resolve to its file " + e.File);
+                    checkedFiles++;
+                }
+                Expect(checkedFiles >= 40, "only " + checkedFiles + " registry files found on disk");
+            });
+
             Resonance.Verify.CombatTestHarness.RunAll();
 
             Debug.Log("EXPTEST SUMMARY: pass=" + _pass + " fail=" + _fail);

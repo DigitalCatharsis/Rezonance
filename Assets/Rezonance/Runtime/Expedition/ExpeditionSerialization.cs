@@ -74,7 +74,7 @@ namespace Resonance.Expedition
                 if (n.Room != null)
                 {
                     w.Begin("room");
-                    w.Str("id", n.Room.RoomId).Bool("ent", n.Room.Entered);
+                    w.Str("id", n.Room.RoomId).Bool("ent", n.Room.Entered).Bool("srch", n.Room.Searched);
                     w.BeginArr("objs");
                     foreach (var o in n.Room.Objects)
                     {
@@ -125,6 +125,7 @@ namespace Resonance.Expedition
 
             w.StrMap("novel", NovelReturnFlags);
             w.StrArr("pendE", PendingCombatEnemies);
+            w.StrArr("pendP", PendingCombatPartyIds);
             w.Str("pendC", PendingCombatId);
             w.Str("pendR", PendingCombatReturnTo);
             w.Str("pendX", PendingCombatContext);
@@ -232,7 +233,7 @@ namespace Resonance.Expedition
                     if (room != null && lib.Rooms.TryGetValue(room.GetString("id"), out var rdef))
                     {
                         n.RoomId = rdef.Id;
-                        n.Room = new ExpRoomInstance { RoomId = rdef.Id, Def = rdef, Entered = Exp.Bool(room.Get("ent")) };
+                        n.Room = new ExpRoomInstance { RoomId = rdef.Id, Def = rdef, Entered = Exp.Bool(room.Get("ent")), Searched = Exp.Bool(room.Get("srch")) };
                         var objs = room.GetArray("objs");
                         if (objs != null)
                             foreach (var o in objs)
@@ -308,6 +309,8 @@ namespace Resonance.Expedition
             rt.PendingCombatContext = root.GetString("pendX");
             var pe = root.GetArray("pendE");
             if (pe != null) foreach (var s in pe) if (s.Str != null) rt.PendingCombatEnemies.Add(s.Str);
+            var pp = root.GetArray("pendP");
+            if (pp != null) foreach (var s in pp) if (s.Str != null) rt.PendingCombatPartyIds.Add(s.Str);
             var combatJson = root.Get("combat");
             if (combatJson != null)
             {

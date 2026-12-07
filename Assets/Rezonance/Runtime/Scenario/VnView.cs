@@ -113,6 +113,29 @@ namespace Resonance.Scenario
         void Awake()
         {
             Instance = this;
+            Resonance.Scenario.VnPerf.MarkOnce("vnview_awake");
+        }
+
+        // spec v2 §2 — frame probes: bisect the wake→first-visible-frame gap (Start / render boundary)
+        void Start()
+        {
+            Resonance.Scenario.VnPerf.MarkOnce("vnview_start");
+            StartCoroutine(PerfRenderProbe());
+        }
+
+        System.Collections.IEnumerator PerfRenderProbe()
+        {
+            // spec v2 §2: is the startup lag one long stall or a run of heavy frames?
+            for (int i = 0; i < 12; i++)
+            {
+                yield return new UnityEngine.WaitForEndOfFrame();
+                Resonance.Scenario.VnPerf.Mark("rendered_f" + i + "_fc" + Time.frameCount);
+            }
+        }
+
+        void LateUpdate()
+        {
+            Resonance.Scenario.VnPerf.MarkOnce("vnview_first_lateupdate");
         }
 
         public void Build()
@@ -1377,6 +1400,7 @@ namespace Resonance.Scenario
 
         void Update()
         {
+            if (Time.frameCount > 1) Resonance.Scenario.VnPerf.MarkOnce("first_responsive_frame");
             var kb = Keyboard.current;
             if (kb == null || _runtime == null) return;
 

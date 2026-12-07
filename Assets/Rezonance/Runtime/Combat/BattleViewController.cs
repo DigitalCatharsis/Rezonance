@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Resonance.Art;
 using Resonance.Expedition;
 using Resonance.State;
 
@@ -27,12 +28,13 @@ namespace Resonance.Combat
     /// </summary>
     public sealed class BattleViewController
     {
-        static readonly Color TextColor = new Color32(226, 232, 240, 255);
-        static readonly Color Muted = new Color32(176, 180, 192, 255);
-        static readonly Color Danger = new Color32(224, 115, 107, 255);
-        static readonly Color Accent = new Color32(127, 209, 255, 255);
-        static readonly Color Good = new Color32(143, 214, 148, 255);
-        static readonly Color Gold = new Color32(255, 209, 102, 255);
+        // spec v2 §4 — every color comes from the single Signalis palette (UiPalette); no neon.
+        static readonly Color TextColor = UiPalette.Text;
+        static readonly Color Muted = UiPalette.TextDim;
+        static readonly Color Danger = UiPalette.Danger;
+        static readonly Color Accent = UiPalette.AllyPick;
+        static readonly Color Good = UiPalette.Ok;
+        static readonly Color Gold = UiPalette.Caution;
 
         GameObject _dim;
         RectTransform _layer;
@@ -71,7 +73,13 @@ namespace Resonance.Combat
             _layer = (RectTransform)_dim.transform;
             _layer.anchorMin = Vector2.zero; _layer.anchorMax = Vector2.one;
             _layer.offsetMin = Vector2.zero; _layer.offsetMax = Vector2.zero;
-            _dim.AddComponent<Image>().color = new Color(0.03f, 0.04f, 0.055f, 0.985f);
+            // §6: the battle must sit ABOVE every novel UI layer. Some novel elements
+            // (placeholder background, MainMenu canvas) are nested canvases that can paint
+            // over a plain sibling Image, so the battle root gets its own sorting order.
+            var bcv = _dim.AddComponent<Canvas>();
+            bcv.overrideSorting = true; bcv.sortingOrder = 100;
+            // alpha=1: the battle is a full-screen mode; any novel UI behind must not bleed through
+            _dim.AddComponent<Image>().color = new Color(UiPalette.BgDeep.r, UiPalette.BgDeep.g, UiPalette.BgDeep.b, 1f);
             _keys = _dim.AddComponent<KeyWatcher>();
             _keys.OnEscape = OnEscape;
             _keys.OnLeft = () => Nav(-1);
@@ -83,6 +91,7 @@ namespace Resonance.Combat
             _cycle = -1; _hover = null; _info = null;
             _open = true;
             Rebuild();
+            Resonance.Scenario.VnPerf.MarkOnce("battle_view_open");
         }
 
         public void Close()
@@ -242,10 +251,13 @@ namespace Resonance.Combat
             // the swap picker belongs to one activation only — a new actor disarms it (ОД untouched on refusal)
             if (_moveSel != null && (!mine || au == null || au.Id != _moveSel)) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; }
 
-            // ---- top panel: name, round, objective, initiative queue, active ----
-            var title = Text("title", 24, TextAlignmentOptions.TopLeft, Danger);
+            // ---- §6 (v2): top bar — name, round, objective, initiative queue on UI_TOP_BAR ----
+            var topbar = Panel("topbar", V(0.02f, 0.94f), V(0.98f, 0.993f));
+            var tbimg = topbar.GetComponent<Image>();
+            tbimg.sprite = UiArt.Get("UI_TOP_BAR"); tbimg.color = Color.white;
+            var title = Text("title", 20, TextAlignmentOptions.TopLeft, Danger);
             title.fontStyle = FontStyles.Bold;
-            Place(title.rectTransform, V(0.025f, 0.935f), V(0.46f, 0.99f));
+            Place(title.rectTransform, V(0.03f, 0.943f), V(0.46f, 0.99f));
             string objective = sc.WinCondition == "survive"
                 ? Exp.Loc(b.ObjectiveMet ? "цель удержана" : "удержать до раунда " + (sc.WinRounds + 1),
                           b.ObjectiveMet ? "objective held" : "hold until round " + (sc.WinRounds + 1))
@@ -255,16 +267,16 @@ namespace Resonance.Combat
 
             var queue = Text("queue", 15, TextAlignmentOptions.TopRight, Muted);
             queue.richText = true;
-            Place(queue.rectTransform, V(0.47f, 0.945f), V(0.975f, 0.99f));
-            var qs = new StringBuilder("<color=#7FD1FF>" + Exp.Loc("ПОРЯДОК", "ORDER") + "</color>  ");
+            Place(queue.rectTransform, V(0.47f, 0.943f), V(0.975f, 0.99f));
+            var qs = new StringBuilder("<color=#5C7A9E>" + Exp.Loc("ПОРЯДОК", "ORDER") + "</color>  ");
             for (int q = b.QueuePos; q < b.Queue.Count && q < b.QueuePos + 9; q++)
             {
                 var qu = b.Find(b.Queue[q]);
                 if (qu == null) continue;
-                string col = qu.Side == "party" ? "8FD694" : "E0736B";
+                string col = qu.Side == "party" ? "487A56" : "A62C30";
                 qs.Append("<color=#").Append(col).Append('>')
                   .Append(qu.Alive ? (string.IsNullOrEmpty(qu.RefId) ? "?" : InitialOf(qu)) : "✕").Append("</color>");
-                if (q == b.QueuePos) qs.Append("<color=#FFD166>◀</color>");
+                if (q == b.QueuePos) qs.Append("<color=#B08C4A>◀</color>");
                 else qs.Append(' ');
             }
             if (au != null) qs.Append("   ·  " + Exp.Loc("сейчас", "now") + ": <b>" + au.Name + "</b>");
@@ -272,49 +284,35 @@ namespace Resonance.Combat
 
             // ---- DD boards: ONE horizontal line (§1.4 07.12 spec) — both sides share the same
             // vertical band; party ranks IV..I walk into the centre, enemy ranks I..IV mirror it.
-            var divider = Panel("divider", V(0.4975f, 0.455f), V(0.5025f, 0.905f));
-            divider.GetComponent<Image>().color = new Color(0.30f, 0.32f, 0.38f, 150);
-            const float rowY0 = 0.455f, rowY1 = 0.893f;     // one system of positioning, not per-avatar nudges
+            var divider = Panel("divider", V(0.4975f, 0.492f), V(0.5025f, 0.856f));
+            divider.GetComponent<Image>().color = new Color(UiPalette.SteelHi.r, UiPalette.SteelHi.g, UiPalette.SteelHi.b, 120);
+            const float rowY0 = 0.492f, rowY1 = 0.83f;      // one system of positioning, not per-avatar nudges
             DrawRow(b, "party", 0.03f, 0.49f, rowY0, rowY1, Good, au, mine);
             DrawRow(b, "enemy", 0.51f, 0.97f, rowY0, rowY1, Danger, au, mine);
 
-            // ---- skill strip (5 slots, one horizontal bar) ----
-            BuildSkillStrip(b, au, mine);
+            // ---- §6 (v2): party portraits along the top, nothing else lives there ----
+            BuildPartyStrip(b, au);
 
-            // ---- unit card + temp vfx feed ----
-            BuildCard(b, au, mine);
-
-            // ---- live info line + cancel (hover/cycle updates the text in place) ----
-            var infoP = Panel("info", V(0.025f, 0.135f), V(0.845f, 0.198f));
-            _info = TextIn(infoP, "it", 13, TextAlignmentOptions.Left, Accent);
+            // ---- live info line + cancel + temp vfx feed (hover/cycle updates the text in place) ----
+            var infoP = Panel("info", V(0.025f, 0.447f), V(0.70f, 0.489f));
+            _info = TextIn(infoP, "it", 12, TextAlignmentOptions.Left, Accent);
             _info.richText = true;
             _info.text = InfoText(b, au, mine, MarkId(b));
+            var fxp = Panel("fxp", V(0.705f, 0.447f), V(0.855f, 0.489f));
+            var ft = TextIn(fxp, "ft", 9, TextAlignmentOptions.TopRight, Muted);
+            var fxs = new StringBuilder();
+            for (int i = Math.Max(0, _fx.Count - 3); i < _fx.Count; i++)
+                fxs.Append(_fx[i].Kind).Append(_fx[i].Sfx != null ? "(" + _fx[i].Sfx + ")" : "").Append(' ');
+            ft.text = fxs.ToString();
             if (mine && b.UiPhase != "idle")
             {
-                var cancel = Btn("cancel", Exp.Loc("ОТМЕНА", "CANCEL"), V(0.86f, 0.135f), V(0.975f, 0.198f));
+                var cancel = Btn("cancel", Exp.Loc("ОТМЕНА", "CANCEL"), V(0.865f, 0.447f), V(0.975f, 0.489f));
                 cancel.GetComponent<Image>().color = new Color(Danger.r, Danger.g, Danger.b, 0.20f);
                 cancel.onClick.AddListener(() => { b.CancelSelection(); _cycle = -1; _hover = null; Rebuild(); });
             }
 
-            // ---- actions strip ----
-            float ax = 0.025f;
-            // §1.3 (07.12): «Позиция» opens a swap picker instead of shifting blindly —
-            // the engine already supports the exchange, the player must choose the ally.
-            ActBtn(ref ax, Exp.Loc("ПОЗИЦИЯ ⇄", "POSITION ⇄"), mine && au.Ap >= sc.MoveOd && au.Alive && !au.HasBlock("move"),
-                () =>
-                {
-                    if (_moveSel != null) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; return; }
-                    _moveOpts = b.MoveOptions(au.Id, out _moveWhyNone);
-                    if (_moveOpts.Count == 0) { _moveOpts = null; return; }   // whyNone renders in the info line
-                    _moveSel = au.Id; _cycle = -1; _hover = null;
-                });
-            if (_moveSel != null)
-                ActBtn(ref ax, Exp.Loc("ОТМЕНА Позиции", "CANCEL MOVE"), true, () => { _moveSel = null; _moveOpts = null; _moveWhyNone = null; });
-            ActBtn(ref ax, Exp.Loc("ВЕЩИ", "ITEMS"), mine, () => { _modal = "items"; _pendingItem = null; });
-            ActBtn(ref ax, Exp.Loc("ПОДГОТОВКА", "PREP"), mine, () => { _modal = "loadout"; if (_loadoutChar == null) _loadoutChar = au.RefId; });
-            ActBtn(ref ax, Exp.Loc("ЖУРНАЛ", "JOURNAL"), true, () => { _modal = "journal"; });
-            ActBtn(ref ax, Exp.Loc("ОТХОД", "RETREAT"), mine && sc.AllowRetreat, () => b.AttemptRetreat());
-            ActBtn(ref ax, Exp.Loc("ЗАВЕРШИТЬ АКТИВ", "END TURN"), mine && b.Status == "active", () => { b.CancelSelection(); b.EndActivation(au.Id); });
+            // ---- §6 (v2): the bottom deck = active character's command panel ----
+            BuildBottomPanel(b, rt, au, mine);
 
             // ---- battle end ----
             if (b.Status != "active")
@@ -344,7 +342,7 @@ namespace Resonance.Combat
         {
             var head = Text(side + "_h", 15, TextAlignmentOptions.Center, sideColor);
             head.fontStyle = FontStyles.Bold;
-            Place(head.rectTransform, V(x0, y1 + 0.010f), V(x1, y1 + 0.040f));
+            Place(head.rectTransform, V(x0, y1 + 0.005f), V(x1, y1 + 0.030f));
             head.text = side == "party"
                 ? Exp.Loc("ГРУППА · I у центра ▸", "PARTY · I to the centre ▸")
                 : Exp.Loc("◂ ПРОТИВНИК · I у центра", "◂ ENEMY · I to the centre");
@@ -400,15 +398,16 @@ namespace Resonance.Combat
                     bool selected = b.UiTargets.Contains(u.Id);
                     bool marked = targetable && markId == u.Id;        // hovered or keyboard-cycled
                     Color col;
+                    // §4/§8 (v2): Signalis palette — yellow marks the initiator, blue marks legal picks
                     if (!u.Alive) col = new Color(0.16f, 0.12f, 0.13f);
-                    else if (mov != null && mov.Ok) col = new Color(0.16f, 0.52f, 0.66f);         // swappable ally — teal, not a target green
-                    else if (mov != null) col = new Color(0.30f, 0.26f, 0.18f);                   // blocked ally — dim amber, explained on the card
-                    else if (targetable && selected) col = new Color(0.20f, 0.45f, 0.62f);
-                    else if (targetable) col = new Color(0.16f, 0.60f, 0.30f);
-                    else if (active) col = new Color(0.42f, 0.33f, 0.14f);
-                    else if (u.Side == "party") col = new Color(0.15f, 0.31f, 0.21f);
-                    else col = new Color(0.36f, 0.16f, 0.16f);
-                    if (marked) col = Color.Lerp(col, new Color(0.95f, 0.78f, 0.25f), 0.42f);
+                    else if (mov != null && mov.Ok) col = UiPalette.AllyPick;                        // swappable ally — blue, not a target
+                    else if (mov != null) col = Color.Lerp(UiPalette.Caution, UiPalette.Bg, 0.55f);  // blocked ally — dim amber, explained on the card
+                    else if (targetable && selected) col = Color.Lerp(UiPalette.AllyPick, Color.white, 0.18f);
+                    else if (targetable) col = UiPalette.Ok;
+                    else if (active) col = UiPalette.Caution;
+                    else if (u.Side == "party") col = UiPalette.Ok * 0.62f;
+                    else col = UiPalette.Danger * 0.72f;
+                    if (marked) col = Color.Lerp(col, new Color(0.85f, 0.72f, 0.34f), 0.45f);
                     var cell = BtnRaw("u_" + u.Id, V(sx0 + 0.002f, ky0 + 0.002f), V(sx0 + cw - 0.002f, ky0 + kh - 0.002f), col);
                     if (marked) cell.GetComponent<Image>().sprite = null;
                     var fxdot = FxColor(u.Id);
@@ -433,7 +432,7 @@ namespace Resonance.Combat
                     sb.Append(active ? "<b>▶ " : "<b>");
                     sb.Append(EscRich(dispName));
                     sb.Append("</b>  ").Append(BattleState.Roman(u.Rank)).Append('\n');
-                    sb.Append("<size>80%\">").Append((int)Math.Round(Math.Max(0, u.Hp))).Append('/').Append((int)Math.Round(u.HpMax));
+                    sb.Append("<size=80%>").Append((int)Math.Round(Math.Max(0, u.Hp))).Append('/').Append((int)Math.Round(u.HpMax));
                     sb.Append(" · ");
                     sb.Append(u.Alive ? StatusTags(u) : Exp.Loc("выбыл", "down"));
                     if (!u.Alive && u.Escaped) sb.Append(Exp.Loc(" ушёл", " gone"));
@@ -559,24 +558,24 @@ namespace Resonance.Combat
             var sk = a.Skill;
             if (sk == null) return EscRich(a.SkillId);
             var sb = new StringBuilder();
-            sb.Append("<b>").Append(EscRich(Exp.Loc(sk.NameRu, sk.NameEn))).Append("</b>  <color=#FFD166>").Append(sk.Od).Append(" ОД</color>\n");
-            sb.Append("<size>86%\">").Append(EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")).Replace("\n", " ")).Append("</size>\n");
-            sb.Append("<color=#7FD1FF>").Append(Exp.Loc("исполнитель", "caster")).Append("</color> ");
+            sb.Append("<b>").Append(EscRich(Exp.Loc(sk.NameRu, sk.NameEn))).Append("</b>  <color=#B08C4A>").Append(sk.Od).Append(" ОД</color>\n");
+            sb.Append("<size=86%>").Append(EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")).Replace("\n", " ")).Append("</size>\n");
+            sb.Append("<color=#5C7A9E>").Append(Exp.Loc("исполнитель", "caster")).Append("</color> ");
             sb.Append(sk.CasterRanks.Count == 0 ? "I–IV" : RanksCsv(sk.CasterRanks));
             if (sk.Cooldown > 0)
             {
                 int left = 0;
                 if (au != null) au.Cooldowns.TryGetValue(sk.Id, out left);
-                sb.Append(" · <color=#B0B4C0>").Append(Exp.Loc("перезарядка", "cooldown")).Append("</color> ").Append(sk.Cooldown);
-                if (left > 0) sb.Append(" (<color=#E0736B>+" + left + "</color>)");
+                sb.Append(" · <color=#80858D>").Append(Exp.Loc("перезарядка", "cooldown")).Append("</color> ").Append(sk.Cooldown);
+                if (left > 0) sb.Append(" (<color=#A62C30>+" + left + "</color>)");
             }
             sb.Append('\n');
-            sb.Append("<color=#7FD1FF>").Append(Exp.Loc("цели", "targets")).Append("</color> ").Append(TargetSideWord(sk.TargetSide));
+            sb.Append("<color=#5C7A9E>").Append(Exp.Loc("цели", "targets")).Append("</color> ").Append(TargetSideWord(sk.TargetSide));
             if (sk.TargetRanks.Count > 0) sb.Append(" · ").Append(Exp.Loc("ранги", "ranks")).Append(' ').Append(RanksCsv(sk.TargetRanks));
             sb.Append(" · ×").Append(sk.MaxTargets);
             if (sk.RadiusRanks > 0) sb.Append(" (+").Append(sk.RadiusRanks).Append(")");
             if (sk.MaxTargets > 1)
-                sb.Append("  <size>80%\">" + Exp.Loc("достаточно одной цели; повторный клик по выбранному = применить", "one target suffices; re-click a pick to apply") + "</size>");
+                sb.Append("  <size=80%>" + Exp.Loc("достаточно одной цели; повторный клик по выбранному = применить", "one target suffices; re-click a pick to apply") + "</size>");
             sb.Append('\n');
             if (sk.Effects.Count > 0)
             {
@@ -586,7 +585,7 @@ namespace Resonance.Combat
                     var d = b.Def(e.Status);
                     eff.Add((d != null ? Exp.Loc(d.NameRu, d.NameEn) : e.Status) + " " + (int)Math.Round(e.Chance * 100) + "%·" + e.Rounds + (e.On == "crit" ? "!" : ""));
                 }
-                sb.Append("<color=#8FD694>").Append(Exp.Loc("эффекты", "effects")).Append("</color> ").Append(string.Join(", ", eff.ToArray())).Append('\n');
+                sb.Append("<color=#487A56>").Append(Exp.Loc("эффекты", "effects")).Append("</color> ").Append(string.Join(", ", eff.ToArray())).Append('\n');
             }
             if (!string.IsNullOrEmpty(sk.RequiresItem))
             {
@@ -596,13 +595,13 @@ namespace Resonance.Combat
                 if (sk.FromStock && au != null) au.Stocks.TryGetValue(sk.RequiresItem, out have);
                 else if (Rt != null && Rt.Inventory != null)
                     foreach (var s in Rt.Inventory) if (s.ItemId == sk.RequiresItem) { have = s.Count; break; }
-                sb.Append("<color=#E8B84B>").Append(sk.FromStock ? Exp.Loc("личный запас", "personal stock") : Exp.Loc("предмет", "item")).Append("</color> ")
+                sb.Append("<color=#B08C4A>").Append(sk.FromStock ? Exp.Loc("личный запас", "personal stock") : Exp.Loc("предмет", "item")).Append("</color> ")
                   .Append(idef != null ? Exp.Loc(idef.NameRu, idef.NameEn) : sk.RequiresItem)
                   .Append(sk.Consumes ? " ×" + sk.ConsumeCount : " · " + Exp.Loc("не расходуется", "not consumed"))
                   .Append(" · ").Append(Exp.Loc("есть", "have")).Append(' ').Append(have).Append('\n');
             }
             if (!a.Usable)
-                sb.Append("<color=#E0736B>⛔ ").Append(EscRich(a.Reason ?? "")).Append("</color>");
+                sb.Append("<color=#A62C30>⛔ ").Append(EscRich(a.Reason ?? "")).Append("</color>");
             return sb.ToString();
         }
 
@@ -701,7 +700,7 @@ namespace Resonance.Combat
             {
                 var pre = new StringBuilder();
                 if (au != null && IsMisreading(b, au))
-                    pre.Append("<color=#E8B84B>⚠ " + Exp.Loc("распознавание сбито — лица плывут", "recognition is failing — faces swim") + "</color>  ");
+                    pre.Append("<color=#B08C4A>⚠ " + Exp.Loc("распознавание сбито — лица плывут", "recognition is failing — faces swim") + "</color>  ");
                 var lastLine = b.Log.Count > 0 ? b.Log[b.Log.Count - 1] : Exp.Loc("ваш ход", "your move");
                 pre.Append(EscRich(lastLine));
                 return pre.ToString();
@@ -717,19 +716,19 @@ namespace Resonance.Combat
             if (!pv.Ok) return nm + " → " + (tu != null ? tu.Name : "?") + " — " + (pv.Reason ?? "—");
             var sb = new StringBuilder();
             sb.Append("<b>").Append(nm).Append("</b> → <b>").Append(EscRich(tu != null ? tu.Name : "?")).Append("</b>  ");
-            sb.Append("<color=#7FD1FF>").Append(Exp.Loc("вероятность", "hit")).Append("</color> ").Append((int)Math.Round(pv.HitChance)).Append('%');
-            if (pv.CritChance > 0) sb.Append(" · <color=#E8B84B>" + Exp.Loc("крит", "crit") + "</color> ~" + (int)Math.Round(pv.CritChance) + '%');
+            sb.Append("<color=#5C7A9E>").Append(Exp.Loc("вероятность", "hit")).Append("</color> ").Append((int)Math.Round(pv.HitChance)).Append('%');
+            if (pv.CritChance > 0) sb.Append(" · <color=#B08C4A>" + Exp.Loc("крит", "crit") + "</color> ~" + (int)Math.Round(pv.CritChance) + '%');
             if (pv.DmgAvg > 0)
-                sb.Append(" · <color=#E0736B>" + Exp.Loc("урон", "dmg") + "</color> ").Append((int)Math.Round(pv.DmgMin))
+                sb.Append(" · <color=#A62C30>" + Exp.Loc("урон", "dmg") + "</color> ").Append((int)Math.Round(pv.DmgMin))
                   .Append('–').Append((int)Math.Round(pv.DmgMax)).Append(" (~").Append((int)Math.Round(pv.DmgAvg)).Append(')');
             if (sk != null && sk.Effects != null && sk.Effects.Count > 0)
             {
                 var eff = new List<string>();
                 foreach (var e in sk.Effects)
                     eff.Add(sd0(b, e.Status) + " " + (int)Math.Round(e.Chance * 100) + "%·" + e.Rounds);
-                if (eff.Count > 0) sb.Append(" · <color=#8FD694>" + Exp.Loc("эффект", "effect") + "</color> ").Append(string.Join(", ", eff.ToArray()));
+                if (eff.Count > 0) sb.Append(" · <color=#487A56>" + Exp.Loc("эффект", "effect") + "</color> ").Append(string.Join(", ", eff.ToArray()));
             }
-            sb.Append(" · <color=#FFD166>").Append(pv.Cost).Append(" ОД</color>");
+            sb.Append(" · <color=#B08C4A>").Append(pv.Cost).Append(" ОД</color>");
             if (sk != null && sk.MaxTargets > 1)
             {
                 sb.Append("  ·  " + Exp.Loc("выбрано", "picked") + " " + b.UiTargets.Count + "/" + sk.MaxTargets);
@@ -746,96 +745,269 @@ namespace Resonance.Combat
             return d != null ? Exp.Loc(d.NameRu, d.NameEn) : statusId;
         }
 
-        // ---- active unit card + temp vfx feed ----
-        void BuildCard(BattleState b, BattleUnit au, bool mine)
+        // ---- §6 (v2): top strip — party portraits only (concept: Signalis combat screen) ----
+        void BuildPartyStrip(BattleState b, BattleUnit au)
         {
-            var card = Panel("card", V(0.025f, 0.205f), V(0.60f, 0.32f));
-            var ct = TextIn(card, "ct", 12, TextAlignmentOptions.TopLeft, TextColor);
-            ct.richText = true;
-            var sb = new StringBuilder();
-            if (au == null) sb.Append(mine ? "" : Exp.Loc("…", "…"));
-            else
+            var units = new List<BattleUnit>();
+            foreach (var u in b.Party) units.Add(u);
+            if (units.Count == 0) return;
+            float n = units.Count;
+            float w = (0.95f - 0.008f * (n - 1)) / n;
+            float x = 0.025f;
+            foreach (var u in units)
             {
-                sb.Append("<size>115%\"><b>").Append(EscRich(au.Name)).Append("</b></size>  ").Append(BattleState.Roman(au.Rank)).Append('\n');
-                if (mine)
-                {
-                    sb.Append("<color=#FFD166>ОД</color> ");
-                    for (int i = 0; i < b.Sc.ApPerActivation; i++) sb.Append(i < au.Ap ? "●" : "○");
-                    sb.Append(' ').Append(au.Ap).Append('/').Append(b.Sc.ApPerActivation);
-                    sb.Append("   <color=#E8B84B>" + Exp.Loc("напряжение", "tension") + "</color> ").Append((int)Math.Round(au.Stress)).Append('/').Append((int)Math.Round(BreakLine(b, au)));
-                    if (au.Broken) sb.Append("  <color=#C05050>⚠ ").Append(BreakTag(au.BreakKind)).Append("</color>");
-                    sb.Append('\n');
-                    if (au.ImpetusReady) sb.Append("<color=#E0736B>" + Exp.Loc("Напор готов", "Impetus ready") + "</color>  ");
-                    if (!string.IsNullOrEmpty(au.Passive))
-                    {
-                        var ps = b.Lib.Skill(au.Passive);
-                        if (ps != null) sb.Append("<color=#7FD1FF>" + Exp.Loc(ps.NameRu, ps.NameEn) + "</color>: ").Append(EscRich(Exp.Loc(ps.DescRu, ps.DescEn ?? "")).Replace("\n", " ")).Append('\n');
-                    }
-                    var cds = new List<string>();
-                    foreach (var kv in au.Cooldowns)
-                    {
-                        var sk = b.Lib.Skill(kv.Key);
-                        cds.Add((sk != null ? InitialOf(sk.NameRu) : kv.Key) + ":" + kv.Value);
-                    }
-                    if (cds.Count > 0) sb.Append("<color=#B0B4C0>" + Exp.Loc("перезарядки", "cooldowns") + "</color> ").Append(string.Join(" ", cds.ToArray())).Append("  ");
-                    if (au.Statuses.Count > 0) sb.Append("<color=#B0B4C0>" + Exp.Loc("состояния", "states") + "</color> ").Append(StatusTags(au)).Append('\n');
-                }
+                bool active = au != null && au.Id == u.Id;
+                var frame = Panel("pf_" + u.Id, V(x, 0.866f), V(x + w, 0.938f));
+                var fi = frame.GetComponent<Image>();
+                fi.sprite = UiArt.Get("UI_SLOT_FRAME");
+                fi.color = active ? Color.white : new Color(0.55f, 0.57f, 0.6f);
+                var por = new GameObject("por", typeof(RectTransform));
+                por.transform.SetParent(frame.transform, false);
+                Place((RectTransform)por.transform, V(0.05f, 0.10f), V(0.95f, 0.90f));
+                var im = por.AddComponent<Image>();
+                im.sprite = UiArt.PortraitFor(u.Ch != null ? u.Ch.Id : u.RefId);
+                im.preserveAspect = true;
+                im.raycastTarget = false;
+                im.color = u.Alive ? Color.white : new Color(0.35f, 0.33f, 0.35f, 235f);
+                Bar(frame, V(0.07f, 0.05f), V(0.93f, 0.11f), u.HpFrac, u.HpFrac < 0.25 ? Danger : Good);
+                var nm = TextIn(frame, "n", 10, TextAlignmentOptions.Top, u.Alive ? TextColor : Danger);
+                nm.rectTransform.anchorMin = V(0f, 0.78f); nm.rectTransform.anchorMax = V(1f, 1f);
+                nm.rectTransform.offsetMin = Vector2.zero; nm.rectTransform.offsetMax = Vector2.zero;
+                nm.text = u.Alive ? EscRich(u.Name) : "✕ " + EscRich(u.Name);
+                x += w + 0.008f;
             }
-            ct.text = sb.ToString();
-
-            // temp vfx feed (extension point: the same list carries sfx/anim ids for real assets)
-            var fxp = Panel("fxp", V(0.615f, 0.205f), V(0.975f, 0.32f));
-            var ft = TextIn(fxp, "ft", 11, TextAlignmentOptions.TopRight, Muted);
-            var fxs = new StringBuilder();
-            for (int i = Math.Max(0, _fx.Count - 6); i < _fx.Count; i++)
-                fxs.Append(_fx[i].Kind).Append(_fx[i].Sfx != null ? "(" + _fx[i].Sfx + ")" : "").Append('\n');
-            ft.text = fxs.ToString();
         }
 
-        // ---- 5-skill bar, DD style: one row, front of the bottom UI ----
-        void BuildSkillStrip(BattleState b, BattleUnit au, bool mine)
+        // ---- §6 (v2): the deck — active character portrait/name/HP/«Напряжение»/ОД/stats,
+        // skill tiles with ОД cost + lock + tooltip, 4 gear slots, compact actions, mini combat log.
+        // All handlers are the ones the old action strip used; rules stay in BattleCore. ----
+        void BuildBottomPanel(BattleState b, ExpeditionRuntime rt, BattleUnit au, bool mine)
         {
-            if (!mine) return;
-            var strip = Panel("skills", V(0.025f, 0.33f), V(0.975f, 0.42f));
-            var head = TextIn(strip, "sh", 11, TextAlignmentOptions.TopLeft, Muted);
-            head.rectTransform.anchorMin = V(0.005f, 0.80f); head.rectTransform.anchorMax = V(0.4f, 1f);
-            head.rectTransform.offsetMin = new Vector2(4, 0); head.rectTransform.offsetMax = new Vector2(-4, -1);
-            head.text = Exp.Loc("НАВЫКИ (клик → подсветка целей → клик по цели = применить)", "SKILLS (click → lit targets → click a target = apply)");
-            float x = 0.012f;
-            var avail = b.AvailableSkills(au.Id);
+            var sc = b.Sc;
+            var p = Panel("deck", V(0.015f, 0.015f), V(0.985f, 0.442f));
+            var pimg = p.GetComponent<Image>();
+            pimg.sprite = UiArt.Get("UI_COMBAT_FRAME");
+            pimg.color = Color.white;
+
+            // portrait of whoever acts (party member on your turn, enemy on theirs)
+            var por = new GameObject("portrait", typeof(RectTransform));
+            por.transform.SetParent(p.transform, false);
+            Place((RectTransform)por.transform, V(0.01f, 0.04f), V(0.155f, 0.96f));
+            var pim = por.AddComponent<Image>();
+            pim.sprite = au != null ? UiArt.PortraitFor(au.Ch != null ? au.Ch.Id : au.RefId) : UiArt.Get("PORTRAIT_GENERIC");
+            pim.preserveAspect = true;
+            pim.raycastTarget = false;
+            pim.color = au != null && au.Alive ? Color.white : new Color(0.42f, 0.4f, 0.43f, 230f);
+
+            if (au != null)
+            {
+                var nm = TextAt(p, "nm", 16, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.865f), V(0.45f, 0.97f));
+                nm.fontStyle = FontStyles.Bold;
+                nm.richText = true;
+                nm.text = EscRich(au.Name) + "  <size=70%><color=#80858D>" + BattleState.Roman(au.Rank)
+                        + (au.Side == "party" ? "" : " · " + Exp.Loc("противник", "enemy")) + "</color></size>";
+
+                var hp = TextAt(p, "hp", 11, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.745f), V(0.45f, 0.855f));
+                hp.richText = true;
+                hp.text = Exp.Loc("Здоровье", "HP") + "  <b>" + (int)Math.Round(Math.Max(0, au.Hp)) + "/" + (int)Math.Round(au.HpMax) + "</b>"
+                        + (au.Broken ? "   <color=#A62C30>⚠ " + BreakTag(au.BreakKind) + "</color>" : "");
+                Bar(p, V(0.165f, 0.695f), V(0.45f, 0.735f), au.HpFrac, au.HpFrac < 0.25 ? Danger : Good);
+
+                double bl = BreakLine(b, au);
+                var tn = TextAt(p, "tn", 11, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.565f), V(0.45f, 0.685f));
+                tn.richText = true;
+                tn.text = Exp.Loc("Напряжение", "Tension") + "  " + (int)Math.Round(au.Stress) + "/" + (int)Math.Round(bl);
+                Bar(p, V(0.165f, 0.515f), V(0.45f, 0.555f), bl > 0 ? au.Stress / bl : 0, UiPalette.Accent);
+
+                var od = TextAt(p, "od", 12, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.395f), V(0.45f, 0.505f));
+                od.richText = true;
+                var os = new StringBuilder("<color=#B08C4A>ОД</color> <b>" + au.Ap + "/" + sc.ApPerActivation + "</b>  ");
+                for (int i = 0; i < sc.ApPerActivation; i++) os.Append(i < au.Ap ? "▮" : "▯");
+                if (au.ImpetusReady) os.Append("  <color=#A62C30>" + Exp.Loc("Напор готов", "Impetus ready") + "</color>");
+                od.text = os.ToString();
+
+                var stt = TextAt(p, "st", 11, TextAlignmentOptions.TopLeft, Muted, V(0.165f, 0.285f), V(0.45f, 0.385f));
+                stt.richText = true;
+                stt.text = Exp.Loc("атака", "atk") + " " + (int)Math.Round(au.AtkNow)
+                         + " · " + Exp.Loc("защита", "def") + " " + (int)Math.Round(au.DefNow)
+                         + " · " + Exp.Loc("ловкость", "agi") + " " + (int)Math.Round(au.AgiNow)
+                         + " · " + Exp.Loc("воля", "resolve") + " " + (int)Math.Round(au.Resolve);
+
+                var cond = TextAt(p, "cond", 9, TextAlignmentOptions.TopLeft, Muted, V(0.165f, 0.02f), V(0.45f, 0.275f));
+                cond.richText = true;
+                var cs = new StringBuilder();
+                if (!string.IsNullOrEmpty(au.Passive))
+                {
+                    var ps = b.Lib.Skill(au.Passive);
+                    if (ps != null) cs.Append("<color=#5C7A9E>").Append(EscRich(Exp.Loc(ps.NameRu, ps.NameEn))).Append("</color>: ")
+                        .Append(EscRich(Exp.Loc(ps.DescRu, ps.DescEn ?? "")).Replace("\n", " ")).Append('\n');
+                }
+                if (au.Statuses.Count > 0) cs.Append(Exp.Loc("состояния", "states") + ": ").Append(StatusTags(au)).Append('\n');
+                var cds = new List<string>();
+                foreach (var kv in au.Cooldowns)
+                {
+                    var ksk = b.Lib.Skill(kv.Key);
+                    cds.Add((ksk != null ? InitialOf(ksk.NameRu) : kv.Key) + ":" + kv.Value);
+                }
+                if (cds.Count > 0) cs.Append(Exp.Loc("перезарядки", "cooldowns") + " ").Append(string.Join(" ", cds.ToArray()));
+                cond.text = cs.ToString();
+            }
+            else
+            {
+                var wait = TextAt(p, "wait", 13, TextAlignmentOptions.TopLeft, Muted, V(0.165f, 0.4f), V(0.6f, 0.6f));
+                wait.text = Exp.Loc("Идёт ход противника…", "The enemy is acting…");
+            }
+
+            // ---- skill tiles: icon, name, ОД cost; disabled ones keep the reason + lock; hover tooltip ----
+            var sh = TextAt(p, "sh", 10, TextAlignmentOptions.TopLeft, Muted, V(0.462f, 0.9f), V(0.72f, 0.985f));
+            sh.text = Exp.Loc("НАВЫКИ · цель выбирается на поле", "SKILLS · targets on the field");
+            var avail = au != null && mine && au.Alive ? b.AvailableSkills(au.Id) : new List<SkillAvailability>();
+            float sx = 0.462f;
             foreach (var a in avail)
             {
-                var btn = BtnIn(strip, "", V(x, 0.06f), V(x + 0.182f, 0.78f));
-                x += 0.197f;
-                var lbl = btn.GetComponentInChildren<TextMeshProUGUI>();
-                string nm = a.Skill != null ? Exp.Loc(a.Skill.NameRu, a.Skill.NameEn) : a.SkillId;
-                bool armed = b.UiSkillId == a.SkillId;
-                if (a.Usable)
+                if (sx > 0.67f) break;
+                var tile = BtnIn(p, "", V(sx, 0.29f), V(sx + 0.049f, 0.885f));
+                sx += 0.0525f;
+                var icon = new GameObject("ic", typeof(RectTransform));
+                icon.transform.SetParent(tile.transform, false);
+                Place((RectTransform)icon.transform, V(0.12f, 0.40f), V(0.88f, 0.95f));
+                var iim = icon.AddComponent<Image>();
+                iim.sprite = UiArt.Get("ICON_SKILL_" + a.SkillId);
+                iim.preserveAspect = true; iim.raycastTarget = false;
+                bool armed = au != null && b.UiSkillId == a.SkillId;
+                tile.GetComponent<Image>().color = armed
+                    ? new Color(UiPalette.Caution.r, UiPalette.Caution.g, UiPalette.Caution.b, 0.80f)
+                    : new Color(UiPalette.Steel.r, UiPalette.Steel.g, UiPalette.Steel.b, 0.75f);
+                var cap = tile.GetComponentInChildren<TextMeshProUGUI>();
+                cap.richText = true;
+                cap.fontSize = 9;
+                string nm2 = a.Skill != null ? Exp.Loc(a.Skill.NameRu, a.Skill.NameEn) : a.SkillId;
+                cap.text = a.Usable
+                    ? EscRich(nm2) + "\n<size=80%>" + a.Skill.Od + " ОД</size>"
+                    : EscRich(nm2) + "\n<size=70%>" + EscRich(a.Reason ?? "") + "</size>";
+                if (!a.Usable)
                 {
-                    lbl.text = nm + "\n<size>80%\">" + a.Skill.Od + " ОД</size>";
-                    lbl.color = armed ? Gold : TextColor;
-                    btn.GetComponent<Image>().color = armed ? new Color(0.45f, 0.36f, 0.14f) : new Color32(40, 48, 62, 255);
-                    btn.interactable = true;
+                    var lk = new GameObject("lock", typeof(RectTransform));
+                    lk.transform.SetParent(tile.transform, false);
+                    Place((RectTransform)lk.transform, V(0.74f, 0.74f), V(0.98f, 0.98f));
+                    var lki = lk.AddComponent<Image>();
+                    lki.sprite = UiArt.Get("ICON_LOCK"); lki.raycastTarget = false;
                 }
-                else
-                {
-                    lbl.text = nm + "\n<size>72%\">" + a.Reason + "</size>";
-                    lbl.color = Muted;
-                    btn.interactable = false;
-                }
+                tile.interactable = a.Usable;
                 string sid = a.SkillId;
-                btn.onClick.AddListener(() => { HideTip(); var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) OnSkillClick(bb, aa, sid); });
-                var et = btn.gameObject.AddComponent<EventTrigger>();
+                tile.onClick.AddListener(() => { HideTip(); var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) OnSkillClick(bb, aa, sid); });
+                var et = tile.gameObject.AddComponent<EventTrigger>();
                 SkillAvailability snap = a;
                 AddTripData(et, EventTriggerType.PointerEnter, ev => { var bb = B; var aa = bb != null ? bb.ActiveUnit : null; if (bb != null && aa != null) ShowTip(bb, aa, snap, ev); });
                 AddTripData(et, EventTriggerType.PointerExit, ev => HideTip());
             }
-            if (avail.Count == 0)
+            if (mine && au != null && avail.Count == 0)
             {
-                var none = TextIn(strip, "none", 13, TextAlignmentOptions.Center, Muted);
-                none.rectTransform.anchorMin = V(0.02f, 0.05f); none.rectTransform.anchorMax = V(0.98f, 0.78f);
+                var none = TextAt(p, "sknone", 10, TextAlignmentOptions.TopLeft, Muted, V(0.462f, 0.32f), V(0.72f, 0.87f));
                 none.text = Exp.Loc("нет снаряжённых навыков — откройте ПОДГОТОВКУ", "no equipped skills — open PREP");
             }
+
+            // ---- gear: the two real slots (weapon/armor) + two honest empty frames ----
+            var gh = TextAt(p, "gh", 10, TextAlignmentOptions.TopLeft, Muted, V(0.727f, 0.9f), V(0.855f, 0.985f));
+            gh.text = Exp.Loc("СНАРЯЖЕНИЕ", "GEAR");
+            var ch = au != null ? au.Ch : null;
+            ItemDef wp = null, ar = null;
+            if (rt != null && rt.Lib != null && ch != null)
+            {
+                if (!string.IsNullOrEmpty(ch.WeaponId)) rt.Lib.Items.TryGetValue(ch.WeaponId, out wp);
+                if (!string.IsNullOrEmpty(ch.ArmorId)) rt.Lib.Items.TryGetValue(ch.ArmorId, out ar);
+            }
+            GearSlot(p, 0, wp != null ? UiArt.ItemIcon(ch.WeaponId, "weapon") : UiArt.Get("ICON_SLOT_WEAPON"),
+                wp != null ? Exp.Loc(wp.NameRu, wp.NameEn) : Exp.Loc("без оружия", "unarmed"), wp != null);
+            GearSlot(p, 1, ar != null ? UiArt.ItemIcon(ch.ArmorId, "armor") : UiArt.Get("ICON_SLOT_ARMOR"),
+                ar != null ? Exp.Loc(ar.NameRu, ar.NameEn) : Exp.Loc("без брони", "no armor"), ar != null);
+            GearSlot(p, 2, UiArt.Get("ICON_SLOT_ACCESSORY"), Exp.Loc("слот 3 — аксессуаров в правилах нет", "slot 3 — no accessory rules"), false);
+            GearSlot(p, 3, UiArt.Get("ICON_SLOT_ACCESSORY"), Exp.Loc("слот 4 — аксессуаров в правилах нет", "slot 4 — no accessory rules"), false);
+
+            // ---- compact actions (same handlers as the old strip) ----
+            DeckBtn(p, 0, Exp.Loc("ИНВЕНТАРЬ", "INVENTORY"), mine, () => { _modal = "items"; _pendingItem = null; });
+            DeckBtn(p, 1, _moveSel != null ? Exp.Loc("ОТМЕНА ПОЗИЦИИ", "CANCEL MOVE") : Exp.Loc("СМЕНА ПОЗИЦИИ", "CHANGE POSITION"),
+                _moveSel != null || (mine && au != null && au.Alive && au.Ap >= sc.MoveOd && !au.HasBlock("move")),
+                () =>
+                {
+                    if (_moveSel != null) { _moveSel = null; _moveOpts = null; _moveWhyNone = null; return; }
+                    _moveOpts = b.MoveOptions(au.Id, out _moveWhyNone);
+                    if (_moveOpts.Count == 0) { _moveOpts = null; return; }   // whyNone renders in the info line
+                    _moveSel = au.Id; _cycle = -1; _hover = null;
+                });
+            DeckBtn(p, 2, Exp.Loc("ПОДГОТОВКА", "PREP"), mine, () => { _modal = "loadout"; if (_loadoutChar == null && au != null) _loadoutChar = au.RefId; });
+            DeckBtn(p, 3, Exp.Loc("ЗАВЕРШИТЬ АКТИВ", "END TURN"), mine && b.Status == "active" && au != null, () => { b.CancelSelection(); b.EndActivation(au.Id); });
+            DeckBtn(p, 4, Exp.Loc("ОТХОД", "RETREAT"), mine && sc.AllowRetreat, () => b.AttemptRetreat());
+            DeckBtn(p, 5, Exp.Loc("ЖУРНАЛ", "JOURNAL"), true, () => { _modal = "journal"; });
+
+            // ---- mini battle log: visible without the modal ----
+            var jh = TextAt(p, "jh", 9, TextAlignmentOptions.TopLeft, Muted, V(0.462f, 0.25f), V(0.72f, 0.285f));
+            jh.text = Exp.Loc("ЖУРНАЛ БОЯ", "COMBAT LOG");
+            var jl = TextAt(p, "jl", 9, TextAlignmentOptions.TopLeft, Muted, V(0.462f, 0.02f), V(0.855f, 0.245f));
+            jl.richText = true;
+            var js = new StringBuilder();
+            for (int i = Math.Max(0, b.Log.Count - 3); i < b.Log.Count; i++) js.Append(EscRich(b.Log[i])).Append('\n');
+            jl.text = js.ToString();
+        }
+
+        // gear row inside the deck (icon left, name right)
+        void GearSlot(GameObject p, int i, Sprite icon, string label, bool filled)
+        {
+            float y1 = 0.865f - i * 0.175f, y0 = y1 - 0.155f;
+            var cell = PanelIn(p, "gear" + i, V(0.727f, y0), V(0.855f, y1));
+            var ic = new GameObject("ic", typeof(RectTransform));
+            ic.transform.SetParent(cell.transform, false);
+            Place((RectTransform)ic.transform, V(0.05f, 0.12f), V(0.34f, 0.88f));
+            var im = ic.AddComponent<Image>();
+            im.sprite = icon; im.preserveAspect = true; im.raycastTarget = false;
+            var t = TextIn(cell, "t", 9, TextAlignmentOptions.Left, filled ? TextColor : Muted);
+            t.richText = true;
+            t.rectTransform.anchorMin = V(0.38f, 0f); t.rectTransform.anchorMax = V(0.99f, 1f);
+            t.rectTransform.offsetMin = new Vector2(2, 3); t.rectTransform.offsetMax = new Vector2(-3, -3);
+            t.text = EscRich(label);
+        }
+
+        // action button in the deck's side column
+        void DeckBtn(GameObject p, int i, string label, bool enabled, Action act)
+        {
+            float y1 = 0.985f - i * 0.164f, y0 = y1 - 0.14f;
+            var btn = BtnIn(p, label, V(0.862f, y0), V(0.985f, y1));
+            btn.interactable = enabled;
+            var l = btn.GetComponentInChildren<TextMeshProUGUI>();
+            l.fontSize = 10;
+            btn.GetComponent<Image>().color = new Color(UiPalette.Steel.r, UiPalette.Steel.g, UiPalette.Steel.b, 0.75f);
+            btn.onClick.AddListener(() => { act(); Rebuild(); });
+        }
+
+        // two-image horizontal bar inside a panel
+        void Bar(GameObject parent, Vector2 a, Vector2 b, double frac, Color fill)
+        {
+            var back = new GameObject("bar", typeof(RectTransform));
+            back.transform.SetParent(parent.transform, false);
+            Place((RectTransform)back.transform, a, b);
+            var bim = back.AddComponent<Image>();
+            bim.color = UiPalette.Disabled; bim.raycastTarget = false;
+            var fg = new GameObject("fill", typeof(RectTransform));
+            fg.transform.SetParent(back.transform, false);
+            Place((RectTransform)fg.transform, V(0f, 0f), V(Mathf.Clamp01((float)frac), 1f));
+            var fimg = fg.AddComponent<Image>();
+            fimg.color = fill; fimg.raycastTarget = false;
+        }
+
+        TextMeshProUGUI TextAt(GameObject parent, string name, int size, TextAlignmentOptions align, Color col, Vector2 a, Vector2 b)
+        {
+            var t = TextIn(parent, name, size, align, col);
+            Place(t.rectTransform, a, b);
+            return t;
+        }
+
+        GameObject PanelIn(GameObject parent, string name, Vector2 a, Vector2 b)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent.transform, false);
+            Place((RectTransform)go.transform, a, b);
+            go.AddComponent<Image>().color = new Color32(24, 27, 33, 250);
+            return go;
         }
 
         double BreakLine(BattleState b, BattleUnit au) { return b.Sc.Stress.Threshold; }
@@ -847,7 +1019,8 @@ namespace Resonance.Combat
             var back = BtnRaw("modal_back", V(0, 0), V(1, 1), new Color(0.01f, 0.015f, 0.02f, 225));
             back.onClick.AddListener(() => { });          // eating stray clicks IS the blocking
             var panel = Panel("modal", V(0.24f, 0.12f), V(0.76f, 0.86f));
-            panel.AddComponent<Image>().sprite = null;
+            var mimg = panel.AddComponent<Image>();
+            mimg.sprite = UiArt.Get("UI_MODAL_FRAME"); mimg.color = Color.white;
             var head = TextIn(panel, "mh", 18, TextAlignmentOptions.Left, Accent);
             head.fontStyle = FontStyles.Bold;
             Place(head.rectTransform, V(0.03f, 0.90f), V(0.82f, 0.99f));
@@ -998,7 +1171,7 @@ namespace Resonance.Combat
                 y -= 0.115f;
                 var lbl = btn.GetComponentInChildren<TextMeshProUGUI>();
                 lbl.richText = true;
-                lbl.text = (on ? "<color=#8FD694>✓ </color>" : "<color=#5A5F6A>○ </color>")
+                lbl.text = (on ? "<color=#487A56>✓ </color>" : "<color=#5A5F6A>○ </color>")
                          + Exp.Loc(sk.NameRu, sk.NameEn) + "  <size=78%>" + sk.Od + " ОД · " + EscRich(Exp.Loc(sk.DescRu, sk.DescEn ?? "")) + "</size>";
                 btn.GetComponent<Image>().color = on ? new Color(0.14f, 0.30f, 0.20f, 255) : new Color(0.14f, 0.16f, 0.22f, 255);
                 btn.onClick.AddListener(() => { ToggleLoadout(b, cur, sid); });
@@ -1029,7 +1202,7 @@ namespace Resonance.Combat
             foreach (var u in b.Party)
             {
                 if (u.Ch == null) continue;
-                gs.Append("<color=#B8C4D8>").Append(EscRich(u.Name)).Append(":</color> ");
+                gs.Append("<color=#A9B2BC>").Append(EscRich(u.Name)).Append(":</color> ");
                 ItemDef wp; ItemDef ar;
                 rt.Lib.Items.TryGetValue(u.Ch.WeaponId ?? "", out wp);
                 rt.Lib.Items.TryGetValue(u.Ch.ArmorId ?? "", out ar);
@@ -1070,12 +1243,12 @@ namespace Resonance.Combat
             jt.richText = true;
             Place(jt.rectTransform, V(0.03f, 0.02f), V(0.97f, 0.89f));
             var sb = new StringBuilder();
-            sb.Append("<color=#FFD166>" + Exp.Loc("БОЙ", "COMBAT LOG") + "</color>\n");
+            sb.Append("<color=#B08C4A>" + Exp.Loc("БОЙ", "COMBAT LOG") + "</color>\n");
             int from = Math.Max(0, b.Log.Count - 26);
             for (int i = from; i < b.Log.Count; i++) sb.Append(b.Log[i]).Append('\n');
             if (rt.Journal != null && rt.Journal.Count > 0)
             {
-                sb.Append("\n<color=#7FD1FF>" + Exp.Loc("ГРУППА", "PARTY JOURNAL") + "</color>\n");
+                sb.Append("\n<color=#5C7A9E>" + Exp.Loc("ГРУППА", "PARTY JOURNAL") + "</color>\n");
                 int jf = Math.Max(0, rt.Journal.Count - 14);
                 for (int i = jf; i < rt.Journal.Count; i++)
                 {
@@ -1173,17 +1346,6 @@ namespace Resonance.Combat
             Place((RectTransform)go.transform, a, b);
             go.AddComponent<Image>().color = col;
             return go.AddComponent<Button>();
-        }
-
-        void ActBtn(ref float x, string label, bool enabled, Action onClick)
-        {
-            float w = 0.130f;
-            var btn = Btn("act", label, V(x, 0.045f), V(x + w, 0.125f));
-            btn.interactable = enabled;
-            var l = btn.GetComponentInChildren<TextMeshProUGUI>();
-            l.fontSize = enabled ? 12 : 10;
-            x += w + 0.0064f;
-            btn.onClick.AddListener(() => { onClick?.Invoke(); Rebuild(); });
         }
 
         // Input System ONLY (legacy UnityEngine.Input throws with this Player Settings).

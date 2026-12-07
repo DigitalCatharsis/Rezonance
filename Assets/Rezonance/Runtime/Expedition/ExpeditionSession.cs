@@ -26,7 +26,7 @@ namespace Resonance.Expedition
                 if (!_libraryTried)
                 {
                     _libraryTried = true;
-                    try { _library = ExpeditionLibrary.LoadFromResources(); }
+                    try { _library = ExpeditionLibrary.LoadFromResources(); Resonance.Scenario.VnPerf.MarkOnce("exp_library_load"); }
                     catch (Exception e)
                     {
                         _library = null;
@@ -76,6 +76,7 @@ namespace Resonance.Expedition
             if (Active != null) CaptureMeta(Active);
             Active = new ExpeditionRuntime(lib, cfg, seed, snapshot);
             ApplyMeta(Active);
+            Resonance.Scenario.VnPerf.MarkOnce("exp_route_generated");
             Active.OnChanged += () => { };
             ExpeditionSaves.Save(-1, Active);
             LastError = null;

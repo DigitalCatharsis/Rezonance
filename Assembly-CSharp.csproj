@@ -65,6 +65,7 @@
     <Analyzer Include="E:\UnityEngine\6000.6.0f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Rezonance\Runtime\Scenario\VnPerf.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\JsonValue.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionCombat.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\VnRuntime.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionModel.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionSerialization.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionGenerator.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Art\UiPalette.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ItemInfo.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\GameStateMeta.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Combat\CombatSession.cs" />
@@ -84,6 +86,7 @@
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionDefs.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionRuntime.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Scenario\ScenarioSaves.cs" />
+    <Compile Include="Assets\Rezonance\Runtime\Art\UiArt.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionSession.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionJson.cs" />
     <Compile Include="Assets\Rezonance\Runtime\Expedition\ExpeditionSaves.cs" />
