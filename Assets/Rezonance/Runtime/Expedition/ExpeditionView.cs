@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Resonance.Scenario;
 using Resonance.Combat;
+using Resonance.Art;
 
 namespace Resonance.Expedition
 {
@@ -19,14 +20,17 @@ namespace Resonance.Expedition
         static ExpeditionView _inst;
 
         const string FontPath = "Rezonance/fonts/ScenarioArial SDF";
-        static readonly Color32 Bg = new Color32(10, 13, 18, 255);
-        static readonly Color32 Panel = new Color32(16, 20, 27, 242);
-        static readonly Color32 Panel2 = new Color32(24, 30, 40, 250);
-        static readonly Color32 Accent = new Color32(127, 209, 255, 255);
-        static readonly Color32 TextColor = new Color32(226, 232, 240, 255);
-        static readonly Color32 Muted = new Color32(168, 178, 194, 255);
-        static readonly Color32 Danger = new Color32(232, 120, 110, 255);
-        static readonly Color32 Good = new Color32(143, 214, 148, 255);
+        // §6: все цвета из единой палитры Signalis (UiPalette), никаких хардкоженых оттенков.
+        static readonly Color Bg       = UiPalette.Bg;
+        static readonly Color Panel    = UiPalette.Panel;
+        static readonly Color Panel2   = new Color(UiPalette.Panel.r, UiPalette.Panel.g, UiPalette.Panel.b, 0.95f);
+        static readonly Color Accent   = UiPalette.Accent;        // приглушённый бордовый (был старый голубой)
+        static readonly Color TextColor = UiPalette.Text;
+        static readonly Color Muted    = UiPalette.TextDim;
+        static readonly Color Danger   = UiPalette.Danger;
+        static readonly Color Good     = UiPalette.Ok;
+        static readonly Color Steel    = UiPalette.Steel;
+        static readonly Color AllyPick = UiPalette.AllyPick;
 
         Canvas _canvas;
         RectTransform _root;
@@ -38,6 +42,8 @@ namespace Resonance.Expedition
         string _pendingActor;               // for item use / attack
         string _equipPick;                  // item id whose "НАДЕТЬ" actor picker is open (§2.3)
         string _usePick;                    // item id whose "ИСПОЛЬЗ." target picker is open (user 07.12)
+        string _popupMode;                  // null | "equip" | "use" — separate modal popup (§3.3)
+        string _selectedChar;               // выбранный персонаж на экране ГРУППА (§3.4)
         string _attackMode;                 // itemId/unit targeted
         bool _arrivePrompt;                 // §3.4: on arrival offer to inspect the room
         UnityEngine.CanvasGroup _fade;      // §3.3: fade between nodes
@@ -240,6 +246,7 @@ namespace Resonance.Expedition
             if (_rt.Stage == ExpStage.Event) BuildEventOverlay();
             else if (_rt.Stage == ExpStage.Encounter) BuildEncounterOverlay();
             if (_resultShown && _result != null) BuildResultPanel();
+            else if (_popupMode != null) BuildPopup();
         }
 
         // ================= top bar / status =================
@@ -312,7 +319,7 @@ namespace Resonance.Expedition
             raw.preserveAspect = false;
             var spr = LoadRoomSprite(node);
             if (spr != null) { raw.sprite = spr; raw.type = Image.Type.Simple; raw.color = Color.white; }
-            else raw.color = new Color32(18, 24, 32, 255);
+            else raw.color = new Color(0.07f, 0.09f, 0.13f, 1f);
 
             // room caption
             var cap = Txt(_root, 30, TextAnchor.UpperLeft, TextColor);
@@ -338,7 +345,7 @@ namespace Resonance.Expedition
                     bool spent = SpentObject(o);
                     float x0 = 0.01f + o.X * 0.65f, y0 = 0.30f + o.Y * 0.615f;
                     float x1 = x0 + Math.Max(0.05f, o.W) * 0.65f, y1 = Math.Min(0.915f, y0 + Math.Max(0.06f, o.H) * 0.615f);
-                    var marker = Img(_root, "Mark_" + o.InstanceId, spent ? new Color32(110, 118, 130, 26) : new Color32(127, 209, 255, 60));
+                    var marker = Img(_root, "Mark_" + o.InstanceId, spent ? new Color(0.43f, 0.46f, 0.51f, 0.10f) : new Color(UiPalette.AllyPick.r, UiPalette.AllyPick.g, UiPalette.AllyPick.b, 0.24f));
                     Place((RectTransform)marker.transform, V(x0, y0), V(x1, y1));
                     var hit = marker.gameObject.AddComponent<Button>();
                     string iid = o.InstanceId;
@@ -480,7 +487,7 @@ namespace Resonance.Expedition
         {
             var ev = _rt.ActiveEvent();
             if (ev?.Def == null) return;
-            var dim = Img(_root, "EventDim", new Color32(6, 8, 12, 210));
+            var dim = Img(_root, "EventDim", new Color(0.02f, 0.03f, 0.05f, 0.82f));
             FullRect((RectTransform)dim.transform);
             dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { });
             var page = PanelArea(0.16f, 0.10f, 0.84f, 0.88f, "Event");
@@ -524,7 +531,7 @@ namespace Resonance.Expedition
         {
             var enc = _rt.ActiveEncounter();
             if (enc == null) return;
-            var dim = Img(_root, "EncDim", new Color32(6, 8, 12, 210));
+            var dim = Img(_root, "EncDim", new Color(0.02f, 0.03f, 0.05f, 0.82f));
             FullRect((RectTransform)dim.transform);
             // §3.7: the dim swallows background clicks — the map under the popup is inert
             dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { });
@@ -565,7 +572,7 @@ namespace Resonance.Expedition
         {
             if (_rt.FullBattle != null) { BuildFullBattle(); return; }
             var c = _rt.GetOrCreateCombat();
-            var dim = Img(_root, "CombatDim", new Color32(8, 10, 14, 235));
+            var dim = Img(_root, "CombatDim", new Color(0.03f, 0.04f, 0.05f, 0.92f));
             FullRect((RectTransform)dim.transform);
             var title = Txt(_root, 30, TextAnchor.MiddleCenter, Danger);
             Place(title.rectTransform, V(0.1f, 0.868f), V(0.9f, 0.923f));
@@ -774,7 +781,7 @@ namespace Resonance.Expedition
                            "  " + (int)u.Hp + "/" + (int)u.HpMax;
             var b = ListBtn(parent, label, !u.Down || onTarget == null, V(0.03f, y - 0.085f), V(0.97f, y), selected);
             // hp bar
-            var barBg = Img(b.gameObject, "HpBg", new Color32(40, 46, 58, 255));
+            var barBg = Img(b.gameObject, "HpBg", UiPalette.Line);
             Place((RectTransform)barBg.transform, V(0.02f, 0.08f), V(0.98f, 0.2f));
             var bar = Img(barBg.gameObject, "Hp", u.Ch != null ? Good : Danger);
             FullRect((RectTransform)bar.transform);
@@ -811,8 +818,8 @@ namespace Resonance.Expedition
                     // only draw edges between two visible nodes, otherwise the line dangles into empty space
                     if (n.State == NodeState.Locked || to.State == NodeState.Locked) continue;
                     var pa = NodePos(n); var pb = NodePos(to);
-                    Color32 ec = e.Blocked ? new Color32(232, 120, 110, 160) :
-                        n.State == NodeState.Completed || n.State == NodeState.Visited ? new Color32(127, 209, 255, 200) : new Color32(127, 209, 255, 70);
+                    Color ec = e.Blocked ? new Color(UiPalette.Danger.r, UiPalette.Danger.g, UiPalette.Danger.b, 0.63f) :
+                        n.State == NodeState.Completed || n.State == NodeState.Visited ? new Color(UiPalette.AllyPick.r, UiPalette.AllyPick.g, UiPalette.AllyPick.b, 0.78f) : new Color(UiPalette.AllyPick.r, UiPalette.AllyPick.g, UiPalette.AllyPick.b, 0.27f);
                     Line(page, "edge_" + n.Id + "_" + to.Id, pa, pb, ec);
                     Chevron(page, pa, pb, ec);
                 }
@@ -824,7 +831,7 @@ namespace Resonance.Expedition
                 string nm = n.Room?.Def?.NameRu ?? n.Id;
                 Color32 col = n.Id == _rt.CurrentNodeId ? Accent :
                     n.State == NodeState.Completed ? Good :
-                    n.Id == _rt.EndNodeId ? new Color32(232, 168, 124, 255) : Muted;
+                    n.Id == _rt.EndNodeId ? new Color(0.91f, 0.66f, 0.49f, 1f) : Muted;
                 var dot = Img(page, "node_" + n.Id, col);
                 Place((RectTransform)dot.transform, pos - V(0.016f, 0.03f), pos + V(0.016f, 0.03f));
                 var lbl = Txt(dot.gameObject, 15, TextAnchor.MiddleCenter, Bg);
@@ -866,7 +873,7 @@ namespace Resonance.Expedition
                 var cur2 = _rt.Current;
                 if (cur2?.Room?.Def != null)
                 {
-                    var dim = Img(_root, "ArriveDim", new Color32(6, 8, 12, 150));
+                    var dim = Img(_root, "ArriveDim", new Color(0.02f, 0.03f, 0.05f, 0.59f));
                     FullRect((RectTransform)dim.transform);
                     dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { });
                     var pg = PanelArea(0.30f, 0.34f, 0.70f, 0.62f, "Arrive");
@@ -993,11 +1000,11 @@ namespace Resonance.Expedition
                 row.transform.SetParent(content, false);
                 var rtr = (RectTransform)row.transform;
                 Place(rtr, V(0.01f, y - 0.105f), V(0.99f, y));
-                var ic = Img(row, "ic", Hex(s.Def.IconColor));
+                var spr = UiArt.ItemIcon(s.ItemId, s.Def.Category);
+                var ic = Img(row, "ic", Color.white);
+                ic.sprite = spr;
+                ic.type = Image.Type.Simple;
                 Place((RectTransform)ic.transform, V(0.01f, 0.08f), V(0.06f, 0.92f));
-                var icl = Txt(ic.gameObject, 20, TextAnchor.MiddleCenter, Bg);
-                FullRect(icl.rectTransform);
-                icl.text = s.Def.NameRu != null && s.Def.NameRu.Length > 0 ? FirstGlyph(s.Def.NameRu) : "?";
                 var nm = Txt(row, 18, TextAnchor.UpperLeft, TextColor);
                 Place(nm.rectTransform, V(0.075f, 0.72f), V(0.82f, 0.99f));
                 nm.text = s.Def.Name + " ×" + s.Count + (s.UsesLeft > 0 ? " (" + s.UsesLeft + ")" : "");
@@ -1021,77 +1028,34 @@ namespace Resonance.Expedition
                 bool wearable = s.Def.Category == "weapon" || s.Def.Category == "armor";
                 if (wearable)
                 {
-                    // §2.3: НАДЕТЬ opens a real actor picker with slot + before/after numbers,
-                    // and the equip goes through the guarded runtime call (pile in/out).
-                    var eq = ListBtn(row, T("НАДЕТЬ ▸", "EQUIP ▸"), _equipPick != iid, V(0.83f, 0.5f), V(0.99f, 0.95f));
-                    eq.onClick.AddListener(() => { _equipPick = _equipPick == iid ? null : iid; Rebuild(); });
-                    if (_equipPick == iid)
+                    // §2.3: ЭКИПИРОВАТЬ открывает отдельный поп-ап выбора персонажа (не инлайн под списком).
+                    bool picking = _popupMode == "equip" && _equipPick == iid;
+                    var eq = ListBtn(row, picking ? T("ЗАКРЫТЬ", "CLOSE") : T("ЭКИПИРОВАТЬ", "EQUIP"), true, V(0.83f, 0.5f), V(0.99f, 0.95f));
+                    eq.onClick.AddListener(() =>
                     {
-                        y -= 0.115f;
-                        foreach (var ch in _rt.Party)
-                        {
-                            var arow = new GameObject("eq_" + s.ItemId + "_" + ch.Id, typeof(RectTransform));
-                            arow.transform.SetParent(content, false);
-                            Place((RectTransform)arow.transform, V(0.06f, y - 0.075f), V(0.99f, y));
-                            string slot = s.Def.Category;
-                            string curId = slot == "weapon" ? ch.WeaponId : ch.ArmorId;
-                            ItemDef curDef; _rt.Lib.Items.TryGetValue(curId ?? "", out curDef);
-                            string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
-                                + " · " + T("сейчас: ", "now: ") + GearText(curDef) + "  →  " + GearText(s.Def)
-                                + (ch.IsAlive ? "" : "  ·  " + T("без сознания", "down"));
-                            var pick = ListBtn(arow, label, ch.IsAlive && _rt.Stage == ExpStage.Active, V(0.01f, 0.06f), V(0.99f, 0.94f));
-                            string cid = ch.Id;
-                            pick.onClick.AddListener(() =>
-                            {
-                                _equipPick = null;
-                                string err = _rt.Equip(cid, iid);
-                                if (err != null) { var oc = new Outcome(); oc.Toasts.Add(err); ShowResult(oc); }
-                                Rebuild();
-                            });
-                            y -= 0.082f;
-                        }
-                        var cancel = ListBtn(content, T("ОТМЕНА", "CANCEL"), true, V(0.06f, y - 0.06f), V(0.40f, y));
-                        cancel.onClick.AddListener(() => { _equipPick = null; Rebuild(); });
-                        y -= 0.07f;
-                    }
+                        if (picking) { _equipPick = null; _popupMode = null; }
+                        else { _equipPick = iid; _popupMode = "equip"; }
+                        Rebuild();
+                    });
                 }
                 else if (s.Def.UseEffects.Count > 0)
                 {
-                    // §2.2: the button is real; when it can't fire the row says why (stage/no live actor)
+                    // §2.2: кнопка реальна; если не может сработать — строка говорит почему.
                     bool live = _rt.BestActor() != null;
                     bool here = s.Def.UsableInExpedition && _rt.Stage == ExpStage.Active && live;
-                    // user 07.12: character-target items (бинты и пр.) must ASK «на кого» —
-                    // the item is spent only through the picker, exactly like НАДЕТЬ.
+                    // user 07.12: прицельные предметы (бинты и пр.) спрашивают «на кого» через поп-ап —
+                    // предмет тратится только после подтверждения цели.
                     bool needsPick = here && s.Def.TargetType == "character";
-                    var us = ListBtn(row, needsPick ? T("ИСПОЛЬЗ. ▸", "USE ▸") : T("ИСПОЛЬЗ.", "USE"), here, V(0.83f, 0.1f), V(0.99f, 0.9f));
+                    bool picking = _popupMode == "use" && _usePick == iid;
+                    var us = ListBtn(row, picking ? T("ЗАКРЫТЬ", "CLOSE") : (needsPick ? T("ИСПОЛЬЗ. ▸", "USE ▸") : T("ИСПОЛЬЗ.", "USE")), here, V(0.83f, 0.1f), V(0.99f, 0.9f));
                     if (needsPick)
                     {
-                        us.onClick.AddListener(() => { _usePick = _usePick == iid ? null : iid; Rebuild(); });
-                        if (_usePick == iid)
+                        us.onClick.AddListener(() =>
                         {
-                            y -= 0.115f;
-                            foreach (var ch in _rt.Party)
-                            {
-                                var arow = new GameObject("use_" + s.ItemId + "_" + ch.Id, typeof(RectTransform));
-                                arow.transform.SetParent(content, false);
-                                Place((RectTransform)arow.transform, V(0.06f, y - 0.075f), V(0.99f, y));
-                                string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
-                                    + "  ·  " + T("здоровье", "HP") + " " + (int)Math.Round(ch.Hp) + "/" + (int)Math.Round(ch.HpMax)
-                                    + (ch.IsAlive ? "" : "  ·  " + T("без сознания", "down"));
-                                var pick = ListBtn(arow, label, ch.IsAlive, V(0.01f, 0.06f), V(0.99f, 0.94f));
-                                string cid = ch.Id;
-                                pick.onClick.AddListener(() =>
-                                {
-                                    _usePick = null;
-                                    ShowResult(_rt.UseItem(iid, cid, _selectedObject));
-                                    Rebuild();
-                                });
-                                y -= 0.082f;
-                            }
-                            var cancel = ListBtn(content, T("ОТМЕНА", "CANCEL"), true, V(0.06f, y - 0.06f), V(0.40f, y));
-                            cancel.onClick.AddListener(() => { _usePick = null; Rebuild(); });
-                            y -= 0.07f;
-                        }
+                            if (picking) { _usePick = null; _popupMode = null; }
+                            else { _usePick = iid; _popupMode = "use"; }
+                            Rebuild();
+                        });
                     }
                     else
                     {
@@ -1137,10 +1101,10 @@ namespace Resonance.Expedition
             return char.IsLetter(s[0]) ? s.Substring(0, 1).ToUpper(CultureInfo.InvariantCulture) : "?";
         }
 
-        static Color32 Hex(string hex)
+        static Color Hex(string hex)
         {
             if (!string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString("#" + hex, out var c)) return c;
-            return new Color32(127, 209, 255, 255);
+            return new Color(UiPalette.AllyPick.r, UiPalette.AllyPick.g, UiPalette.AllyPick.b, 1f);
         }
 
         // ================= party =================
@@ -1151,49 +1115,85 @@ namespace Resonance.Expedition
             float y = 0.99f;
             foreach (var ch in _rt.Party)
             {
-                var card = PanelArea2(content, V(0.01f, y - 0.19f), V(0.99f, y), "pc_" + ch.Id);
-                var nm = Txt(card, 20, TextAnchor.UpperLeft, ch.IsAlive ? TextColor : Danger);
-                Place(nm.rectTransform, V(0.02f, 0.78f), V(0.6f, 0.98f));
+                var card = PanelArea2(content, V(0.01f, y - 0.22f), V(0.99f, y), "pc_" + ch.Id);
+                bool selected = _selectedChar == ch.Id;
+
+                // портрет персонажа слева
+                var portSpr = UiArt.PortraitFor(ch.Id);
+                var port = Img(card, "portrait", Color.white);
+                port.sprite = portSpr;
+                port.type = Image.Type.Simple;
+                Place((RectTransform)port.transform, V(0.02f, 0.55f), V(0.18f, 0.95f));
+                var portFrame = Img(card, "portFrame", selected ? Accent : Steel);
+                Place((RectTransform)portFrame.transform, V(0.015f, 0.545f), V(0.185f, 0.955f));
+
+                // имя
+                var nm = Txt(card, 20, TextAnchor.UpperLeft, selected ? Accent : (ch.IsAlive ? TextColor : Danger));
+                Place(nm.rectTransform, V(0.22f, 0.82f), V(0.75f, 0.96f));
                 nm.fontStyle = FontStyles.Bold;
                 nm.text = T(ch.Def != null ? ch.Def.NameRu : ch.Id, ch.Def != null ? ch.Def.NameEn : ch.Id);
-                var hp = Txt(card, 17, TextAnchor.UpperRight, ch.Hp / ch.HpMax > 0.35f ? Good : Danger);
-                Place(hp.rectTransform, V(0.6f, 0.78f), V(0.98f, 0.98f));
+
+                // HP + полоска
+                var hpCol = ch.Hp / ch.HpMax > 0.35f ? Good : Danger;
+                var hp = Txt(card, 17, TextAnchor.UpperRight, hpCol);
+                Place(hp.rectTransform, V(0.76f, 0.82f), V(0.97f, 0.96f));
                 hp.text = (int)ch.Hp + "/" + (int)ch.HpMax;
-                var barBg = Img(card, "hpbg", new Color32(40, 46, 58, 255));
-                Place((RectTransform)barBg.transform, V(0.02f, 0.66f), V(0.98f, 0.75f));
+                var barBg = Img(card, "hpbg", UiPalette.Line);
+                Place((RectTransform)barBg.transform, V(0.22f, 0.72f), V(0.74f, 0.78f));
                 var barFill = Img(barBg.gameObject, "hp", ch.IsAlive ? Good : Danger);
                 FullRect((RectTransform)barFill.transform);
                 barFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01((float)(ch.Hp / Math.Max(1, ch.HpMax))), 1);
-                var st = Txt(card, 15, TextAnchor.UpperLeft, Muted);
-                Place(st.rectTransform, V(0.02f, 0.30f), V(0.62f, 0.64f));
+
+                // Наполнение / состояние
+                var state = Txt(card, 14, TextAnchor.UpperLeft, ch.Down ? Danger : Muted);
+                Place(state.rectTransform, V(0.22f, 0.72f), V(0.74f, 0.78f));
+                state.text = ch.Down ? T("БЕЗ СОЗНАНИЯ", "DOWN")
+                    : ch.WoundLevel == "severe" ? T("ТЯЖЁЛОЕ РАНЕНИЕ", "SEVERE WOUND")
+                    : ch.WoundLevel == "light" ? T("ЛЁГКОЕ РАНЕНИЕ", "LIGHT WOUND")
+                    : T("ГОТОВ", "READY");
+
+                // характеристики
+                var st = Txt(card, 14, TextAnchor.UpperLeft, Muted);
+                Place(st.rectTransform, V(0.22f, 0.58f), V(0.72f, 0.70f));
                 var sb2 = new StringBuilder();
                 foreach (var kv in ch.BaseStats)
                     sb2.Append(StatName(kv.Key)).Append(' ').Append((int)ch.Stat(kv.Key, _rt)).Append("  ");
                 st.text = sb2.ToString();
-                var statuses = Txt(card, 15, TextAnchor.UpperLeft, Danger);
-                Place(statuses.rectTransform, V(0.02f, 0.12f), V(0.7f, 0.3f));
+
+                // статусы и ранения
+                var statuses = Txt(card, 13, TextAnchor.UpperLeft, Danger);
+                Place(statuses.rectTransform, V(0.22f, 0.40f), V(0.72f, 0.56f));
                 var sb3 = new StringBuilder();
                 foreach (var s in ch.Statuses)
                     sb3.Append(T(s.Def?.NameRu, s.Def?.NameEn ?? s.StatusId)).Append(s.RemainingUnits > 0 ? "(" + s.RemainingUnits + ")" : "").Append(", ");
                 if (ch.WoundLevel != "none") sb3.Append(T("ранение: ", "wound: ")).Append(ch.WoundLevel);
                 statuses.text = sb3.ToString();
-                var w = Txt(card, 14, TextAnchor.UpperRight, Accent);
-                Place(w.rectTransform, V(0.62f, 0.44f), V(0.98f, 0.64f));
+
+                // экипировка справа (слоты оружия и брони; аксессуары — в данных пока нет, §3.3)
+                var eq = Txt(card, 14, TextAnchor.UpperRight, Accent);
+                Place(eq.rectTransform, V(0.76f, 0.58f), V(0.97f, 0.76f));
+                eq.alignment = TMPro.TextAlignmentOptions.MidlineRight;
                 _rt.Lib.Items.TryGetValue(ch.WeaponId ?? "", out var wi);
                 _rt.Lib.Items.TryGetValue(ch.ArmorId ?? "", out var ai);
-                w.text = GearText(wi != null && wi.Category == "weapon" ? wi : null) + "\n"
-                       + GearText(ai != null && ai.Category == "armor" ? ai : null);
-                w.alignment = TMPro.TextAlignmentOptions.MidlineRight;
+                eq.text = T("ОРУЖИЕ: ", "WEAPON: ") + GearText(wi != null && wi.Category == "weapon" ? wi : null)
+                    + "\n" + T("БРОНЯ: ", "ARMOR: ") + GearText(ai != null && ai.Category == "armor" ? ai : null);
+
+                // кнопки снятия
                 bool canTake = ch.IsAlive && _rt.Stage == ExpStage.Active;
-                var uw = MiniBtn(card, T("снять оружие", "unequip w"), V(0.62f, 0.29f), V(0.795f, 0.43f), false);
+                var uw = MiniBtn(card, T("снять оружие", "unequip w"), V(0.76f, 0.34f), V(0.865f, 0.40f), false);
                 uw.interactable = canTake && wi != null;
                 string uidw = ch.Id;
                 uw.onClick.AddListener(() => { string e = _rt.Unequip(uidw, "weapon"); if (e != null) { var o2 = new Outcome(); o2.Toasts.Add(e); ShowResult(o2); } Rebuild(); });
-                var ua = MiniBtn(card, T("снять броню", "unequip a"), V(0.805f, 0.29f), V(0.98f, 0.43f), false);
+                var ua = MiniBtn(card, T("снять броню", "unequip a"), V(0.875f, 0.34f), V(0.98f, 0.40f), false);
                 ua.interactable = canTake && ai != null;
                 string uida = ch.Id;
                 ua.onClick.AddListener(() => { string e = _rt.Unequip(uida, "armor"); if (e != null) { var o3 = new Outcome(); o3.Toasts.Add(e); ShowResult(o3); } Rebuild(); });
-                y -= 0.2f;
+
+                // выбор персонажа — клик по карточке
+                var cardBtn = card.AddComponent<Button>();
+                cardBtn.onClick.AddListener(() => { _selectedChar = ch.Id; Rebuild(); });
+
+                y -= 0.23f;
             }
             FitContent(content, y);
         }
@@ -1293,7 +1293,7 @@ namespace Resonance.Expedition
 
         void BuildResultPanel()
         {
-            var dim = Img(_root, "ResDim", new Color32(6, 8, 12, 160));
+            var dim = Img(_root, "ResDim", new Color(0.02f, 0.03f, 0.05f, 0.63f));
             FullRect((RectTransform)dim.transform);
             var page = PanelArea(0.22f, 0.22f, 0.78f, 0.72f, "Result");
             var t = Txt(page, 22, TextAnchor.UpperLeft, TextColor);
@@ -1328,6 +1328,149 @@ namespace Resonance.Expedition
             body.text = sb.ToString();
             var ok = ListBtn(page, T("ДАЛЬШЕ", "CONTINUE"), true, V(0.3f, 0.03f), V(0.7f, 0.12f));
             ok.onClick.AddListener(() => { _resultShown = false; _result = null; Rebuild(); });
+        }
+
+        // ================= popups: separate modal windows (§3.3) =================
+
+        void BuildPopup()
+        {
+            var dim = Img(_root, "PopupDim", new Color(0.02f, 0.03f, 0.05f, 0.80f));
+            FullRect((RectTransform)dim.transform);
+            dim.gameObject.AddComponent<Button>().onClick.AddListener(() => { _popupMode = null; Rebuild(); });
+
+            var page = PanelArea(0.18f, 0.14f, 0.82f, 0.84f, "Popup");
+            var title = Txt(page, 26, TextAnchor.UpperCenter, Accent);
+            Place(title.rectTransform, V(0.03f, 0.88f), V(0.97f, 0.98f));
+            title.fontStyle = FontStyles.Bold;
+
+            if (_popupMode == "equip") BuildEquipPopup(page, title);
+            else if (_popupMode == "use") BuildUsePopup(page, title);
+        }
+
+        void BuildEquipPopup(GameObject page, TMP_Text title)
+        {
+            string iid = _equipPick;
+            if (string.IsNullOrEmpty(iid)) { _popupMode = null; return; }
+            if (!_rt.Lib.Items.TryGetValue(iid, out var def)) { _popupMode = null; return; }
+
+            title.text = T("ЭКИПИРОВКА", "EQUIP");
+            var nm = Txt(page, 22, TextAnchor.UpperLeft, TextColor);
+            Place(nm.rectTransform, V(0.04f, 0.80f), V(0.96f, 0.90f));
+            nm.text = def.Name;
+
+            var cat = Txt(page, 16, TextAnchor.UpperLeft, Muted);
+            Place(cat.rectTransform, V(0.04f, 0.72f), V(0.96f, 0.80f));
+            cat.text = ItemInfo.CategoryLabel(def.Category);
+
+            var spr = UiArt.ItemIcon(iid, def.Category);
+            var ic = Img(page, "ic", Color.white);
+            ic.sprite = spr;
+            ic.type = Image.Type.Simple;
+            Place((RectTransform)ic.transform, V(0.05f, 0.55f), V(0.22f, 0.70f));
+
+            var desc = Txt(page, 16, TextAnchor.UpperLeft, TextColor);
+            Place(desc.rectTransform, V(0.30f, 0.60f), V(0.96f, 0.70f));
+            desc.text = Exp.Loc(def.DescRu, def.DescEn);
+            desc.textWrappingMode = TMPro.TextWrappingModes.Normal;
+
+            var info = ItemInfo.Lines(def, sid => { StatusDef sd; _rt.Lib.Statuses.TryGetValue(sid, out sd); return sd != null ? Exp.Loc(sd.NameRu, sd.NameEn ?? sid) : sid; });
+            var inf = Txt(page, 14, TextAnchor.UpperLeft, info.Count > 0 ? Good : Muted);
+            Place(inf.rectTransform, V(0.30f, 0.44f), V(0.96f, 0.60f));
+            inf.text = info.Count > 0 ? string.Join(" · ", info.ToArray()) : T("без прямого эффекта", "no direct effect");
+
+            var sel = Txt(page, 18, TextAnchor.UpperLeft, Accent);
+            Place(sel.rectTransform, V(0.04f, 0.38f), V(0.60f, 0.46f));
+            sel.text = T("Кто надевает:", "Who equips:");
+            sel.fontStyle = FontStyles.Bold;
+
+            float y = 0.34f;
+            foreach (var ch in _rt.Party)
+            {
+                if (!ch.IsAlive || !ch.InParty) continue;
+                string cid = ch.Id;
+                string curId = def.Category == "weapon" ? ch.WeaponId : ch.ArmorId;
+                ItemDef curDef; _rt.Lib.Items.TryGetValue(curId ?? "", out curDef);
+                string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
+                    + "  ·  " + T("здоровье", "HP") + " " + (int)Math.Round(ch.Hp) + "/" + (int)Math.Round(ch.HpMax)
+                    + (curDef != null ? "  ·  " + T("сейчас: ", "now: ") + GearText(curDef) : "  ·  " + T("слот пуст", "slot empty"));
+                var b = ListBtn(page, label, ch.IsAlive && _rt.Stage == ExpStage.Active, V(0.04f, y - 0.065f), V(0.96f, y));
+                b.onClick.AddListener(() =>
+                {
+                    _equipPick = null;
+                    _popupMode = null;
+                    string err = _rt.Equip(cid, iid);
+                    if (err != null) { var oc = new Outcome(); oc.Toasts.Add(err); ShowResult(oc); }
+                    Rebuild();
+                });
+                y -= 0.075f;
+                if (y < 0.14f) break;
+            }
+
+            var cancel = ListBtn(page, T("ОТМЕНА", "CANCEL"), true, V(0.30f, 0.05f), V(0.70f, 0.12f));
+            cancel.onClick.AddListener(() => { _equipPick = null; _popupMode = null; Rebuild(); });
+        }
+
+        void BuildUsePopup(GameObject page, TMP_Text title)
+        {
+            string iid = _usePick;
+            if (string.IsNullOrEmpty(iid)) { _popupMode = null; return; }
+            if (!_rt.Lib.Items.TryGetValue(iid, out var def)) { _popupMode = null; return; }
+
+            title.text = T("ИСПОЛЬЗОВАНИЕ", "USE");
+            var nm = Txt(page, 22, TextAnchor.UpperLeft, TextColor);
+            Place(nm.rectTransform, V(0.04f, 0.80f), V(0.96f, 0.90f));
+            nm.text = def.Name;
+
+            var cat = Txt(page, 16, TextAnchor.UpperLeft, Muted);
+            Place(cat.rectTransform, V(0.04f, 0.72f), V(0.96f, 0.80f));
+            cat.text = ItemInfo.CategoryLabel(def.Category);
+
+            var spr = UiArt.ItemIcon(iid, def.Category);
+            var ic = Img(page, "ic", Color.white);
+            ic.sprite = spr;
+            ic.type = Image.Type.Simple;
+            Place((RectTransform)ic.transform, V(0.05f, 0.55f), V(0.22f, 0.70f));
+
+            var desc = Txt(page, 16, TextAnchor.UpperLeft, TextColor);
+            Place(desc.rectTransform, V(0.30f, 0.60f), V(0.96f, 0.70f));
+            desc.text = Exp.Loc(def.DescRu, def.DescEn);
+            desc.textWrappingMode = TMPro.TextWrappingModes.Normal;
+
+            var info = ItemInfo.Lines(def, sid => { StatusDef sd; _rt.Lib.Statuses.TryGetValue(sid, out sd); return sd != null ? Exp.Loc(sd.NameRu, sd.NameEn ?? sid) : sid; });
+            var inf = Txt(page, 14, TextAnchor.UpperLeft, info.Count > 0 ? Good : Muted);
+            Place(inf.rectTransform, V(0.30f, 0.44f), V(0.96f, 0.60f));
+            inf.text = info.Count > 0 ? string.Join(" · ", info.ToArray()) : T("без прямого эффекта", "no direct effect");
+
+            var lim = Txt(page, 13, TextAnchor.UpperLeft, Muted);
+            Place(lim.rectTransform, V(0.30f, 0.37f), V(0.96f, 0.43f));
+            lim.text = ItemInfo.Limits(def, def.UseTime);
+
+            var sel = Txt(page, 18, TextAnchor.UpperLeft, Accent);
+            Place(sel.rectTransform, V(0.04f, 0.31f), V(0.60f, 0.39f));
+            sel.text = T("На кого:", "Target:");
+            sel.fontStyle = FontStyles.Bold;
+
+            float y = 0.27f;
+            foreach (var ch in _rt.Party)
+            {
+                if (!ch.IsAlive || !ch.InParty) continue;
+                string cid = ch.Id;
+                string label = (ch.Def != null ? Exp.Loc(ch.Def.NameRu, ch.Def.NameEn) : ch.Id)
+                    + "  ·  " + T("здоровье", "HP") + " " + (int)Math.Round(ch.Hp) + "/" + (int)Math.Round(ch.HpMax);
+                var b = ListBtn(page, label, true, V(0.04f, y - 0.065f), V(0.96f, y));
+                b.onClick.AddListener(() =>
+                {
+                    _usePick = null;
+                    _popupMode = null;
+                    ShowResult(_rt.UseItem(iid, cid, null));
+                    Rebuild();
+                });
+                y -= 0.075f;
+                if (y < 0.12f) break;
+            }
+
+            var cancel = ListBtn(page, T("ОТМЕНА", "CANCEL"), true, V(0.30f, 0.04f), V(0.70f, 0.10f));
+            cancel.onClick.AddListener(() => { _usePick = null; _popupMode = null; Rebuild(); });
         }
 
         void LogLine(string s)
@@ -1372,7 +1515,7 @@ namespace Resonance.Expedition
             return TMPro.TextAlignmentOptions.TopLeft;
         }
 
-        Image Img(RectTransform parent, string name, Color32 color)
+        Image Img(RectTransform parent, string name, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -1382,10 +1525,10 @@ namespace Resonance.Expedition
             return im;
         }
 
-        Image Img(GameObject parent, string name, Color32 color)
+        Image Img(GameObject parent, string name, Color color)
             => Img((RectTransform)parent.transform, name, color);
 
-        TMP_Text Txt(RectTransform parent, int size, TextAnchor anchor, Color32 color, int maxLines = 0)
+        TMP_Text Txt(RectTransform parent, int size, TextAnchor anchor, Color color, int maxLines = 0)
         {
             var go = new GameObject("txt", typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -1461,7 +1604,7 @@ namespace Resonance.Expedition
             go.transform.SetParent(parent, false);
             Place((RectTransform)go.transform, a, b);
             var im = go.AddComponent<Image>();
-            im.color = active ? Panel2 : new Color32(20, 25, 33, 220);
+            im.color = active ? Panel2 : new Color(0.08f, 0.10f, 0.13f, 0.86f);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = im;
             var colors = btn.colors;
@@ -1489,7 +1632,7 @@ namespace Resonance.Expedition
             var btn = ButtonIn(parent, label, 17, a, b, selected, null);
             btn.interactable = enabled;
             var im = btn.targetGraphic as Image;
-            if (im != null && selected) im.color = new Color32(30, 42, 56, 255);
+            if (im != null && selected) im.color = new Color(UiPalette.Steel.r, UiPalette.Steel.g, UiPalette.Steel.b, 1f);
             return btn;
         }
 
