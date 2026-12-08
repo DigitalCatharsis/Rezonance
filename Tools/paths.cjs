@@ -40,6 +40,11 @@ const P = {
   // Документ постановки, с которым сверяется cross-check.
   DOC: join(ROOT, 'Docs/Resonance_ACT_1_UNITY_V1.json'),
   EXPECT: join(ROOT, 'Docs/_smoke_emotion_expect.tsv'),
+  // Канонический VN-контракт V3, который читает Runtime/Scenario/ScenarioBootstrap.
+  VN_SCENARIO_DIR: join(ROOT, 'Assets/Rezonance/Resources/Rezonance/scenario'),
+  VN_SCENARIO_JSON: join(ROOT, 'Assets/Rezonance/Resources/Rezonance/scenario/ACT1_Demo_V3.json'),
+  VN_REGISTRY_JSON: join(ROOT, 'Assets/Rezonance/Resources/Rezonance/scenario/ACT1_Demo_V3_RESOURCE_REGISTRY.json'),
+  VN_VALIDATION_JSON: join(ROOT, 'Assets/Rezonance/Resources/Rezonance/scenario/ACT1_Demo_V3_VALIDATION.json'),
   ART_GAP: join(ROOT, 'Docs/ART_GAP_V2.md'),
   ART_MANIFEST: join(ROOT, 'Docs/ART_MANIFEST_V1.md'),
   ACT_JSON: join(ROOT, 'Assets/Rezonance/Resources/Rezonance/data/act1.json'),

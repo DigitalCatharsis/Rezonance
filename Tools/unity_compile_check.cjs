@@ -10,10 +10,93 @@ const cp = require('child_process');
 
 const P = require('./paths.cjs');
 const PROJ = process.argv[2] || P.ROOT;
-// Путь к самому редактору Unity — факт машины, а не проекта; его перебивают через VN_UNITY.
-const UNITY = process.env.VN_UNITY || 'E:/UnityEngine/6000.6.0f1/Editor';
+// Путь к самому редактору Unity — факт машины, а не проекта. Его можно задать через VN_UNITY;
+// без переменной сначала используется Unity из PATH, затем типовые каталоги Unity Hub.
+function projectUnityVersion() {
+  const file = path.join(PROJ, 'ProjectSettings/ProjectVersion.txt');
+  if (!fs.existsSync(file)) return '';
+  const text = fs.readFileSync(file, 'utf8');
+  const match = text.match(/^m_EditorVersion:\s*([^\s]+)/m);
+  return match ? match[1].trim() : '';
+}
+
+function editorFromCandidate(candidate) {
+  if (!candidate) return '';
+  const normalized = path.resolve(candidate);
+  const exe = path.basename(normalized).toLowerCase() === 'unity.exe'
+    ? normalized
+    : path.join(normalized, 'Unity.exe');
+  return fs.existsSync(exe) ? path.dirname(exe) : '';
+}
+
+function unityFromPath() {
+  try {
+    const result = cp.spawnSync(process.platform === 'win32' ? 'where.exe' : 'which', ['Unity.exe'], {
+      encoding: 'utf8', windowsHide: true,
+    });
+    const first = (result.stdout || '').split(/\r?\n/).map((s) => s.trim()).find(Boolean);
+    return editorFromCandidate(first);
+  } catch (_) {
+    return '';
+  }
+}
+
+function unityCandidates(version) {
+  const candidates = [];
+  const envCandidates = [process.env.UNITY_EDITOR, process.env.UNITY_HOME];
+  for (const value of envCandidates) if (value) candidates.push(value);
+  if (process.env.ProgramFiles) candidates.push(path.join(process.env.ProgramFiles, 'Unity', 'Hub', 'Editor', version, 'Editor'));
+  if (process.env['ProgramFiles(x86)']) candidates.push(path.join(process.env['ProgramFiles(x86)'], 'Unity', 'Hub', 'Editor', version, 'Editor'));
+  if (process.env.LOCALAPPDATA) candidates.push(path.join(process.env.LOCALAPPDATA, 'Unity', 'Hub', 'Editor', version, 'Editor'));
+  // Unity Hub is also commonly installed on a separate drive. Do not encode a user-specific drive;
+  // inspect only conventional <drive>:\Editors\<version>\Editor locations.
+  if (process.platform === 'win32') {
+    for (let code = 65; code <= 90; code++) {
+      const drive = String.fromCharCode(code) + ':\\';
+      candidates.push(path.join(drive, 'Editors', version, 'Editor'));
+      candidates.push(path.join(drive, 'Unity', 'Hub', 'Editor', version, 'Editor'));
+    }
+  }
+  return candidates;
+}
+
+function resolveUnityEditor() {
+  const explicit = editorFromCandidate(process.env.VN_UNITY);
+  if (process.env.VN_UNITY && !explicit) {
+    throw new Error('VN_UNITY указан, но Unity.exe не найден в: ' + process.env.VN_UNITY);
+  }
+  if (explicit) return explicit;
+  const fromPath = unityFromPath();
+  if (fromPath) return fromPath;
+  const version = projectUnityVersion();
+  for (const candidate of unityCandidates(version)) {
+    const editor = editorFromCandidate(candidate);
+    if (editor) return editor;
+  }
+  throw new Error('Unity Editor не найден. Укажите VN_UNITY как путь к папке Editor ' +
+    '(например, .../Unity/Hub/Editor/<version>/Editor) и повторите запуск.');
+}
+
+const UNITY = resolveUnityEditor();
 const DOTNET = path.join(UNITY, 'Data/DotNetSdk/dotnet.exe');
 const SDK_DIR = path.join(UNITY, 'Data/DotNetSdk/sdk');
+const UNITY_API = path.join(UNITY, 'Data/UnityReferenceAssemblies/unity-4.8-api');
+
+function resolveReferenceHint(name, hint) {
+  const original = hint ? hint.replace(/\\/g, '/') : '';
+  const direct = original ? abs(original) : '';
+  if (direct && fs.existsSync(direct)) return direct;
+  if (original) {
+    const marker = original.toLowerCase().lastIndexOf('/editor/');
+    if (marker >= 0) {
+      const remapped = path.join(UNITY, original.slice(marker + '/editor/'.length));
+      if (fs.existsSync(remapped)) return remapped;
+    }
+  }
+  const simple = path.join(UNITY_API, name + '.dll');
+  return fs.existsSync(simple) ? simple : null;
+}
+
 const CSC = (() => {
   for (const v of fs.readdirSync(SDK_DIR)) {
     const p = path.join(SDK_DIR, v, 'Roslyn/bincore/csc.dll');
@@ -47,7 +130,7 @@ function parseCsproj(csprojPath) {
   while ((m = refItemRe.exec(xml)) !== null) {
     const name = (m[1] || m[3] || '').split(',')[0].trim();
     const hint = m[2] ? (m[2].match(/<HintPath>([^<]+)<\/HintPath>/) || [])[1] : null;
-    refs.push({ name, hint: hint ? abs(hint) : null });
+    refs.push({ name, hint: resolveReferenceHint(name, hint) });
   }
   return {
     assembly: pick('AssemblyName'),
@@ -119,17 +202,25 @@ function build(info, extraSources, extraRefs) {
   const res = cp.spawnSync(DOTNET, [CSC, '@' + rspPath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const text = (res.stdout || '') + (res.stderr || '');
   fs.writeFileSync(path.join(OUT_DIR, info.assembly + '.log'), text, 'utf8');
-  const errors = text.split(/\r?\n/).filter((l) => /: error CS/.test(l));
+  const errors = text.split(/\r?\n/).filter((l) => /\berror CS\d+/.test(l));
   const warnings = text.split(/\r?\n/).filter((l) => /: warning CS/.test(l));
+  const processFailure = res.error || res.status !== 0 || /\bOut of memory\b/i.test(text);
   const scoped = warnings.filter((l) => /Assets\/Rezonance/.test(l));
-  if (errors.length) { console.log('ОШИБКИ (' + errors.length + '):'); for (const e of errors.slice(0, 60)) console.log('  ' + e); }
-  else console.log('компилируется без ошибок; предупреждений ' + warnings.length + ' (своих ' + scoped.length + ')');
+  if (errors.length || processFailure) {
+    if (errors.length) {
+      console.log('ОШИБКИ (' + errors.length + '):');
+      for (const e of errors.slice(0, 60)) console.log('  ' + e);
+    }
+    if (res.error) console.log('СБОЙ ЗАПУСКА COMPILER: ' + res.error.message);
+    if (res.status !== 0 && !errors.length) console.log('COMPILER EXIT CODE: ' + res.status);
+    if (/\bOut of memory\b/i.test(text)) console.log('COMPILER: Out of memory');
+  } else console.log('компилируется без ошибок; предупреждений ' + warnings.length + ' (своих ' + scoped.length + ')');
   if (scoped.length) for (const w of scoped.slice(0, 25)) console.log('  ! ' + w);
   if (!errors.length && !scoped.length && text.trim().length && !/Assets\/Rezonance/.test(text)) {
     const other = text.split(/\r?\n/).filter((l) => /\berror\b/i.test(l)).slice(0, 10);
     if (other.length) console.log('прочее: ' + other.join(' | '));
   }
-  return { ok: errors.length === 0, out, assembly: info.assembly };
+  return { ok: errors.length === 0 && !processFailure, out, assembly: info.assembly };
 }
 
 const runtime = build(runtimeInfo, extraRuntime, null);

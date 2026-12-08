@@ -383,7 +383,9 @@ namespace Resonance.Expedition
                         // §3.5: the real reason, not just a lock icon
                         var r = Txt(b.gameObject, 12, TextAnchor.MiddleRight, Muted);
                         r.text = info.DisabledReason ?? "";
-                        r.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+                        // ScenarioArial SDF does not contain U+2026; Ellipsis makes TMP emit a
+                        // warning every rebuild and silently falls back to Truncate anyway.
+                        r.overflowMode = TMPro.TextOverflowModes.Truncate;
                         Place(r.rectTransform, V(0.45f, 0f), V(0.98f, 1f));
                     }
                     b.onClick.AddListener(() => { ShowResult(_rt.DoInteraction(oid, iid, _pendingActor)); Rebuild(); });
