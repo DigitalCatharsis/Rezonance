@@ -674,7 +674,6 @@ namespace Resonance.Combat
             foreach (var s in u.Statuses)
             {
                 var def = FindStatusDef(u, s);
-                if (def != null && def.Kind == "buff" && s.StatusId == "STATUS_GUARD") sb.Append("🛡 ");
                 sb.Append(def != null ? InitialOf(def.NameRu) + (s.ActivationsLeft > 1 ? s.ActivationsLeft.ToString() : "") + " " : s.StatusId + " ");
             }
             if (u.MomentAmmo > 0) sb.Append("◎");
