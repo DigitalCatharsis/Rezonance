@@ -916,7 +916,10 @@ namespace Resonance.Combat
                 iim.sprite = UiArt.Get("ICON_SKILL_" + a.SkillId);
                 iim.preserveAspect = true; iim.raycastTarget = false;
                 bool armed = au != null && b.UiSkillId == a.SkillId;
-                tile.GetComponent<Image>().color = armed
+                var tileImage = tile.GetComponent<Image>();
+                tileImage.sprite = armed ? UiArt.Get("BUTTON_FRAME_SELECTED_RED") : UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+                tileImage.type = Image.Type.Sliced;
+                tileImage.color = armed
                     ? new Color(UiPalette.Caution.r, UiPalette.Caution.g, UiPalette.Caution.b, 0.80f)
                     : new Color(UiPalette.Steel.r, UiPalette.Steel.g, UiPalette.Steel.b, 0.75f);
                 var cap = tile.GetComponentInChildren<TextMeshProUGUI>();
@@ -1027,7 +1030,9 @@ namespace Resonance.Combat
             back.transform.SetParent(parent.transform, false);
             Place((RectTransform)back.transform, a, b);
             var bim = back.AddComponent<Image>();
-            bim.color = UiPalette.Disabled; bim.raycastTarget = false;
+            bim.sprite = UiArt.Get("METER_FRAME_HORIZONTAL_LONG_A");
+            bim.type = Image.Type.Sliced;
+            bim.color = Color.white; bim.raycastTarget = false;
             var fg = new GameObject("fill", typeof(RectTransform));
             fg.transform.SetParent(back.transform, false);
             Place((RectTransform)fg.transform, V(0f, 0f), V(Mathf.Clamp01((float)frac), 1f));
@@ -1047,7 +1052,10 @@ namespace Resonance.Combat
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent.transform, false);
             Place((RectTransform)go.transform, a, b);
-            go.AddComponent<Image>().color = new Color32(24, 27, 33, 250);
+            var image = go.AddComponent<Image>();
+            image.sprite = UiArt.Get("PANEL_SECTION_COMPACT_FRAME_A");
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
             return go;
         }
 
@@ -1365,7 +1373,10 @@ namespace Resonance.Combat
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(_layer, false);
             Place((RectTransform)go.transform, a, b);
-            go.AddComponent<Image>().color = new Color32(16, 20, 27, 240);
+            var image = go.AddComponent<Image>();
+            image.sprite = UiArt.Get("PANEL_CONTENT_LARGE_FRAME_A");
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
             return go;
         }
 
@@ -1387,7 +1398,10 @@ namespace Resonance.Combat
             go.transform.SetParent(panel.transform, false);
             Place((RectTransform)go.transform, a, b);
             var btn = go.AddComponent<Button>();
-            go.AddComponent<Image>().color = new Color32(40, 48, 62, 255);
+            var image = go.AddComponent<Image>();
+            image.sprite = UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
             var t = TextIn(go, "l", 13, TextAlignmentOptions.Center, TextColor);
             t.richText = true;
             t.text = label;

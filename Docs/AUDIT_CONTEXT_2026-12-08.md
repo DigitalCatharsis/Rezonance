@@ -92,3 +92,13 @@ V3-пути. Проверка `node Tools/vn_v3_check.cjs` завершилас�
 
 Unity EditMode Test Runner через MCP завершился технически успешно, но вернул `total 0`:
 тесты Unity Test Framework в текущем проекте не зарегистрированы. Это не зелёный прогон тестов.
+
+## 9. Изменения после аудита: EXPEDITION UI assets 09.12.2026
+
+В `Assets/Rezonance/Runtime/Expedition/ExpeditionView.cs` пять уже проверенных ключей подключены к существующим helper-методам procedural UI: `PanelArea()` использует `PANEL_CONTENT_LARGE_FRAME_A`, `PanelArea2()` — `PANEL_SECTION_COMPACT_FRAME_A`, а `ButtonIn()` — `BUTTON_FRAME_NEUTRAL_ROUNDED` и `BUTTON_FRAME_SELECTED_RED`. Это единый `UiArt` lookup; новые registry/loader/игровые состояния не создавались. Панели и кнопки имеют `Image.Type.Sliced`, а tint, interactable state, TMP, динамические значения и обработчики оставлены прежними. Предметные иконки, портреты и room backgrounds намеренно не заменялись.
+
+После чистой компиляции Unity harnesses дали `EXPTEST pass=42 fail=0`, `COMBATTEST pass=19 fail=0`, `NOVEL-COMBAT pass=7 fail=0`. В Play Mode открыт реальный `EXP_FARM_APPROACH`: найдены 6 больших панелей, 4 компактные панели, 12 нейтральных кнопок и 1 выбранная кнопка; все 23 новых panel/button images имеют sliced-тип. При перестроении экранов `inventory` и `party` runtime сохранил 99 TMP-компонентов, то есть текстовые и динамические слои не исчезли. Ручной Game View checklist для мыши/клавиатуры по-прежнему не закрыт автоматически.
+
+## 10. Изменения после аудита: NOVEL UI assets 09.12.2026
+
+Те же пять стабильных ключей подключены к существующим helper-методам `VnUi` и `VnView`: модальные страницы используют `PANEL_CONTENT_LARGE_FRAME_A`, меню и компактные controls — `BUTTON_FRAME_NEUTRAL_ROUNDED`, selected-состояния — `BUTTON_FRAME_SELECTED_RED`, а choice rows сохраняют отдельные TMP/type-bar и обработчики. В Play Mode на `VN_Demo` проверены main menu (6 больших панелей, 19 нейтральных кнопок, 1 selected) и settings (7 больших панелей, 23 нейтральные, 2 selected); новые изображения sliced, текстовые слои сохранены.

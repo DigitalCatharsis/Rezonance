@@ -1552,6 +1552,9 @@ namespace Resonance.Expedition
         GameObject PanelArea(float x0, float y0, float x1, float y1, string name)
         {
             var p = Img(_root, name, Panel);
+            p.sprite = UiArt.Get("PANEL_CONTENT_LARGE_FRAME_A");
+            p.type = Image.Type.Sliced;
+            p.color = Color.white;
             Place((RectTransform)p.transform, V(x0, y0), V(x1, y1));
             return p.gameObject;
         }
@@ -1559,6 +1562,9 @@ namespace Resonance.Expedition
         GameObject PanelArea2(RectTransform parent, Vector2 a, Vector2 b, string name)
         {
             var p = Img(parent, name, Panel2);
+            p.sprite = UiArt.Get("PANEL_SECTION_COMPACT_FRAME_A");
+            p.type = Image.Type.Sliced;
+            p.color = Color.white;
             Place((RectTransform)p.transform, a, b);
             return p.gameObject;
         }
@@ -1606,7 +1612,9 @@ namespace Resonance.Expedition
             go.transform.SetParent(parent, false);
             Place((RectTransform)go.transform, a, b);
             var im = go.AddComponent<Image>();
-            im.color = active ? Panel2 : new Color(0.08f, 0.10f, 0.13f, 0.86f);
+            im.sprite = active ? UiArt.Get("BUTTON_FRAME_SELECTED_RED") : UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            im.type = Image.Type.Sliced;
+            im.color = Color.white;
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = im;
             var colors = btn.colors;

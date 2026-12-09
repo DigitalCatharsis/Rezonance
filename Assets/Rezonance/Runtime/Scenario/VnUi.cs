@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Resonance.Art;
 
 namespace Resonance.Scenario
 {
@@ -511,7 +512,9 @@ namespace Resonance.Scenario
             var prt = (RectTransform)panel.transform;
             Place(prt, new Vector2(0.18f, 0.08f), new Vector2(0.82f, 0.92f));
             var img = panel.AddComponent<Image>();
-            img.color = PanelColor;
+            img.sprite = UiArt.Get("PANEL_CONTENT_LARGE_FRAME_A");
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
             var titleText = Text(prt, "Title", 44, TextAnchor.MiddleCenter, TextColor);
             Place(titleText.rectTransform, new Vector2(0.04f, 0.88f), new Vector2(0.96f, 0.98f));
             titleText.fontStyle = FontStyles.Bold;
@@ -587,7 +590,9 @@ namespace Resonance.Scenario
             go.transform.SetParent(parent, false);
             var b = go.AddComponent<Button>();
             var img = go.AddComponent<Image>();
-            img.color = interactable ? new Color(0.10f, 0.14f, 0.20f, 0.96f) : new Color(1, 1, 1, 0.04f);
+            img.sprite = UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            img.type = Image.Type.Sliced;
+            img.color = interactable ? Color.white : new Color(1, 1, 1, 0.12f);
             var t = Text((RectTransform)go.transform, "Label", 30, TextAnchor.MiddleCenter,
                 interactable ? TextColor : new Color(1, 1, 1, 0.30f));
             FullRect(t.rectTransform);
@@ -614,7 +619,9 @@ namespace Resonance.Scenario
             Place(rt, aMin, aMax);
             var b = go.AddComponent<Button>();
             var img = go.AddComponent<Image>();
-            img.color = new Color(0.10f, 0.14f, 0.20f, 0.96f);
+            img.sprite = UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
             var t = Text(rt, "Label", 28, TextAnchor.MiddleCenter, TextColor);
             FullRect(t.rectTransform);
             t.text = label;
@@ -630,7 +637,9 @@ namespace Resonance.Scenario
             Place(rt, aMin, aMax);
             var b = go.AddComponent<Button>();
             var img = go.AddComponent<Image>();
-            img.color = new Color(0.10f, 0.14f, 0.20f, 0.96f);
+            img.sprite = UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
             var t = Text(rt, "Label", 24, TextAnchor.MiddleCenter, TextColor);
             FullRect(t.rectTransform);
             t.text = label;
@@ -641,8 +650,12 @@ namespace Resonance.Scenario
         static void Highlight(Button b, bool on)
         {
             var img = b.GetComponent<Image>();
-            if (img != null) img.color = on ? new Color(AccentColor.r, AccentColor.g, AccentColor.b, 0.35f)
-                                            : new Color(0.10f, 0.14f, 0.20f, 0.96f);
+            if (img != null)
+            {
+                img.sprite = UiArt.Get(on ? "BUTTON_FRAME_SELECTED_RED" : "BUTTON_FRAME_NEUTRAL_ROUNDED");
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
         }
 
         Slider SliderRow(Transform parent, string label, float value, float min, float max, Action<float> onChange)

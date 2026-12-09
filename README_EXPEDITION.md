@@ -239,3 +239,17 @@ Sprite (2D and UI)); код и JSON править не нужно. Резерв
   `activeSelf` ничего не доказывает.
 - **Play-mode через MCP**: после каждого домен-релоада ставить
   `UnityEngine.Application.runInBackground = true;`, иначе кадеры скриншотов протухают.
+
+## 12. Интеграция UI-ассетов RESONANCE_UI_ASSETS_FOR_AI
+
+09.12.2026 процедурный EXPEDITION UI подключён к тому же `UiArt`/`UI_REGISTRY`, что и COMBAT, без второй системы загрузки и без изменения состояния игры. `PanelArea()` использует `PANEL_CONTENT_LARGE_FRAME_A`, `PanelArea2()` — `PANEL_SECTION_COMPACT_FRAME_A`; `ButtonIn()` выбирает `BUTTON_FRAME_NEUTRAL_ROUNDED` или `BUTTON_FRAME_SELECTED_RED`. Для всех этих элементов установлен `Image.Type.Sliced`; состояние `interactable`, tint через `Button.colors`, TMP-тексты и обработчики сохранены.
+
+В Play Mode на канонической `EXP_FARM_APPROACH` подтверждено фактическое использование текстур: большая панель — 6, компактная — 4, нейтральные кнопки — 12, выбранная кнопка — 1; все 23 найденных новых panel/button images имеют sliced-тип. При переключении процедурных экранов `inventory` и `party` динамический UI сохранился: по 99 TMP-компонентов в построенном runtime-дереве. Предметные иконки, портреты, room backgrounds, HP/fill и игровые обработчики не заменялись графикой пакета.
+
+После интеграции повторно пройдены `EXPTEST pass=42 fail=0`, `COMBATTEST pass=19 fail=0`, `NOVEL-COMBAT pass=7 fail=0`. Настоящие ручные mouse/keyboard Game View проверки остаются открытыми.
+
+## 13. Интеграция UI-ассетов в NOVEL
+
+09.12.2026 те же registry-ассеты подключены к существующим helper-методам `VnUi` и `VnView`: модальные страницы используют `PANEL_CONTENT_LARGE_FRAME_A`, меню и компактные controls — `BUTTON_FRAME_NEUTRAL_ROUNDED`, а выбранные языковые controls — `BUTTON_FRAME_SELECTED_RED`. Сюжетные choice rows в `VnView.CreateChoiceButton()` также используют нейтральную sliced-рамку; текст, type-bar, горячие клавиши, локализация и обработчики выбора остались отдельными объектами.
+
+В Play Mode фактическая проверка `VN_Demo`: main menu создал 6 больших панелей, 19 нейтральных кнопок и 1 selected-кнопку; settings — 7 больших панелей, 23 нейтральные и 2 selected. Новые элементы используют `Image.Type.Sliced`; в обоих экранах TMP-компоненты сохранены.

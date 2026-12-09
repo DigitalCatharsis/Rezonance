@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using Resonance.Art;
 
 namespace Resonance.Scenario
 {
@@ -942,7 +943,9 @@ namespace Resonance.Scenario
             var go = new GameObject("Choice_" + ch.Id, typeof(RectTransform));
             go.transform.SetParent(_menuPanel, false);
             var img = go.AddComponent<Image>();
-            img.color = seen ? new Color(1, 1, 1, 0.03f) : new Color(0.10f, 0.14f, 0.20f, 0.94f);
+            img.sprite = UiArt.Get("BUTTON_FRAME_NEUTRAL_ROUNDED");
+            img.type = Image.Type.Sliced;
+            img.color = seen ? new Color(1, 1, 1, 0.12f) : Color.white;
             var b = go.AddComponent<Button>();
             if (locked) b.interactable = false;
             else b.onClick.AddListener(() => { if (StageLockMenu()) _runtime.SelectChoice(ch); });

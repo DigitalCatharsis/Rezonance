@@ -87,6 +87,12 @@
     { "key": "EXPBG_FARM_LAUNDRY", "file": "Rezonance/expedition/art/EXPBG_FARM_LAUNDRY", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: прачечная" },
     { "key": "EXPBG_FARM_PERIM", "file": "Rezonance/expedition/art/EXPBG_FARM_PERIM", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: периметр" },
     { "key": "EXPBG_FARM_ROAD", "file": "Rezonance/expedition/art/EXPBG_FARM_ROAD", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: дорога" },
-    { "key": "EXPBG_FARM_SHED", "file": "Rezonance/expedition/art/EXPBG_FARM_SHED", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: сарай" }
+    { "key": "EXPBG_FARM_SHED", "file": "Rezonance/expedition/art/EXPBG_FARM_SHED", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: сарай" },
+
+    { "key": "PANEL_CONTENT_LARGE_FRAME_A", "type": "panel", "scale": "9slice", "border": 18, "size": "456x227", "purpose": "COMBAT main deck and large content panels" },
+    { "key": "PANEL_SECTION_COMPACT_FRAME_A", "type": "panel", "scale": "9slice", "border": 12, "size": "207x92", "purpose": "COMBAT compact gear/status sections" },
+    { "key": "BUTTON_FRAME_NEUTRAL_ROUNDED", "type": "control", "scale": "9slice", "border": 12, "size": "165x50", "purpose": "COMBAT neutral action and skill buttons" },
+    { "key": "BUTTON_FRAME_SELECTED_RED", "type": "control", "scale": "9slice", "border": 12, "size": "167x45", "purpose": "COMBAT armed/selected skill button" },
+    { "key": "METER_FRAME_HORIZONTAL_LONG_A", "type": "meter", "scale": "9slice", "border": 8, "size": "379x54", "purpose": "COMBAT dynamic HP/tension meter frame" }
   ]
 }

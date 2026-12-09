@@ -206,3 +206,26 @@ Console содержит 0 ошибок и 0 предупреждений. По�
 - `CombatTestHarness.cs`: +`compact_line_and_partial_multi` (16→17);
   `NovelCombatHarness.cs`: +2 кейса реплея чекпойнтов (5→7).
 Прогон: COMBAT 19/19, EXPEDITION 42/42, NOVEL-COMBAT 7/7, консоль — 0 ошибок.
+
+## 12. Интеграция UI-ассетов 09.12.2026
+
+В `Resources/Rezonance/ui/` добавлены пять PNG из внешнего пакета
+`D:\MANUS\RESONANCE_UI_ASSETS_FOR_AI` без замены существующих файлов:
+
+- `PANEL_CONTENT_LARGE_FRAME_A.png` — основная панель COMBAT через `Panel()`;
+- `PANEL_SECTION_COMPACT_FRAME_A.png` — компактные панели снаряжения через `PanelIn()`;
+- `BUTTON_FRAME_NEUTRAL_ROUNDED.png` — обычные кнопки и плитки навыков через `BtnIn()`;
+- `BUTTON_FRAME_SELECTED_RED.png` — выбранная плитка навыка;
+- `METER_FRAME_HORIZONTAL_LONG_A.png` — рамка динамических HP/напряжения через `Bar()`.
+
+Для всех пяти ресурсов добавлены стабильные записи в существующий `UI_REGISTRY.json`.
+Панели, кнопки и рамка шкалы используют `Image.Type.Sliced`; динамические fill, TMP-текст,
+локализуемые значения и обработчики остались отдельными объектами.
+
+В Play Mode на `VN_Demo` был построен `TacticalBattle`: обнаружено 18 runtime-элементов
+с новыми спрайтами, все 18 имеют sliced-тип, 6 из них являются кнопками. COMBAT harness
+после изменений: 19/19. EXPEDITION harness: 42/42. NOVEL-COMBAT harness: 7/7.
+
+Прямой mouse/hover/Input System прогон Game View по-прежнему не закрыт через MCP.
+Визуальная интеграция не заменяет ручную проверку пунктов 3, 4, 7–11, 13–18, 21 и 24
+чек-листа Play Mode.
