@@ -248,6 +248,13 @@ Sprite (2D and UI)); код и JSON править не нужно. Резерв
 
 После интеграции повторно пройдены `EXPTEST pass=42 fail=0`, `COMBATTEST pass=19 fail=0`, `NOVEL-COMBAT pass=7 fail=0`. Настоящие ручные mouse/keyboard Game View проверки остаются открытыми.
 
+В следующем срезе подключены четыре предметные иконки с точным соответствием `10_items.json`:
+`ITEM_FLASHLIGHT`, `ITEM_MULTITOOL`, `ITEM_METAL_TAG` и `ITEM_WRENCH`. Они загружаются через
+существующий `UiArt.ItemIcon` и используются в реальных строках инвентаря, карточках деталей и
+слотах экипировки. Остальные предметные PNG оставлены без назначения, поскольку их имена не
+совпадают с текущими `ItemDef`; иконки статусов также не назначались без точного соответствия
+статусам из `00_core.json`.
+
 ## 13. Интеграция UI-ассетов в NOVEL
 
 09.12.2026 те же registry-ассеты подключены к существующим helper-методам `VnUi` и `VnView`: модальные страницы используют `PANEL_CONTENT_LARGE_FRAME_A`, меню и компактные controls — `BUTTON_FRAME_NEUTRAL_ROUNDED`, а выбранные языковые controls — `BUTTON_FRAME_SELECTED_RED`. Сюжетные choice rows в `VnView.CreateChoiceButton()` также используют нейтральную sliced-рамку; текст, type-bar, горячие клавиши, локализация и обработчики выбора остались отдельными объектами.

@@ -102,3 +102,18 @@ Unity EditMode Test Runner через MCP завершился техничес�
 ## 10. Изменения после аудита: NOVEL UI assets 09.12.2026
 
 Те же пять стабильных ключей подключены к существующим helper-методам `VnUi` и `VnView`: модальные страницы используют `PANEL_CONTENT_LARGE_FRAME_A`, меню и компактные controls — `BUTTON_FRAME_NEUTRAL_ROUNDED`, selected-состояния — `BUTTON_FRAME_SELECTED_RED`, а choice rows сохраняют отдельные TMP/type-bar и обработчики. В Play Mode на `VN_Demo` проверены main menu (6 больших панелей, 19 нейтральных кнопок, 1 selected) и settings (7 больших панелей, 23 нейтральные, 2 selected); новые изображения sliced, текстовые слои сохранены.
+
+## 11. Первый срез оставшихся ресурсов: точные предметные иконки
+
+Из каталога `D:\MANUS\RESONANCE_UI_ASSETS_FOR_AI` проверены 183 PNG, размеры и категории.
+Сопоставление с каноническим `10_items.json` дало четыре точных пары: `ITEM_FLASHLIGHT`,
+`ITEM_MULTITOOL`, `ITEM_METAL_TAG` и `ITEM_WRENCH`. Эти PNG скопированы в
+`Assets/Rezonance/Resources/Rezonance/ui/` с исходными именами, а четыре записи `ICON_ITEM_*`
+в существующем `UI_REGISTRY.json` получили явные `file`-пути. Код `UiArt` и игровые данные не
+изменялись; `UiArt.ItemIcon` подтвердил загрузку всех четырёх ресурсов через Unity Resources.
+
+Оставшиеся 31 предметная иконка и 13 status/combat PNG не назначались по похожему имени:
+текущие `ItemDef`/status IDs не дают точного соответствия. Панели, meters, markers и слоты
+пакета требуют отдельного анализа визуальной геометрии и подключения к конкретным компонентам.
+После среза выполнены `COMBATTEST 19/19`, `EXPTEST 42/42`, `NOVEL-COMBAT 7/7`; новые ошибки
+проекта не появились, повторяется только внешний Burst pipe warning.

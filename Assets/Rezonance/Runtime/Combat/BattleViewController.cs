@@ -263,7 +263,7 @@ namespace Resonance.Combat
             // ---- §6 (v2): top bar — name, round, objective, initiative queue on UI_TOP_BAR ----
             var topbar = Panel("topbar", V(0.02f, 0.94f), V(0.98f, 0.993f));
             var tbimg = topbar.GetComponent<Image>();
-            tbimg.sprite = UiArt.Get("UI_TOP_BAR"); tbimg.color = Color.white;
+            tbimg.sprite = UiArt.Get("PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME"); tbimg.type = Image.Type.Sliced; tbimg.color = Color.white;
             var title = Text("title", 20, TextAlignmentOptions.TopLeft, Danger);
             title.fontStyle = FontStyles.Bold;
             Place(title.rectTransform, V(0.03f, 0.943f), V(0.46f, 0.99f));
@@ -454,6 +454,17 @@ namespace Resonance.Combat
                     if (marked) cell.GetComponent<Image>().sprite = null;
                     var fxdot = FxColor(u.Id);
                     if (fxdot.HasValue) cell.GetComponent<Image>().color = Color.Lerp(cell.GetComponent<Image>().color, fxdot.Value, 0.45f);
+                    if (targetable)
+                    {
+                        var marker = new GameObject(marked ? "selected_target_marker" : "target_marker", typeof(RectTransform));
+                        marker.transform.SetParent(cell.transform, false);
+                        Place((RectTransform)marker.transform, V(0.82f, 0.72f), V(0.98f, 0.98f));
+                        var markerImage = marker.AddComponent<Image>();
+                        markerImage.sprite = marked ? UiArt.Get("MARKER_RADAR_RED") : UiArt.Get("ICON_TILE_CROSSHAIR");
+                        markerImage.preserveAspect = true;
+                        markerImage.raycastTarget = false;
+                        markerImage.color = marked ? Color.white : new Color(0.72f, 0.82f, 0.90f, 0.82f);
+                    }
 
                     // displayed identity — enemies can be shuffled/duplicated while ГГ misreads
                     string dispName = u.Name;
@@ -858,7 +869,7 @@ namespace Resonance.Combat
                 var tn = TextAt(p, "tn", 11, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.565f), V(0.45f, 0.685f));
                 tn.richText = true;
                 tn.text = Exp.Loc("Напряжение", "Tension") + "  " + (int)Math.Round(au.Stress) + "/" + (int)Math.Round(bl);
-                Bar(p, V(0.165f, 0.515f), V(0.45f, 0.555f), bl > 0 ? au.Stress / bl : 0, UiPalette.Accent);
+                Bar(p, V(0.165f, 0.515f), V(0.45f, 0.555f), bl > 0 ? au.Stress / bl : 0, UiPalette.Accent, "METER_FRAME_HORIZONTAL_LONG_B");
 
                 var od = TextAt(p, "od", 12, TextAlignmentOptions.TopLeft, TextColor, V(0.165f, 0.395f), V(0.45f, 0.505f));
                 od.richText = true;
@@ -1024,13 +1035,13 @@ namespace Resonance.Combat
         }
 
         // two-image horizontal bar inside a panel
-        void Bar(GameObject parent, Vector2 a, Vector2 b, double frac, Color fill)
+        void Bar(GameObject parent, Vector2 a, Vector2 b, double frac, Color fill, string frameKey = "METER_FRAME_HORIZONTAL_LONG_A")
         {
             var back = new GameObject("bar", typeof(RectTransform));
             back.transform.SetParent(parent.transform, false);
             Place((RectTransform)back.transform, a, b);
             var bim = back.AddComponent<Image>();
-            bim.sprite = UiArt.Get("METER_FRAME_HORIZONTAL_LONG_A");
+            bim.sprite = UiArt.Get(frameKey);
             bim.type = Image.Type.Sliced;
             bim.color = Color.white; bim.raycastTarget = false;
             var fg = new GameObject("fill", typeof(RectTransform));

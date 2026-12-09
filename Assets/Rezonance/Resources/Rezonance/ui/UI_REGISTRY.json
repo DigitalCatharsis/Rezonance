@@ -30,12 +30,12 @@
     { "key": "ICON_ITEM_BLANKET", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_BLANKET" },
     { "key": "ICON_ITEM_KNIFE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_KNIFE" },
     { "key": "ICON_ITEM_PIPE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_PIPE" },
-    { "key": "ICON_ITEM_WRENCH", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_WRENCH" },
+    { "key": "ICON_ITEM_WRENCH", "file": "Rezonance/ui/ITEM_WRENCH", "type": "icon", "scale": "fit", "size": "175x175", "purpose": "ITEM_WRENCH" },
     { "key": "ICON_ITEM_TASER", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_TASER" },
-    { "key": "ICON_ITEM_MULTITOOL", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_MULTITOOL" },
+    { "key": "ICON_ITEM_MULTITOOL", "file": "Rezonance/ui/ITEM_MULTITOOL", "type": "icon", "scale": "fit", "size": "175x175", "purpose": "ITEM_MULTITOOL" },
     { "key": "ICON_ITEM_CUTTERS", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_CUTTERS" },
     { "key": "ICON_ITEM_LOCKPICK", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_LOCKPICK" },
-    { "key": "ICON_ITEM_FLASHLIGHT", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_FLASHLIGHT" },
+    { "key": "ICON_ITEM_FLASHLIGHT", "file": "Rezonance/ui/ITEM_FLASHLIGHT", "type": "icon", "scale": "fit", "size": "175x175", "purpose": "ITEM_FLASHLIGHT" },
     { "key": "ICON_ITEM_FLAREGUN", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_FLAREGUN" },
     { "key": "ICON_ITEM_ROPE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_ROPE" },
     { "key": "ICON_ITEM_DUCT_TAPE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_DUCT_TAPE" },
@@ -44,7 +44,7 @@
     { "key": "ICON_ITEM_SHRAPNEL_GRENADE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_SHRAPNEL_GRENADE" },
     { "key": "ICON_ITEM_FUEL", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_FUEL" },
     { "key": "ICON_ITEM_SCRAP", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_SCRAP" },
-    { "key": "ICON_ITEM_METAL_TAG", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_METAL_TAG" },
+    { "key": "ICON_ITEM_METAL_TAG", "file": "Rezonance/ui/ITEM_METAL_TAG", "type": "icon", "scale": "fit", "size": "175x175", "purpose": "ITEM_METAL_TAG" },
     { "key": "ICON_ITEM_GUARD_BADGE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_GUARD_BADGE" },
     { "key": "ICON_ITEM_ROUTE_MAP", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_ROUTE_MAP" },
     { "key": "ICON_ITEM_FARM_LOG_PAGE", "type": "icon", "scale": "fit", "size": "128x128", "purpose": "ITEM_FARM_LOG_PAGE" },
@@ -90,9 +90,13 @@
     { "key": "EXPBG_FARM_SHED", "file": "Rezonance/expedition/art/EXPBG_FARM_SHED", "type": "background", "scale": "fill", "size": "1024x576", "purpose": "комната: сарай" },
 
     { "key": "PANEL_CONTENT_LARGE_FRAME_A", "type": "panel", "scale": "9slice", "border": 18, "size": "456x227", "purpose": "COMBAT main deck and large content panels" },
+    { "key": "PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME", "type": "panel", "scale": "9slice", "border": 12, "size": "211x77", "purpose": "COMBAT top title/order strip" },
     { "key": "PANEL_SECTION_COMPACT_FRAME_A", "type": "panel", "scale": "9slice", "border": 12, "size": "207x92", "purpose": "COMBAT compact gear/status sections" },
     { "key": "BUTTON_FRAME_NEUTRAL_ROUNDED", "type": "control", "scale": "9slice", "border": 12, "size": "165x50", "purpose": "COMBAT neutral action and skill buttons" },
     { "key": "BUTTON_FRAME_SELECTED_RED", "type": "control", "scale": "9slice", "border": 12, "size": "167x45", "purpose": "COMBAT armed/selected skill button" },
-    { "key": "METER_FRAME_HORIZONTAL_LONG_A", "type": "meter", "scale": "9slice", "border": 8, "size": "379x54", "purpose": "COMBAT dynamic HP/tension meter frame" }
+    { "key": "METER_FRAME_HORIZONTAL_LONG_A", "type": "meter", "scale": "9slice", "border": 8, "size": "379x54", "purpose": "COMBAT dynamic HP/tension meter frame" },
+    { "key": "METER_FRAME_HORIZONTAL_LONG_B", "type": "meter", "scale": "9slice", "border": 8, "size": "176x57", "purpose": "COMBAT tension meter with right-end marker" },
+    { "key": "MARKER_RADAR_RED", "type": "indicator", "scale": "fit", "size": "54x54", "purpose": "COMBAT keyboard/mouse selected target marker" },
+    { "key": "ICON_TILE_CROSSHAIR", "type": "indicator", "scale": "fit", "size": "54x52", "purpose": "COMBAT legal target marker" }
   ]
 }
