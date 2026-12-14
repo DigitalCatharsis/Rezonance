@@ -254,6 +254,19 @@ namespace Resonance.Combat
             if (_rtOverride == null) CombatSession.SaveBattleSidecar();   // every visible action is durable
             else if (OnAction != null) OnAction();
             foreach (var f in b.DrainFx()) { _fx.Add(f); if (_fx.Count > 7) _fx.RemoveAt(0); }
+            // Full-width industrial battlefield artwork sits behind the unit rows.
+            // It is decorative only: raycasts pass through to the existing tactical controls.
+            var battlefield = new GameObject("BattlefieldArt", typeof(RectTransform));
+            battlefield.transform.SetParent(_layer, false);
+            battlefield.transform.SetAsFirstSibling();
+            Place((RectTransform)battlefield.transform, V(0.015f, 0.485f), V(0.985f, 0.94f));
+            var battlefieldImage = battlefield.AddComponent<Image>();
+            battlefieldImage.sprite = UiArt.Get("COMBAT_BG_INDUSTRIAL");
+            battlefieldImage.type = Image.Type.Simple;
+            battlefieldImage.preserveAspect = false;
+            battlefieldImage.color = Color.white;
+            battlefieldImage.raycastTarget = false;
+
             var sc = b.Sc;
             var au = b.ActiveUnit;
             bool mine = au != null && au.Side == "party" && b.Status == "active";
@@ -451,6 +464,24 @@ namespace Resonance.Combat
                     else col = UiPalette.Danger * 0.72f;
                     if (marked) col = Color.Lerp(col, new Color(0.85f, 0.72f, 0.34f), 0.45f);
                     var cell = BtnRaw("u_" + u.Id, V(sx0 + 0.002f, ky0 + 0.002f), V(sx0 + cw - 0.002f, ky0 + kh - 0.002f), col);
+                    // Keep rank cards translucent so the battlefield remains visible between actors.
+                    float cardAlpha = marked ? 0.62f : targetable ? 0.48f : (side == "party" ? 0.22f : 0.30f);
+                    var cellImage = cell.GetComponent<Image>();
+                    cellImage.color = new Color(col.r, col.g, col.b, cardAlpha);
+                    // Party units use their existing character art in the tactical rank cards.
+                    // Enemy art is intentionally not guessed: without a verified enemy portrait
+                    // the original threat-color card remains in place.
+                    if (side == "party" && u.Ch != null)
+                    {
+                        var portrait = new GameObject("unit_portrait", typeof(RectTransform));
+                        portrait.transform.SetParent(cell.transform, false);
+                        Place((RectTransform)portrait.transform, V(0.06f, 0.22f), V(0.94f, 0.97f));
+                        var portraitImage = portrait.AddComponent<Image>();
+                        portraitImage.sprite = UiArt.PortraitFor(u.Ch.Id);
+                        portraitImage.preserveAspect = true;
+                        portraitImage.raycastTarget = false;
+                        portraitImage.color = u.Alive ? new Color(1f, 1f, 1f, 0.88f) : new Color(0.42f, 0.40f, 0.43f, 0.72f);
+                    }
                     if (marked) cell.GetComponent<Image>().sprite = null;
                     var fxdot = FxColor(u.Id);
                     if (fxdot.HasValue) cell.GetComponent<Image>().color = Color.Lerp(cell.GetComponent<Image>().color, fxdot.Value, 0.45f);
@@ -477,7 +508,7 @@ namespace Resonance.Combat
 
                     var t = TextIn(null, "g", 12, TextAlignmentOptions.TopLeft, TextColor);
                     t.transform.SetParent(cell.transform, false);
-                    var rt2 = t.rectTransform; rt2.anchorMin = Vector2.zero; rt2.anchorMax = Vector2.one;
+                    var rt2 = t.rectTransform; rt2.anchorMin = V(0.02f, 0.015f); rt2.anchorMax = V(0.98f, side == "party" ? 0.25f : 0.98f);
                     rt2.offsetMin = new Vector2(5, 2); rt2.offsetMax = new Vector2(-3, -2);
                     rt2.sizeDelta = Vector2.zero;
                     t.richText = true;

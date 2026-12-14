@@ -1,0 +1,21 @@
+{
+  "based_on": "supplied Assets.7z snapshot",
+  "changes": [
+    "Added COMBAT_BG_INDUSTRIAL.png and Unity metadata",
+    "Added COMBAT_BG_INDUSTRIAL registry entry",
+    "Added non-interactive battlefield background image to BattleViewController.Rebuild",
+    "Replaced the UI_MAP_BACKGROUND diagonal placeholder with a 1024×576 industrial/topographic texture",
+    "Placed the map texture beneath the existing live expedition route graph"
+  ],
+  "not_changed": [
+    "BattleCore",
+    "BattleDefs",
+    "ExpeditionRuntime",
+    "VnView",
+    "VnUi",
+    "scenario JSON",
+    "save data",
+    "ExpeditionView gameplay rules and route graph logic"
+  ],
+  "verification": "Not run in live Unity; requires import and Play Mode verification."
+}
