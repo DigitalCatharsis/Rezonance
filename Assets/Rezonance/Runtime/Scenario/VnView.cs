@@ -1620,7 +1620,7 @@ namespace Resonance.Scenario
             t.alignment = MapAnchor(anchor);
             t.color = TextColor;
             t.textWrappingMode = TMPro.TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = TextOverflowModes.Truncate;
             t.raycastTarget = false;
             t.extraPadding = true;
             return t;

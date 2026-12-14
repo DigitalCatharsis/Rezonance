@@ -150,6 +150,16 @@ namespace Resonance.Art
             return Get("ICON_STATUS_GENERIC");
         }
 
+        /// <summary>ICON_SKILL_&lt;skillId&gt; when supplied, otherwise the shared skill icon.</summary>
+        public static Sprite SkillIcon(string skillId)
+        {
+            if (string.IsNullOrEmpty(skillId)) return Get("ICON_SKILL_GENERIC");
+            string key = "ICON_SKILL_" + skillId.ToUpperInvariant();
+            Ensure();
+            if (_entries.ContainsKey(key) || Resources.Load<Object>(UiFolder + key) != null) return Get(key);
+            return Get("ICON_SKILL_GENERIC");
+        }
+
         // ---------- procedural placeholder (Signalis palette, spec §4) ----------
 
         static readonly Dictionary<string, Sprite> _placeholders = new Dictionary<string, Sprite>();

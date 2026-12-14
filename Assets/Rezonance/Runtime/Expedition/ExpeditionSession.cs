@@ -228,7 +228,8 @@ namespace Resonance.Expedition
             if (Active == null) return;
             // §70: a finished run (failed or completed) must never overwrite the last good
             // snapshot — «continue from the last point» restores the moment before the failure.
-            if (Active.Stage != ExpStage.Active) return;
+            // Tactical combat is still an unfinished run; its battle blob is part of ExportState.
+            if (Active.Stage != ExpStage.Active && Active.Stage != ExpStage.Combat) return;
             ExpeditionSaves.Save(-1, Active);
         }
 

@@ -200,6 +200,19 @@ namespace Resonance.Combat
             return issues;
         }
 
+        /// <summary>Explicitly abandons a suspended novel battle when the player starts or loads another run.</summary>
+        public static void AbandonFromMainMenu()
+        {
+            var lib = ExpeditionSession.Library;
+            if (lib != null && _rt != null && _rt.Cfg != null && _rt.Cfg.Id != null && _rt.Cfg.Id.StartsWith("GPB_"))
+                lib.Expeditions.Remove(_rt.Cfg.Id);
+            DeleteBattleSidecar();
+            _rt = null;
+            Novel = null;
+            _gpId = null;
+            _takeFlags.Clear();
+        }
+
         public static void ResetForTesting()
         {
             var lib = ExpeditionSession.Library;

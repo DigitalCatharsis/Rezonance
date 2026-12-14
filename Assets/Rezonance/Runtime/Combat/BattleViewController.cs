@@ -279,7 +279,7 @@ namespace Resonance.Combat
             tbimg.sprite = UiArt.Get("PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME"); tbimg.type = Image.Type.Sliced; tbimg.color = Color.white;
             var title = Text("title", 20, TextAlignmentOptions.TopLeft, Danger);
             title.fontStyle = FontStyles.Bold;
-            Place(title.rectTransform, V(0.03f, 0.943f), V(0.46f, 0.99f));
+            Place(title.rectTransform, V(0.03f, 0.943f), V(0.40f, 0.99f));
             string objective = sc.WinCondition == "survive"
                 ? Exp.Loc(b.ObjectiveMet ? "цель удержана" : "удержать до раунда " + (sc.WinRounds + 1),
                           b.ObjectiveMet ? "objective held" : "hold until round " + (sc.WinRounds + 1))
@@ -289,7 +289,7 @@ namespace Resonance.Combat
 
             var queue = Text("queue", 15, TextAlignmentOptions.TopRight, Muted);
             queue.richText = true;
-            Place(queue.rectTransform, V(0.47f, 0.943f), V(0.975f, 0.99f));
+            Place(queue.rectTransform, V(0.42f, 0.943f), V(0.82f, 0.99f));
             var qs = new StringBuilder("<color=#5C7A9E>" + Exp.Loc("ПОРЯДОК", "ORDER") + "</color>  ");
             for (int q = b.QueuePos; q < b.Queue.Count && q < b.QueuePos + 9; q++)
             {
@@ -355,6 +355,11 @@ namespace Resonance.Combat
             else if (_modal == "loadout") OpenModal("Подготовка навыков", "Skill preparation", p => BuildLoadoutBody(b, rt, au, p));
             else if (_modal == "journal") OpenModal("Журнал", "Journal", p => BuildJournalBody(b, rt, p));
             else if (_modal == "defeat") OpenModal("Поражение", "Defeat", p => BuildDefeatBody(p));
+
+            // Keep the exit above blocking modals so a player can always leave the mode.
+            var menu = Btn("main_menu", Exp.Loc("ГЛАВНОЕ МЕНЮ", "MAIN MENU"), V(0.84f, 0.944f), V(0.975f, 0.988f));
+            menu.GetComponent<Image>().color = new Color(Danger.r, Danger.g, Danger.b, 0.24f);
+            menu.onClick.AddListener(ReturnToMainMenu);
         }
 
         // §70: the defeat choice screen. Retry/load never run FinishAndReturn, so the defeat
@@ -828,36 +833,51 @@ namespace Resonance.Combat
             return d != null ? Exp.Loc(d.NameRu, d.NameEn) : statusId;
         }
 
-        // ---- §6 (v2): top strip — party portraits only (concept: Signalis combat screen) ----
+        // ---- §6 (v2): top strip — next units in initiative order, with generic enemy placeholders ----
         void BuildPartyStrip(BattleState b, BattleUnit au)
         {
             var units = new List<BattleUnit>();
-            foreach (var u in b.Party) units.Add(u);
+            // Mirror the combat queue rather than showing only the party: this is the
+            // initiative rail from the concept, and the active portrait is unambiguous.
+            for (int i = b.QueuePos; i < b.Queue.Count && units.Count < 9; i++)
+            {
+                var queued = b.Find(b.Queue[i]);
+                if (queued != null && !units.Contains(queued)) units.Add(queued);
+            }
+            // Defensive fallback for a just-created/empty initiative queue.
+            if (units.Count < 4)
+                foreach (var u in b.Units) if (!units.Contains(u) && units.Count < 9) units.Add(u);
             if (units.Count == 0) return;
             float n = units.Count;
-            float w = (0.95f - 0.008f * (n - 1)) / n;
+            float w = (0.95f - 0.006f * (n - 1)) / n;
             float x = 0.025f;
+            int order = 1;
             foreach (var u in units)
             {
                 bool active = au != null && au.Id == u.Id;
                 var frame = Panel("pf_" + u.Id, V(x, 0.866f), V(x + w, 0.938f));
                 var fi = frame.GetComponent<Image>();
-                fi.sprite = UiArt.Get("UI_SLOT_FRAME");
-                fi.color = active ? Color.white : new Color(0.55f, 0.57f, 0.6f);
+                fi.sprite = UiArt.Get("PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME");
+                fi.color = active ? Color.white : (u.Side == "party" ? new Color(0.68f, 0.71f, 0.74f) : new Color(0.68f, 0.43f, 0.45f));
                 var por = new GameObject("por", typeof(RectTransform));
                 por.transform.SetParent(frame.transform, false);
-                Place((RectTransform)por.transform, V(0.05f, 0.10f), V(0.95f, 0.90f));
+                Place((RectTransform)por.transform, V(0.05f, 0.12f), V(0.45f, 0.88f));
                 var im = por.AddComponent<Image>();
-                im.sprite = UiArt.PortraitFor(u.Ch != null ? u.Ch.Id : u.RefId);
+                im.sprite = u.Side == "party" && u.Ch != null ? UiArt.PortraitFor(u.Ch.Id) : UiArt.Get("PORTRAIT_GENERIC");
                 im.preserveAspect = true;
                 im.raycastTarget = false;
-                im.color = u.Alive ? Color.white : new Color(0.35f, 0.33f, 0.35f, 235f);
-                Bar(frame, V(0.07f, 0.05f), V(0.93f, 0.11f), u.HpFrac, u.HpFrac < 0.25 ? Danger : Good);
-                var nm = TextIn(frame, "n", 10, TextAlignmentOptions.Top, u.Alive ? TextColor : Danger);
-                nm.rectTransform.anchorMin = V(0f, 0.78f); nm.rectTransform.anchorMax = V(1f, 1f);
+                im.color = u.Alive ? Color.white : new Color(0.35f, 0.33f, 0.35f, 0.72f);
+                Bar(frame, V(0.49f, 0.11f), V(0.94f, 0.19f), u.HpFrac, u.HpFrac < 0.25 ? Danger : (u.Side == "party" ? Good : Danger));
+                var nm = TextIn(frame, "n", 9, TextAlignmentOptions.MidlineLeft, u.Alive ? TextColor : Danger);
+                nm.rectTransform.anchorMin = V(0.48f, 0.25f); nm.rectTransform.anchorMax = V(0.97f, 0.78f);
                 nm.rectTransform.offsetMin = Vector2.zero; nm.rectTransform.offsetMax = Vector2.zero;
                 nm.text = u.Alive ? EscRich(u.Name) : "✕ " + EscRich(u.Name);
+                var turn = TextIn(frame, "turn", 7, TextAlignmentOptions.TopRight, active ? Gold : Muted);
+                turn.rectTransform.anchorMin = V(0.82f, 0.78f); turn.rectTransform.anchorMax = V(0.98f, 0.98f);
+                turn.rectTransform.offsetMin = Vector2.zero; turn.rectTransform.offsetMax = Vector2.zero;
+                turn.text = active ? "▶" : order.ToString("00");
                 x += w + 0.008f;
+                order++;
             }
         }
 
@@ -869,7 +889,8 @@ namespace Resonance.Combat
             var sc = b.Sc;
             var p = Panel("deck", V(0.015f, 0.015f), V(0.985f, 0.442f));
             var pimg = p.GetComponent<Image>();
-            pimg.sprite = UiArt.Get("UI_COMBAT_FRAME");
+            pimg.sprite = UiArt.Get("PANEL_CONTENT_LARGE_FRAME_A");
+            pimg.type = Image.Type.Sliced;
             pimg.color = Color.white;
 
             // portrait of whoever acts (party member on your turn, enemy on theirs)
@@ -955,7 +976,11 @@ namespace Resonance.Combat
                 icon.transform.SetParent(tile.transform, false);
                 Place((RectTransform)icon.transform, V(0.12f, 0.40f), V(0.88f, 0.95f));
                 var iim = icon.AddComponent<Image>();
-                iim.sprite = UiArt.Get("ICON_SKILL_" + a.SkillId);
+                iim.sprite = a.Skill != null && string.Equals(a.Skill.Type, "defend", StringComparison.OrdinalIgnoreCase)
+                    ? UiArt.Get("COMBAT_ACTION_DEFEND")
+                    : a.Skill != null && string.Equals(a.Skill.Type, "attack", StringComparison.OrdinalIgnoreCase)
+                        ? UiArt.Get("COMBAT_ACTION_TARGET")
+                        : UiArt.SkillIcon(a.SkillId);
                 iim.preserveAspect = true; iim.raycastTarget = false;
                 bool armed = au != null && b.UiSkillId == a.SkillId;
                 var tileImage = tile.GetComponent<Image>();
@@ -977,7 +1002,7 @@ namespace Resonance.Combat
                     lk.transform.SetParent(tile.transform, false);
                     Place((RectTransform)lk.transform, V(0.74f, 0.74f), V(0.98f, 0.98f));
                     var lki = lk.AddComponent<Image>();
-                    lki.sprite = UiArt.Get("ICON_LOCK"); lki.raycastTarget = false;
+                    lki.sprite = UiArt.Get("COMBAT_ACTION_LOCKED"); lki.preserveAspect = true; lki.raycastTarget = false;
                 }
                 tile.interactable = a.Usable;
                 string sid = a.SkillId;
@@ -1020,7 +1045,7 @@ namespace Resonance.Combat
                     _moveOpts = b.MoveOptions(au.Id, out _moveWhyNone);
                     if (_moveOpts.Count == 0) { _moveOpts = null; return; }   // whyNone renders in the info line
                     _moveSel = au.Id; _cycle = -1; _hover = null;
-                });
+                }, "COMBAT_ACTION_MOVE");
             DeckBtn(p, 2, Exp.Loc("ПОДГОТОВКА", "PREP"), mine, () => { _modal = "loadout"; if (_loadoutChar == null && au != null) _loadoutChar = au.RefId; });
             DeckBtn(p, 3, Exp.Loc("ЗАВЕРШИТЬ АКТИВ", "END TURN"), mine && b.Status == "active" && au != null, () => { b.CancelSelection(); b.EndActivation(au.Id); });
             DeckBtn(p, 4, Exp.Loc("ОТХОД", "RETREAT"), mine && sc.AllowRetreat, () => b.AttemptRetreat());
@@ -1054,7 +1079,7 @@ namespace Resonance.Combat
         }
 
         // action button in the deck's side column
-        void DeckBtn(GameObject p, int i, string label, bool enabled, Action act)
+        void DeckBtn(GameObject p, int i, string label, bool enabled, Action act, string iconKey = null)
         {
             float y1 = 0.985f - i * 0.164f, y0 = y1 - 0.14f;
             var btn = BtnIn(p, label, V(0.862f, y0), V(0.985f, y1));
@@ -1062,6 +1087,18 @@ namespace Resonance.Combat
             var l = btn.GetComponentInChildren<TextMeshProUGUI>();
             l.fontSize = 10;
             btn.GetComponent<Image>().color = new Color(UiPalette.Steel.r, UiPalette.Steel.g, UiPalette.Steel.b, 0.75f);
+            if (!string.IsNullOrEmpty(iconKey))
+            {
+                l.rectTransform.anchorMin = V(0.22f, 0f);
+                l.rectTransform.anchorMax = V(0.98f, 1f);
+                var glyph = new GameObject("action_glyph", typeof(RectTransform));
+                glyph.transform.SetParent(btn.transform, false);
+                Place((RectTransform)glyph.transform, V(0.035f, 0.12f), V(0.205f, 0.88f));
+                var gi = glyph.AddComponent<Image>();
+                gi.sprite = UiArt.Get(iconKey);
+                gi.preserveAspect = true;
+                gi.raycastTarget = false;
+            }
             btn.onClick.AddListener(() => { act(); Rebuild(); });
         }
 
@@ -1382,6 +1419,39 @@ namespace Resonance.Combat
             cb2?.Invoke();
         }
 
+        void ReturnToMainMenu()
+        {
+            if (!_open) return;
+            if (_rtOverride != null)
+            {
+                // Keep the entire expedition (including an unfinished tactical battle) resumable.
+                ExpeditionSession.Autosave();
+                Close();
+                ExpeditionView.ReturnToMainMenuFromBattle();
+            }
+            else
+            {
+                // A battle sidecar is already written on every rebuild; flush once more on exit.
+                CombatSession.SaveBattleSidecar();
+                var parent = _dim != null ? _dim.transform.parent : null;
+                var font = _font;
+                var finished = _onFinished;
+                var ui = Resonance.Scenario.VnUi.Instance;
+                if (ui != null)
+                {
+                    Resonance.Scenario.VnUi.MainMenuContinueOverride = () =>
+                    {
+                        if (!_open && parent != null) Open(parent, font, finished);
+                    };
+                    Resonance.Scenario.VnUi.MainMenuCancelOverride = CombatSession.AbandonFromMainMenu;
+                }
+                Close();
+            }
+            var menuUi = Resonance.Scenario.VnUi.Instance;
+            if (menuUi != null) menuUi.OpenMainMenu();
+            else Debug.LogError("[RESONANCE] Main menu UI is unavailable; battle state was saved.");
+        }
+
         // ================= widgets =================
 
         static Vector2 V(float x, float y) => new Vector2(x, y);
@@ -1404,7 +1474,7 @@ namespace Resonance.Combat
             if (_font != null) t.font = _font;
             t.fontSize = size; t.alignment = align; t.color = col;
             t.textWrappingMode = TMPro.TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = TextOverflowModes.Truncate;
             t.raycastTarget = false;
             if (panel != null) { var rt = t.rectTransform; rt.anchorMin = V(0.02f, 0.02f); rt.anchorMax = V(0.98f, 0.98f); rt.offsetMin = new Vector2(8, 4); rt.offsetMax = new Vector2(-8, -4); }
             return t;

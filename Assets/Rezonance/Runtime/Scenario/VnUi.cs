@@ -27,6 +27,8 @@ namespace Resonance.Scenario
         readonly List<RectTransform> _stack = new List<RectTransform>();
 
         public static VnUi Instance { get; private set; }
+        public static Action MainMenuContinueOverride;
+        public static Action MainMenuCancelOverride;
 
         public bool IsOpen => _stack.Count > 0;
         public bool IsMainMenuOpen => _stack.Count > 0 && _stack[_stack.Count - 1].name == "MainMenu";
@@ -83,8 +85,17 @@ namespace Resonance.Scenario
             int latest = ScenarioSaves.LatestSlot();
             var liveRuntime = ScenarioBootstrap.Instance != null ? ScenarioBootstrap.Instance.Runtime : null;
             bool live = liveRuntime != null && liveRuntime.Stage != VnStage.Idle && liveRuntime.Stage != VnStage.Finished;
-            MenuButton(box.transform, ScenarioT("ПРОДОЛЖИТЬ", "CONTINUE"), live || latest > -2, () =>
+            MenuButton(box.transform, ScenarioT("ПРОДОЛЖИТЬ", "CONTINUE"), live || latest > -2 || MainMenuContinueOverride != null, () =>
             {
+                if (MainMenuContinueOverride != null)
+                {
+                    var resume = MainMenuContinueOverride;
+                    MainMenuContinueOverride = null;
+                    MainMenuCancelOverride = null;
+                    CloseAll();
+                    resume();
+                    return;
+                }
                 var b = ScenarioBootstrap.Instance;
                 if (b == null || b.Runtime == null) return;
                 if (live) { CloseTop(); return; }
@@ -93,15 +104,20 @@ namespace Resonance.Scenario
             });
             MenuButton(box.transform, ScenarioT("НОВАЯ ИГРА", "NEW GAME"), true, () =>
             {
+                CancelSuspendedMode();
                 var b = ScenarioBootstrap.Instance;
                 if (b == null) return;
                 b.StartNewGame();
                 CloseTop();
             });
-            MenuButton(box.transform, ScenarioT("ЗАГРУЗИТЬ", "LOAD"), true, () => OpenLoadFromMenu());
+            MenuButton(box.transform, ScenarioT("ЗАГРУЗИТЬ", "LOAD"), true, () =>
+            {
+                CancelSuspendedMode();
+                OpenLoadFromMenu();
+            });
             MenuButton(box.transform, ScenarioT("ЭКСПЕДИЦИИ", "EXPEDITIONS"),
                 Resonance.Expedition.ExpeditionSession.IsUnlocked(liveRuntime) || Resonance.Expedition.ExpeditionSaves.ListActive().Count > 0,
-                OpenExpeditions);
+                () => { CancelSuspendedMode(); OpenExpeditions(); });
             MenuButton(box.transform, ScenarioT("НАСТРОЙКИ", "SETTINGS"), true, OpenSettings);
             MenuButton(box.transform, ScenarioT("ПОМОЩЬ", "HELP"), true, OpenHelp);
             MenuButton(box.transform, ScenarioT("ВЫХОД", "QUIT"), true, () =>
@@ -118,6 +134,14 @@ namespace Resonance.Scenario
             footer.text = ScenarioT("движок · сценарий из JSON", "engine · scenario from JSON");
 
             Show(page);
+        }
+
+        static void CancelSuspendedMode()
+        {
+            var cancel = MainMenuCancelOverride;
+            MainMenuContinueOverride = null;
+            MainMenuCancelOverride = null;
+            cancel?.Invoke();
         }
 
         public void OpenPause()
@@ -796,7 +820,7 @@ namespace Resonance.Scenario
             };
             t.color = color;
             t.textWrappingMode = TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = TextOverflowModes.Truncate;
             t.raycastTarget = false;
             return t;
         }

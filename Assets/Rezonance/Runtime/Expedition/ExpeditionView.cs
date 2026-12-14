@@ -247,6 +247,7 @@ namespace Resonance.Expedition
             else if (_rt.Stage == ExpStage.Encounter) BuildEncounterOverlay();
             if (_resultShown && _result != null) BuildResultPanel();
             else if (_popupMode != null) BuildPopup();
+            BuildMainMenuButton();
         }
 
         // ================= top bar / status =================
@@ -254,6 +255,9 @@ namespace Resonance.Expedition
         void BuildTopBar()
         {
             var bar = PanelArea(0.0f, 0.925f, 1.0f, 1.0f, "TopBar");
+            var barImage = bar.GetComponent<Image>();
+            barImage.sprite = UiArt.Get("PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME");
+            barImage.type = Image.Type.Sliced;
             var t = Txt(bar, 26, TextAnchor.MiddleLeft, TextColor);
             Place(t.rectTransform, V(0.01f, 0.1f), V(0.45f, 0.9f));
             t.fontStyle = FontStyles.Bold;
@@ -345,14 +349,28 @@ namespace Resonance.Expedition
                     bool spent = SpentObject(o);
                     float x0 = 0.01f + o.X * 0.65f, y0 = 0.30f + o.Y * 0.615f;
                     float x1 = x0 + Math.Max(0.05f, o.W) * 0.65f, y1 = Math.Min(0.915f, y0 + Math.Max(0.06f, o.H) * 0.615f);
-                    var marker = Img(_root, "Mark_" + o.InstanceId, spent ? new Color(0.43f, 0.46f, 0.51f, 0.10f) : new Color(UiPalette.AllyPick.r, UiPalette.AllyPick.g, UiPalette.AllyPick.b, 0.24f));
+                    var marker = Img(_root, "Mark_" + o.InstanceId, Color.white);
+                    var markerImage = marker.GetComponent<Image>();
+                    markerImage.sprite = spent ? null : UiArt.Get("ROOM_INTERACTION_MARKER");
+                    markerImage.type = Image.Type.Simple;
+                    markerImage.preserveAspect = true;
+                    markerImage.color = spent ? new Color(1f, 1f, 1f, 0f) : Color.white;
                     Place((RectTransform)marker.transform, V(x0, y0), V(x1, y1));
                     var hit = marker.gameObject.AddComponent<Button>();
                     string iid = o.InstanceId;
                     hit.onClick.AddListener(() => { _selectedObject = iid; Rebuild(); });
-                    var lbl = Txt(marker.gameObject, 15, TextAnchor.MiddleCenter,
-                        spent ? new Color(0.55f, 0.58f, 0.62f, 0.85f) : _selectedObject == iid ? Accent : new Color(1, 1, 1, 0.75f));
-                    FullRect(lbl.rectTransform);
+                    if (_selectedObject == o.InstanceId)
+                    {
+                        var selection = Img(marker.gameObject, "SelectionFrame", Color.white);
+                        selection.sprite = UiArt.Get("ROOM_OBJECT_SELECTION_FRAME");
+                        selection.preserveAspect = true;
+                        selection.raycastTarget = false;
+                        FullRect(selection.rectTransform);
+                    }
+                    var lbl = Txt(marker.gameObject, 11, TextAnchor.MiddleCenter,
+                        spent ? new Color(0.55f, 0.58f, 0.62f, 0.85f) : _selectedObject == iid ? Accent : TextColor);
+                    Place(lbl.rectTransform, V(0.04f, 0.02f), V(0.96f, 0.30f));
+                    lbl.fontStyle = FontStyles.Bold;
                     lbl.text = o.Def != null ? (o.Def.IconLetter ?? o.Def.NameRu) : iid;
                 }
 
@@ -410,6 +428,13 @@ namespace Resonance.Expedition
                 bool searchedNow = _rt.Current != null && _rt.Current.Room != null && _rt.Current.Room.Searched;
                 var b = ListBtn(side, searchedNow ? T("Помещение осмотрено", "Room searched") : T("Осмотреть помещение", "Search the room"),
                     _rt.Stage == ExpStage.Active && !searchedNow, V(0.03f, 0.285f), V(0.97f, 0.34f));
+                var searchLabel = b.GetComponentInChildren<TMP_Text>();
+                if (searchLabel != null) Place(searchLabel.rectTransform, V(0.16f, 0f), V(0.98f, 1f));
+                var searchGlyph = Img(b.gameObject, "SearchGlyph", Color.white);
+                searchGlyph.sprite = UiArt.Get("ROOM_SEARCH_RETICLE");
+                searchGlyph.preserveAspect = true;
+                searchGlyph.raycastTarget = false;
+                Place(searchGlyph.rectTransform, V(0.03f, 0.08f), V(0.14f, 0.92f));
                 b.onClick.AddListener(() => { ShowResult(_rt.SearchRoom(_pendingActor)); Rebuild(); });
             }
             var actorLbl = Txt(side, 16, TextAnchor.UpperLeft, Muted);
@@ -430,6 +455,13 @@ namespace Resonance.Expedition
             // §3.1: the old bottom «МАРШРУТ» exits panel is gone — the map is the only move UI.
             // §3.4: the room is a separate window state; this closes it back to the map.
             var leave = ListBtn(_root, T("Выйти из комнаты", "Leave the room"), true, V(0.01f, 0.05f), V(0.24f, 0.20f));
+            var leaveLabel = leave.GetComponentInChildren<TMP_Text>();
+            if (leaveLabel != null) Place(leaveLabel.rectTransform, V(0.20f, 0f), V(0.98f, 1f));
+            var exitGlyph = Img(leave.gameObject, "ExitGlyph", Color.white);
+            exitGlyph.sprite = UiArt.Get("ROOM_EXIT_MARKER");
+            exitGlyph.preserveAspect = true;
+            exitGlyph.raycastTarget = false;
+            Place(exitGlyph.rectTransform, V(0.04f, 0.12f), V(0.18f, 0.88f));
             leave.onClick.AddListener(() => { _screen = "map"; _arrivePrompt = false; Rebuild(); });
 
             if (_log.Count > 0)
@@ -805,7 +837,7 @@ namespace Resonance.Expedition
 
         void BuildMap()
         {
-            var page = PanelArea(0.08f, 0.10f, 0.92f, 0.90f, "MapPage");
+            var page = PanelArea(0.02f, 0.10f, 0.48f, 0.90f, "MapPage");
             // Low-contrast industrial terrain texture under the live, data-driven route graph.
             // Nodes, directed edges, labels and all click handlers remain generated by the runtime.
             var terrain = Img(page, "MapTerrain", Color.white);
@@ -836,7 +868,7 @@ namespace Resonance.Expedition
                     Chevron(page, pa, pb, ec);
                 }
 
-            foreach (var n in _rt.Nodes)
+                foreach (var n in _rt.Nodes)
             {
                 if (n.State == NodeState.Locked) continue;
                 var pos = NodePos(n);
@@ -844,11 +876,18 @@ namespace Resonance.Expedition
                 Color32 col = n.Id == _rt.CurrentNodeId ? Accent :
                     n.State == NodeState.Completed ? Good :
                     n.Id == _rt.EndNodeId ? new Color(0.91f, 0.66f, 0.49f, 1f) : Muted;
-                var dot = Img(page, "node_" + n.Id, col);
-                Place((RectTransform)dot.transform, pos - V(0.016f, 0.03f), pos + V(0.016f, 0.03f));
-                var lbl = Txt(dot.gameObject, 15, TextAnchor.MiddleCenter, Bg);
-                FullRect(lbl.rectTransform);
-                lbl.text = n.Id == _rt.CurrentNodeId ? "★" : (n.State == NodeState.Completed ? "✓" : "•");
+                var dot = Img(page, "node_" + n.Id, Color.white);
+                var dotImage = dot.GetComponent<Image>();
+                string markerKey = n.Id == _rt.CurrentNodeId ? "MAP_CURRENT_LOCATION" :
+                    n.Type == NodeType.Encounter || n.Type == NodeType.Hazard || n.State == NodeState.Blocked ? "MAP_NODE_DANGER" :
+                    n.Edges.Count > 1 ? "MAP_ROUTE_BRANCH_NODE" :
+                    n.State == NodeState.Completed || n.State == NodeState.Visited ? "MAP_NODE_VISITED" :
+                    n.State == NodeState.Available ? "MAP_NODE_ACTIVE" : "MAP_NODE_UNVISITED";
+                dotImage.sprite = UiArt.Get(markerKey);
+                dotImage.type = Image.Type.Simple;
+                dotImage.preserveAspect = true;
+                dotImage.color = Color.white;
+                Place((RectTransform)dot.transform, pos - V(0.027f, 0.045f), pos + V(0.027f, 0.045f));
                 var btn = dot.gameObject.AddComponent<Button>();
                 var nameTxt = Txt(page, 14, TextAnchor.UpperCenter, col);
                 Place(nameTxt.rectTransform, pos + V(-0.08f, -0.075f), pos + V(0.08f, -0.03f));
@@ -879,6 +918,8 @@ namespace Resonance.Expedition
                 });
             }
 
+            BuildMapLocationPreview();
+
             // §3.4: arrival offers to inspect the room; declining keeps the player on the map
             if (_arrivePrompt && _rt.Stage == ExpStage.Active && !_resultShown)
             {
@@ -904,6 +945,50 @@ namespace Resonance.Expedition
                 }
                 else _arrivePrompt = false;
             }
+        }
+
+        void BuildMapLocationPreview()
+        {
+            var node = _rt.Current;
+            if (node == null) return;
+            var card = PanelArea(0.50f, 0.10f, 0.98f, 0.90f, "CurrentLocation");
+
+            var heading = Txt(card, 15, TextAnchor.UpperLeft, Accent);
+            Place(heading.rectTransform, V(0.035f, 0.91f), V(0.965f, 0.985f));
+            heading.fontStyle = FontStyles.Bold;
+            heading.text = T("ТЕКУЩАЯ ЛОКАЦИЯ", "CURRENT LOCATION");
+
+            var scene = Img(card, "LocationPreview", new Color(1f, 1f, 1f, 0.92f));
+            Place(scene.rectTransform, V(0.035f, 0.50f), V(0.965f, 0.89f));
+            scene.sprite = LoadRoomSprite(node);
+            scene.type = Image.Type.Simple;
+            scene.preserveAspect = false;
+            scene.raycastTarget = false;
+            if (scene.sprite == null) scene.color = new Color(UiPalette.BgDeep.r, UiPalette.BgDeep.g, UiPalette.BgDeep.b, 1f);
+
+            var name = Txt(card, 24, TextAnchor.MiddleLeft, TextColor);
+            Place(name.rectTransform, V(0.04f, 0.405f), V(0.96f, 0.49f));
+            name.fontStyle = FontStyles.Bold;
+            name.text = node.Room?.Def?.Name ?? node.Id;
+
+            var visible = 0;
+            if (node.Room != null)
+                foreach (var obj in node.Room.Objects)
+                    if (_rt.ObjectVisible(obj) && !SpentObject(obj)) visible++;
+
+            var meta = Txt(card, 15, TextAnchor.MiddleLeft, Muted);
+            Place(meta.rectTransform, V(0.04f, 0.34f), V(0.96f, 0.405f));
+            meta.text = T(NodeTypes.LabelRu(node.Type), NodeTypes.Name(node.Type)) + "  ·  " +
+                T("доступных объектов: " + visible, "available objects: " + visible);
+
+            var desc = Txt(card, 17, TextAnchor.UpperLeft, TextColor, 4);
+            Place(desc.rectTransform, V(0.04f, 0.17f), V(0.96f, 0.33f));
+            desc.text = RoomDescription(node);
+            desc.textWrappingMode = TMPro.TextWrappingModes.Normal;
+
+            var inspect = ListBtn(card, T("ОСМОТРЕТЬ ЛОКАЦИЮ", "INSPECT LOCATION"), true,
+                V(0.04f, 0.055f), V(0.96f, 0.15f));
+            inspect.onClick.AddListener(() => { _screen = "room"; _arrivePrompt = false; Rebuild(); });
         }
 
         // small two-stroke arrowhead at 62 % along the edge — no font glyph needed
@@ -1012,13 +1097,25 @@ namespace Resonance.Expedition
                 row.transform.SetParent(content, false);
                 var rtr = (RectTransform)row.transform;
                 Place(rtr, V(0.01f, y - 0.105f), V(0.99f, y));
+                var rowFrame = row.AddComponent<Image>();
+                rowFrame.sprite = UiArt.Get("PANEL_CONTENT_HORIZONTAL_SPLIT_FRAME");
+                rowFrame.type = Image.Type.Sliced;
+                rowFrame.color = Color.white;
+                rowFrame.raycastTarget = false;
+                var slot = Img(row, "slot", Color.white);
+                slot.sprite = UiArt.Get("INV_SLOT_GRID_6COL_R01_C01");
+                slot.preserveAspect = true;
+                slot.raycastTarget = false;
+                Place(slot.rectTransform, V(0.008f, 0.04f), V(0.09f, 0.96f));
                 var spr = UiArt.ItemIcon(s.ItemId, s.Def.Category);
                 var ic = Img(row, "ic", Color.white);
                 ic.sprite = spr;
                 ic.type = Image.Type.Simple;
-                Place((RectTransform)ic.transform, V(0.01f, 0.08f), V(0.06f, 0.92f));
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                Place((RectTransform)ic.transform, V(0.02f, 0.12f), V(0.08f, 0.88f));
                 var nm = Txt(row, 18, TextAnchor.UpperLeft, TextColor);
-                Place(nm.rectTransform, V(0.075f, 0.72f), V(0.82f, 0.99f));
+                Place(nm.rectTransform, V(0.105f, 0.72f), V(0.82f, 0.99f));
                 nm.text = s.Def.Name + " ×" + s.Count + (s.UsesLeft > 0 ? " (" + s.UsesLeft + ")" : "");
                 // §2.1: the row shows the item's REAL numbers from the definitions —
                 // effect magnitudes, targets, limits — instead of flavor prose.
@@ -1028,12 +1125,12 @@ namespace Resonance.Expedition
                     return sd != null ? Exp.Loc(sd.NameRu, sd.NameEn ?? sid) : sid;
                 });
                 var ds = Txt(row, 13, TextAnchor.UpperLeft, info.Count > 0 ? Good : Muted);
-                Place(ds.rectTransform, V(0.075f, 0.40f), V(0.82f, 0.72f));
+                Place(ds.rectTransform, V(0.105f, 0.40f), V(0.82f, 0.72f));
                 ds.text = info.Count > 0 ? string.Join(" · ", info.ToArray())
                                          : T("применяется через навык, не вручную", "used through a skill, not by hand");
                 string wornBy = WornBy(s.ItemId);
                 var lim = Txt(row, 12, TextAnchor.UpperLeft, Muted);
-                Place(lim.rectTransform, V(0.075f, 0.04f), V(0.99f, 0.40f));
+                Place(lim.rectTransform, V(0.105f, 0.04f), V(0.99f, 0.40f));
                 lim.text = ItemInfo.Limits(s.Def, s.Def.UseTime)
                          + (wornBy != null ? "  ·  " + T("надето: ", "worn: ") + wornBy : "");
                 string iid = s.ItemId;
@@ -1132,12 +1229,17 @@ namespace Resonance.Expedition
 
                 // портрет персонажа слева
                 var portSpr = UiArt.PortraitFor(ch.Id);
+                var portFrame = Img(card, "portFrame", selected ? Accent : Steel);
+                portFrame.sprite = UiArt.Get("UI_SLOT_FRAME");
+                portFrame.type = Image.Type.Sliced;
+                portFrame.raycastTarget = false;
+                Place((RectTransform)portFrame.transform, V(0.015f, 0.06f), V(0.11f, 0.94f));
+                portFrame.transform.SetAsFirstSibling();
                 var port = Img(card, "portrait", Color.white);
                 port.sprite = portSpr;
                 port.type = Image.Type.Simple;
-                Place((RectTransform)port.transform, V(0.02f, 0.55f), V(0.18f, 0.95f));
-                var portFrame = Img(card, "portFrame", selected ? Accent : Steel);
-                Place((RectTransform)portFrame.transform, V(0.015f, 0.545f), V(0.185f, 0.955f));
+                port.preserveAspect = true;
+                Place((RectTransform)port.transform, V(0.02f, 0.08f), V(0.105f, 0.92f));
 
                 // имя
                 var nm = Txt(card, 20, TextAnchor.UpperLeft, selected ? Accent : (ch.IsAlive ? TextColor : Danger));
@@ -1291,6 +1393,50 @@ namespace Resonance.Expedition
             gameObject.SetActive(false);
             var b = ScenarioBootstrap.Instance;
             if (b != null && b.View != null) b.View.enabled = true;
+        }
+
+        void ReturnToMainMenu()
+        {
+            if (_rt == null) return;
+            ExpeditionSession.Autosave();
+            var ui = Resonance.Scenario.VnUi.Instance;
+            if (ui != null)
+            {
+                Resonance.Scenario.VnUi.MainMenuContinueOverride = ResumeFromMainMenu;
+                Resonance.Scenario.VnUi.MainMenuCancelOverride = null;
+            }
+            Close();
+            if (ui != null) ui.OpenMainMenu();
+            else Debug.LogError("[RESONANCE] Main menu UI is unavailable; expedition autosave was written.");
+        }
+
+        void ResumeFromMainMenu()
+        {
+            if (_rt == null) return;
+            _screen = _rt.Stage == ExpStage.Combat ? "combat" : _screen;
+            gameObject.SetActive(true);
+            var b = ScenarioBootstrap.Instance;
+            if (b != null && b.View != null) b.View.enabled = false;
+            Rebuild();
+        }
+
+        void BuildMainMenuButton()
+        {
+            var mainMenu = ButtonIn(_root, T("ГЛАВНОЕ МЕНЮ", "MAIN MENU"), 13,
+                V(0.90f, 0.935f), V(0.99f, 0.985f), false,
+                new Color(UiPalette.Danger.r, UiPalette.Danger.g, UiPalette.Danger.b, 0.25f));
+            mainMenu.transform.SetAsLastSibling();
+            mainMenu.onClick.AddListener(ReturnToMainMenu);
+        }
+
+        /// <summary>Called by the shared battle overlay when its host is an expedition.</summary>
+        public static void ReturnToMainMenuFromBattle()
+        {
+            if (_inst == null || !_inst.gameObject.activeSelf) return;
+            ExpeditionSession.Autosave();
+            Resonance.Scenario.VnUi.MainMenuContinueOverride = _inst.ResumeFromMainMenu;
+            Resonance.Scenario.VnUi.MainMenuCancelOverride = null;
+            _inst.Close();
         }
 
         // ================= result panel =================
@@ -1548,9 +1694,11 @@ namespace Resonance.Expedition
             t.fontSize = size;
             t.alignment = Align(anchor);
             t.color = color;
+            // Text sits over clickable map nodes, hotspots and cards; it must not steal their raycasts.
+            t.raycastTarget = false;
             if (_font != null) t.font = _font;
             t.textWrappingMode = TMPro.TextWrappingModes.Normal;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = TextOverflowModes.Truncate;
             t.margin = new Vector4(10, 6, 10, 6);
             if (maxLines > 0) t.enableAutoSizing = false;
             return t;
