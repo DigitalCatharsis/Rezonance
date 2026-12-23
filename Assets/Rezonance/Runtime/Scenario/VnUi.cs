@@ -99,7 +99,7 @@ namespace Resonance.Scenario
                 var b = ScenarioBootstrap.Instance;
                 if (b == null || b.Runtime == null) return;
                 if (live) { CloseTop(); return; }
-                if (latest > -2 && ScenarioSaves.TryLoad(latest, b.Runtime)) CloseTop();
+                if (latest > -2 && b.View != null && b.View.LoadSaved(latest)) CloseTop();
                 else { b.StartNewGame(); CloseTop(); }
             });
             MenuButton(box.transform, ScenarioT("НОВАЯ ИГРА", "NEW GAME"), true, () =>
@@ -112,7 +112,6 @@ namespace Resonance.Scenario
             });
             MenuButton(box.transform, ScenarioT("ЗАГРУЗИТЬ", "LOAD"), true, () =>
             {
-                CancelSuspendedMode();
                 OpenLoadFromMenu();
             });
             MenuButton(box.transform, ScenarioT("ЭКСПЕДИЦИИ", "EXPEDITIONS"),
@@ -187,19 +186,14 @@ namespace Resonance.Scenario
                         ScenarioSaves.Save(captured, b.Runtime, b.GameTitle);
                         var expActive = Resonance.Expedition.ExpeditionSession.Active;
                         if (expActive != null) Resonance.Expedition.ExpeditionSaves.Save(captured, expActive);
+                        else Resonance.Expedition.ExpeditionSaves.Delete(captured);
                         CloseAll();
                         if (VnView.Instance != null) VnView.Instance.ShowToast(ScenarioT("Сохранено", "Saved"));
                     }
-                    else if (ScenarioSaves.TryLoad(captured, b.Runtime))
+                    else if (b.View != null && b.View.LoadSaved(captured))
                     {
                         CloseAll();
                         if (VnView.Instance != null) VnView.Instance.ShowToast(ScenarioT("Загружено", "Loaded"));
-                        var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(captured);
-                        if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
-                        {
-                            var v = Resonance.Expedition.ExpeditionView.OpenResume(captured, b.Runtime);
-                            if (v != null) return;
-                        }
                     }
                 });
             }

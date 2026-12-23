@@ -242,6 +242,25 @@ namespace Resonance.Expedition
             ActiveSlot = -1;
         }
 
+        /// <summary>Abandon the suspended run when explicitly starting a new campaign.</summary>
+        public static void AbandonForNewGame()
+        {
+            Active = null;
+            ActiveSlot = -1;
+            LastError = null;
+            ExpeditionSaves.Delete(-1);
+        }
+
+        /// <summary>Drop in-memory mode state before importing a save; keep the selected
+        /// expedition slot intact and discard only a superseded active autosave.</summary>
+        public static void PrepareForSaveLoad(int slot)
+        {
+            Active = null;
+            ActiveSlot = -1;
+            LastError = null;
+            if (slot >= 0) ExpeditionSaves.Delete(-1);
+        }
+
         public static void SaveLinked(int slot)
         {
             if (Active == null) return;

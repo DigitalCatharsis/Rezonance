@@ -1395,6 +1395,54 @@ namespace Resonance.Expedition
             if (b != null && b.View != null) b.View.enabled = true;
         }
 
+        public static void AbandonForNewGame()
+        {
+            if (_inst != null)
+            {
+                _inst.Close();
+                _inst._rt = null;
+                _inst._novel = null;
+                _inst._selectedObject = null;
+                _inst._pendingActor = null;
+                _inst._equipPick = null;
+                _inst._usePick = null;
+                _inst._popupMode = null;
+                _inst._selectedChar = null;
+                _inst._attackMode = null;
+                _inst._result = null;
+                _inst._resultShown = false;
+                _inst._eventResultShown = null;
+                _inst._arrivePrompt = false;
+                _inst._inTransition = false;
+                _inst._log.Clear();
+            }
+            ExpeditionSession.AbandonForNewGame();
+        }
+
+        public static void PrepareForSaveLoad(int slot)
+        {
+            if (_inst != null)
+            {
+                _inst.Close();
+                _inst._rt = null;
+                _inst._novel = null;
+                _inst._selectedObject = null;
+                _inst._pendingActor = null;
+                _inst._equipPick = null;
+                _inst._usePick = null;
+                _inst._popupMode = null;
+                _inst._selectedChar = null;
+                _inst._attackMode = null;
+                _inst._result = null;
+                _inst._resultShown = false;
+                _inst._eventResultShown = null;
+                _inst._arrivePrompt = false;
+                _inst._inTransition = false;
+                _inst._log.Clear();
+            }
+            ExpeditionSession.PrepareForSaveLoad(slot);
+        }
+
         void ReturnToMainMenu()
         {
             if (_rt == null) return;
@@ -1403,7 +1451,7 @@ namespace Resonance.Expedition
             if (ui != null)
             {
                 Resonance.Scenario.VnUi.MainMenuContinueOverride = ResumeFromMainMenu;
-                Resonance.Scenario.VnUi.MainMenuCancelOverride = null;
+                Resonance.Scenario.VnUi.MainMenuCancelOverride = AbandonForNewGame;
             }
             Close();
             if (ui != null) ui.OpenMainMenu();
@@ -1435,7 +1483,7 @@ namespace Resonance.Expedition
             if (_inst == null || !_inst.gameObject.activeSelf) return;
             ExpeditionSession.Autosave();
             Resonance.Scenario.VnUi.MainMenuContinueOverride = _inst.ResumeFromMainMenu;
-            Resonance.Scenario.VnUi.MainMenuCancelOverride = null;
+            Resonance.Scenario.VnUi.MainMenuCancelOverride = AbandonForNewGame;
             _inst.Close();
         }
 

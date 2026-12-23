@@ -60,6 +60,14 @@ namespace Resonance.Scenario
         /// <summary>Новая игра: чистый прогон текущего загруженного сценария.</summary>
         public void StartNewGame()
         {
+            // Drop detached mode runtimes before binding a fresh novel runtime. Preserve
+            // named save slots; only transient autosaves/sidecars and campaign meta reset.
+            VnUi.MainMenuContinueOverride = null;
+            VnUi.MainMenuCancelOverride = null;
+            Resonance.Combat.CombatSession.AbandonFromMainMenu();
+            Resonance.Expedition.ExpeditionView.AbandonForNewGame();
+            Resonance.State.GameStateMeta.ResetForNewGame();
+            ScenarioSaves.Delete(-1);
             RestartGame();
         }
 

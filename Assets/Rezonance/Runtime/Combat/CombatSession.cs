@@ -211,6 +211,22 @@ namespace Resonance.Combat
             Novel = null;
             _gpId = null;
             _takeFlags.Clear();
+            LastError = null;
+        }
+
+        /// <summary>Clear the current battle runtime before loading a save. Only the autosave
+        /// owns the global battle sidecar; manual slots must not inherit it.</summary>
+        public static void PrepareForSaveLoad(bool preserveBattleSidecar)
+        {
+            var lib = ExpeditionSession.Library;
+            if (lib != null && _rt != null && _rt.Cfg != null && _rt.Cfg.Id != null && _rt.Cfg.Id.StartsWith("GPB_"))
+                lib.Expeditions.Remove(_rt.Cfg.Id);
+            if (!preserveBattleSidecar) DeleteBattleSidecar();
+            _rt = null;
+            Novel = null;
+            _gpId = null;
+            _takeFlags.Clear();
+            LastError = null;
         }
 
         public static void ResetForTesting()

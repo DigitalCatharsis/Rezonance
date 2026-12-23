@@ -55,10 +55,19 @@ namespace Resonance.Scenario
 
         public Sprite GetPortrait(string speakerId, string emotion, string portraitResourceId)
         {
-            ResourceEntry entry = null;
-            if (!string.IsNullOrEmpty(portraitResourceId)) _byId.TryGetValue(portraitResourceId, out entry);
-            if (entry == null && !string.IsNullOrEmpty(speakerId))
-                _bySpeakerEmotion.TryGetValue(SpeakerKey(speakerId, emotion ?? "neutral"), out entry);
+            ResourceEntry explicitEntry = null;
+            ResourceEntry emotionEntry = null;
+            string requestedEmotion = string.IsNullOrEmpty(emotion) ? "neutral" : emotion;
+            if (!string.IsNullOrEmpty(portraitResourceId)) _byId.TryGetValue(portraitResourceId, out explicitEntry);
+            if (!string.IsNullOrEmpty(speakerId))
+                _bySpeakerEmotion.TryGetValue(SpeakerKey(speakerId, requestedEmotion), out emotionEntry);
+
+            bool explicitTargetsAnotherSpeaker = explicitEntry != null && !string.IsNullOrEmpty(explicitEntry.SpeakerId) &&
+                !string.IsNullOrEmpty(speakerId) && explicitEntry.SpeakerId != speakerId;
+            bool explicitEmotionMismatch = explicitEntry != null && !string.IsNullOrEmpty(explicitEntry.Emotion) &&
+                !string.Equals(explicitEntry.Emotion, requestedEmotion, System.StringComparison.OrdinalIgnoreCase);
+            ResourceEntry entry = emotionEntry != null && (explicitEntry == null || explicitTargetsAnotherSpeaker || explicitEmotionMismatch)
+                ? emotionEntry : explicitEntry ?? emotionEntry;
             if (entry == null && !string.IsNullOrEmpty(speakerId))
                 _bySpeakerEmotion.TryGetValue(SpeakerKey(speakerId, "neutral"), out entry);
 
@@ -71,11 +80,10 @@ namespace Resonance.Scenario
             var candidates = new List<string>();
             if (entry != null)
             {
+                if (!string.IsNullOrEmpty(entry.Path)) candidates.Add(ResourcesRoot + StripExt(entry.Path));
                 if (!string.IsNullOrEmpty(entry.Id))
-                {
                     candidates.Add(ResourcesRoot + "Placeholders/Characters/" + entry.Id);
-                    if (!string.IsNullOrEmpty(entry.Path)) candidates.Add(ResourcesRoot + StripExt(entry.Path));
-                }            }
+            }
             if (!string.IsNullOrEmpty(speakerId))
             {
                 candidates.Add(ResourcesRoot + "Placeholders/Characters/PORTRAIT_" + speakerId + "_" + (emotion ?? "neutral"));

@@ -61,6 +61,23 @@ namespace Resonance.State
             _loaded = true; _dirty = false;
         }
 
+        /// <summary>Start a fresh campaign without carrying physical/story meta into it.</summary>
+        public static void ResetForNewGame()
+        {
+            ResetForTesting();
+            try
+            {
+                var path = FilePath;
+                if (!string.IsNullOrEmpty(path) && File.Exists(path)) File.Delete(path);
+                var backup = BakPath;
+                if (!string.IsNullOrEmpty(backup) && File.Exists(backup)) File.Delete(backup);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Meta] could not clear campaign state: " + e.Message);
+            }
+        }
+
         /// <summary>Force a re-read from disk (roundtrip verification in tests).</summary>
         public static void ReloadFromDiskForTesting()
         {

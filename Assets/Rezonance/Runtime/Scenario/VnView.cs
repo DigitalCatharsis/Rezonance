@@ -52,6 +52,7 @@ namespace Resonance.Scenario
             public CanvasGroup Group;
             public float Cx;           // current animated horizontal anchor (0..1)
             public float TargetCx;
+            public float Cy;
             public float TargetScale = 1f;
             public string SpriteKey;
             public Coroutine Anim;
@@ -251,14 +252,40 @@ namespace Resonance.Scenario
             var img = go.AddComponent<Image>();
             img.preserveAspect = true;
             img.raycastTarget = false;
-            var slot = new PortraitSlot { Key = key, Rt = rt, Img = img, Group = group, Cx = 0.5f };
+            var slot = new PortraitSlot { Key = key, Rt = rt, Img = img, Group = group, Cx = 0.5f, Cy = 0.62f };
             _slots[key] = slot;
             return slot;
         }
 
+        void PlacePortraitOnBaseline(PortraitSlot slot)
+        {
+            if (slot == null || slot.Rt == null || _root == null) return;
+            float canvasH = _root.rect.height > 1f ? _root.rect.height : RefH;
+            // Compensate for the depth scale around the RectTransform center so every
+            // portrait's visible frame keeps the same footline above the dialogue panel.
+            slot.Cy = Mathf.Clamp01(0.30f + slot.Rt.rect.height * slot.Rt.localScale.y * 0.5f / canvasH);
+            slot.Rt.anchorMin = slot.Rt.anchorMax = new Vector2(slot.Cx, slot.Cy);
+        }
+
+        void FitPortraitToArtwork(PortraitSlot slot)
+        {
+            if (slot == null || slot.Img == null || slot.Img.sprite == null || _root == null) return;
+            float canvasW = _root.rect.width > 1f ? _root.rect.width : RefW;
+            float canvasH = _root.rect.height > 1f ? _root.rect.height : RefH;
+            float aspect = slot.Img.sprite.rect.width / Mathf.Max(1f, slot.Img.sprite.rect.height);
+            // Reserve the bottom band for dialogue. Fit the actual artwork ratio into a
+            // predictable stage envelope instead of squeezing every image into 560x820.
+            float maxW = Mathf.Min(760f, canvasW * 0.42f);
+            float maxH = Mathf.Min(790f, canvasH * 0.74f);
+            float w = Mathf.Min(maxW, maxH * aspect);
+            float h = w / Mathf.Max(0.01f, aspect);
+            slot.Rt.sizeDelta = new Vector2(w, h);
+            PlacePortraitOnBaseline(slot);
+        }
+
         void ApplyPortraitSprite(PortraitSlot slot, string speakerId, string emotion, string portraitResourceId)
         {
-            string key = portraitResourceId ?? (speakerId + "|" + emotion);
+            string key = (portraitResourceId ?? string.Empty) + "|" + (speakerId ?? string.Empty) + "|" + (emotion ?? "neutral");
             if (slot.SpriteKey == key) return;
             var sprite = _resources != null ? _resources.GetPortrait(speakerId, emotion, portraitResourceId) : null;
             if (sprite == null) return;
@@ -286,6 +313,7 @@ namespace Resonance.Scenario
                 // Portraits stay fully opaque; a non-speaking member is dimmed by tint
                 // instead of CanvasGroup alpha, which would let the backdrop bleed through.
                 ApplyPortraitSprite(slot, m.SpeakerId, m.Emotion, m.PortraitResourceId);
+                FitPortraitToArtwork(slot);
                 slot.Img.color = active ? Color.white : DimColor;
                 if (slot.Anim != null) StopCoroutine(slot.Anim);
                 slot.Anim = StartCoroutine(SlotAnim(slot, 1f));
@@ -326,14 +354,14 @@ namespace Resonance.Scenario
                 k = k * k * (3f - 2f * k);
                 slot.Group.alpha = Mathf.Lerp(a0, alphaTarget, k);
                 slot.Cx = Mathf.Lerp(x0, slot.TargetCx, k);
-                slot.Rt.anchorMin = slot.Rt.anchorMax = new Vector2(slot.Cx, 0.62f);
                 slot.Rt.localScale = Vector3.one * Mathf.Lerp(s0, slot.TargetScale, k);
+                PlacePortraitOnBaseline(slot);
                 yield return null;
             }
             slot.Group.alpha = alphaTarget;
             slot.Cx = slot.TargetCx;
-            slot.Rt.anchorMin = slot.Rt.anchorMax = new Vector2(slot.Cx, 0.62f);
             slot.Rt.localScale = Vector3.one * slot.TargetScale;
+            PlacePortraitOnBaseline(slot);
             slot.Anim = null;
         }
 
@@ -348,7 +376,7 @@ namespace Resonance.Scenario
                 slot.Group.alpha = Mathf.Lerp(a0, 0f, Mathf.Clamp01(t / dur));
                 yield return null;
             }
-            if (slot.Rt != null) DestroyImmediate(slot.Rt.gameObject);
+            if (slot.Rt != null) Destroy(slot.Rt.gameObject);
         }
 
         void BuildDialogue()
@@ -759,8 +787,14 @@ namespace Resonance.Scenario
 
         public void ResetStage()
         {
-            if (_typeRoutine != null) { StopCoroutine(_typeRoutine); _typeRoutine = null; }
-            if (_backdropRoutine != null) { StopCoroutine(_backdropRoutine); _backdropRoutine = null; }
+            StopAllCoroutines();
+            _typeRoutine = null;
+            _backdropRoutine = null;
+            _frameRoutine = null;
+            _toastRoutine = null;
+            _runtime = null;
+            if (_battle != null) _battle.Close();
+            _battle = null;
             _typing = false;
             _backdrop.enabled = false;
             _backdropGroup.alpha = 0f;
@@ -768,7 +802,8 @@ namespace Resonance.Scenario
             foreach (var kv in _slots)
             {
                 if (kv.Value.Anim != null) StopCoroutine(kv.Value.Anim);
-                if (kv.Value.Rt != null) DestroyImmediate(kv.Value.Rt.gameObject);
+                if (kv.Value.Img != null) kv.Value.Img.sprite = null;
+                if (kv.Value.Rt != null) Destroy(kv.Value.Rt.gameObject);
             }
             _slots.Clear();
             _activeKey = null;
@@ -780,6 +815,7 @@ namespace Resonance.Scenario
             _nameText.text = string.Empty;
             _contentText.text = string.Empty;
             _contentText.maxVisibleCharacters = int.MaxValue;
+            if (_audio != null) _audio.Stop();
             if (_musicSource != null) _musicSource.Stop();
             if (_ambienceSource != null) _ambienceSource.Stop();
             if (_ui != null) _ui.CloseAll();
@@ -1298,7 +1334,8 @@ namespace Resonance.Scenario
             string what = combat ? ScenarioSettings.T("первого боя", "the first combat")
                                  : ScenarioSettings.T("первой экспедиции", "the first expedition");
             if (!_devMode || _runtime == null) return;
-            if (_battle != null || Resonance.Expedition.ExpeditionSession.Active != null)
+            if ((_battle != null && _battle.IsOpen) || Resonance.Combat.CombatSession.Battle != null
+                || Resonance.Expedition.ExpeditionSession.Active != null)
             {
                 ShowToast(ScenarioSettings.T("Сначала завершите активный бой/экспедицию",
                                             "Finish the active combat/expedition first"));
@@ -1556,29 +1593,41 @@ namespace Resonance.Scenario
             ScenarioSaves.Save(-1, _runtime, _scenarioName);
             var expActive = Resonance.Expedition.ExpeditionSession.Active;
             if (expActive != null) Resonance.Expedition.ExpeditionSaves.Save(-1, expActive);
+            else Resonance.Expedition.ExpeditionSaves.Delete(-1);
             Resonance.Combat.CombatSession.SaveBattleSidecar();
         }
 
-        public bool LoadSaved()
+        public bool LoadSaved(int slot = -1)
         {
             if (_runtime == null) return false;
-            bool ok = ScenarioSaves.TryLoad(-1, _runtime);
-            if (ok)
+            if (!ScenarioSaves.TryLoad(slot, _runtime)) return false;
+
+            if (_battle != null) _battle.Close();
+            _battle = null;
+            if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+            Resonance.Expedition.ExpeditionView.PrepareForSaveLoad(slot);
+            Resonance.Combat.CombatSession.PrepareForSaveLoad(slot < 0);
+            VnUi.MainMenuContinueOverride = null;
+            VnUi.MainMenuCancelOverride = null;
+
+            var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(slot);
+            if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
             {
-                var expInfo = Resonance.Expedition.ExpeditionSaves.ReadInfo(-1);
-                if (expInfo != null && expInfo.Status != "Completed" && expInfo.Status != "Failed")
-                    Resonance.Expedition.ExpeditionView.OpenResume(-1, _runtime);
-                // novel-hosted battle that was in progress at save time (Stage G2 persistence)
-                else if (Resonance.Combat.CombatSession.TryRestoreBattle(_runtime))
-                {
-                    if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
-                    if (_battle == null) _battle = new Resonance.Combat.BattleViewController();
-                    _battle.OnDefeatRetry = BattleDefeatRetry;   // §70: restored battle keeps the same choice screen
-                    _battle.OnDefeatLoad = BattleDefeatLoad;     // §70
-                    _battle.Open(_root, _font, OnNovelBattleFinished);
-                }
+                Resonance.Combat.CombatSession.DeleteBattleSidecar();
+                if (Resonance.Expedition.ExpeditionView.OpenResume(slot, _runtime) != null) return true;
             }
-            return ok;
+
+            // Novel-hosted battle is stored beside the autosave only; manual slots are
+            // intentionally not allowed to inherit an unrelated in-memory/sidecar battle.
+            if (slot < 0 && Resonance.Combat.CombatSession.TryRestoreBattle(_runtime))
+            {
+                if (_gameplayModal != null) _gameplayModal.gameObject.SetActive(false);
+                _battle = new Resonance.Combat.BattleViewController();
+                _battle.OnDefeatRetry = BattleDefeatRetry;
+                _battle.OnDefeatLoad = BattleDefeatLoad;
+                _battle.Open(_root, _font, OnNovelBattleFinished);
+            }
+            return true;
         }
 
         void Restart()

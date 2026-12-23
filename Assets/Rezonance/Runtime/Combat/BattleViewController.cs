@@ -108,6 +108,9 @@ namespace Resonance.Combat
             if (_dim != null) UnityEngine.Object.Destroy(_dim);
             _dim = null; _layer = null; _open = false; _modal = null; _pendingItem = null; _keys = null;
             _info = null; _hover = null; _cycle = -1;
+            _rtOverride = null;
+            _onFinished = null;
+            _moveSel = null; _moveOpts = null; _moveWhyNone = null;
         }
 
         BattleState B => _rtOverride != null ? _rtOverride.FullBattle : CombatSession.Battle;
@@ -416,7 +419,7 @@ namespace Resonance.Combat
             string markId = MarkId(b);
             // real units per rank (over-capped edge cases stack inside one slot)
             var byRank = new Dictionary<int, List<BattleUnit>>();
-            foreach (var u in b.Units) if (u.Side == side)
+            foreach (var u in b.Units) if (u.Side == side && u.Alive)
             {
                 if (!byRank.TryGetValue(u.Rank, out var lst)) { lst = new List<BattleUnit>(); byRank[u.Rank] = lst; }
                 lst.Add(u);
@@ -448,8 +451,11 @@ namespace Resonance.Combat
                 for (int k = 0; k < slot.Count; k++)
                 {
                     var u = slot[k];
-                    float kh = (y1 - y0) / slot.Count;
-                    float ky0 = y0 + k * kh;
+                    const float cardGap = 0.008f;
+                    float bandHeight = y1 - y0;
+                    float kh = Mathf.Min(0.31f, (bandHeight - cardGap * (slot.Count - 1)) / slot.Count);
+                    float blockHeight = kh * slot.Count + cardGap * (slot.Count - 1);
+                    float ky0 = y0 + (bandHeight - blockHeight) * 0.5f + k * (kh + cardGap);
                     bool active = b.ActiveUnitId == u.Id;
                     bool targetable = legal != null && legal.Contains(u.Id);
                     BattleState.MoveOption mov = null;
